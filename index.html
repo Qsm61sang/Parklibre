@@ -1,4 +1,4 @@
-index.html
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -11,98 +11,134 @@ index.html
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
-header{padding:22px;text-align:center}
-h1{margin:0;font-size:32px}
+header{padding:18px}
+h1{margin:0;font-size:30px}
 h1 span{color:#39df91}
-p{color:#aab8ca;font-size:14px}
-#map{height:52vh;width:100%}
-.panel{padding:18px}
-button{width:100%;padding:15px;margin:6px 0;border:0;border-radius:12px;background:#39df91;color:#101827;font-size:16px;font-weight:bold}
-.secondary{background:#26364b;color:white}
-.stats{display:flex;gap:12px;margin-bottom:12px}
-.stat{flex:1;background:#1d293b;padding:15px;border-radius:12px;text-align:center}
-.number{font-size:28px;color:#39df91}
-.notice{font-size:12px;color:#aab8ca;text-align:center}
+p{color:#aab8ca;font-size:13px}
+form{display:flex;gap:8px;margin-top:15px}
+input{width:100%;min-width:0;background:#26364b;color:white;border:0;border-radius:12px;padding:14px;font-size:16px}
+button{border:0;border-radius:12px;padding:14px;background:#39df91;color:#101827;font-size:15px;font-weight:bold}
+#map{height:55vh;width:100%}
+.panel{padding:16px}
+.actions{display:flex;gap:10px}
+.actions button{flex:1}
+.stat{background:#1d293b;padding:16px;border-radius:15px;margin-bottom:12px}
+.number{font-size:30px;color:#39df91;font-weight:bold}
+a{color:#39df91}
+.leaflet-popup-content{color:#101827}
 </style>
 </head>
 <body>
 <header>
 <h1>Park<span>Libre</span></h1>
 <p>Ne tourne plus en rond.</p>
+<form id="search">
+<input id="address" placeholder="Rechercher une adresse..." required>
+<button>🔍</button>
+</form>
 </header>
 
 <div id="map"></div>
 
 <div class="panel">
-<div class="stats">
 <div class="stat">
-<div class="number" id="count">0</div>
-Places libres simulées
+<div class="number" id="count">—</div>
+Parkings répertoriés
+<p>Disponibilités en temps réel non connectées.</p>
 </div>
-<div class="stat">
-<div class="number">Paris</div>
-Ville pilote
-</div>
-</div>
-
+<div class="actions">
 <button onclick="locate()">📍 Ma position</button>
-<button class="secondary" onclick="refresh()">🔄 Actualiser la simulation</button>
-
-<p id="status" class="notice">
-MODE DÉMONSTRATION — Les places affichées sont fictives.
-</p>
+<button onclick="loadParking()">🔄 Actualiser</button>
+</div>
+<p id="status" role="status">Chargement des données...</p>
+<p>🔵 Parking répertorié — disponibilité inconnue.</p>
+<p>Source : <a href="https://opendata.paris.fr/explore/dataset/stationnement-en-ouvrage/">Ville de Paris — Open Data</a></p>
+<p>ParkLibre V0.2 — Bêta gratuite. À utiliser à l'arrêt.</p>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const map = L.map('map').setView([48.8566,2.3522],14);
+const map=L.map('map').setView([48.8566,2.3522],13);
 
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
 maxZoom:19,
-attribution:'&copy; OpenStreetMap contributors'
+attribution:'© OpenStreetMap contributors'
 }).addTo(map);
 
 const markers=L.layerGroup().addTo(map);
+const status=document.getElementById('status');
 
-function refresh(){
+async function loadParking(){
+status.textContent='Chargement des parkings...';
+try{
+const url='https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/stationnement-en-ouvrage/exports/geojson';
+const response=await fetch(url);
+if(!response.ok)throw Error('API');
+const data=await response.json();
 markers.clearLayers();
 let count=0;
-for(let i=0;i<20;i++){
-const lat=48.8566+(Math.random()-.5)*.035;
-const lng=2.3522+(Math.random()-.5)*.045;
-const free=Math.random()>.4;
-if(free)count++;
+for(const f of data.features){
+if(f.geometry?.type!=='Point')continue;
+const [lng,lat]=f.geometry.coordinates;
+const p=f.properties||{};
+const popup=document.createElement('div');
+const title=document.createElement('strong');
+title.textContent=p.nom||p.nom_parc||p.nom_du_parc||'Parking public';
+popup.append(title,document.createElement('br'));
+popup.append('Disponibilité inconnue');
 L.circleMarker([lat,lng],{
-radius:8,
+radius:9,
 color:'white',
 weight:2,
-fillColor:free?'#22c55e':'#ef4444',
+fillColor:'#2563eb',
 fillOpacity:1
-}).addTo(markers).bindPopup(
-free?'Place libre fictive':'Place occupée fictive'
-);
+}).addTo(markers).bindPopup(popup);
+count++;
 }
 document.getElementById('count').textContent=count;
+status.textContent=count?'Données officielles chargées.':'Aucun emplacement reçu.';
+}catch(e){
+status.textContent='Données indisponibles. Réessaie plus tard.';
+}
 }
 
 let positionMarker;
 function locate(){
 if(!navigator.geolocation){
-alert('Géolocalisation indisponible');
+status.textContent='GPS indisponible.';
 return;
 }
 navigator.geolocation.getCurrentPosition(p=>{
 const coords=[p.coords.latitude,p.coords.longitude];
 map.setView(coords,16);
 if(positionMarker)map.removeLayer(positionMarker);
-positionMarker=L.marker(coords).addTo(map)
-.bindPopup('Votre position').openPopup();
+positionMarker=L.marker(coords).addTo(map).bindPopup('Ma position');
 },()=>{
-alert('Impossible de récupérer votre position. Vérifiez les autorisations.');
+status.textContent='Vérifie les autorisations de localisation.';
 });
 }
 
-refresh();
+document.getElementById('search').addEventListener('submit',async e=>{
+e.preventDefault();
+const address=document.getElementById('address').value.trim();
+if(!address)return;
+try{
+const r=await fetch('https://data.geopf.fr/geocodage/search?q='+encodeURIComponent(address)+'&limit=1');
+if(!r.ok)throw Error('Recherche');
+const d=await r.json();
+if(!d.features?.length){
+status.textContent='Adresse introuvable.';
+return;
+}
+const [lng,lat]=d.features[0].geometry.coordinates;
+map.setView([lat,lng],16);
+status.textContent='Adresse trouvée.';
+}catch(e){
+status.textContent='Recherche indisponible.';
+}
+});
+
+loadParking();
 </script>
 </body>
 </html>
