@@ -1,0 +1,108 @@
+index.html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ParkLibre</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
+header{padding:22px;text-align:center}
+h1{margin:0;font-size:32px}
+h1 span{color:#39df91}
+p{color:#aab8ca;font-size:14px}
+#map{height:52vh;width:100%}
+.panel{padding:18px}
+button{width:100%;padding:15px;margin:6px 0;border:0;border-radius:12px;background:#39df91;color:#101827;font-size:16px;font-weight:bold}
+.secondary{background:#26364b;color:white}
+.stats{display:flex;gap:12px;margin-bottom:12px}
+.stat{flex:1;background:#1d293b;padding:15px;border-radius:12px;text-align:center}
+.number{font-size:28px;color:#39df91}
+.notice{font-size:12px;color:#aab8ca;text-align:center}
+</style>
+</head>
+<body>
+<header>
+<h1>Park<span>Libre</span></h1>
+<p>Ne tourne plus en rond.</p>
+</header>
+
+<div id="map"></div>
+
+<div class="panel">
+<div class="stats">
+<div class="stat">
+<div class="number" id="count">0</div>
+Places libres simulées
+</div>
+<div class="stat">
+<div class="number">Paris</div>
+Ville pilote
+</div>
+</div>
+
+<button onclick="locate()">📍 Ma position</button>
+<button class="secondary" onclick="refresh()">🔄 Actualiser la simulation</button>
+
+<p id="status" class="notice">
+MODE DÉMONSTRATION — Les places affichées sont fictives.
+</p>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map = L.map('map').setView([48.8566,2.3522],14);
+
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+maxZoom:19,
+attribution:'&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+const markers=L.layerGroup().addTo(map);
+
+function refresh(){
+markers.clearLayers();
+let count=0;
+for(let i=0;i<20;i++){
+const lat=48.8566+(Math.random()-.5)*.035;
+const lng=2.3522+(Math.random()-.5)*.045;
+const free=Math.random()>.4;
+if(free)count++;
+L.circleMarker([lat,lng],{
+radius:8,
+color:'white',
+weight:2,
+fillColor:free?'#22c55e':'#ef4444',
+fillOpacity:1
+}).addTo(markers).bindPopup(
+free?'Place libre fictive':'Place occupée fictive'
+);
+}
+document.getElementById('count').textContent=count;
+}
+
+let positionMarker;
+function locate(){
+if(!navigator.geolocation){
+alert('Géolocalisation indisponible');
+return;
+}
+navigator.geolocation.getCurrentPosition(p=>{
+const coords=[p.coords.latitude,p.coords.longitude];
+map.setView(coords,16);
+if(positionMarker)map.removeLayer(positionMarker);
+positionMarker=L.marker(coords).addTo(map)
+.bindPopup('Votre position').openPopup();
+},()=>{
+alert('Impossible de récupérer votre position. Vérifiez les autorisations.');
+});
+}
+
+refresh();
+</script>
+</body>
+</html>
