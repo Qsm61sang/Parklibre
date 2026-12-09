@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>ParkLibre V0.3</title>
+<title>ParkLibre V0.3.1</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 *{box-sizing:border-box}
@@ -34,13 +33,16 @@ a{color:#39df91}
 </style>
 </head>
 <body>
+
 <header>
 <h1>Park<span>Libre</span></h1>
 <p>Ne tourne plus en rond.</p>
+
 <form id="search">
 <input id="address" placeholder="Rechercher une adresse..." required>
-<button>🔍</button>
+<button type="submit">🔍</button>
 </form>
+
 <div class="filters">
 <button id="all" onclick="filter('all')">Tout</button>
 <button id="parking" onclick="filter('parking')">Parkings</button>
@@ -51,11 +53,13 @@ a{color:#39df91}
 <div id="map"></div>
 
 <div class="panel">
+
 <div class="stats">
 <div class="stat">
 <div class="number" id="parkingCount">—</div>
 Parkings répertoriés
 </div>
+
 <div class="stat">
 <div class="number" id="streetCount">—</div>
 Zones proches en rue
@@ -71,6 +75,7 @@ Zones proches en rue
 
 <div id="nearest"></div>
 <p id="status" role="status">Chargement...</p>
+<p id="parkingStatus"></p>
 
 <div class="legend">
 <p>🔵 Parking répertorié</p>
@@ -84,58 +89,84 @@ Zones proches en rue
 <a href="https://opendata.paris.fr/">Paris Data</a>
 — Licence ODbL pour les données de voirie.</p>
 <p>Les images satellite ne sont pas en direct.</p>
-<p>ParkLibre V0.3 — Bêta gratuite. À utiliser à l'arrêt.</p>
+<p>ParkLibre V0.3.1 — Bêta gratuite. À utiliser à l'arrêt.</p>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-const map=L.map('map').setView([48.8566,2.3522],15);
 
-const plan=L.tileLayer(
+<script>
+
+const status = document.getElementById('status');
+
+if(typeof L === 'undefined'){
+status.textContent = 'Carte indisponible. Actualise la page.';
+throw new Error('Leaflet indisponible');
+}
+
+const map = L.map('map').setView([48.8566,2.3522],15);
+
+const plan = L.tileLayer(
 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-{maxZoom:19,attribution:'© OpenStreetMap contributors'}
+{
+maxZoom:19,
+attribution:'© OpenStreetMap contributors'
+}
 ).addTo(map);
 
-const sat=L.tileLayer(
+const sat = L.tileLayer(
 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-{maxZoom:19,attribution:'Imagery © Esri and contributors'}
+{
+maxZoom:19,
+attribution:'Imagery © Esri and contributors'
+}
 );
 
-let satMode=false;
+let satMode = false;
+
 function satellite(){
-map.removeLayer(satMode?sat:plan);
-satMode=!satMode;
-(satMode?sat:plan).addTo(map);
+map.removeLayer(satMode ? sat : plan);
+satMode = !satMode;
+(satMode ? sat : plan).addTo(map);
 }
 
-const parkingLayer=L.layerGroup().addTo(map);
-const streetLayer=L.layerGroup().addTo(map);
-const status=document.getElementById('status');
-const api='https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/';
-let parkings=[];
-let streets=[];
-let mode='all';
-let userPosition=null;
+const parkingLayer = L.layerGroup().addTo(map);
+const streetLayer = L.layerGroup().addTo(map);
+
+const api = 'https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/';
+
+let parkings = [];
+let streets = [];
+let mode = 'all';
 let positionMarker;
-let requestId=0;
+let requestId = 0;
+let parkingRequestId = 0;
 
 function filter(value){
-mode=value;
+mode = value;
+
 for(const id of ['all','parking','street']){
-document.getElementById(id).classList.toggle('active',id===value);
+document.getElementById(id).classList.toggle('active',id === value);
 }
+
 map.removeLayer(parkingLayer);
 map.removeLayer(streetLayer);
-if(value!=='street')parkingLayer.addTo(map);
-if(value!=='parking')streetLayer.addTo(map);
+
+if(value !== 'street') parkingLayer.addTo(map);
+if(value !== 'parking') streetLayer.addTo(map);
+
+document.getElementById('nearest').replaceChildren();
 }
 
 function marker(item,layer,color,radius){
-const popup=document.createElement('div');
-const name=document.createElement('strong');
-name.textContent=item.name;
+
+const popup = document.createElement('div');
+const name = document.createElement('strong');
+
+name.textContent = item.name;
+
 popup.append(name,document.createElement('br'));
 popup.append('Disponibilité inconnue');
+
 L.circleMarker(item.coords,{
 radius:radius,
 color:'white',
@@ -143,153 +174,259 @@ weight:1.5,
 fillColor:color,
 fillOpacity:0.95
 }).addTo(layer).bindPopup(popup);
+
 }
 
 async function loadParking(){
+
+const id = ++parkingRequestId;
+const info = document.getElementById('parkingStatus');
+info.textContent = 'Chargement des parkings...';
+
 try{
-const r=await fetch(api+'stationnement-en-ouvrage/exports/geojson');
-if(!r.ok)throw Error();
-const d=await r.json();
-parkings=[];
+
+const r = await fetch(api+'stationnement-en-ouvrage/exports/geojson');
+
+if(!r.ok) throw new Error('API parkings');
+
+const d = await r.json();
+
+if(id !== parkingRequestId) return;
+
+parkings = [];
 parkingLayer.clearLayers();
-for(const f of d.features){
-if(f.geometry?.type!=='Point')continue;
-const [lng,lat]=f.geometry.coordinates;
-const p=f.properties||{};
-const item={
+
+for(const f of d.features || []){
+
+if(f.geometry?.type !== 'Point') continue;
+
+const [lng,lat] = f.geometry.coordinates;
+const p = f.properties || {};
+
+if(![lat,lng].every(Number.isFinite)) continue;
+
+const item = {
 coords:[lat,lng],
-name:p.nom||p.nom_parc||p.nom_du_parc||'Parking'
+name:p.nom || p.nom_parc || p.nom_du_parc || 'Parking public'
 };
+
 parkings.push(item);
 marker(item,parkingLayer,'#2563eb',8);
+
 }
-document.getElementById('parkingCount').textContent=parkings.length;
+
+document.getElementById('parkingCount').textContent = parkings.length;
+info.textContent = 'Données officielles des parkings chargées.';
+
 }catch(e){
-document.getElementById('parkingCount').textContent='—';
+
+if(id !== parkingRequestId) return;
+
+info.textContent = 'Actualisation des parkings impossible. Réessaie plus tard.';
+
 }
+
 }
 
 async function loadStreets(){
-const id=++requestId;
-streetLayer.clearLayers();
-streets=[];
-document.getElementById('streetCount').textContent='—';
 
-if(map.getZoom()<15){
-status.textContent='Zoome pour afficher les stationnements en rue.';
+const id = ++requestId;
+
+streetLayer.clearLayers();
+streets = [];
+
+document.getElementById('streetCount').textContent = '—';
+
+if(map.getZoom() < 15){
+status.textContent = 'Zoome pour afficher les stationnements en rue.';
 return;
 }
 
-status.textContent='Recherche des zones proches...';
-const c=map.getCenter();
-const q=new URLSearchParams({
-where:'distance(geo_point_2d,geom\\'POINT('+c.lng+' '+c.lat+')\\') <= 700 AND regpri IN ("PAYANT MIXTE","PAYANT ROTATIF")',
+status.textContent = 'Recherche des zones proches...';
+
+const c = map.getCenter();
+
+const distance = `distance(geo_point_2d, geom'POINT(${c.lng} ${c.lat})')`;
+
+const q = new URLSearchParams({
+where: `${distance} <= 700 AND regpri IN ("PAYANT MIXTE","PAYANT ROTATIF")`,
 limit:'100',
-order_by:'distance(geo_point_2d,geom\\'POINT('+c.lng+' '+c.lat+')\\') ASC'
+order_by:`${distance} ASC`
 });
 
 try{
-const r=await fetch(api+'stationnement-voie-publique-emplacements/records?'+q);
-if(!r.ok)throw Error();
-const d=await r.json();
-if(id!==requestId)return;
 
-for(const p of d.results||[]){
-const g=p.geo_point_2d;
-if(!g)continue;
-const item={
+const r = await fetch(api+'stationnement-voie-publique-emplacements/records?'+q.toString());
+
+if(!r.ok) throw new Error('API voirie');
+
+const d = await r.json();
+
+if(id !== requestId) return;
+
+for(const p of d.results || []){
+
+const g = p.geo_point_2d;
+
+if(!g) continue;
+
+const item = {
 coords:[g.lat,g.lon],
-name:'Stationnement en rue — '+(p.regpar||p.regpri)
+name:'Stationnement en rue — '+(p.regpar || p.regpri || 'Zone répertoriée')
 };
-if(!item.coords.every(Number.isFinite))continue;
+
+if(!item.coords.every(Number.isFinite)) continue;
+
 streets.push(item);
 marker(item,streetLayer,'#9ca3af',5);
+
 }
 
-document.getElementById('streetCount').textContent=streets.length;
-status.textContent='Zones répertoriées à proximité (700 m, maximum 100).';
+document.getElementById('streetCount').textContent = streets.length;
+
+status.textContent = streets.length
+? 'Zones répertoriées à proximité (700 m, maximum 100).'
+: 'Aucune zone reçue à proximité.';
+
 }catch(e){
-if(id!==requestId)return;
-status.textContent='Données de voirie indisponibles. Réessaie.';
+
+if(id !== requestId) return;
+
+status.textContent = 'Données de voirie indisponibles. Les parkings restent accessibles.';
+
 }
+
 }
 
 function locate(){
+
 if(!navigator.geolocation){
-status.textContent='GPS indisponible.';
+status.textContent = 'GPS indisponible.';
 return;
 }
+
 navigator.geolocation.getCurrentPosition(p=>{
-userPosition=L.latLng(p.coords.latitude,p.coords.longitude);
-if(positionMarker)map.removeLayer(positionMarker);
-positionMarker=L.marker(userPosition).addTo(map).bindPopup('Ma position');
-map.setView(userPosition,17);
+
+const coords = [p.coords.latitude,p.coords.longitude];
+
+if(positionMarker) map.removeLayer(positionMarker);
+
+positionMarker = L.marker(coords).addTo(map).bindPopup('Ma position');
+
+map.setView(coords,17);
+
 },()=>{
-status.textContent='Autorise la localisation dans ton navigateur.';
+
+status.textContent = 'Autorise la localisation dans ton navigateur.';
+
 });
+
 }
 
 function nearest(){
-const origin=map.getCenter();
-const items=[
-...(mode==='street'?[]:parkings),
-...(mode==='parking'?[]:streets)
+
+const origin = map.getCenter();
+
+const items = [
+...(mode === 'street' ? [] : parkings),
+...(mode === 'parking' ? [] : streets)
 ].map(p=>({
 ...p,
 distance:map.distance(origin,p.coords)
 })).sort((a,b)=>a.distance-b.distance).slice(0,5);
 
-const box=document.getElementById('nearest');
+const box = document.getElementById('nearest');
+
 box.replaceChildren();
-const heading=document.createElement('strong');
-heading.textContent='Les plus proches du centre de la carte';
+
+const heading = document.createElement('strong');
+
+heading.textContent = 'Les plus proches du centre de la carte (à vol d’oiseau)';
+
 box.append(heading);
 
 if(!items.length){
+
 box.append(document.createElement('br'),'Aucun résultat chargé.');
+
 return;
+
 }
+
 for(const item of items){
-const p=document.createElement('p');
-const b=document.createElement('button');
-b.textContent=item.name+' — '+Math.round(item.distance)+' m';
-b.onclick=()=>map.setView(item.coords,18);
+
+const p = document.createElement('p');
+const b = document.createElement('button');
+
+b.textContent = item.name+' — '+Math.round(item.distance)+' m';
+
+b.onclick = ()=>map.setView(item.coords,18);
+
 p.append(b);
 box.append(p);
+
 }
+
 }
 
 document.getElementById('search').addEventListener('submit',async e=>{
+
 e.preventDefault();
-const address=document.getElementById('address').value.trim();
+
+const address = document.getElementById('address').value.trim();
+
+if(!address) return;
+
 try{
-const r=await fetch('https://data.geopf.fr/geocodage/search?q='+encodeURIComponent(address)+'&limit=1');
-if(!r.ok)throw Error();
-const d=await r.json();
+
+const r = await fetch('https://data.geopf.fr/geocodage/search?q='+encodeURIComponent(address)+'&limit=1');
+
+if(!r.ok) throw new Error('Recherche');
+
+const d = await r.json();
+
 if(!d.features?.length){
-status.textContent='Adresse introuvable.';
+
+status.textContent = 'Adresse introuvable.';
 return;
+
 }
-const [lng,lat]=d.features[0].geometry.coordinates;
+
+const [lng,lat] = d.features[0].geometry.coordinates;
+
 map.setView([lat,lng],17);
+
 }catch(e){
-status.textContent='Recherche indisponible.';
+
+status.textContent = 'Recherche indisponible.';
+
 }
+
 });
 
 let timer;
+
 map.on('moveend',()=>{
+
+document.getElementById('nearest').replaceChildren();
+
 clearTimeout(timer);
-timer=setTimeout(loadStreets,500);
+timer = setTimeout(loadStreets,500);
+
 });
 
 function refresh(){
+
+document.getElementById('nearest').replaceChildren();
+
 loadParking();
 loadStreets();
+
 }
 
 filter('all');
 refresh();
+
 </script>
 </body>
 </html>
