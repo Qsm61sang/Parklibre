@@ -6,26 +6,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>ParkLibre</title>
+<title>ParkLibre V0.3</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
 header{padding:18px}
-h1{margin:0;font-size:30px}
+h1{margin:0;font-size:32px}
 h1 span{color:#39df91}
-p{color:#aab8ca;font-size:13px}
-form{display:flex;gap:8px;margin-top:15px}
+p{color:#aab8ca;font-size:13px;line-height:1.5}
+form{display:flex;gap:8px}
 input{width:100%;min-width:0;background:#26364b;color:white;border:0;border-radius:12px;padding:14px;font-size:16px}
-button{border:0;border-radius:12px;padding:14px;background:#39df91;color:#101827;font-size:15px;font-weight:bold}
-#map{height:55vh;width:100%}
+button{border:0;border-radius:12px;padding:13px;background:#39df91;color:#101827;font-size:14px;font-weight:bold}
+.filters{display:flex;gap:8px;margin-top:12px}
+.filters button{flex:1;background:#26364b;color:white}
+.filters button.active{background:#39df91;color:#101827}
+#map{height:52vh;width:100%}
 .panel{padding:16px}
-.actions{display:flex;gap:10px}
-.actions button{flex:1}
-.stat{background:#1d293b;padding:16px;border-radius:15px;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#1d293b;padding:15px;border-radius:16px}
 .number{font-size:30px;color:#39df91;font-weight:bold}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.legend{background:#1d293b;padding:12px;border-radius:12px;margin-top:12px}
 a{color:#39df91}
 .leaflet-popup-content{color:#101827}
+#nearest{margin-top:12px}
 </style>
 </head>
 <body>
@@ -36,109 +41,255 @@ a{color:#39df91}
 <input id="address" placeholder="Rechercher une adresse..." required>
 <button>🔍</button>
 </form>
+<div class="filters">
+<button id="all" onclick="filter('all')">Tout</button>
+<button id="parking" onclick="filter('parking')">Parkings</button>
+<button id="street" onclick="filter('street')">Rues</button>
+</div>
 </header>
 
 <div id="map"></div>
 
 <div class="panel">
+<div class="stats">
 <div class="stat">
-<div class="number" id="count">—</div>
+<div class="number" id="parkingCount">—</div>
 Parkings répertoriés
-<p>Disponibilités en temps réel non connectées.</p>
 </div>
+<div class="stat">
+<div class="number" id="streetCount">—</div>
+Zones proches en rue
+</div>
+</div>
+
 <div class="actions">
 <button onclick="locate()">📍 Ma position</button>
-<button onclick="loadParking()">🔄 Actualiser</button>
+<button onclick="satellite()">🛰️ Satellite / Plan</button>
+<button onclick="refresh()">🔄 Actualiser</button>
+<button onclick="nearest()">🅿️ Les plus proches</button>
 </div>
-<p id="status" role="status">Chargement des données...</p>
-<p>🔵 Parking répertorié — disponibilité inconnue.</p>
-<p>Source : <a href="https://opendata.paris.fr/explore/dataset/stationnement-en-ouvrage/">Ville de Paris — Open Data</a></p>
-<p>ParkLibre V0.2 — Bêta gratuite. À utiliser à l'arrêt.</p>
+
+<div id="nearest"></div>
+<p id="status" role="status">Chargement...</p>
+
+<div class="legend">
+<p>🔵 Parking répertorié</p>
+<p>⚪ Stationnement en rue</p>
+<p>🟢 Libre confirmé — non connecté</p>
+<p>🔴 Occupé confirmé — non connecté</p>
+<p>Les disponibilités sont actuellement inconnues.</p>
+</div>
+
+<p>Sources :
+<a href="https://opendata.paris.fr/">Paris Data</a>
+— Licence ODbL pour les données de voirie.</p>
+<p>Les images satellite ne sont pas en direct.</p>
+<p>ParkLibre V0.3 — Bêta gratuite. À utiliser à l'arrêt.</p>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const map=L.map('map').setView([48.8566,2.3522],13);
+const map=L.map('map').setView([48.8566,2.3522],15);
 
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
-maxZoom:19,
-attribution:'© OpenStreetMap contributors'
-}).addTo(map);
+const plan=L.tileLayer(
+'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+{maxZoom:19,attribution:'© OpenStreetMap contributors'}
+).addTo(map);
 
-const markers=L.layerGroup().addTo(map);
+const sat=L.tileLayer(
+'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+{maxZoom:19,attribution:'Imagery © Esri and contributors'}
+);
+
+let satMode=false;
+function satellite(){
+map.removeLayer(satMode?sat:plan);
+satMode=!satMode;
+(satMode?sat:plan).addTo(map);
+}
+
+const parkingLayer=L.layerGroup().addTo(map);
+const streetLayer=L.layerGroup().addTo(map);
 const status=document.getElementById('status');
+const api='https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/';
+let parkings=[];
+let streets=[];
+let mode='all';
+let userPosition=null;
+let positionMarker;
+let requestId=0;
+
+function filter(value){
+mode=value;
+for(const id of ['all','parking','street']){
+document.getElementById(id).classList.toggle('active',id===value);
+}
+map.removeLayer(parkingLayer);
+map.removeLayer(streetLayer);
+if(value!=='street')parkingLayer.addTo(map);
+if(value!=='parking')streetLayer.addTo(map);
+}
+
+function marker(item,layer,color,radius){
+const popup=document.createElement('div');
+const name=document.createElement('strong');
+name.textContent=item.name;
+popup.append(name,document.createElement('br'));
+popup.append('Disponibilité inconnue');
+L.circleMarker(item.coords,{
+radius:radius,
+color:'white',
+weight:1.5,
+fillColor:color,
+fillOpacity:0.95
+}).addTo(layer).bindPopup(popup);
+}
 
 async function loadParking(){
-status.textContent='Chargement des parkings...';
 try{
-const url='https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/stationnement-en-ouvrage/exports/geojson';
-const response=await fetch(url);
-if(!response.ok)throw Error('API');
-const data=await response.json();
-markers.clearLayers();
-let count=0;
-for(const f of data.features){
+const r=await fetch(api+'stationnement-en-ouvrage/exports/geojson');
+if(!r.ok)throw Error();
+const d=await r.json();
+parkings=[];
+parkingLayer.clearLayers();
+for(const f of d.features){
 if(f.geometry?.type!=='Point')continue;
 const [lng,lat]=f.geometry.coordinates;
 const p=f.properties||{};
-const popup=document.createElement('div');
-const title=document.createElement('strong');
-title.textContent=p.nom||p.nom_parc||p.nom_du_parc||'Parking public';
-popup.append(title,document.createElement('br'));
-popup.append('Disponibilité inconnue');
-L.circleMarker([lat,lng],{
-radius:9,
-color:'white',
-weight:2,
-fillColor:'#2563eb',
-fillOpacity:1
-}).addTo(markers).bindPopup(popup);
-count++;
+const item={
+coords:[lat,lng],
+name:p.nom||p.nom_parc||p.nom_du_parc||'Parking'
+};
+parkings.push(item);
+marker(item,parkingLayer,'#2563eb',8);
 }
-document.getElementById('count').textContent=count;
-status.textContent=count?'Données officielles chargées.':'Aucun emplacement reçu.';
+document.getElementById('parkingCount').textContent=parkings.length;
 }catch(e){
-status.textContent='Données indisponibles. Réessaie plus tard.';
+document.getElementById('parkingCount').textContent='—';
 }
 }
 
-let positionMarker;
+async function loadStreets(){
+const id=++requestId;
+streetLayer.clearLayers();
+streets=[];
+document.getElementById('streetCount').textContent='—';
+
+if(map.getZoom()<15){
+status.textContent='Zoome pour afficher les stationnements en rue.';
+return;
+}
+
+status.textContent='Recherche des zones proches...';
+const c=map.getCenter();
+const q=new URLSearchParams({
+where:'distance(geo_point_2d,geom\\'POINT('+c.lng+' '+c.lat+')\\') <= 700 AND regpri IN ("PAYANT MIXTE","PAYANT ROTATIF")',
+limit:'100',
+order_by:'distance(geo_point_2d,geom\\'POINT('+c.lng+' '+c.lat+')\\') ASC'
+});
+
+try{
+const r=await fetch(api+'stationnement-voie-publique-emplacements/records?'+q);
+if(!r.ok)throw Error();
+const d=await r.json();
+if(id!==requestId)return;
+
+for(const p of d.results||[]){
+const g=p.geo_point_2d;
+if(!g)continue;
+const item={
+coords:[g.lat,g.lon],
+name:'Stationnement en rue — '+(p.regpar||p.regpri)
+};
+if(!item.coords.every(Number.isFinite))continue;
+streets.push(item);
+marker(item,streetLayer,'#9ca3af',5);
+}
+
+document.getElementById('streetCount').textContent=streets.length;
+status.textContent='Zones répertoriées à proximité (700 m, maximum 100).';
+}catch(e){
+if(id!==requestId)return;
+status.textContent='Données de voirie indisponibles. Réessaie.';
+}
+}
+
 function locate(){
 if(!navigator.geolocation){
 status.textContent='GPS indisponible.';
 return;
 }
 navigator.geolocation.getCurrentPosition(p=>{
-const coords=[p.coords.latitude,p.coords.longitude];
-map.setView(coords,16);
+userPosition=L.latLng(p.coords.latitude,p.coords.longitude);
 if(positionMarker)map.removeLayer(positionMarker);
-positionMarker=L.marker(coords).addTo(map).bindPopup('Ma position');
+positionMarker=L.marker(userPosition).addTo(map).bindPopup('Ma position');
+map.setView(userPosition,17);
 },()=>{
-status.textContent='Vérifie les autorisations de localisation.';
+status.textContent='Autorise la localisation dans ton navigateur.';
 });
+}
+
+function nearest(){
+const origin=map.getCenter();
+const items=[
+...(mode==='street'?[]:parkings),
+...(mode==='parking'?[]:streets)
+].map(p=>({
+...p,
+distance:map.distance(origin,p.coords)
+})).sort((a,b)=>a.distance-b.distance).slice(0,5);
+
+const box=document.getElementById('nearest');
+box.replaceChildren();
+const heading=document.createElement('strong');
+heading.textContent='Les plus proches du centre de la carte';
+box.append(heading);
+
+if(!items.length){
+box.append(document.createElement('br'),'Aucun résultat chargé.');
+return;
+}
+for(const item of items){
+const p=document.createElement('p');
+const b=document.createElement('button');
+b.textContent=item.name+' — '+Math.round(item.distance)+' m';
+b.onclick=()=>map.setView(item.coords,18);
+p.append(b);
+box.append(p);
+}
 }
 
 document.getElementById('search').addEventListener('submit',async e=>{
 e.preventDefault();
 const address=document.getElementById('address').value.trim();
-if(!address)return;
 try{
 const r=await fetch('https://data.geopf.fr/geocodage/search?q='+encodeURIComponent(address)+'&limit=1');
-if(!r.ok)throw Error('Recherche');
+if(!r.ok)throw Error();
 const d=await r.json();
 if(!d.features?.length){
 status.textContent='Adresse introuvable.';
 return;
 }
 const [lng,lat]=d.features[0].geometry.coordinates;
-map.setView([lat,lng],16);
-status.textContent='Adresse trouvée.';
+map.setView([lat,lng],17);
 }catch(e){
 status.textContent='Recherche indisponible.';
 }
 });
 
+let timer;
+map.on('moveend',()=>{
+clearTimeout(timer);
+timer=setTimeout(loadStreets,500);
+});
+
+function refresh(){
 loadParking();
+loadStreets();
+}
+
+filter('all');
+refresh();
 </script>
 </body>
 </html>
