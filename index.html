@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>ParkLibre V0.4</title>
+<title>ParkLibre V0.4.1</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 *{box-sizing:border-box}
@@ -90,7 +90,7 @@ Zones proches en rue
 <a href="https://opendata.paris.fr/">Paris Data</a>
 — Licence ODbL pour les données de voirie. <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL), via Overpass. Couverture non exhaustive.</p>
 <p>Les images satellite ne sont pas en direct.</p>
-<p>ParkLibre V0.4 — Bêta gratuite. À utiliser à l'arrêt.</p>
+<p>ParkLibre V0.4.1 — Bêta gratuite. À utiliser à l'arrêt.</p>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -179,6 +179,58 @@ fillOpacity:0.95
 
 }
 
+function parkingOverpassQuery(lat,lon){
+ // La boîte contient le rayon de recherche de 3,5 km, même en haute latitude.
+ const latDelta=3.5/111;
+ const lonDelta=latDelta/Math.cos((Math.abs(lat)+latDelta)*Math.PI/180);
+ const south=(lat-latDelta).toFixed(6),north=(lat+latDelta).toFixed(6);
+ const west=(lon-lonDelta).toFixed(6),east=(lon+lonDelta).toFixed(6);
+ // Près des pôles ou de l’antiméridien, le filtre radial suffit.
+ const bbox=Number(south)>=-90 && Number(north)<=90 && lonDelta>0 &&
+   Number(west)>=-180 && Number(east)<=180 ? `(${south},${west},${north},${east})` : '';
+ return `[out:json][timeout:15];nwr["amenity"="parking"]${bbox}(around:3500,${lat},${lon})["access"!~"^(private|no|customers|permit|residents|employees)$"]["parking"!~"^(street_side|lane)$"];out body center qt;`;
+}
+
+function parkingOverpassEndpoints(lat,lon){
+ const endpoints=[
+  'https://overpass.private.coffee/api/interpreter',
+  'https://maps.vk.com/osm/tools/overpass/api/interpreter'
+ ];
+ // L’instance européenne couvre la France métropolitaine.
+ if(lat>=41 && lat<=52 && lon>=-6 && lon<=10){
+  endpoints.unshift('https://ovp.dresel.systems/api/interpreter');
+ }
+ return endpoints;
+}
+
+async function fetchParkingOverpass(lat,lon,signal){
+ const params=new URLSearchParams({data:parkingOverpassQuery(lat,lon)});
+ const failures=[];
+ for(const endpoint of parkingOverpassEndpoints(lat,lon)){
+  if(signal.aborted) throw signal.reason;
+  const attempt=new AbortController();
+  const cancel=()=>attempt.abort(signal.reason);
+  signal.addEventListener('abort',cancel,{once:true});
+  const timeout=setTimeout(()=>attempt.abort(),18000);
+  try{
+   const response=await fetch(endpoint+'?'+params,{signal:attempt.signal});
+   if(!response.ok) throw new Error(`HTTP ${response.status}`);
+   const data=await response.json();
+   if(data?.error || data?.remark || !Array.isArray(data?.elements)){
+    throw new Error(data?.error || data?.remark || 'Réponse Overpass invalide');
+   }
+   return data.elements;
+  }catch(error){
+   if(signal.aborted) throw signal.reason;
+   failures.push(new Error(endpoint+': '+(attempt.signal.aborted?'délai dépassé':error.message)));
+  }finally{
+   clearTimeout(timeout);
+   signal.removeEventListener('abort',cancel);
+  }
+ }
+ throw new AggregateError(failures,'Aucune instance Overpass disponible');
+}
+
 let parkingAbort;
 let parkingCache = new Map();
 async function loadParking(){
@@ -193,7 +245,7 @@ async function loadParking(){
  const key=paris?'paris':`${c.lat.toFixed(2)},${c.lng.toFixed(2)}`;
  info.textContent='Recherche des parkings...';
  const controller=new AbortController(); parkingAbort=controller;
- const timeout=setTimeout(()=>controller.abort(),30000);
+ const timeout=paris?setTimeout(()=>controller.abort(),30000):null;
  try{
  let items=parkingCache.get(key);
  if(!items){
@@ -204,11 +256,8 @@ async function loadParking(){
  items=(d.features||[]).filter(f=>f.geometry?.type==='Point').map(f=>({coords:[f.geometry.coordinates[1],f.geometry.coordinates[0]],name:f.properties?.nom||f.properties?.nom_parc||f.properties?.nom_du_parc||'Parking public'}));
  }else{
  const lat=Number(c.lat.toFixed(2)),lon=Number(c.lng.toFixed(2));
- const query=`[out:json][timeout:20];nwr["amenity"="parking"]["access"!~"^(private|no|customers|permit|residents|employees)$"]["parking"!~"^(street_side|lane)$"](around:3500,${lat},${lon});out center;`;
- const r=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(query),{signal:controller.signal});
- if(!r.ok) throw Error('Overpass');
- const d=await r.json(); if(d.remark) throw Error('Réponse incomplète');
- items=(d.elements||[]).map(e=>({coords:[e.lat??e.center?.lat,e.lon??e.center?.lon],name:e.tags?.name||'Parking répertorié',fee:e.tags?.fee==='yes'?'Payant':e.tags?.fee==='no'?'Gratuit':'Tarif inconnu'}));
+ const elements=await fetchParkingOverpass(lat,lon,controller.signal);
+ items=elements.map(e=>({coords:[e.lat??e.center?.lat,e.lon??e.center?.lon],name:e.tags?.name||'Parking répertorié',fee:e.tags?.fee==='yes'?'Payant':e.tags?.fee==='no'?'Gratuit':'Tarif inconnu'}));
  }
  items=items.filter(p=>p.coords.every(Number.isFinite));
  if(parkingCache.size>=30) parkingCache.delete(parkingCache.keys().next().value);
@@ -219,7 +268,12 @@ async function loadParking(){
  for(const item of parkings)marker(item,parkingLayer,'#2563eb',8);
  count.textContent=parkings.length;
  info.textContent=paris?'Parkings de Paris Data.':'Parkings OpenStreetMap dans un rayon de 2,5 km. Accès à vérifier.';
- }catch(e){if(id===parkingRequestId)info.textContent='Données parkings indisponibles. Réessaie plus tard.';}
+ }catch(e){
+ if(id===parkingRequestId){
+ if(!paris) console.warn('Chargement des parkings OpenStreetMap',e);
+ info.textContent='Données parkings indisponibles. Réessaie plus tard.';
+ }
+ }
  finally{clearTimeout(timeout);}
 }
 
