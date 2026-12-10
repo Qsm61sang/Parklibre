@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="referrer" content="no-referrer">
-<title>ParkLibre V0.7 FRANCE</title>
+<title>ParkLibre V0.7.1 FRANCE</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
@@ -112,7 +112,7 @@ summary{cursor:pointer;min-height:44px;padding:10px;font-weight:700}
 <body>
 <div class="app">
 <header>
- <div class="top"><div><h1>Park<span>Libre</span></h1><p class="muted">Ne tourne plus en rond</p></div><span class="version">V0.7 FRANCE</span></div>
+ <div class="top"><div><h1>Park<span>Libre</span></h1><p class="muted">Ne tourne plus en rond</p></div><span class="version">V0.7.1 FRANCE</span></div>
  <div class="filters">
   <div class="filter-group" role="group" aria-label="Type de stationnement">
    <button id="all" onclick="filter('all')">Tout</button><button id="parking" onclick="filter('parking')">Parkings</button><button id="street" onclick="filter('street')">Rues</button>
@@ -177,7 +177,7 @@ summary{cursor:pointer;min-height:44px;padding:10px;font-weight:700}
  <section class="view-panel" id="compare-panel" aria-labelledby="compare-title" hidden>
   <div class="panel-heading"><h2 id="compare-title" tabindex="-1">Comparateur de prix</h2><button class="icon-button" data-map aria-label="Retour à la carte">×</button></div>
   <label class="compare-duration">Durée <select id="compare-duration"></select></label>
-  <p class="muted">Tarifs publiés ou gratuité documentée pour la durée choisie, parmi les résultats chargés et filtrés. Vérifie les conditions et le tarif sur place.</p>
+  <p class="muted">Tarifs publiés pour les sites dont l’ouverture continue est explicitement renseignée. Les horaires complexes ou inconnus sont exclus du classement. Vérifie les conditions et le tarif sur place.</p>
   <div id="comparison-results" class="results"></div>
  </section>
 </main>
@@ -457,7 +457,7 @@ function osmStreets(element,center){
    id:'osm:street:'+element.id+':'+side,
    kind:'street',coords,geometry,side,
    name:'Stationnement en rue'+(tags.name ? ' — '+tags.name : ''),
-   fee:osmFee(scope),prices:documentedFreePrices(scope),maxStay:scope.maxstay,rates:scope.charge,feeConditions:scope['fee:conditional'],rateConditions:scope['charge:conditional'],
+   fee:osmFee(scope),prices:documentedFreePrices(scope),maxStay:scope.maxstay,hours:sourceValue(tags,'parking:'+side+':opening_hours','parking:both:opening_hours'),rates:scope.charge,feeConditions:scope['fee:conditional'],rateConditions:scope['charge:conditional'],
    accessibleSpaces:scope['capacity:disabled'],pmr:accessibility(scope),maxHeight:scope.maxheight
   }];
  });
@@ -754,14 +754,14 @@ async function fetchJSON(url,signal,timeout = 9500){
 
 async function fetchOverpass(query,center,signal){
  const params = new URLSearchParams({data:query});
- const deadline = Date.now()+22500;
+ const deadline = Date.now()+18000;
  let failure;
  for(const endpoint of overpassEndpoints(center)){
   const remaining = deadline-Date.now();
   if(signal.aborted) throw signal.reason;
   if(remaining<=0) break;
   try{
-   const data = await fetchJSON(endpoint+'?'+params,signal,Math.min(8000,remaining));
+   const data = await fetchJSON(endpoint+'?'+params,signal,Math.min(6000,remaining));
    if(data.error || data.remark || !Array.isArray(data.elements)) throw new Error(data.error || data.remark || 'Réponse Overpass invalide');
    return data.elements;
   }catch(error){failure = error;}
@@ -865,13 +865,13 @@ const municipalProviders = [{
 function duplicatesOfficial(item,official){
  if(item.kind !== official.kind) return false;
  if(item.kind === 'street'){
-  const candidate = item.geometry ? nearestOnLine(official.coords,item.geometry) : item.coords;
-  return map.distance(candidate,official.coords) <= (item.geometry ? 16 : 12);
+  // A nearby official point does not establish identity with an OSM street segment.
+  return false;
  }
  const name = value=>normalized(value).replace(/\b(parking|saemes|indigo|effia|q[ -]?park)\b/g,'').replace(/[^a-z0-9]/g,'');
  const a = name(item.name), b = name(official.name);
  const meters = map.distance(item.coords,official.coords);
- return (meters <= 18 && (!a || !b)) || (meters <= 150 && a && b && (a === b || (Math.min(a.length,b.length)>=5 && (a.includes(b) || b.includes(a)))));
+ return Boolean(meters <= 40 && a && b && a === b);
 }
 
 function mergeSources(official,osm){
@@ -951,6 +951,7 @@ async function loadCurrentArea(){
  };
  announce('parkingStatus',report(parkings,parkingsLoaded,municipalParkings,'de parkings','Parkings répertoriés autour du centre.'));
  if(includeStreets) announce('status',report(streets,streetsLoaded,municipalStreets,'de voirie','Zones en rue répertoriées à 900 m du centre.'));
+ if(activeView==='nearest') nearest(false);
 }
 
 function refresh(){
@@ -1092,10 +1093,17 @@ byId('forget-gps').addEventListener('click',()=>{
 
 function nearest(focus = true){
  showView('nearest',focus);
+ if(focus && gpsCoords && (map.distance(gpsCoords,map.getCenter())>100 || map.getZoom()<15)){
+  map.setView(gpsCoords.map(v=>Number(v.toFixed(3))),17);
+  clearTimeout(timer);
+  loadCurrentArea();
+  byId('nearestOrigin').textContent='Recherche autour de ta position GPS…';
+  return;
+ }
  const origin = gpsCoords || map.getCenter();
  const items = [...parkings,...streets].filter(matchesFilters).map(item=>({item,distance:map.distance(origin,item.coords)}))
   .sort((a,b)=>a.distance-b.distance).slice(0,5);
- byId('nearestOrigin').textContent = originLabel();
+ byId('nearestOrigin').textContent = originLabel()+' Parmi les résultats chargés autour de la carte.';
  const list = byId('nearest');
  list.replaceChildren();
  if(!items.length) list.append('Aucun résultat chargé pour ces filtres.');
@@ -1298,16 +1306,27 @@ async function refreshFavorites(){
  }
 }
 
+function comparablePrice(item,minutes){
+ // Only explicitly continuous opening is treated as verified; complex schedules remain unranked.
+ if(!/^(24\s*\/\s*7|24h\s*\/\s*24\s*(?:[-,]\s*)?7j\s*\/\s*7)$/i.test(String(item.hours || '').trim())) return null;
+ if(item.feeConditions || item.rateConditions) return null;
+ if(item.maxStay){
+  const v=normalized(item.maxStay);
+  const m=/^(\d+(?:[.,]\d+)?)\s*(min(?:ute)?s?|h|hrs?|hours?|d(?:ays?)?)$/.exec(v);
+  if(!['no','unlimited'].includes(v) && (!m || Number(m[1].replace(',','.'))*({m:1,h:60,d:1440}[m[2][0]])<minutes)) return null;
+ }
+ return comparisonPrice(item,minutes);
+}
 function renderComparison(){
  const duration = Number(byId('compare-duration').value);
  const origin = gpsCoords || map.getCenter();
  const ranked = [...parkings,...streets].filter(matchesFilters).flatMap(item=>{
-  const price = comparisonPrice(item,duration);
+  const price = comparablePrice(item,duration);
   return price === null ? [] : [{item,price,distance:map.distance(origin,item.coords)}];
  }).sort((a,b)=>a.price-b.price || a.distance-b.distance);
  const results = byId('comparison-results');
  results.replaceChildren();
- if(!ranked.length) results.append('Aucun tarif documenté pour cette durée dans les résultats chargés.');
+ if(!ranked.length) results.append('Aucun tarif avec horaires continus confirmés pour cette durée. Consulte les fiches pour les autres tarifs publiés.');
  for(const {item,price,distance} of ranked){
   results.append(button(euros.format(price)+' · '+item.name+' · '+displayDistance(distance),()=>{
    showView('map',false);
