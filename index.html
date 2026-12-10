@@ -6,8 +6,10 @@
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="referrer" content="no-referrer">
-<title>ParkLibre V0.6 PREMIUM</title>
+<title>ParkLibre V0.6.1 STABLE</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
 <style>
 :root{color-scheme:dark;--bg:#101827;--panel:#172437;--surface:#22324a;--line:#34465e;--text:#f4f8fc;--muted:#b0bfd1;--green:#39df91;--nav:calc(66px + env(safe-area-inset-bottom,0px))}
 *,*::before,*::after{box-sizing:border-box}
@@ -98,7 +100,7 @@ summary{cursor:pointer;min-height:44px;padding:10px;font-weight:700}
 <body>
 <div class="app">
 <header>
- <div class="top"><h1>Park<span>Libre</span></h1><span class="version">V0.6 PREMIUM</span></div>
+ <div class="top"><div><h1>Park<span>Libre</span></h1><p class="muted">Ne tourne plus en rond.</p></div><span class="version">V0.6.1 STABLE</span></div>
  <div class="filters">
   <div class="filter-group" role="group" aria-label="Type de stationnement">
    <button id="all" onclick="filter('all')">Tout</button><button id="parking" onclick="filter('parking')">Parkings</button><button id="street" onclick="filter('street')">Rues</button>
@@ -163,6 +165,7 @@ summary{cursor:pointer;min-height:44px;padding:10px;font-weight:700}
 </div>
 <dialog id="parking-sheet" aria-labelledby="sheet-title"><article class="sheet" id="sheet-content"></article></dialog>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
 
 
@@ -199,7 +202,7 @@ satMode = !satMode;
 (satMode ? sat : plan).addTo(map);
 }
 
-const parkingLayer = L.layerGroup().addTo(map);
+const parkingLayer = (typeof L.markerClusterGroup === "function" ? L.markerClusterGroup({maxClusterRadius:45,disableClusteringAtZoom:17,showCoverageOnHover:false}) : L.layerGroup()).addTo(map);
 const streetLayer = L.layerGroup().addTo(map);
 
 const api = 'https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/';
@@ -277,6 +280,7 @@ function osmParking(element){
   id:'osm:'+element.type+':'+(element.id ?? [element.lat ?? element.center?.lat,element.lon ?? element.center?.lon].join(',')),
   coords:[element.lat ?? element.center?.lat,element.lon ?? element.center?.lon],
   name:sourceValue(tags,'name'),
+   access:sourceValue(tags,'access'),
   fee:feeCategory(sourceValue(tags,'fee')),
   rates:sourceValue(tags,'charge'),
   feeConditions:sourceValue(tags,'fee:conditional'),
@@ -437,7 +441,7 @@ function parkingDetails(item){
 
  const note = document.createElement('p');
  note.className = 'detail-note';
- note.textContent = 'Disponibilité inconnue.';
+ note.textContent = 'Disponibilité inconnue. '+(item.id?.startsWith('osm:') ? (item.access === 'yes' || item.access === 'public' ? 'Accès public indiqué par OpenStreetMap.' : 'Accès public non confirmé : vérifier la signalisation.') : 'Source : Paris Data.');
  const feedback = document.createElement('p');
  feedback.className = 'status-line';
  feedback.setAttribute('role','status');
@@ -526,7 +530,7 @@ function parkingOverpassQuery(lat,lon){
  // Près des pôles ou de l’antiméridien, le filtre radial suffit.
  const bbox=Number(south)>=-90 && Number(north)<=90 && lonDelta>0 &&
    Number(west)>=-180 && Number(east)<=180 ? `(${south},${west},${north},${east})` : '';
- return `[out:json][timeout:15];nwr["amenity"="parking"]${bbox}(around:3500,${lat},${lon})["access"!~"^(private|no|customers|permit|residents|employees)$"]["parking"!~"^(street_side|lane)$"];out body center qt;`;
+ return `[out:json][timeout:15];nwr["amenity"="parking"]${bbox}(around:3500,${lat},${lon})["access"!~"^(private|no|customers|permit|residents|employees|delivery|destination|members)$"]["parking"!~"^(street_side|lane)$"];out body center qt;`;
 }
 
 function parkingOverpassEndpoints(lat,lon){
@@ -544,13 +548,16 @@ function parkingOverpassEndpoints(lat,lon){
 async function fetchParkingOverpass(lat,lon,signal){
  const params=new URLSearchParams({data:parkingOverpassQuery(lat,lon)});
  const failures=[];
+  const deadline=Date.now()+24000;
 
  for(const endpoint of parkingOverpassEndpoints(lat,lon)){
   if(signal.aborted) throw signal.reason;
   const attempt=new AbortController();
   const cancel=()=>attempt.abort(signal.reason);
   signal.addEventListener('abort',cancel,{once:true});
-  const timeout=setTimeout(()=>attempt.abort(),18000);
+  const remaining=deadline-Date.now();
+   if(remaining<=0){signal.removeEventListener("abort",cancel);break;}
+   const timeout=setTimeout(()=>attempt.abort(),Math.min(8000,remaining));
 
   try{
    const response=await fetch(endpoint+'?'+params,{signal:attempt.signal});
@@ -641,6 +648,10 @@ async function loadParking(){
   if(id!==parkingRequestId)return;
 
   parkings=items.filter(p=>paris||map.distance(c,p.coords)<=2500);
+   const fresh=new Map(items.map(p=>[p.id,p]));
+   favorites=favorites.map(p=>fresh.get(p.id)||p);
+   if(favorites.length) writeLocal("favorites",favorites);
+   if(activeView === "favorites") renderFavorites();
   parkingsLoaded=true;
   renderParkings();
 
@@ -678,7 +689,7 @@ async function loadStreets(){
  const c = map.getCenter();
 
  if(c.lat<48.81 || c.lat>48.91 || c.lng<2.25 || c.lng>2.42){
-  announce('status','Stationnement en rue : couverture limitée à Paris.');
+  announce('status','Stationnement en rue : données non disponibles ici (Paris uniquement).');
   return;
  }
 
@@ -790,7 +801,7 @@ function renderFavorites(message = ''){
   const open = button((item.name || missing)+' · '+(feeLabels[item.fee] || 'Tarif non renseigné'),()=>{
    showView('map',false);
    map.setView(item.coords,17);
-   parkingDetails(item);
+   parkingDetails(parkings.find(p=>p.id===item.id)||item);
   });
   const remove = button('Retirer',()=>{
    favorites = favorites.filter(p=>p.id !== item.id);
@@ -921,10 +932,14 @@ async function searchAddress(query,selectFirst,generation){
    entries = (data.features || []).flatMap(feature=>{
     const coords = feature.geometry?.coordinates;
     const label = feature.properties?.label;
+     const type=feature.properties?.type;
+     const city=feature.properties?.city || feature.properties?.name || ''; 
     return Array.isArray(coords) && coords.slice(0,2).length === 2 && coords.slice(0,2).every(Number.isFinite) && label
-     ? [{coords:[coords[1],coords[0]],label}] : [];
+     ? [{coords:[coords[1],coords[0]],label,type,city}] : [];
    });
-   if(suggestionCache.size >= 24) suggestionCache.delete(suggestionCache.keys().next().value);
+   const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+    entries.sort((a,b)=>Number(b.type==='municipality' && norm(b.city)===norm(query))-Number(a.type==='municipality' && norm(a.city)===norm(query)));
+    if(suggestionCache.size >= 24) suggestionCache.delete(suggestionCache.keys().next().value);
    suggestionCache.set(key,entries);
   }
   if(generation !== searchGeneration) return;
