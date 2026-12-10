@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -5,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>ParkLibre V0.3.1</title>
+<title>ParkLibre V0.3.2</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 *{box-sizing:border-box}
@@ -89,7 +90,7 @@ Zones proches en rue
 <a href="https://opendata.paris.fr/">Paris Data</a>
 — Licence ODbL pour les données de voirie.</p>
 <p>Les images satellite ne sont pas en direct.</p>
-<p>ParkLibre V0.3.1 — Bêta gratuite. À utiliser à l'arrêt.</p>
+<p>ParkLibre V0.3.2 — Bêta gratuite. À utiliser à l'arrêt.</p>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -246,10 +247,11 @@ status.textContent = 'Recherche des zones proches...';
 
 const c = map.getCenter();
 
-const distance = `distance(geo_point_2d, geom'POINT(${c.lng} ${c.lat})')`;
+const point = `geom'POINT(${c.lng} ${c.lat})'`;
+const distance = `distance(geo_point_2d, ${point})`;
 
 const q = new URLSearchParams({
-where: `${distance} <= 700 AND regpri IN ("PAYANT MIXTE","PAYANT ROTATIF")`,
+where: `within_distance(geo_point_2d, ${point}, 700m) AND regpri IN ("PAYANT MIXTE","PAYANT ROTATIF")`,
 limit:'100',
 order_by:`${distance} ASC`
 });
