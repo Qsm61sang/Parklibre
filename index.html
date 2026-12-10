@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="referrer" content="no-referrer">
-<title>ParkLibre V0.6.1 STABLE</title>
+<title>ParkLibre V0.7 FRANCE</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
@@ -15,7 +15,7 @@
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,sans-serif}
-button,input{font:inherit}
+button,input,select{font:inherit}
 button,a{-webkit-tap-highlight-color:transparent}
 button{color:inherit;cursor:pointer}
 a{color:var(--green)}
@@ -95,19 +95,36 @@ summary{cursor:pointer;min-height:44px;padding:10px;font-weight:700}
 .route.primary{color:var(--bg)}
 @media(max-height:400px){.sheet-heading,.sheet-content,.routes{padding-top:6px;padding-bottom:6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.criteria{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;max-width:1120px;margin:6px auto 0}
+.criteria label,.compare-duration{display:inline-flex;align-items:center;gap:6px;color:var(--text);font-size:.85rem}
+.criteria input[type=checkbox]{width:21px;height:21px;accent-color:var(--green)}
+.criteria input[type=number]{width:5.2rem}
+.criteria input[type=number],.compare-duration select{min-height:44px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:4px 7px}
+.criteria label:first-child{min-height:44px}
+.criteria button{margin-left:auto}
+.street-pin{border-radius:50%;font-size:12px}
+.compare-duration{margin:8px 0}
+.rates-table{width:100%;border-collapse:collapse;margin:8px 0}
+.rates-table th,.rates-table td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--line)}
+@media(max-width:390px){.criteria{gap:4px 6px}.criteria button{padding-inline:7px}.criteria label{gap:4px}}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
- <div class="top"><div><h1>Park<span>Libre</span></h1><p class="muted">Ne tourne plus en rond.</p></div><span class="version">V0.6.1 STABLE</span></div>
+ <div class="top"><div><h1>Park<span>Libre</span></h1><p class="muted">Ne tourne plus en rond</p></div><span class="version">V0.7 FRANCE</span></div>
  <div class="filters">
   <div class="filter-group" role="group" aria-label="Type de stationnement">
    <button id="all" onclick="filter('all')">Tout</button><button id="parking" onclick="filter('parking')">Parkings</button><button id="street" onclick="filter('street')">Rues</button>
   </div>
   <div class="filter-group" role="group" aria-label="Tarification">
-   <button id="fee-all" onclick="filterFee('all')">Tous les tarifs</button><button id="fee-free" onclick="filterFee('free')">Gratuits</button><button id="fee-paid" onclick="filterFee('paid')">Payants</button>
+   <button id="fee-all" onclick="filterFee('all')">Tous les tarifs</button><button id="fee-free" onclick="filterFee('free')">Gratuits</button><button id="fee-paid" onclick="filterFee('paid')">Payants</button><button id="fee-unknown" onclick="filterFee('unknown')">Inconnus</button>
   </div>
+ </div>
+ <div class="criteria">
+  <label><input id="pmr-filter" type="checkbox"> PMR</label>
+  <label>Hauteur véhicule <input id="height-filter" type="number" min="0.1" max="10" step="0.01" inputmode="decimal" aria-label="Hauteur du véhicule en mètres" placeholder="m"></label>
+  <button id="compare-button" type="button">Comparer</button>
  </div>
 </header>
 <main class="map-area">
@@ -137,6 +154,8 @@ summary{cursor:pointer;min-height:44px;padding:10px;font-weight:700}
  </section>
  <section class="view-panel" id="favorites-panel" aria-labelledby="favorites-title" hidden>
   <div class="panel-heading"><h2 id="favorites-title" tabindex="-1">Favoris</h2><button class="icon-button" data-map aria-label="Retour à la carte">×</button></div>
+  <button id="refresh-favorites" type="button">Actualiser les favoris</button>
+  <p id="favoritesStatus" class="status-line" role="status"></p>
   <div id="favorites" class="results"></div>
  </section>
  <section class="view-panel" id="settings-panel" aria-labelledby="settings-title" hidden>
@@ -154,6 +173,12 @@ summary{cursor:pointer;min-height:44px;padding:10px;font-weight:700}
  <section class="view-panel" id="nearest-panel" aria-labelledby="nearest-title" hidden>
   <div class="panel-heading"><h2 id="nearest-title" tabindex="-1">Les plus proches</h2><button class="icon-button" data-map aria-label="Retour à la carte">×</button></div>
   <p class="muted" id="nearestOrigin"></p><div id="nearest" class="results"></div>
+ </section>
+ <section class="view-panel" id="compare-panel" aria-labelledby="compare-title" hidden>
+  <div class="panel-heading"><h2 id="compare-title" tabindex="-1">Comparateur de prix</h2><button class="icon-button" data-map aria-label="Retour à la carte">×</button></div>
+  <label class="compare-duration">Durée <select id="compare-duration"></select></label>
+  <p class="muted">Tarifs publiés ou gratuité documentée pour la durée choisie, parmi les résultats chargés et filtrés. Vérifie les conditions et le tarif sur place.</p>
+  <div id="comparison-results" class="results"></div>
  </section>
 </main>
 <nav class="bottom-nav" aria-label="Navigation principale">
@@ -200,13 +225,16 @@ function satellite(){
 map.removeLayer(satMode ? sat : plan);
 satMode = !satMode;
 (satMode ? sat : plan).addTo(map);
+ const toggle = document.getElementById('satellite');
+ toggle.textContent = satMode ? '◫ Satellite' : '◫ Plan';
+ toggle.setAttribute('aria-pressed',String(satMode));
 }
 
-const parkingLayer = (typeof L.markerClusterGroup === "function" ? L.markerClusterGroup({maxClusterRadius:45,disableClusteringAtZoom:17,showCoverageOnHover:false}) : L.layerGroup()).addTo(map);
-const streetLayer = L.layerGroup().addTo(map);
+const markerLayer = (typeof L.markerClusterGroup === 'function'
+ ? L.markerClusterGroup({maxClusterRadius:45,showCoverageOnHover:false})
+ : L.layerGroup()).addTo(map);
 
 const api = 'https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/';
-
 let parkings = [];
 let streets = [];
 let mode = 'all';
@@ -215,8 +243,6 @@ let parkingsLoaded = false;
 let streetsLoaded = false;
 const missing = 'Non renseigné';
 let positionMarker;
-let requestId = 0;
-let parkingRequestId = 0;
 
 function setActiveFilter(ids, activeId){
  for(const id of ids){
@@ -230,23 +256,22 @@ function setActiveFilter(ids, activeId){
 function filter(value){
  mode = value;
  setActiveFilter(['all','parking','street'],value);
- map.removeLayer(parkingLayer);
- map.removeLayer(streetLayer);
- if(value !== 'street') parkingLayer.addTo(map);
- if(value !== 'parking') streetLayer.addTo(map);
- if(activeView === 'nearest') nearest(false);
+ updateResults();
 }
 
 function filterFee(value){
  feeMode = value;
- setActiveFilter(['fee-all','fee-free','fee-paid'],'fee-'+value);
- renderParkings();
- renderStreets();
- if(activeView === 'nearest') nearest(false);
+ setActiveFilter(['fee-all','fee-free','fee-paid','fee-unknown'],'fee-'+value);
+ updateResults();
 }
 
-function matchesFee(item){
- return feeMode === 'all' || item.fee === feeMode;
+function matchesFilters(item){
+ const requestedHeight = byId('height-filter').valueAsNumber;
+ const height = heightInMeters(item.maxHeight || '');
+ return (mode === 'all' || mode === item.kind) &&
+  (feeMode === 'all' || (item.fee || 'unknown') === feeMode) &&
+  (!byId('pmr-filter').checked || item.pmr === true) &&
+  (!(requestedHeight > 0) || (height !== null && height >= requestedHeight));
 }
 
 function sourceValue(record,...keys){
@@ -277,17 +302,18 @@ function osmParking(element){
  const tags = element.tags || {};
  const parking = sourceValue(tags,'parking');
  return {
+  ...osmProvenance(element),kind:'parking',
   id:'osm:'+element.type+':'+(element.id ?? [element.lat ?? element.center?.lat,element.lon ?? element.center?.lon].join(',')),
   coords:[element.lat ?? element.center?.lat,element.lon ?? element.center?.lon],
   name:sourceValue(tags,'name'),
    access:sourceValue(tags,'access'),
-  fee:feeCategory(sourceValue(tags,'fee')),
+  fee:osmFee(tags),prices:documentedFreePrices(tags),maxStay:sourceValue(tags,'maxstay'),
   rates:sourceValue(tags,'charge'),
   feeConditions:sourceValue(tags,'fee:conditional'),
   rateConditions:sourceValue(tags,'charge:conditional'),
   hours:sourceValue(tags,'opening_hours'),
   capacity:sourceValue(tags,'capacity'),
-  accessibleSpaces:sourceValue(tags,'capacity:disabled'),
+  accessibleSpaces:sourceValue(tags,'capacity:disabled'),pmr:accessibility(tags),
   type:parking === 'underground' ? 'Souterrain' : tags.covered === 'yes' ? 'Couvert' : parkingType(parking),
   maxHeight:sourceValue(tags,'maxheight')
  };
@@ -310,20 +336,151 @@ function parisParking(feature){
   .filter(([key])=>Number.isFinite(fields[key]))
   .map(([key,label])=>label+' · '+euros.format(fields[key]));
  const freeFlag = sourceValue(fields,'gratuit');
+ const prices = Object.fromEntries(comparisonFields.flatMap(([minutes,,key])=>
+  Number.isFinite(fields[key]) && fields[key] >= 0 ? [[minutes,fields[key]]] : []));
  const fee = freeFlag === '1' ? 'free' : freeFlag === '0' ? 'paid' : feeCategory(freeFlag);
  const height = sourceValue(fields,'hauteur_max');
+ const users = normalized(fields.type_usagers);
  return {
+  kind:'parking',source:'Paris Data',sourceUrl:'https://opendata.paris.fr/explore/dataset/stationnement-en-ouvrage/',
+  updated:sourceValue(fields,'mis_a_jour','date_maj','date_actualisation','date_mise_a_jour'),prices,
+  excluded:Boolean(users && users !== 'tous'),
   id:'paris:'+(sourceValue(fields,'id','id_parc') || feature.geometry.coordinates?.join(',')),
   coords:[feature.geometry.coordinates?.[1],feature.geometry.coordinates?.[0]],
   name:sourceValue(fields,'nom','nom_parc','nom_du_parc'),
-  fee,
+  fee:fee || (Object.values(prices).some(price=>price>0) ? 'paid' : ''),
   rates:rates.join('\n'),
   hours:sourceValue(fields,'horaire_na'),
   capacity:sourceValue(fields,'nb_places'),
-  accessibleSpaces:sourceValue(fields,'nb_pmr'),
+  accessibleSpaces:sourceValue(fields,'nb_pmr'),pmr:Number(fields.nb_pmr)>0,
   type:parkingType(sourceValue(fields,'type_ouvrage')),
-  maxHeight:height ? height+' cm' : ''
+  maxHeight:/^\d+(?:[.,]\d+)?$/.test(height) ? height+' cm' : height
  };
+}
+
+const comparisonFields = [
+ [30,'30 min','tf_30mn_e'],[60,'1 h','tarif_1h'],[120,'2 h','tarif_2h'],
+ [180,'3 h','tarif_3h'],[240,'4 h','tarif_4h'],[1440,'24 h','tarif_24h']
+];
+
+function normalized(value){
+ return String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+}
+
+function heightInMeters(value){
+ const match = /^(\d+(?:[.,]\d+)?)\s*(cm|m)?$/i.exec(value.trim());
+ if(!match) return null;
+ const height = Number(match[1].replace(',','.')) / (match[2]?.toLowerCase() === 'cm' ? 100 : 1);
+ return height > 0 ? height : null;
+}
+
+function publicAccess(scope){
+ for(const key of ['access','vehicle','motor_vehicle','motorcar','restriction','condition','parking']){
+  const value = normalized(scope[key]);
+  if(/(?:^|[; ])(?:no|none|private|customers(?:_only)?|permit(?:_only)?|residents(?:_only)?|employees(?:_only)?|delivery|destination|members(?:_only)?|designated|discouraged|permissive|restricted|reserved|disabled|loading|loading_only|bus|taxi|emergency|separate|no[_ ](?:parking|stopping|standing))(?=$|[; ])/.test(value)) return false;
+  if(/^(?:access|vehicle|motor_vehicle|motorcar|restriction|condition)$/.test(key) && scope[key+':conditional']) return false;
+ }
+ return true;
+}
+
+function osmFee(tags){
+ if(tags['fee:conditional'] || tags['charge:conditional'] || tags['fee:interval']) return '';
+ const explicit = feeCategory(sourceValue(tags,'fee'));
+ if(explicit === 'free' && tags.charge && !/^0(?:[.,]0+)?\s*(?:EUR)?$/i.test(tags.charge)) return '';
+ return explicit || (/^\d+(?:[.,]\d+)?\s+EUR(?:\s*\/.*)?$/i.test(tags.charge || '') && Number.parseFloat(tags.charge) > 0 ? 'paid' : '');
+}
+
+function documentedFreePrices(tags){
+ if(osmFee(tags)!=='free' || tags.charge || tags['maxstay:conditional']) return undefined;
+ const value = normalized(tags.maxstay);
+ const parsed = /^(\d+(?:[.,]\d+)?)\s*(min(?:ute)?s?|h|hrs?|hours?|d(?:ays?)?)$/.exec(value);
+ const factor = {m:1,h:60,d:1440};
+ const maximum = ['no','unlimited'].includes(value) ? Infinity :
+  parsed ? Number(parsed[1].replace(',','.'))*factor[parsed[2][0]] : 0;
+ return Object.fromEntries(comparisonFields.filter(([minutes])=>minutes<=maximum).map(([minutes])=>[minutes,0]));
+}
+
+function osmProvenance(element){
+ return {
+  source:'OpenStreetMap',
+  sourceUrl:'https://www.openstreetmap.org/'+element.type+'/'+element.id,
+  updated:element.timestamp
+ };
+}
+
+function streetScope(tags,side){
+ const scope = {};
+ for(const field of ['access','vehicle','motor_vehicle','motorcar','restriction','fee','charge','fee:interval','fee:conditional','charge:conditional',
+  'access:conditional','vehicle:conditional','motor_vehicle:conditional','motorcar:conditional','restriction:conditional',
+  'condition','condition:conditional','condition:time_interval','wheelchair','capacity:disabled','maxheight','maxstay','maxstay:conditional']){
+  const legacyField = field === 'condition' ? '' : field.startsWith('condition:') ? field.slice('condition'.length) : ':'+field;
+  scope[field] = sourceValue(tags,
+   'parking:'+side+':'+field,'parking:condition:'+side+legacyField,'parking:lane:'+side+':'+field,
+   'parking:both:'+field,'parking:condition:both'+legacyField,'parking:lane:both:'+field,
+   'parking:'+field,field);
+ }
+ // Les conditions historiques peuvent aussi être numérotées.
+ for(const prefix of ['parking:condition:'+side+':','parking:condition:both:']){
+  for(const key of Object.keys(tags)){
+   if(key.startsWith(prefix) && /^\d+(?::|$)/.test(key.slice(prefix.length)) &&
+    (!publicAccess({condition:tags[key]}) || /:conditional$/.test(key))) return null;
+  }
+ }
+ if(!publicAccess(scope)) return null;
+ const layout = normalized(sourceValue(tags,'parking:'+side,'parking:lane:'+side,'parking:both','parking:lane:both',
+  'parking:'+side+':orientation','parking:both:orientation'));
+ if(!['yes','lane','street_side','on_kerb','half_on_kerb','shoulder','parallel','diagonal','perpendicular','marked'].includes(layout)) return null;
+ const condition = normalized(scope.condition);
+ if(condition === 'ticket' && !scope.fee) scope.fee = 'yes';
+ if(condition === 'free' && !scope.fee) scope.fee = 'no';
+ if(scope['condition:conditional'] || scope['condition:time_interval'] || (condition && !['free','ticket','disc','time_limit','maxstay'].includes(condition))) scope['fee:conditional'] = 'yes';
+ return scope;
+}
+
+function accessibility(tags){
+ const count = sourceValue(tags,'capacity:disabled');
+ return /^(yes|designated)$/i.test(sourceValue(tags,'wheelchair')) || /^yes$/i.test(count) ||
+  (/^\d+$/.test(count) && Number(count) > 0);
+}
+
+function osmStreets(element,center){
+ const tags = element.tags || {};
+ if(!tags.highway || !publicAccess(tags)) return [];
+ const geometry = (element.geometry || []).filter(p=>Number.isFinite(p?.lat) && Number.isFinite(p?.lon)).map(p=>[p.lat,p.lon]);
+ if(geometry.length < 2) return [];
+ const coords = nearestOnLine(center,geometry);
+ const items = ['left','right'].flatMap(side=>{
+  const scope = streetScope(tags,side);
+  if(!scope) return [];
+  return [{
+   ...osmProvenance(element),
+   id:'osm:street:'+element.id+':'+side,
+   kind:'street',coords,geometry,side,
+   name:'Stationnement en rue'+(tags.name ? ' — '+tags.name : ''),
+   fee:osmFee(scope),prices:documentedFreePrices(scope),maxStay:scope.maxstay,rates:scope.charge,feeConditions:scope['fee:conditional'],rateConditions:scope['charge:conditional'],
+   accessibleSpaces:scope['capacity:disabled'],pmr:accessibility(scope),maxHeight:scope.maxheight
+  }];
+ });
+ return items;
+}
+
+function nearestOnLine(point,line){
+ let best = line[0], min = Infinity;
+ const scale = Math.cos(point[0]*Math.PI/180);
+ for(let i=1;i<line.length;i++){
+  const a = line[i-1], b = line[i];
+  const dy = b[0]-a[0], dx = (b[1]-a[1])*scale;
+  const fraction = Math.max(0,Math.min(1,((point[0]-a[0])*dy+(point[1]-a[1])*scale*dx)/(dy*dy+dx*dx || 1)));
+  const candidate = [a[0]+dy*fraction,a[1]+(b[1]-a[1])*fraction];
+  const squared = (point[0]-candidate[0])**2 + ((point[1]-candidate[1])*scale)**2;
+  if(squared < min){ min = squared; best = candidate; }
+ }
+ return best;
+}
+
+function comparisonPrice(item,minutes){
+ const quoted = item.prices?.[minutes];
+ return Number.isFinite(quoted) && quoted >= 0 ? quoted : null;
 }
 
 const distanceFormat = new Intl.NumberFormat('fr',{maximumFractionDigits:1});
@@ -418,7 +575,10 @@ function parkingDetails(item){
  const facts = document.createElement('dl');
  for(const [label,value] of [
   ['Horaires',item.hours],['Capacité totale',item.capacity],['Places PMR',item.accessibleSpaces],
-  ['Type',item.type],['Hauteur maximale autorisée',item.maxHeight]
+  ...(item.maxStay ? [['Durée maximale renseignée',item.maxStay]] : []),
+  ['Type',item.kind === 'street' ? 'Stationnement en rue' : item.type],['Hauteur maximale autorisée',item.maxHeight],
+  ...(item.side ? [['Côté (sens du tracé OSM)',item.side === 'left' ? 'Gauche' : 'Droite']] : []),
+  ['PMR',item.pmr ? 'Renseigné' : missing]
  ]){
   const row = document.createElement('div');
   const term = document.createElement('dt');
@@ -441,13 +601,42 @@ function parkingDetails(item){
 
  const note = document.createElement('p');
  note.className = 'detail-note';
- note.textContent = 'Disponibilité inconnue. '+(item.id?.startsWith('osm:') ? (item.access === 'yes' || item.access === 'public' ? 'Accès public indiqué par OpenStreetMap.' : 'Accès public non confirmé : vérifier la signalisation.') : 'Source : Paris Data.');
+ note.textContent = item.kind === 'street'
+  ? 'Zone de stationnement répertoriée. Disponibilité inconnue. Vérifie la signalisation.'
+  : 'Disponibilité inconnue. Vérifie les conditions d’accès sur place.';
+ const provenance = document.createElement('p');
+ provenance.className = 'detail-note';
+ const link = document.createElement('a');
+ const sourceUrl = item.sourceUrl || (item.id?.startsWith('paris:') ? 'https://opendata.paris.fr/' : 'https://www.openstreetmap.org/copyright');
+ link.href = /^https:\/\/(?:www\.openstreetmap\.org|opendata\.paris\.fr)\//.test(sourceUrl) ? sourceUrl : 'https://www.openstreetmap.org/copyright';
+ link.target = '_blank';
+ link.rel = 'noopener noreferrer';
+ link.textContent = item.source || (item.id?.startsWith('paris:') ? 'Paris Data' : 'OpenStreetMap');
+ provenance.append('Source · ',link);
+ const updated = Date.parse(item.updated);
+ if(Number.isFinite(updated)) provenance.append(' · Mise à jour de la source le '+new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC'}).format(updated));
+ if(item.favoriteStatus === 'unconfirmed') provenance.append(' · Données du favori à vérifier');
+ const quotedRows = comparisonFields.filter(([minutes])=>comparisonPrice(item,minutes)!==null);
+ if(!item.rates && quotedRows.length){
+  const table = document.createElement('table');
+  table.className = 'rates-table';
+  table.setAttribute('aria-label','Montants publiés pour les durées comparées');
+  for(const [minutes,label] of quotedRows){
+   const row = table.insertRow();
+   const heading = document.createElement('th');
+   heading.scope = 'row';
+   heading.textContent = label;
+   row.append(heading);
+   row.insertCell().textContent = euros.format(comparisonPrice(item,minutes));
+  }
+  tariffs.append(table);
+ }
  const feedback = document.createElement('p');
  feedback.className = 'status-line';
  feedback.setAttribute('role','status');
  const favorite = button('',()=>{
   const saved = favorites.some(p=>p.id === item.id);
-  favorites = saved ? favorites.filter(p=>p.id !== item.id) : [...favorites,item];
+  favorites = saved ? favorites.filter(p=>p.id !== item.id) : [...favorites,favoriteSnapshot(item)];
   feedback.textContent = writeLocal('favorites',favorites) ? '' : 'Stockage indisponible. Modification valable pour cette session.';
   updateFavoriteButton();
   renderFavorites();
@@ -458,7 +647,7 @@ function parkingDetails(item){
   favorite.setAttribute('aria-pressed',String(saved));
  }
  updateFavoriteButton();
- body.append(distance,facts,note,favorite,feedback,tariffs);
+ body.append(distance,facts,note,provenance,favorite,feedback,tariffs);
 
  const routes = document.createElement('div');
  routes.className = 'routes';
@@ -485,275 +674,304 @@ function updateSheetDistance(){
  if(selectedParking && sheet.open) byId('sheet-distance').textContent = distanceLabel(selectedParking)+' · '+originLabel();
 }
 
-function marker(item,layer,isParking = false){
- if(isParking){
-  const symbols = {free:'✓',paid:'€'};
-  const icon = L.divIcon({
-   className:'parking-pin '+(item.fee || 'unknown'),html:symbols[item.fee] || '?',iconSize:[29,29]
-  });
-  const title = (item.name || missing)+' · '+(feeLabels[item.fee] || 'Tarif non renseigné');
-  const pin = L.marker(item.coords,{icon,title}).addTo(layer);
-  pin.getElement()?.setAttribute('aria-label',title);
-  pin.on('click',()=>parkingDetails(item));
-  pin.on('add',()=>pin.getElement()?.setAttribute('aria-label',title));
-  return;
- }
-
- const pin = L.circleMarker(item.coords,{radius:5,color:'white',weight:1.5,fillColor:'#64748b',fillOpacity:0.95}).addTo(layer);
- const popup = document.createElement('div');
- const name = document.createElement('strong');
- name.textContent = item.name;
- popup.append(name,document.createElement('br'),'Disponibilité inconnue');
- pin.bindPopup(popup,{autoPan:false});
+function marker(item){
+ const isStreet = item.kind === 'street';
+ const symbols = {free:'✓',paid:'€'};
+ const size = isStreet ? 23 : 29;
+ const icon = L.divIcon({
+  className:'parking-pin '+(item.fee || 'unknown')+(isStreet ? ' street-pin' : ''),
+  html:symbols[item.fee] || '?',iconSize:[size,size]
+ });
+ const title = item.name+' · '+(feeLabels[item.fee] || 'Tarif non renseigné');
+ const pin = L.marker(item.coords,{icon,title});
+ pin.on('click',()=>parkingDetails(item));
+ pin.on('add',()=>pin.getElement()?.setAttribute('aria-label',title));
+ return pin;
 }
 
-function renderParkings(){
- parkingLayer.clearLayers();
- const visible = parkings.filter(matchesFee);
- for(const item of visible) marker(item,parkingLayer,true);
- document.getElementById('parkingCount').textContent = parkingsLoaded ? visible.length : '—';
+function updateResults(){
+ const visible = [...parkings,...streets].filter(matchesFilters);
+ const markers = visible.map(marker);
+ markerLayer.clearLayers();
+ if(markerLayer.addLayers) markerLayer.addLayers(markers);
+ else for(const pin of markers) markerLayer.addLayer(pin);
+ const parkingCount = visible.filter(item=>item.kind === 'parking').length;
+ byId('parkingCount').textContent = parkingsLoaded ? parkingCount : '—';
+ byId('streetCount').textContent = streetsLoaded ? visible.length-parkingCount : '—';
+ if(activeView === 'nearest') nearest(false);
+ if(activeView === 'compare') renderComparison();
 }
 
-function renderStreets(){
- streetLayer.clearLayers();
- const visible = streets.filter(matchesFee);
- for(const item of visible) marker(item,streetLayer);
- document.getElementById('streetCount').textContent = streetsLoaded ? visible.length : '—';
+const streetTagPattern = '^parking:(lane:)?(left|right|both)(:orientation)?$';
+const streetAmenityPattern = '^(street_side|lane|on_street)$';
+
+function overpassQuery(center,includeStreets){
+ const [lat,lon] = center;
+ const lotArea = `(around:3500,${lat},${lon})`;
+ const streetArea = `(around:1250,${lat},${lon})`;
+ const parking = `nwr["amenity"="parking"]["parking"!~"${streetAmenityPattern}"]${lotArea};out meta center qt;`;
+ if(!includeStreets) return '[out:json][timeout:12];'+parking;
+ return '[out:json][timeout:12];'+parking+
+  `nwr["amenity"="parking"]["parking"~"${streetAmenityPattern}"]${streetArea};out meta center qt;`+
+  `way["highway"][~"${streetTagPattern}"~"."]${streetArea};out meta geom qt;`;
 }
 
-function parkingOverpassQuery(lat,lon){
- // La boîte contient le rayon de recherche de 3,5 km, même en haute latitude.
- const latDelta=3.5/111;
- const lonDelta=latDelta/Math.cos((Math.abs(lat)+latDelta)*Math.PI/180);
- const south=(lat-latDelta).toFixed(6),north=(lat+latDelta).toFixed(6);
- const west=(lon-lonDelta).toFixed(6),east=(lon+lonDelta).toFixed(6);
- // Près des pôles ou de l’antiméridien, le filtre radial suffit.
- const bbox=Number(south)>=-90 && Number(north)<=90 && lonDelta>0 &&
-   Number(west)>=-180 && Number(east)<=180 ? `(${south},${west},${north},${east})` : '';
- return `[out:json][timeout:15];nwr["amenity"="parking"]${bbox}(around:3500,${lat},${lon})["access"!~"^(private|no|customers|permit|residents|employees|delivery|destination|members)$"]["parking"!~"^(street_side|lane)$"];out body center qt;`;
+function osmRegion([lat,lon]){
+ if(lat>=41 && lat<=52 && lon>=-6 && lon<=10) return 'api';
+ if(lat>=40 && lat<=50 && lon>=-65 && lon<=-50) return 'api-na'; // Saint-Pierre-et-Miquelon
+ if(lat>=10 && lat<=22 && lon>=-66 && lon<=-58) return 'api-ca'; // Antilles
+ if(lat>=1 && lat<=7 && lon>=-56 && lon<=-50) return 'api-sa'; // Guyane
+ if(lat>=-53 && lat<=-9 && lon>=39 && lon<=80) return 'api-af'; // Mayotte, Réunion et TAAF
+ if(lat>=-32 && lat<=0 && (lon>=150 || lon<=-105)) return 'api-oc'; // Pacifique
+ return '';
 }
 
-function parkingOverpassEndpoints(lat,lon){
- const endpoints=[
-  'https://overpass.private.coffee/api/interpreter',
-  'https://maps.vk.com/osm/tools/overpass/api/interpreter'
+function overpassEndpoints(center){
+ const region = osmRegion(center);
+ return [
+  ...(region ? ['https://ovp.dresel.systems/'+region+'/interpreter'] : []),
+  'https://overpass.private.coffee/api/interpreter','https://overpass-api.de/api/interpreter'
  ];
- // L’instance européenne couvre la France métropolitaine.
- if(lat>=41 && lat<=52 && lon>=-6 && lon<=10){
-  endpoints.unshift('https://ovp.dresel.systems/api/interpreter');
- }
- return endpoints;
 }
 
-async function fetchParkingOverpass(lat,lon,signal){
- const params=new URLSearchParams({data:parkingOverpassQuery(lat,lon)});
- const failures=[];
-  const deadline=Date.now()+24000;
+async function fetchJSON(url,signal,timeout = 9500){
+ if(signal.aborted) throw signal.reason;
+ const attempt = new AbortController();
+ const cancel = ()=>attempt.abort(signal.reason);
+ signal.addEventListener('abort',cancel,{once:true});
+ const timer = setTimeout(()=>attempt.abort(),timeout);
+ try{
+  const options = {signal:attempt.signal};
+  if(new URL(url).hostname === 'ovp.dresel.systems') options.referrerPolicy = 'strict-origin';
+  const response = await fetch(url,options);
+  if(!response.ok) throw new Error('HTTP '+response.status);
+  return await response.json();
+ }finally{
+  clearTimeout(timer);
+  signal.removeEventListener('abort',cancel);
+ }
+}
 
- for(const endpoint of parkingOverpassEndpoints(lat,lon)){
+async function fetchOverpass(query,center,signal){
+ const params = new URLSearchParams({data:query});
+ const deadline = Date.now()+22500;
+ let failure;
+ for(const endpoint of overpassEndpoints(center)){
+  const remaining = deadline-Date.now();
   if(signal.aborted) throw signal.reason;
-  const attempt=new AbortController();
-  const cancel=()=>attempt.abort(signal.reason);
-  signal.addEventListener('abort',cancel,{once:true});
-  const remaining=deadline-Date.now();
-   if(remaining<=0){signal.removeEventListener("abort",cancel);break;}
-   const timeout=setTimeout(()=>attempt.abort(),Math.min(8000,remaining));
-
+  if(remaining<=0) break;
   try{
-   const response=await fetch(endpoint+'?'+params,{signal:attempt.signal});
-   if(!response.ok) throw new Error(`HTTP ${response.status}`);
-   const data=await response.json();
-
-   if(data?.error || data?.remark || !Array.isArray(data?.elements)){
-    throw new Error(data?.error || data?.remark || 'Réponse Overpass invalide');
-   }
-
+   const data = await fetchJSON(endpoint+'?'+params,signal,Math.min(8000,remaining));
+   if(data.error || data.remark || !Array.isArray(data.elements)) throw new Error(data.error || data.remark || 'Réponse Overpass invalide');
    return data.elements;
-
-  }catch(error){
-   if(signal.aborted) throw signal.reason;
-   failures.push(new Error(endpoint+': '+(attempt.signal.aborted?'délai dépassé':error.message)));
-
-  }finally{
-   clearTimeout(timeout);
-   signal.removeEventListener('abort',cancel);
-  }
+  }catch(error){failure = error;}
  }
-
- throw new AggregateError(failures,'Aucune instance Overpass disponible');
+ throw failure || new Error('Overpass indisponible');
 }
 
-let parkingAbort;
-const parkingCache = new Map();
-const streetCache = new Map();
-let streetAbort;
+function osmItems(elements,center){
+ return elements.flatMap(element=>{
+  const tags = element.tags || {};
+  if(tags.amenity !== 'parking') return osmStreets(element,center);
+  if(!publicAccess(tags)) return [];
+  const item = osmParking(element);
+  if(new RegExp(streetAmenityPattern).test(tags.parking || '')){
+   item.kind = 'street';
+   item.name ||= 'Stationnement en rue';
+  }else item.name ||= 'Parking';
+  return item.coords.every(Number.isFinite) ? [item] : [];
+ });
+}
 
-function cacheRead(cache,key){
+const cache = new Map();
+async function cached(key,load,signal,lifetime = 300000){
  const entry = cache.get(key);
- return entry && Date.now() - entry.time < 300000 ? entry.data : undefined;
-}
-
-function cacheWrite(cache,key,data){
- if(cache.size >= 24) cache.delete(cache.keys().next().value);
+ if(entry && Date.now()-entry.time < lifetime) return entry.data;
+ const data = await load();
+ if(signal.aborted) throw signal.reason;
+ cache.delete(key);
+ if(cache.size >= 36) cache.delete(cache.keys().next().value);
  cache.set(key,{data,time:Date.now()});
+ return data;
 }
 
-async function loadParking(){
- const id = ++parkingRequestId;
- if(parkingAbort) parkingAbort.abort();
+const parisParkingDataset = 'stationnement-en-ouvrage';
+const parisStreetDataset = 'stationnement-voie-publique-emplacements';
+const parisPublicRules = new Map([
+ ['payant mixte','paid'],['payant rotatif','paid'],['gratuit','free']
+]);
 
+function parisStreet(record,updated){
+ const secondary = normalized(record.regpar);
+ if(/livraison|reserve|interdit|taxi|handicap|pmr|moto|deux roues|velo|autocar|autopartage|recharge|transport|ambulance|police|marche/.test(secondary)) return null;
+ const fee = parisPublicRules.get(normalized(record.regpri));
+ const coords = [record.geo_point_2d?.lat,record.geo_point_2d?.lon];
+ if(!fee || !coords.every(Number.isFinite)) return null;
+ const recordId = sourceValue(record,'id','id_emplacement','identifiant');
+ const legacyId = sourceValue(record,'id_old');
+ return {
+  id:'paris-street:'+(recordId || (legacyId ? 'ancien:'+legacyId : coords.join(','))),recordId,legacyId,kind:'street',coords,fee,
+  name:'Stationnement en rue — '+(sourceValue(record,'nom_voie','libelle_voie','voie','regpri') || 'Paris'),
+  source:'Paris Data',sourceUrl:'https://opendata.paris.fr/explore/dataset/'+parisStreetDataset+'/',
+  updated:sourceValue(record,'mtlast_edit_date_field','date_maj','date_actualisation','date_mise_a_jour','datereleve') || updated
+ };
+}
 
- parkings=[];
- parkingsLoaded=false;
- renderParkings();
+function datasetDate(dataset,signal){
+ return cached('meta:'+dataset,async()=>{
+  const data = await fetchJSON(api+dataset,signal,4500);
+  return data.metas?.default?.modified;
+ },signal,3600000).catch(()=>undefined);
+}
 
- if(map.getZoom()<14){
+async function parisParkings(signal){
+ return cached('paris:parking',async()=>{
+  const [data,updated] = await Promise.all([
+   fetchJSON(api+parisParkingDataset+'/exports/geojson',signal),
+   datasetDate(parisParkingDataset,signal)
+  ]);
+  if(!Array.isArray(data.features)) throw new Error('GeoJSON Paris invalide');
+  return data.features.filter(f=>f.geometry?.type==='Point').map(parisParking)
+   .filter(item=>item.coords.every(Number.isFinite))
+   .map(item=>({...item,updated:item.updated || updated}));
+ },signal);
+}
+
+function parisStreets(center,signal){
+ return cached('paris:street:'+center.join(','),async()=>{
+  const point = `geom'POINT(${center[1]} ${center[0]})'`;
+  const values = ['PAYANT MIXTE','PAYANT ROTATIF','GRATUIT'];
+  const params = new URLSearchParams({
+   where:`within_distance(geo_point_2d, ${point}, 1050m) AND regpri IN (${values.map(v=>JSON.stringify(v)).join(',')})`,
+   order_by:`distance(geo_point_2d, ${point}) ASC`,limit:'100'
+  });
+  const data = await fetchJSON(api+parisStreetDataset+'/records?'+params,signal);
+  const updated = data.results?.some(record=>!record.mtlast_edit_date_field && !record.datereleve)
+   ? await datasetDate(parisStreetDataset,signal) : undefined;
+  if(!Array.isArray(data.results)) throw new Error('Voirie Paris invalide');
+  return data.results.map(record=>parisStreet(record,updated)).filter(Boolean);
+ },signal);
+}
+
+// Un fournisseur officiel déclare sa zone d'intérêt et renvoie le même modèle
+// d'objets que les autres sources. L'ordre du registre fixe la priorité.
+const municipalProviders = [{
+ name:'Paris Data',
+ covers:([lat,lon])=>lat>=48.79 && lat<=48.94 && lon>=2.20 && lon<=2.48,
+ parking:(_center,signal)=>parisParkings(signal),
+ street:parisStreets
+}];
+
+function duplicatesOfficial(item,official){
+ if(item.kind !== official.kind) return false;
+ if(item.kind === 'street'){
+  const candidate = item.geometry ? nearestOnLine(official.coords,item.geometry) : item.coords;
+  return map.distance(candidate,official.coords) <= (item.geometry ? 16 : 12);
+ }
+ const name = value=>normalized(value).replace(/\b(parking|saemes|indigo|effia|q[ -]?park)\b/g,'').replace(/[^a-z0-9]/g,'');
+ const a = name(item.name), b = name(official.name);
+ const meters = map.distance(item.coords,official.coords);
+ return (meters <= 18 && (!a || !b)) || (meters <= 150 && a && b && (a === b || (Math.min(a.length,b.length)>=5 && (a.includes(b) || b.includes(a)))));
+}
+
+function mergeSources(official,osm){
+ const unique = new Map(official.filter(item=>!item.excluded).map(item=>[item.id,item]));
+ for(const item of osm){
+  if(!unique.has(item.id) && !official.some(other=>duplicatesOfficial(item,other))) unique.set(item.id,item);
+ }
+ return [...unique.values()];
+}
+
+const areaCenter = center=>[center.lat,center.lng].map(v=>Math.round(v*400)/400);
+let areaAbort;
+let timer;
+
+async function loadCurrentArea(){
+ areaAbort?.abort();
+ const controller = new AbortController();
+ areaAbort = controller;
+ const {signal} = controller;
+ const zoom = map.getZoom();
+ const includeStreets = zoom >= 15;
+ const actual = map.getCenter();
+ const center = areaCenter(actual);
+ if(zoom < 14){
+  parkings = []; streets = []; parkingsLoaded = streetsLoaded = false;
+  updateResults();
   announce('parkingStatus','Zoome pour afficher les parkings.');
+  announce('status','Zoome davantage pour les stationnements en rue.');
   return;
  }
-
- const c=map.getCenter();
- const paris=c.lat>=48.81 && c.lat<=48.91 && c.lng>=2.25 && c.lng<=2.42;
- const key=paris?'paris':`${c.lat.toFixed(2)},${c.lng.toFixed(2)}`;
 
  announce('parkingStatus','Recherche des parkings…',true);
+ announce('status',includeStreets ? 'Recherche du stationnement en rue…' : 'Zoome pour afficher les stationnements en rue.',includeStreets);
+ const providers = municipalProviders.filter(provider=>provider.covers(center));
+ const parkingTasks = providers.map(provider=>provider.parking(center,signal));
+ const streetTasks = includeStreets ? providers.map(provider=>provider.street(center,signal)) : [];
+ let osm, municipalParkings, municipalStreets, osmFailed = false;
+ const fulfilled = tasks=>Promise.allSettled(tasks).then(results=>({
+  items:results.flatMap(result=>result.status === 'fulfilled' ? result.value : []),
+  success:results.some(result=>result.status === 'fulfilled'),
+  incomplete:results.some(result=>result.status === 'rejected')
+ }));
 
- const controller=new AbortController();
- parkingAbort=controller;
- const timeout=paris?setTimeout(()=>controller.abort(),30000):null;
-
- try{
-  let items=cacheRead(parkingCache,key);
-
-  if(!items){
-
-   if(paris){
-    const r=await fetch(api+'stationnement-en-ouvrage/exports/geojson',{signal:controller.signal});
-    if(!r.ok) throw Error('Paris');
-    const d=await r.json();
-    items=(d.features||[]).filter(f=>f.geometry?.type==='Point').map(parisParking);
-
-   }else{
-    const lat=Number(c.lat.toFixed(2)),lon=Number(c.lng.toFixed(2));
-    const elements=await fetchParkingOverpass(lat,lon,controller.signal);
-    items=elements.map(osmParking);
-   }
-
-   items=items.filter(p=>p.coords.every(Number.isFinite));
-
-   if(id!==parkingRequestId)return;
-   cacheWrite(parkingCache,key,items);
+ function publish(){
+  if(signal.aborted) return;
+  const within = (item,radius)=>map.distance(actual,item.coords)<=radius;
+  const localOsm = osm ? osmItems(osm,[actual.lat,actual.lng]) : [];
+  const osmParking = localOsm.filter(item=>item.kind==='parking' && within(item,2500));
+  const osmStreet = localOsm.filter(item=>item.kind==='street' && within(item,900));
+  if(osm || municipalParkings?.success){
+   parkings = mergeSources(municipalParkings?.items.filter(item=>within(item,3500)) || [],osmParking);
+   parkingsLoaded = true;
   }
-
-  if(id!==parkingRequestId)return;
-
-  parkings=items.filter(p=>paris||map.distance(c,p.coords)<=2500);
-   const fresh=new Map(items.map(p=>[p.id,p]));
-   favorites=favorites.map(p=>fresh.get(p.id)||p);
-   if(favorites.length) writeLocal("favorites",favorites);
-   if(activeView === "favorites") renderFavorites();
-  parkingsLoaded=true;
-  renderParkings();
-
-  announce('parkingStatus',paris ? 'Parkings de Paris Data.' : 'Parkings OpenStreetMap à 2,5 km. Accès à vérifier.');
-  if(activeView === 'nearest') nearest(false);
-
- }catch(e){
-
-  if(id===parkingRequestId){
-   if(!paris) console.warn('Chargement des parkings OpenStreetMap',e);
-   announce('parkingStatus','Données parkings indisponibles. Utilise Actualiser pour réessayer.');
+  if(includeStreets && (osm || municipalStreets?.success)){
+   streets = mergeSources(municipalStreets?.items.filter(item=>within(item,900)) || [],osmStreet);
+   streetsLoaded = true;
   }
-
- }finally{
-  clearTimeout(timeout);
+  updateResults();
+  updateFavoriteSnapshots([...parkings,...streets]);
  }
+
+ parkings = []; streets = []; parkingsLoaded = streetsLoaded = false;
+ updateResults();
+ await Promise.all([
+  fulfilled(parkingTasks).then(result=>{municipalParkings=result;if(result.success) publish();}),
+  fulfilled(streetTasks).then(result=>{municipalStreets=result;if(result.success) publish();}),
+  cached('osm:'+center.join(',')+':'+includeStreets,()=>fetchOverpass(overpassQuery(center,includeStreets),center,signal),signal)
+   .then(elements=>{osm=elements;publish();},()=>{osmFailed=true;})
+ ]);
+ if(signal.aborted) return;
+
+ const report = (items,loaded,municipal,label,found)=>{
+  if(!loaded) return 'Données '+label+' indisponibles. Utilise Actualiser pour réessayer.';
+  const partial = osmFailed || municipal?.incomplete;
+  const suffix = partial ? ' Une source est indisponible.' : '';
+  return (items.length ? found : 'Aucun résultat '+label+' dans les données chargées.')+suffix;
+ };
+ announce('parkingStatus',report(parkings,parkingsLoaded,municipalParkings,'de parkings','Parkings répertoriés autour du centre.'));
+ if(includeStreets) announce('status',report(streets,streetsLoaded,municipalStreets,'de voirie','Zones en rue répertoriées à 900 m du centre.'));
 }
 
-async function loadStreets(){
-
- const id = ++requestId;
- streetAbort?.abort();
-
- streets = [];
- streetsLoaded = false;
- renderStreets();
-
- if(map.getZoom() < 15){
-  announce('status','Zoome pour afficher les stationnements en rue.');
-  return;
- }
-
- announce('status','Recherche du stationnement en rue…',true);
-
- const c = map.getCenter();
-
- if(c.lat<48.81 || c.lat>48.91 || c.lng<2.25 || c.lng>2.42){
-  announce('status','Stationnement en rue : données non disponibles ici (Paris uniquement).');
-  return;
- }
-
- const point = `geom'POINT(${c.lng} ${c.lat})'`;
- const distance = `distance(geo_point_2d, ${point})`;
-
- const q = new URLSearchParams({
-  where: `within_distance(geo_point_2d, ${point}, 700m) AND regpri IN ("PAYANT MIXTE","PAYANT ROTATIF")`,
-  limit:'100',
-  order_by:`${distance} ASC`
- });
-
- const controller = new AbortController();
- streetAbort = controller;
- const timeout = setTimeout(()=>controller.abort(),12000);
- const key = q.toString();
- try{
-  let d = cacheRead(streetCache,key);
-  if(!d){
-   const r = await fetch(api+'stationnement-voie-publique-emplacements/records?'+key,{signal:controller.signal});
-   if(!r.ok) throw new Error('API voirie');
-   d = await r.json();
-   if(id !== requestId) return;
-   cacheWrite(streetCache,key,d);
-  }
-  if(id !== requestId) return;
-
-  for(const p of d.results || []){
-
-   const g = p.geo_point_2d;
-
-   if(!g) continue;
-
-   const item = {
-    coords:[g.lat,g.lon],
-    fee:['PAYANT MIXTE','PAYANT ROTATIF'].includes(p.regpri) ? 'paid' : '',
-    name:'Stationnement en rue — '+(p.regpar || p.regpri || 'Zone répertoriée')
-   };
-
-   if(!item.coords.every(Number.isFinite)) continue;
-
-   streets.push(item);
-  }
-
-  streetsLoaded = true;
-  renderStreets();
-
-  announce('status',streets.length
-   ? 'Zones répertoriées à proximité (700 m, maximum 100).'
-   : 'Aucune zone de stationnement en rue à proximité.');
-  if(activeView === 'nearest') nearest(false);
-
- }catch(e){
-
-  if(id !== requestId) return;
-
-  announce('status','Données de voirie indisponibles. Les parkings restent accessibles.');
- }finally{
-  clearTimeout(timeout);
- }
+function refresh(){
+ clearTimeout(timer);
+ cache.clear();
+ loadCurrentArea();
 }
+
+map.on('movestart',()=>{
+ clearTimeout(timer);
+ areaAbort?.abort();
+});
+
+map.on('moveend',()=>{
+ updateSheetDistance();
+ clearTimeout(timer);
+ timer = setTimeout(loadCurrentArea,650);
+});
 
 let activeView = 'map';
-const views = ['search','favorites','settings','nearest'];
+const views = ['search','favorites','settings','nearest','compare'];
 const navigation = document.querySelectorAll('[data-view]');
 
 function showView(view,focus = true){
@@ -763,7 +981,7 @@ function showView(view,focus = true){
  document.querySelector('.toolbar').inert = view !== 'map';
  for(const type of views) byId(type+'-panel').hidden = type !== view;
  for(const tab of navigation){
-  if(tab.dataset.view === (view === 'nearest' ? 'map' : view)) tab.setAttribute('aria-current','page');
+  if(tab.dataset.view === (['nearest','compare'].includes(view) ? 'map' : view)) tab.setAttribute('aria-current','page');
   else tab.removeAttribute('aria-current');
  }
  if(view === 'favorites') renderFavorites();
@@ -798,10 +1016,10 @@ function renderFavorites(message = ''){
  for(const item of favorites){
   const row = document.createElement('div');
   row.className = 'favorite-row';
-  const open = button((item.name || missing)+' · '+(feeLabels[item.fee] || 'Tarif non renseigné'),()=>{
+  const open = button((item.name || missing)+' · '+(item.favoriteStatus ? 'Données à vérifier' : feeLabels[item.fee] || 'Tarif non renseigné'),()=>{
    showView('map',false);
    map.setView(item.coords,17);
-   parkingDetails(parkings.find(p=>p.id===item.id)||item);
+   parkingDetails([...parkings,...streets].find(p=>p.id===item.id)||item);
   });
   const remove = button('Retirer',()=>{
    favorites = favorites.filter(p=>p.id !== item.id);
@@ -875,10 +1093,7 @@ byId('forget-gps').addEventListener('click',()=>{
 function nearest(focus = true){
  showView('nearest',focus);
  const origin = gpsCoords || map.getCenter();
- const items = [
-  ...(mode === 'street' ? [] : parkings),
-  ...(mode === 'parking' ? [] : streets)
- ].filter(matchesFee).map(item=>({item,distance:map.distance(origin,item.coords)}))
+ const items = [...parkings,...streets].filter(matchesFilters).map(item=>({item,distance:map.distance(origin,item.coords)}))
   .sort((a,b)=>a.distance-b.distance).slice(0,5);
  byId('nearestOrigin').textContent = originLabel();
  const list = byId('nearest');
@@ -975,32 +1190,149 @@ byId('search').addEventListener('submit',event=>{
  if(query) searchAddress(query,true,cancelSearch());
 });
 
-let timer;
-function loadCurrentArea(){
- loadParking();
- loadStreets();
+function favoriteSnapshot(item){
+ const {geometry,...snapshot} = item;
+ return snapshot;
 }
 
-map.on('movestart',()=>{
- clearTimeout(timer);
- parkingRequestId++;
- requestId++;
- parkingAbort?.abort();
- streetAbort?.abort();
-});
-
-map.on('moveend',()=>{
- updateSheetDistance();
- clearTimeout(timer);
- timer = setTimeout(loadCurrentArea,650);
-});
-
-function refresh(){
- clearTimeout(timer);
- parkingCache.clear();
- streetCache.clear();
- loadCurrentArea();
+function updateFavoriteSnapshots(items,checked = []){
+ if(!favorites.length) return;
+ const fresh = new Map(items.map(item=>[item.id,item]));
+ const verifiedIds = new Set(checked);
+ let changed = false;
+ favorites = favorites.map(item=>{
+  const update = fresh.get(item.id);
+  const next = update ? favoriteSnapshot(update) : verifiedIds.has(item.id) ? {...item,favoriteStatus:'unconfirmed'} : item;
+  changed ||= JSON.stringify(next) !== JSON.stringify(item);
+  return next;
+ });
+ if(changed){
+  writeLocal('favorites',favorites);
+  if(activeView === 'favorites') renderFavorites();
+ }
+ if(sheet.open && fresh.has(selectedParking?.id)){
+  const next = fresh.get(selectedParking.id);
+  if(JSON.stringify(favoriteSnapshot(selectedParking)) !== JSON.stringify(favoriteSnapshot(next))) parkingDetails(next);
+ }
 }
+
+async function refreshFavorites(){
+ const action = byId('refresh-favorites');
+ const saved = [...favorites];
+ if(!saved.length){
+  announce('favoritesStatus','Aucun favori à actualiser.');
+  return;
+ }
+ action.disabled = true;
+ announce('favoritesStatus','Actualisation des favoris…',true);
+ const {signal} = new AbortController();
+ const found = [];
+ const osmRefs = saved.flatMap(item=>{
+  const match = /^osm:(node|way|relation|street):(\d+)(?::(?:left|right))?$/.exec(item.id);
+  return match ? [{item,type:match[1] === 'street' ? 'way' : match[1],id:match[2]}] : [];
+ });
+ const tasks = [];
+ if(osmRefs.length) tasks.push((async()=>{
+  const groups = new Map();
+  for(const ref of osmRefs){
+   const region = osmRegion(ref.item.coords);
+   if(!groups.has(region)) groups.set(region,[]);
+   groups.get(region).push(ref);
+  }
+  await Promise.allSettled([...groups.values()].map(async refs=>{
+   for(let offset=0;offset<refs.length;offset+=50){
+    const batch = refs.slice(offset,offset+50);
+    const selectors = (refs,type)=>{
+     const ids = [...new Set(refs.filter(ref=>ref.type===type).map(ref=>ref.id))];
+     return ids.length ? [type+'(id:'+ids.join(',')+');'] : [];
+    };
+    const streetRefs = batch.filter(ref=>ref.item.kind === 'street' && ref.item.id.startsWith('osm:street:'));
+    const structured = batch.filter(ref=>!streetRefs.includes(ref));
+    const query = '[out:json][timeout:12];'+
+     (structured.length ? '('+['node','way','relation'].flatMap(type=>selectors(structured,type)).join('')+');out meta center;' : '')+
+     (streetRefs.length ? selectors(streetRefs,'way').join('')+'out meta geom;' : '');
+    const elements = await fetchOverpass(query,batch[0].item.coords,signal);
+    const byRef = new Map(elements.map(element=>[element.type+':'+element.id,element]));
+    for(const {item,type,id} of batch){
+     const element = byRef.get(type+':'+id);
+     if(!element) continue;
+     const refreshed = osmItems([element],item.coords).find(current=>current.id === item.id);
+     if(refreshed) found.push(refreshed);
+    }
+   }
+  }));
+ })());
+ const officialParking = saved.filter(item=>item.id?.startsWith('paris:'));
+ if(officialParking.length) tasks.push((async()=>{
+  cache.delete('paris:parking');
+  found.push(...(await parisParkings(signal)).filter(item=>!item.excluded));
+ })());
+ const officialStreet = saved.filter(item=>item.id?.startsWith('paris-street:'));
+ if(officialStreet.length) tasks.push((async()=>{
+  const updated = await datasetDate(parisStreetDataset,signal);
+  for(let offset=0;offset<officialStreet.length;offset+=50){
+   const batch = officialStreet.slice(offset,offset+50);
+   const ids = batch.map(item=>item.recordId).filter(id=>/^\d+$/.test(id));
+   const legacyIds = batch.filter(item=>!item.recordId).map(item=>item.legacyId).filter(id=>/^[a-z0-9_-]+$/i.test(id));
+   const where = [
+    ids.length && 'id IN ('+ids.join(',')+')',
+    legacyIds.length && 'id_old IN ('+legacyIds.map(id=>JSON.stringify(id)).join(',')+')'
+   ].filter(Boolean).join(' OR ');
+   if(!where) continue;
+   const params = new URLSearchParams({where,limit:'100'});
+   const data = await fetchJSON(api+parisStreetDataset+'/records?'+params,signal);
+   if(!Array.isArray(data.results)) throw new Error('Voirie Paris invalide');
+   found.push(...data.results.map(item=>parisStreet(item,updated)).filter(Boolean));
+  }
+ })());
+
+ try{
+  await Promise.allSettled(tasks);
+  // Un échec de source ou une référence retirée laisse la fiche enregistrée consultable.
+  updateFavoriteSnapshots(found,saved.map(item=>item.id));
+  const refreshed = new Set(found.map(item=>item.id));
+  const count = saved.filter(item=>refreshed.has(item.id)).length;
+  announce('favoritesStatus',count+' sur '+saved.length+' actualisé(s).'+(count<saved.length ? ' Les autres restent à vérifier.' : ''));
+ }finally{
+  action.disabled = false;
+ }
+}
+
+function renderComparison(){
+ const duration = Number(byId('compare-duration').value);
+ const origin = gpsCoords || map.getCenter();
+ const ranked = [...parkings,...streets].filter(matchesFilters).flatMap(item=>{
+  const price = comparisonPrice(item,duration);
+  return price === null ? [] : [{item,price,distance:map.distance(origin,item.coords)}];
+ }).sort((a,b)=>a.price-b.price || a.distance-b.distance);
+ const results = byId('comparison-results');
+ results.replaceChildren();
+ if(!ranked.length) results.append('Aucun tarif documenté pour cette durée dans les résultats chargés.');
+ for(const {item,price,distance} of ranked){
+  results.append(button(euros.format(price)+' · '+item.name+' · '+displayDistance(distance),()=>{
+   showView('map',false);
+   map.setView(item.coords,17);
+   parkingDetails(item);
+  }));
+ }
+}
+
+byId('refresh-favorites').addEventListener('click',refreshFavorites);
+byId('pmr-filter').addEventListener('change',updateResults);
+byId('height-filter').addEventListener('input',updateResults);
+const durationSelect = byId('compare-duration');
+for(const [minutes,label] of comparisonFields){
+ const option = document.createElement('option');
+ option.value = minutes;
+ option.textContent = label;
+ durationSelect.append(option);
+}
+durationSelect.value = '60';
+durationSelect.addEventListener('change',renderComparison);
+byId('compare-button').addEventListener('click',()=>{
+ showView('compare');
+ renderComparison();
+});
 
 filter('all');
 filterFee('all');
