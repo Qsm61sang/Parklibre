@@ -1,0 +1,142 @@
+'use strict';
+// Run separately with Playwright and a Chromium executable installed.
+const { chromium }=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const http=require('node:http');
+const path=require('node:path');
+const zlib=require('node:zlib');
+const manifest=require('../data/manifest.json');
+
+async function main(){
+ const transfers=new Map();
+ const server=http.createServer(async(req,res)=>{
+  try{
+   const pathname=new URL(req.url,'http://localhost').pathname;
+   if(!pathname.startsWith('/parklibre/')){res.writeHead(404).end();return;}
+   const filename=pathname.slice('/parklibre/'.length) || 'index.html';
+   const raw=await fs.readFile(path.join(process.cwd(),filename));
+   const json=filename.endsWith('.json');
+   const body=json ? zlib.gzipSync(raw) : raw;
+   if(json) transfers.set(filename,{raw:raw.length,gzip:body.length});
+   const types={'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.json':'application/json','.png':'image/png'};
+   res.writeHead(200,{'Content-Type':types[path.extname(filename)] || 'application/octet-stream',
+    ...(json && {'Content-Encoding':'gzip'})}).end(body);
+  }catch{res.writeHead(404).end();}
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ let browser;
+ try{
+  browser=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium',headless:true,args:['--no-sandbox']});
+  const base='http://127.0.0.1:'+server.address().port+'/parklibre/';
+  const page=await browser.newPage({viewport:{width:1366,height:900}});
+  const failures=[],legacy=[];
+  page.on('pageerror',error=>failures.push(error.message));
+  page.on('console',message=>{if(/content security policy/i.test(message.text())) failures.push(message.text());});
+  await page.route(/tile\.openstreetmap\.org|server\.arcgisonline\.com/,route=>route.abort());
+  await page.route(/overpass|ovp\.dresel\.systems/,route=>{
+   legacy.push(route.request().url());
+   return route.fulfill({json:{elements:[]},headers:{'Access-Control-Allow-Origin':'*'}});
+  });
+  const waitCity=city=>page.waitForFunction(city=>parkingsLoaded && streetsLoaded &&
+   document.getElementById('parkingStatus').textContent.toLowerCase().includes('lots parklibre data · '+city) &&
+   !document.getElementById('parkingStatus').textContent.includes('Recherche'),city);
+  for(const [city,center] of Object.entries({paris:[48.8566,2.3522],lyon:[45.7640,4.8357],nantes:[47.2184,-1.5536]})){
+   transfers.clear();
+   const start=performance.now();
+   if(city==='paris') await page.goto(base);
+   else await page.evaluate(center=>map.setView(center,15),center);
+   await waitCity(city);
+   const stats=await page.evaluate(()=>{
+    const rows=[...parkings,...streets];
+    const counts={parkings:parkings.length,streets:streets.length,conflicts:rows.filter(p=>p.tariffState==='conflict').length};
+    const allFree=rows.filter(p=>p.fee==='free');
+    return {...counts,valid:allFree.every(p=>p.confirmedFree && p.tariffState!=='conflict')};
+   });
+   assert(stats.parkings>0);
+   assert(stats.valid);
+   const total=[...transfers.values()].reduce((acc,b)=>({raw:acc.raw+b.raw,gzip:acc.gzip+b.gzip}),{raw:0,gzip:0});
+   console.log(JSON.stringify({city,ms:Math.round(performance.now()-start),requests:transfers.size,...total,...stats}));
+   await page.locator('#fee-free').click();
+   assert(await page.evaluate(()=>[...parkings,...streets].filter(matchesFilters).every(row=>row.confirmedFree && row.tariffState!=='conflict')));
+   await page.locator('#fee-all').click();
+  }
+  assert.equal(legacy.length,0);
+  // Search uses the existing Géoplateforme adapter. The one fixture is a test response only.
+  await page.route(/data\.geopf\.fr/,route=>route.fulfill({json:{features:[{type:'Feature',
+   geometry:{type:'Point',coordinates:[4.827,45.761]},properties:{label:'Place Bellecour, Lyon',city:'Lyon',postcode:'69002',type:'street'}}]},
+   headers:{'Access-Control-Allow-Origin':'*'}}));
+  await page.locator('[data-view="search"]').first().click();
+  await page.locator('#address').fill('Place Bellecour');
+  await page.locator('#search').evaluate(form=>form.requestSubmit());
+  await page.waitForFunction(()=>Math.abs(map.getCenter().lat-45.761)<0.001 && map.getZoom()===17);
+  await waitCity('lyon');
+  const parked=await page.evaluate(()=>{
+   const row=parkings.find(item=>item.accesses?.some(access=>access.mode==='vehicle')) || parkings[0];
+   parkingDetails(row);
+   return row.id;
+  });
+  assert(await page.locator('#parking-sheet .routes a').count()>=2);
+  await page.getByRole('button',{name:'Ajouter aux favoris'}).click();
+  await page.evaluate(()=>document.querySelector('#parking-sheet').close());
+  await page.locator('[data-view="favorites"]').first().click();
+  await page.locator('#refresh-favorites').click();
+  await page.waitForFunction(()=>document.querySelector('#favoritesStatus').textContent.includes('1 sur 1'));
+  assert(await page.evaluate(id=>JSON.parse(localStorage.getItem('parklibre.favorites')).some(item=>item.id===id),parked));
+  assert.equal(legacy.length,0);
+
+  await page.locator('[data-view="map"]').first().click();
+  await page.locator('#nearby-button').click();
+  await page.waitForFunction(()=>document.getElementById('nearest').children.length>0);
+  await page.locator('#compare-button').click();
+  assert.equal(await page.locator('#compare-duration option').count(),6);
+  await page.setViewportSize({width:390,height:844});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
+
+  await page.evaluate(()=>map.setView([48.8566,2.3522],15));
+  await waitCity('paris');
+  const migration=await page.evaluate(()=>{
+   const row=streets.find(item=>item.aliases?.some(id=>id.startsWith('paris-street:ancien:')));
+   if(!row) return null;
+   const alias=row.aliases.find(id=>id.startsWith('paris-street:ancien:'));
+   const old={...favoriteSnapshot(row),id:alias};
+   favorites=[old];
+   writeLocal('favorites',favorites);
+   return row.id;
+  });
+  assert(migration);
+  await page.locator('[data-view="favorites"]').click();
+  await page.locator('#refresh-favorites').click();
+  await page.waitForFunction(id=>JSON.parse(localStorage.getItem('parklibre.favorites')).some(row=>row.id===id),migration);
+  await page.locator('[data-view="map"]').click();
+  const unavailable=route=>route.fulfill({status:503,body:'Fixture panne'});
+  await page.route('**/data/manifest.json',unavailable);
+  await page.locator('#refresh-area').click();
+  await page.waitForFunction(()=>parkingsLoaded && parkings.length>0 &&
+   document.querySelector('#parkingStatus').textContent.includes('Sources indisponibles'));
+  assert(await page.evaluate(()=>[...parkings,...streets].every(item=>item.fee!=='free')));
+  assert.equal(legacy.length,0);
+  await page.unroute('**/data/manifest.json',unavailable);
+
+  const degraded=await browser.newPage();
+  const fallback=[];
+  await degraded.route(/overpass|ovp\.dresel\.systems/,route=>{fallback.push(route.request().url());return route.abort();});
+  await degraded.route(/tile\.openstreetmap\.org/,route=>route.abort());
+  await degraded.route('**/data/manifest.json',route=>route.fulfill({status:503,body:'Fixture panne'}));
+  await degraded.goto(base);
+  await degraded.waitForFunction(()=>document.querySelector('#parkingStatus').textContent.includes('indisponibles') &&
+   document.querySelector('#parkingStatus').textContent.includes('Lots ParkLibre DATA'));
+  assert.equal(fallback.length,0);
+  await page.evaluate(()=>map.setView([43.6045,1.444],15));
+  await page.waitForFunction(()=>document.querySelector('#parkingStatus').textContent.includes('Sources historiques'));
+  await page.waitForFunction(()=>parkingsLoaded);
+  assert(legacy.length>0);
+  assert.deepEqual(failures,[]);
+  assert.equal(Object.keys(manifest.cities).length,3);
+  console.log('Navigation, adresse, favoris, comparaison, panne et secteur historique validés.');
+ }finally{
+  await browser?.close();
+  server.close();
+ }
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});

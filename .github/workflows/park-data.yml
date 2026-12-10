@@ -1,0 +1,106 @@
+name: ParkLibre DATA
+on:
+  schedule:
+    - cron: '37 4 * * 2'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publier sur GitHub Pages après les validations
+        type: boolean
+        default: false
+
+concurrency:
+  group: parklibre-data
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Vérifier le code et préparer l’environnement
+        run: |
+          python -m pip install -r scripts/requirements.txt
+          python scripts/check-csp.py
+          node --test tests/policy.test.js
+      - name: Retrouver la dernière base validée
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          runs="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/park-data.yml/runs?branch=$GITHUB_REF_NAME&per_page=50" --jq '.workflow_runs[] | [.id, .run_started_at] | @tsv')"
+          mkdir -p "$RUNNER_TEMP/previous"
+          baseline="$GITHUB_WORKSPACE/data"
+          baseline_date="$(node -p "require('./data/manifest.json').generatedAt")"
+          while IFS=$'\t' read -r run started; do
+            [ -n "$run" ] || continue
+            [ "$run" != "$GITHUB_RUN_ID" ] || continue
+            archive="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" --jq '[.artifacts[] | select(.name == "parklibre-data")][0] | if . == null then "" elif .expired then "expired" else (.id|tostring) end')"
+            if [ -n "$archive" ] && [ "$archive" != expired ]; then
+              gh run download "$run" -R "$GITHUB_REPOSITORY" -n parklibre-data -D "$RUNNER_TEMP/previous"
+              previous_date="$(node -p "require('$RUNNER_TEMP/previous/manifest.json').generatedAt")"
+              if [[ "$previous_date" > "$baseline_date" ]]; then baseline="$RUNNER_TEMP/previous"; fi
+              break
+            fi
+            uploaded="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs" --jq '[.jobs[].steps[] | select(.name == "Conserver le lot validé" and .conclusion == "success")] | length')"
+            if [ "$archive" = expired ] || [ "$uploaded" -gt 0 ]; then
+              if [[ "$baseline_date" < "$started" ]]; then
+                echo 'Le dernier état est indisponible. Restaurer son archive dans data/ avant de relancer.' >&2
+                exit 1
+              fi
+              break
+            fi
+          done <<< "$runs"
+          printf 'BASELINE=%s\n' "$baseline" >> "$GITHUB_ENV"
+      - name: Collecter, construire et vérifier
+        run: |
+          time python scripts/collect.py "$RUNNER_TEMP/collecte"
+          time node scripts/build-data.js "$RUNNER_TEMP/collecte" "$RUNNER_TEMP/nouveau" "$BASELINE"
+          node scripts/verify-data.js "$RUNNER_TEMP/nouveau"
+          python scripts/export-data.py "$RUNNER_TEMP/nouveau"
+      - name: Conserver le lot validé
+        uses: actions/upload-artifact@v4
+        with:
+          name: parklibre-data
+          path: ${{ runner.temp }}/nouveau
+          if-no-files-found: error
+          retention-days: 90
+      - name: Préparer le site
+        if: inputs.publish || (github.event_name == 'schedule' && vars.PARKLIBRE_PAGES_AUTO == 'true')
+        run: |
+          mkdir -p "$RUNNER_TEMP/pages"
+          cp index.html favicon.ico parking-model.js data-policy.js static-data.js sources.html DATA-LICENSE.md "$RUNNER_TEMP/pages/"
+          cp -a vendor "$RUNNER_TEMP/pages/"
+          cp -a "$RUNNER_TEMP/nouveau" "$RUNNER_TEMP/pages/data"
+          touch "$RUNNER_TEMP/pages/.nojekyll"
+      - uses: actions/upload-pages-artifact@v3
+        if: inputs.publish || (github.event_name == 'schedule' && vars.PARKLIBRE_PAGES_AUTO == 'true')
+        with:
+          path: ${{ runner.temp }}/pages
+  publish:
+    needs: collect
+    if: inputs.publish || (github.event_name == 'schedule' && vars.PARKLIBRE_PAGES_AUTO == 'true')
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
