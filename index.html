@@ -2,15 +2,16 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-Vh4YAKdkHrt+qL4k+il7EpX3m4npE6vHUuKhsvpLpgLbiJ3/IjCJKy3y+tljsReg'; script-src-attr 'none'; style-src 'self' 'sha384-Gd/oRgGJv05bfg/kxEycJepYJcL6Xbek+AEhD6+wtuKLPaOU7sZ0eDwjn7VqACfN'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="referrer" content="no-referrer">
-<title>ParkLibre V0.7.2 FRANCE STABLE</title>
-<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABjklEQVR4nO2byxHCMAwFlQwFcKQDGqA9TrRHA+kgx3QAp0AmxHYcy3pI1l5tGL0dfxlM1DhdTufz5fqqVQgn0zjszpXsqCV0iJSMPtaoPTxROkNQgIXwM7EsmwIshZ8JZfoRYDH8zFa2PtXBGuuMfajBMsus0V2gBZoX0BHxDP/b8x5tf94eyT6pz3MzjUPHIqAkWC6cIqZx6NRNAW7Z6gQQ8UpQKYCIT4JaAUQ8ElQL4EC9gNJRcGKqYzc525jE9io6AnL38BqHnzViAo6GqS1B/RpQigtAF4DGBaALQCMm4OieXvssIDoCcsNIHITET4KSP57sQf0aUHpQUi+gFNUCOI7JagVw3RFUCuC8IKkTwH07FN8Gj1LrWiwqQOIHjlzUTQFuXAC6ADQuAF0AGheALgCNC0AXgMYFoAtA4wLQBaBxARxfsuea+49XYaLFk5mW/ixN9H1K41MAXQCaj4Ccp2baWWbtQw1WWWf8mQKWJWxl21wDLEoIZQougpYkxLJEdwELElIZmn883Txv79N3CKJLrrIAAAAASUVORK5CYII=">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+<title>ParkLibre V0.7.3 ULTRA STABLE</title>
+<link rel="icon" href="./favicon.ico" type="image/x-icon" sizes="64x64">
+<link rel="stylesheet" href="./vendor/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H">
+<link rel="stylesheet" href="./vendor/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV">
+<link rel="stylesheet" href="./vendor/MarkerCluster.Default.css" integrity="sha384-wgw+aLYNQ7dlhK47ZPK7FRACiq7ROZwgFNg0m04avm4CaXS+Z9Y7nMu8yNjBKYC+">
 <style>
 :root{color-scheme:dark;--bg:#101827;--panel:#172437;--surface:#22324a;--line:#34465e;--text:#f4f8fc;--muted:#b0bfd1;--green:#39df91;--nav:calc(66px + env(safe-area-inset-bottom,0px))}
 *,*::before,*::after{box-sizing:border-box}
@@ -31,12 +32,34 @@ h1{font-size:clamp(22px,5vw,32px);letter-spacing:-.055em;line-height:1.15}
 h1 span{color:var(--green)}
 .version{color:var(--muted);font-size:.7rem;letter-spacing:.08em;font-weight:650}
 .filters{flex-wrap:wrap;justify-content:space-between;gap:6px}
-.filter-group{flex:1;gap:4px;padding:3px;background:var(--panel);border-radius:11px}
+.filter-group{flex:1 1 max-content;gap:4px;padding:3px;background:var(--panel);border-radius:11px}
 button,.route{min-height:44px;border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:7px 12px;font-weight:650}
 button:active,.route:active{transform:translateY(1px)}
-.filter-group button{flex:1;padding:4px 6px;border:0;background:transparent;white-space:nowrap;font-size:.81rem}
+.filter-group button{flex:1;padding:4px 6px;border:0;background:transparent;white-space:normal;font-size:.81rem}
 .filter-group button.active,.primary{background:var(--green);color:var(--bg);border-color:transparent}
-.map-area{position:relative;min-height:0;isolation:isolate}
+.map-area{position:relative;min-height:0;isolation:isolate;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.map-surface{position:relative;min-height:0;isolation:isolate}
+.map-surface[inert]{pointer-events:none}
+.map-area:has(.view-panel:not([hidden])) .map-status{visibility:hidden}
+.panel-heading{isolation:isolate}
+.top>div,.criteria label,.compare-duration{min-width:0}
+.version{text-align:right;max-width:12ch;line-height:1.2}
+.filter-group{flex:1 1 max-content}
+.filter-group button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#search button,.panel-heading button,.sheet-heading button{flex-shrink:0}
+.status-line:empty{display:none}
+@media(max-height:520px) and (orientation:landscape){
+ .app{--nav:calc(50px + env(safe-area-inset-bottom,0px))}
+ .top{margin-bottom:3px}
+ .map-surface .leaflet-control-zoom{display:flex}
+ .map-surface .leaflet-control-zoom a{width:36px;height:36px;line-height:36px;border-bottom:0}
+ .map-surface .leaflet-control-zoom a:first-child{border-radius:2px 0 0 2px;border-right:1px solid #ccc}
+ .map-surface .leaflet-control-zoom a:last-child{border-radius:0 2px 2px 0}
+ .map-area .map-status{max-height:15dvh}
+ header{padding-block:4px}
+ .criteria{margin-top:3px}
+ .map-area .view-panel{inset-block:4px;padding-block:8px}
+}
 #map{height:100%;width:100%;background:#c9d4db}
 .leaflet-container .leaflet-control-zoom a{width:42px;height:42px;line-height:42px}
 .leaflet-popup-content{color:#101827}
@@ -45,10 +68,10 @@ button:active,.route:active{transform:translateY(1px)}
 .parking-pin.paid{background:#2154af}
 .parking-pin.unknown{background:#4b5970}
 .gps-dot{border:3px solid white;border-radius:50%;background:#1671ed;box-shadow:0 0 0 4px #1671ed45}
-.toolbar{position:absolute;z-index:410;top:10px;right:max(10px,env(safe-area-inset-right));flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 70px)}
-.toolbar button{padding:6px 9px;background:var(--bg);box-shadow:0 2px 8px #10182742;font-size:.77rem}
+.toolbar{position:absolute;z-index:410;top:10px;right:max(10px,env(safe-area-inset-right));flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 67px);gap:4px}
+.toolbar button{padding:6px 7px;background:var(--bg);box-shadow:0 2px 8px #10182742;font-size:.77rem}
 .toolbar button[aria-pressed=true]{color:var(--green)}
-.map-status{position:absolute;z-index:410;bottom:22px;left:max(10px,env(safe-area-inset-left));max-width:calc(100% - 20px);background:#101827f5;border:1px solid var(--line);border-radius:12px;padding:8px 11px;box-shadow:0 3px 12px #10182750;pointer-events:none}
+.map-status{background:var(--bg);border-top:1px solid var(--line);padding:4px max(10px,env(safe-area-inset-right)) 5px max(10px,env(safe-area-inset-left));overflow:auto;max-height:min(20dvh,8rem);overflow-wrap:anywhere}
 .count-line{display:flex;gap:12px;font-weight:700;font-size:.82rem}
 .count-line span span{color:var(--green)}
 .status-line{color:var(--muted);font-size:.75rem;line-height:1.35}
@@ -60,7 +83,7 @@ button:active,.route:active{transform:translateY(1px)}
 .nav-icon{font-size:1.25rem;line-height:1.1}
 .view-panel{position:absolute;z-index:430;inset:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));overflow:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 12px 38px #10182765;animation:enter .18s ease-out}
 @keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@media(min-width:700px){.view-panel{width:390px;right:auto;left:12px}.bottom-nav{grid-template-columns:repeat(4,minmax(120px,180px));justify-content:center}.filter-group{flex:0 1 54%}}
+@media(min-width:700px){.view-panel{width:390px;right:auto;left:12px}.bottom-nav{grid-template-columns:repeat(4,minmax(120px,180px));justify-content:center}.filter-group{flex:1 1 0}}
 .panel-heading,.sheet-heading{justify-content:space-between;align-items:flex-start;margin-bottom:10px}
 h2{font-size:1.25rem;line-height:1.25;overflow-wrap:anywhere}
 h3{font-size:.92rem;margin:16px 0 5px}
@@ -116,13 +139,13 @@ summary{cursor:pointer;min-height:44px;padding:10px;font-weight:700}
 <body>
 <div class="app">
 <header>
- <div class="top"><div><h1>Park<span>Libre</span></h1><p class="muted">Ne tourne plus en rond</p></div><span class="version">V0.7.2 FRANCE STABLE</span></div>
+ <div class="top"><div><h1>Park<span>Libre</span></h1><p class="muted">Ne tourne plus en rond</p></div><span class="version">V0.7.3 ULTRA STABLE</span></div>
  <div class="filters">
   <div class="filter-group" role="group" aria-label="Type de stationnement">
-   <button id="all" onclick="filter('all')">Tout</button><button id="parking" onclick="filter('parking')">Parkings</button><button id="street" onclick="filter('street')">Rues</button>
+   <button id="all">Tout</button><button id="parking">Parkings</button><button id="street">Rues</button>
   </div>
   <div class="filter-group" role="group" aria-label="Tarification">
-   <button id="fee-all" onclick="filterFee('all')">Tous les tarifs</button><button id="fee-free" onclick="filterFee('free')">Gratuits</button><button id="fee-paid" onclick="filterFee('paid')">Payants</button><button id="fee-unknown" onclick="filterFee('unknown')">Inconnus</button>
+   <button id="fee-all">Tous les tarifs</button><button id="fee-free">Gratuits</button><button id="fee-paid">Payants</button><button id="fee-unknown">Inconnus</button>
   </div>
  </div>
  <div class="criteria">
@@ -132,18 +155,21 @@ summary{cursor:pointer;min-height:44px;padding:10px;font-weight:700}
  </div>
 </header>
 <main class="map-area">
+ <div class="map-surface">
  <div id="map" aria-label="Carte du stationnement"></div>
  <div class="toolbar" aria-label="Actions sur la carte">
-  <button id="gps" onclick="locate()" aria-label="Recentrer sur ma position">◎ GPS</button>
-  <button id="satellite" onclick="satellite()" aria-label="Satellite ou plan" aria-pressed="false">◫ Plan</button>
-  <button onclick="nearest()" aria-label="Les plus proches">↕ Proches</button>
-  <button onclick="refresh()" aria-label="Actualiser">↻</button>
+  <button id="gps" aria-label="Recentrer sur ma position">◎ GPS</button>
+  <button id="satellite" aria-label="Satellite ou plan" aria-pressed="false">◫ Plan</button>
+  <button id="nearby-button" aria-label="Les plus proches">↕ Proches</button>
+  <button id="refresh-area" aria-label="Actualiser">↻</button>
  </div>
- <div class="map-status">
+ </div>
+ <div class="map-status" tabindex="0" aria-label="État des données">
   <div class="count-line"><span><span id="parkingCount">—</span> parkings</span><span><span id="streetCount">—</span> zones en rue</span></div>
   <p class="status-line" id="parkingStatus" role="status">Chargement…</p>
   <p class="status-line" id="status" role="status"></p>
   <p class="status-line" id="gpsStatus" role="status"></p>
+  <p class="status-line" id="basemapStatus" role="status"></p>
  </div>
  <section class="view-panel" id="search-panel" aria-labelledby="search-title" hidden>
   <div class="panel-heading"><h2 id="search-title">Rechercher une adresse</h2><button class="icon-button" data-map aria-label="Retour à la carte">×</button></div>
@@ -165,7 +191,7 @@ summary{cursor:pointer;min-height:44px;padding:10px;font-weight:700}
  <section class="view-panel" id="settings-panel" aria-labelledby="settings-title" hidden>
   <div class="panel-heading"><h2 id="settings-title" tabindex="-1">Réglages</h2><button class="icon-button" data-map aria-label="Retour à la carte">×</button></div>
   <h3>Confidentialité</h3>
-  <p class="muted">L’adresse saisie est envoyée au service de géocodage. L’historique et les favoris sont enregistrés dans ce navigateur. La position GPS reste en mémoire pendant la session. Le chargement de la carte utilise la zone autour de cette position.</p>
+  <p class="muted">L’adresse saisie est envoyée au service de géocodage. L’historique et les favoris sont enregistrés dans ce navigateur. La position GPS reste en mémoire pendant la session. Le chargement de la carte utilise un secteur arrondi. Les données publiques de chaque secteur sont conservées dans ce navigateur jusqu’à 24 heures.</p>
   <div class="results"><button id="clear-history">Effacer l’historique</button><button id="forget-gps">Oublier ma position GPS</button></div>
   <p class="status-line" id="settingsStatus" role="status"></p>
   <h3>Légende</h3>
@@ -194,8 +220,8 @@ summary{cursor:pointer;min-height:44px;padding:10px;font-weight:700}
 </nav>
 </div>
 <dialog id="parking-sheet" aria-labelledby="sheet-title"><article class="sheet" id="sheet-content"></article></dialog>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="./vendor/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script>
+<script src="./vendor/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr"></script>
 <script>
 
 
@@ -225,11 +251,18 @@ attribution:'Imagery © Esri and contributors'
 );
 
 let satMode = false;
+for(const [layer,label] of [[plan,'OpenStreetMap (plan)'],[sat,'Esri (satellite)']]){
+ layer.on('loading',()=>announce('basemapStatus',''));
+ layer.on('tileerror',()=>{
+  if(map.hasLayer(layer)) announce('basemapStatus',label+' : certaines tuiles sont indisponibles.');
+ });
+}
 
 function satellite(){
 map.removeLayer(satMode ? sat : plan);
 satMode = !satMode;
 (satMode ? sat : plan).addTo(map);
+ announce('basemapStatus','');
  const toggle = document.getElementById('satellite');
  toggle.textContent = satMode ? '◫ Satellite' : '◫ Plan';
  toggle.setAttribute('aria-pressed',String(satMode));
@@ -744,15 +777,28 @@ function overpassEndpoints(center){
  ];
 }
 
+const sourceRetryAt = new Map();
+
+function failureReason(error){
+ if(error?.name === 'TimeoutError') return 'délai de réponse dépassé';
+ if(error instanceof TypeError) return 'réseau ou accès navigateur';
+ if(error instanceof SyntaxError) return 'réponse JSON invalide';
+ return error?.message || 'réponse indisponible';
+}
+
 async function fetchJSON(url,signal,timeout = 9500,expectOverpass = false){
  if(signal.aborted) throw signal.reason;
  const attempt = new AbortController();
  const cancel = ()=>attempt.abort(signal.reason);
  signal.addEventListener('abort',cancel,{once:true});
- const timer = setTimeout(()=>attempt.abort(new DOMException('Délai de réponse dépassé','TimeoutError')),timeout);
+ const deadline = setTimeout(()=>attempt.abort(new DOMException('Délai de réponse dépassé','TimeoutError')),timeout);
  try{
-  const options = {signal:attempt.signal};
+  const options = {signal:attempt.signal,headers:{Accept:'application/json'}};
   if(new URL(url).hostname === 'ovp.dresel.systems') options.referrerPolicy = 'strict-origin';
+  const endpoint = new URL(url);
+  const retryKey = endpoint.hostname === 'ovp.dresel.systems' || endpoint.hostname.startsWith('overpass')
+   ? '' : endpoint.hostname+endpoint.pathname;
+  if((sourceRetryAt.get(retryKey) || 0)>Date.now()) throw new Error('pause avant réessai');
   const response = await fetch(url,options);
   if(!response.ok){
    const error = new Error('HTTP '+response.status);
@@ -760,6 +806,9 @@ async function fetchJSON(url,signal,timeout = 9500,expectOverpass = false){
    const delay = retryAfter && (/^\d+$/.test(retryAfter) ? Number(retryAfter)*1000 : Date.parse(retryAfter)-Date.now());
    error.status = response.status;
    error.retryAfter = Number.isFinite(delay) ? Math.max(0,delay) : 0;
+   if(retryKey && [429,503].includes(error.status)){
+    sourceRetryAt.set(retryKey,Date.now()+Math.max(15000,error.retryAfter));
+   }
    throw error;
   }
   if(expectOverpass && /(?:xml|html)/i.test(response.headers.get('Content-Type') || '')){
@@ -772,7 +821,7 @@ async function fetchJSON(url,signal,timeout = 9500,expectOverpass = false){
    throw error;
   }
  }finally{
-  clearTimeout(timer);
+  clearTimeout(deadline);
   signal.removeEventListener('abort',cancel);
  }
 }
@@ -782,17 +831,21 @@ const overpassRetryAt = new Map();
 async function fetchOverpass(query,center,signal){
  const params = new URLSearchParams({data:query});
  const deadline = Date.now()+18000;
- let failure;
+ const failures = [];
  for(const endpoint of overpassEndpoints(center)){
   if(signal.aborted) throw signal.reason;
   if(!navigator.onLine) throw new Error('Connexion indisponible');
   const remaining = deadline-Date.now();
   if(remaining<=0) break;
   const queryKey = endpoint+'?'+params;
-  if(Math.max(overpassRetryAt.get(endpoint) || 0,overpassRetryAt.get(queryKey) || 0)>Date.now()) continue;
+  const host = new URL(endpoint).hostname;
+  if(Math.max(overpassRetryAt.get(endpoint) || 0,overpassRetryAt.get(queryKey) || 0)>Date.now()){
+   failures.push(host+' (pause avant réessai)');
+   continue;
+  }
   try{
-   const data = await fetchJSON(queryKey,signal,Math.min(7000,remaining),true);
-   if(!data || data.error || data.remark || !Array.isArray(data.elements)){
+   const data = await fetchJSON(queryKey,signal,Math.min(host === 'ovp.dresel.systems' ? 9500 : 6500,remaining),true);
+   if(!data || data.error || data.remark || !validAreaData('osm',data.elements)){
     throw new Error(data?.error || data?.remark || 'Réponse Overpass invalide');
    }
    overpassRetryAt.delete(endpoint);
@@ -800,7 +853,7 @@ async function fetchOverpass(query,center,signal){
    return data.elements;
   }catch(error){
    if(signal.aborted) throw signal.reason;
-   failure = error;
+   failures.push(host+' ('+failureReason(error)+')');
    if(navigator.onLine){
     const key = [429,502,503,504].includes(error.status) ? endpoint : queryKey;
     for(const [retryKey,retryAt] of overpassRetryAt) if(retryAt<=Date.now()) overpassRetryAt.delete(retryKey);
@@ -809,7 +862,7 @@ async function fetchOverpass(query,center,signal){
    }
   }
  }
- throw failure || new Error('Serveurs Overpass temporairement indisponibles');
+ throw new Error(failures.join(', ') || 'délai de réponse dépassé');
 }
 
 function osmItems(elements,center){
@@ -877,7 +930,7 @@ async function parisParkings(signal){
    fetchJSON(api+parisParkingDataset+'/exports/geojson',signal),
    datasetDate(parisParkingDataset,signal)
   ]);
-  if(!Array.isArray(data.features)) throw new Error('GeoJSON Paris invalide');
+  if(!Array.isArray(data?.features) || !data.features.every(feature=>feature && typeof feature==='object')) throw new Error('GeoJSON Paris invalide');
   return data.features.filter(f=>f.geometry?.type==='Point').map(parisParking)
    .filter(item=>item.coords.every(Number.isFinite))
    .map(item=>({...item,updated:item.updated || updated}));
@@ -893,9 +946,9 @@ function parisStreets(center,signal){
    order_by:`distance(geo_point_2d, ${point}) ASC`,limit:'100'
   });
   const data = await fetchJSON(api+parisStreetDataset+'/records?'+params,signal);
-  const updated = data.results?.some(record=>!record.mtlast_edit_date_field && !record.datereleve)
+  if(!Array.isArray(data?.results) || !data.results.every(record=>record && typeof record==='object')) throw new Error('Voirie Paris invalide');
+  const updated = data.results.some(record=>!record.mtlast_edit_date_field && !record.datereleve)
    ? await datasetDate(parisStreetDataset,signal) : undefined;
-  if(!Array.isArray(data.results)) throw new Error('Voirie Paris invalide');
   return data.results.map(record=>parisStreet(record,updated)).filter(Boolean);
  },signal);
 }
@@ -943,17 +996,88 @@ function mergeSources(official,osm){
 
 const areaCenter = center=>[center.lat,center.lng].map(v=>Math.round(v*400)/400);
 const areaKey = (center,zoom)=>zoom<14 ? '' : areaCenter(center).join(',')+':'+(zoom>=15);
-const lastValidAreas = new Map();
+// Les instantanés ne contiennent que les réponses publiques et le secteur arrondi.
+const areaStorageKey = 'parklibre.sectors.v1';
+const areaLifetime = 24*60*60*1000;
+const areaLimit = 12;
+const areaStorageBudget = 1800000;
+const lastValidAreas = readSavedAreas();
+
+function validAreaData(key,data){
+ if(!Array.isArray(data)) return false;
+ if(key === 'osm') return data.every(item=>item && ['node','way','relation'].includes(item.type) &&
+  Number.isSafeInteger(item.id) && (item.geometry == null || Array.isArray(item.geometry)));
+ const kind = key === 'Paris Data:parking' ? 'parking' : key === 'Paris Data:street' ? 'street' : '';
+ return Boolean(kind) && data.every(item=>item?.kind === kind && typeof item.id === 'string' &&
+  Array.isArray(item.coords) && item.coords.length === 2 && item.coords.every(Number.isFinite));
+}
+
+function freshEntries(entries,now = Date.now()){
+ return new Map([...entries].filter(([,entry])=>entry.expiresAt>now));
+}
+
+function readSavedAreas(){
+ const areas = new Map();
+ try{
+  const raw = localStorage.getItem(areaStorageKey);
+  if(!raw) return areas;
+  const now = Date.now();
+  for(const [key,entries] of JSON.parse(raw).slice(-areaLimit)){
+   if(typeof key !== 'string' || !/^-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?:(true|false)$/.test(key) || !Array.isArray(entries)) continue;
+   const valid = entries.filter(([source,entry])=>Number.isFinite(entry?.time) && entry.time<=now &&
+    entry.expiresAt === entry.time+areaLifetime && entry.expiresAt>now && validAreaData(source,entry.data));
+   if(valid.length) areas.set(key,new Map(valid));
+  }
+ }catch{
+  // Sans stockage, la carte continue avec un cache de session.
+ }
+ return areas;
+}
+
+function persistAreas(){
+ const saved = [];
+ for(const [key,entries] of lastValidAreas){
+  const valid = freshEntries(entries);
+  if(!valid.size) lastValidAreas.delete(key);
+  else saved.push([key,[...valid]]);
+ }
+ function store(){
+  while(saved.length){
+   const snapshot = JSON.stringify(saved);
+   try{
+    if(snapshot.length<=areaStorageBudget){
+     localStorage.setItem(areaStorageKey,snapshot);
+     return;
+    }
+   }catch{
+    // Écarte le secteur le plus ancien si le quota est atteint.
+   }
+   saved.shift();
+  }
+  try{localStorage.removeItem(areaStorageKey);}catch{}
+ }
+ store();
+}
+
+function rememberArea(sector,entries){
+ lastValidAreas.delete(sector);
+ lastValidAreas.set(sector,entries);
+ if(lastValidAreas.size>areaLimit) lastValidAreas.delete(lastValidAreas.keys().next().value);
+}
 let displayedArea = '';
 let areaAbort;
-let timer;
+let areaTimer;
+let expiryTimer;
+let activeLoad;
+let renderSector;
+let refreshPending = false;
+let offline = !navigator.onLine;
 
 function savedDataMessage(times){
  if(!times.length) return '';
  const oldest = Math.min(...times);
- const age = Math.max(0,Math.floor((Date.now()-oldest)/60000));
- return 'Données enregistrées, actualisation incomplète. '+(times.length>1 ? 'Les plus anciennes ont ' : 'Ancienneté : ')+
-  (age<1 ? 'moins d’une minute' : age===1 ? '1 minute' : age+' minutes')+'.';
+ const date = value=>new Date(value).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});
+ return 'Copie du '+date(oldest)+' · expire le '+date(oldest+areaLifetime)+'. Vérifie les informations.';
 }
 
 function clearAreaResults(){
@@ -961,50 +1085,71 @@ function clearAreaResults(){
  updateResults();
 }
 
-async function loadCurrentArea(){
+function currentSector(){
+ return areaKey(map.getCenter(),map.getZoom());
+}
+
+async function loadCurrentArea(force = false){
+ const sector = currentSector();
+ if(activeLoad?.sector === sector && !areaAbort.signal.aborted && !offline) return;
  areaAbort?.abort();
+ clearTimeout(expiryTimer);
  const controller = new AbortController();
  areaAbort = controller;
  const {signal} = controller;
- const zoom = map.getZoom();
- const includeStreets = zoom >= 15;
- const actual = map.getCenter();
- const center = areaCenter(actual);
- displayedArea = areaKey(actual,zoom);
- if(!displayedArea){
+ const includeStreets = map.getZoom() >= 15;
+ const center = areaCenter(map.getCenter());
+ displayedArea = sector;
+ activeLoad = undefined;
+ renderSector = undefined;
+ if(!sector){
   clearAreaResults();
+  for(const id of ['compare-data-status','nearest-data-status']) announce(id,'');
   announce('parkingStatus','Zoome pour afficher les parkings.');
   announce('status','Zoome davantage pour les stationnements en rue.');
   return;
  }
 
- const previous = lastValidAreas.get(displayedArea) || new Map();
- const current = new Map();
- const failed = new Set();
- let loading = true;
- const osmKey = 'osm:'+displayedArea;
+ let previous = freshEntries(lastValidAreas.get(sector) || []);
+ let current = new Map();
+ const failed = new Map();
+ let loading = !offline;
+ const osmKey = 'osm:'+sector;
  const providers = municipalProviders.filter(provider=>provider.covers(center));
  const parkingSources = providers.map(provider=>({
-  key:provider.name+':parking',cacheKey:'paris:parking',load:()=>provider.parking(center,signal)
+  key:provider.name+':parking',label:provider.name+' – parkings en ouvrage',
+  cacheKey:'paris:parking',load:()=>provider.parking(center,signal)
  }));
  const streetSources = includeStreets ? providers.map(provider=>({
-  key:provider.name+':street',cacheKey:'paris:street:'+center.join(','),load:()=>provider.street(center,signal)
+  key:provider.name+':street',label:provider.name+' – voirie',
+  cacheKey:'paris:street:'+center.join(','),load:()=>provider.street(center,signal)
  })) : [];
  const osmSource = {
-  key:'osm',cacheKey:osmKey,
+  key:'osm',label:'OpenStreetMap / Overpass',cacheKey:osmKey,
   load:()=>cached(osmKey,()=>fetchOverpass(overpassQuery(center,includeStreets),center,signal),signal)
  };
- const sector = displayedArea;
+ const sources = [...parkingSources,...streetSources,osmSource];
+ if(force) for(const source of sources) cache.delete(source.cacheKey);
+ const parkingKeys = ['osm',...parkingSources.map(source=>source.key)];
+ const streetKeys = includeStreets ? ['osm',...streetSources.map(source=>source.key)] : [];
 
  function publish(){
-  if(signal.aborted) return;
-  const oldest = keys=>keys.flatMap(key=>!current.has(key) && previous.has(key) ? [previous.get(key).time] : []);
-  const read = key=>current.get(key) || previous.get(key);
+  if(signal.aborted || sector!==currentSector()) return;
+  const actual = map.getCenter();
+  const validCurrent = freshEntries(current);
+  const validPrevious = freshEntries(previous);
+  if(current.size!==validCurrent.size || previous.size!==validPrevious.size){
+   current = validCurrent;
+   previous = validPrevious;
+   persistAreas();
+  }
+  const read = key=>validCurrent.get(key) || validPrevious.get(key);
+  const oldest = keys=>keys.flatMap(key=>!validCurrent.has(key) && validPrevious.has(key) ? [validPrevious.get(key).time] : []);
   const items = (key,convert = value=>value)=>{
    const entry = read(key);
    if(!entry) return [];
    const values = convert(entry.data);
-   return current.has(key) ? values : values.map(item=>({...item,staleAt:entry.time}));
+   return validCurrent.has(key) ? values : values.map(item=>({...item,staleAt:entry.time}));
   };
   const within = radius=>item=>map.distance(actual,item.coords)<=radius;
   const osm = items('osm',data=>osmItems(data,[actual.lat,actual.lng]));
@@ -1012,78 +1157,111 @@ async function loadCurrentArea(){
    osm.filter(item=>item.kind==='parking' && within(2500)(item)));
   streets = includeStreets ? mergeSources(streetSources.flatMap(source=>items(source.key)).filter(within(900)),
    osm.filter(item=>item.kind==='street' && within(900)(item))) : [];
-  const parkingKeys = ['osm',...parkingSources.map(source=>source.key)];
-  const streetKeys = ['osm',...streetSources.map(source=>source.key)];
   parkingsLoaded = parkingKeys.some(read);
-  streetsLoaded = includeStreets && streetKeys.some(read);
+  streetsLoaded = streetKeys.some(read);
+  function warning(keys){
+   const errors = [...new Set(keys)].filter(key=>failed.has(key)).map(key=>failed.get(key));
+   return [
+    offline ? 'Hors connexion.' : '',
+    savedDataMessage(oldest(keys)),
+    errors.length ? 'Sources indisponibles · '+errors.join(' ; ')+'.' : ''
+   ].filter(Boolean).join(' ');
+  }
   function report(keys,loaded,results,label,found){
-   const stale = savedDataMessage(oldest(keys));
-   if(loading) return ['Recherche '+label+'…',stale].filter(Boolean).join(' ');
-   if(!loaded) return 'Données '+label+' indisponibles. Utilise Actualiser pour réessayer.';
-   const status = results.length ? found : 'Aucun résultat '+label+' dans les données chargées.';
-   const warning = stale || (keys.some(key=>failed.has(key)) ? 'Une source est indisponible.' : '');
-   return [status,warning].filter(Boolean).join(' ');
+   const summary = loading ? 'Recherche '+label+'…' : !loaded ? 'Données '+label+' indisponibles.' :
+    results.length ? found : 'Aucun résultat '+label+' dans les données chargées.';
+   return [summary,warning(keys)].filter(Boolean).join(' ');
   }
   announce('parkingStatus',report(parkingKeys,parkingsLoaded,parkings,'de parkings','Parkings répertoriés autour du centre.'),loading);
   announce('status',includeStreets ? report(streetKeys,streetsLoaded,streets,'de voirie','Zones en rue répertoriées à 900 m du centre.') :
    'Zoome pour afficher les stationnements en rue.',includeStreets && loading);
-  const message = savedDataMessage([...new Set(oldest([...parkingKeys,...streetKeys]))]);
-  for(const id of ['compare-data-status','nearest-data-status']) announce(id,message);
+  for(const id of ['compare-data-status','nearest-data-status']) announce(id,warning([...parkingKeys,...streetKeys]));
   updateResults();
   updateFavoriteSnapshots([...parkings,...streets].filter(item=>!item.staleAt));
+  clearTimeout(expiryTimer);
+  const expiresAt = Math.min(...sources.map(source=>read(source.key)?.expiresAt ?? Infinity));
+  if(Number.isFinite(expiresAt)) expiryTimer = setTimeout(()=>{
+   publish();
+  },Math.max(1,expiresAt-Date.now()));
  }
 
+ renderSector = publish;
+ if(offline){
+  publish();
+  return;
+ }
+ activeLoad = {sector};
  publish();
- await Promise.all([...parkingSources,...streetSources,osmSource].map(async source=>{
+ await Promise.all(sources.map(async source=>{
   try{
-   if(!navigator.onLine) throw new Error('Connexion indisponible');
    const data = await source.load();
    if(signal.aborted) return;
-   current.set(source.key,{data,time:cache.get(source.cacheKey)?.time || Date.now()});
-   const combined = new Map([...previous,...current]);
-   lastValidAreas.delete(sector);
-   lastValidAreas.set(sector,combined);
-   if(lastValidAreas.size>12) lastValidAreas.delete(lastValidAreas.keys().next().value);
+   if(!validAreaData(source.key,data)) throw new Error('format de données invalide');
+   const time = cache.get(source.cacheKey)?.time ?? Date.now();
+   current.set(source.key,{data,time,expiresAt:time+areaLifetime});
+   rememberArea(sector,freshEntries(new Map([...previous,...current])));
+   persistAreas();
    publish();
-  }catch{
-   if(!signal.aborted) failed.add(source.key);
+  }catch(error){
+   if(!signal.aborted) failed.set(source.key,source.label+' ('+failureReason(error)+')');
   }
  }));
  if(signal.aborted) return;
+ activeLoad = undefined;
  loading = false;
  publish();
 }
 
+function scheduleArea(delay){
+ clearTimeout(areaTimer);
+ areaTimer = setTimeout(()=>{
+  const force = refreshPending;
+  refreshPending = false;
+  loadCurrentArea(force);
+ },delay);
+}
+
 function refresh(){
- clearTimeout(timer);
- const center = map.getCenter();
- cache.delete('osm:'+areaKey(center,map.getZoom()));
- cache.delete('paris:parking');
- cache.delete('paris:street:'+areaCenter(center).join(','));
- loadCurrentArea();
+ if(activeLoad?.sector === currentSector() && !areaAbort.signal.aborted) return;
+ refreshPending = true;
+ scheduleArea(0);
 }
 
 window.addEventListener('offline',()=>{
- clearTimeout(timer);
+ if(offline) return;
+ offline = true;
+ clearTimeout(areaTimer);
+ refreshPending = false;
+ areaAbort?.abort();
+ persistAreas();
  loadCurrentArea();
 });
 
-map.on('movestart',()=>{
- clearTimeout(timer);
- areaAbort?.abort();
+window.addEventListener('online',()=>{
+ if(!offline || !navigator.onLine) return;
+ offline = false;
+ refreshPending = true;
+ scheduleArea(250);
 });
 
 map.on('moveend',()=>{
  updateSheetDistance();
- clearTimeout(timer);
- if(displayedArea!==areaKey(map.getCenter(),map.getZoom())){
+ const sector = currentSector();
+ if(sector!==displayedArea){
+  areaAbort?.abort();
+  clearTimeout(expiryTimer);
   for(const id of ['compare-data-status','nearest-data-status']) announce(id,'');
   announce('parkingStatus','Chargement du secteur…',true);
   announce('status','');
   clearAreaResults();
+ }else if(!refreshPending && !areaAbort.signal.aborted && renderSector){
+  renderSector();
+  return;
  }
- timer = setTimeout(loadCurrentArea,650);
+ scheduleArea(650);
 });
+
+new ResizeObserver(()=>map.invalidateSize({pan:true,debounceMoveend:true})).observe(document.getElementById('map'));
 
 let activeView = 'map';
 const views = ['search','favorites','settings','nearest','compare'];
@@ -1092,8 +1270,7 @@ const navigation = document.querySelectorAll('[data-view]');
 function showView(view,focus = true){
  if(activeView === 'search' && view !== 'search') cancelSearch();
  activeView = view;
- byId('map').inert = view !== 'map';
- document.querySelector('.toolbar').inert = view !== 'map';
+ document.querySelector('.map-surface').inert = view !== 'map';
  for(const type of views) byId(type+'-panel').hidden = type !== view;
  for(const tab of navigation){
   if(tab.dataset.view === (['nearest','compare'].includes(view) ? 'map' : view)) tab.setAttribute('aria-current','page');
@@ -1305,8 +1482,8 @@ async function searchAddress(query,selectFirst,generation){
   }
   for(const entry of entries) results.append(button(entry.label,()=>selectAddress(entry)));
   announce('searchStatus',entries.length === 1 ? '1 suggestion.' : entries.length+' suggestions.');
- }catch{
-  if(generation === searchGeneration) announce('searchStatus','Service de recherche indisponible. Réessaie dans un instant.');
+ }catch(error){
+  if(generation === searchGeneration) announce('searchStatus','Géoplateforme IGN indisponible ('+failureReason(error)+').');
  }finally{
   clearTimeout(timeout);
  }
@@ -1505,8 +1682,16 @@ byId('compare-button').addEventListener('click',()=>{
  renderComparison();
 });
 
+for(const type of ['all','parking','street']) byId(type).addEventListener('click',()=>filter(type));
+for(const fee of ['all','free','paid','unknown']) byId('fee-'+fee).addEventListener('click',()=>filterFee(fee));
+byId('gps').addEventListener('click',locate);
+byId('satellite').addEventListener('click',satellite);
+byId('nearby-button').addEventListener('click',()=>nearest());
+byId('refresh-area').addEventListener('click',refresh);
+
 filter('all');
 filterFee('all');
+persistAreas();
 loadCurrentArea();
 
 </script>
