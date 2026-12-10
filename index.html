@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,127 +5,166 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>ParkLibre V0.5</title>
+<meta name="referrer" content="no-referrer">
+<title>ParkLibre V0.6 PREMIUM</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
-header,.panel{
-padding-left:max(16px,env(safe-area-inset-left));
-padding-right:max(16px,env(safe-area-inset-right));
-}
-header{padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:16px}
-h1{margin:0;font-size:32px}
-h1 span{color:#39df91}
-p{color:#aab8ca;font-size:13px;line-height:1.5}
-form{display:flex;gap:8px}
-input{width:100%;min-width:0;background:#26364b;color:white;border:0;border-radius:12px;padding:14px;font-size:16px}
-button{min-height:44px;cursor:pointer;border:0;border-radius:12px;padding:13px;background:#39df91;color:#101827;font-size:14px;font-weight:bold}
-.filters{display:flex;gap:8px;margin-top:12px}
-.filters button{flex:1;min-width:0;padding:10px 6px;background:#26364b;color:white}
-.filters button.active{background:#39df91;color:#101827}
-#map{height:52vh;height:52svh;min-height:240px;width:100%}
-.panel{padding-top:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#1d293b;padding:15px;border-radius:16px}
-.number{font-size:30px;color:#39df91;font-weight:bold}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.legend{background:#1d293b;padding:12px;border-radius:12px;margin-top:12px}
-a{color:#39df91}
+:root{color-scheme:dark;--bg:#101827;--panel:#172437;--surface:#22324a;--line:#34465e;--text:#f4f8fc;--muted:#b0bfd1;--green:#39df91;--nav:calc(66px + env(safe-area-inset-bottom,0px))}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,sans-serif}
+button,input{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{color:inherit;cursor:pointer}
+a{color:var(--green)}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) var(--nav);overflow:hidden}
+header{padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left));background:var(--bg);border-bottom:1px solid var(--line)}
+.top,.filters{max-width:1120px;margin:auto}
+.top,.filters,.filter-group,.toolbar,.routes,.sheet-heading,.panel-heading{display:flex;align-items:center;gap:8px}
+.top{justify-content:space-between;margin-bottom:8px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(22px,5vw,32px);letter-spacing:-.055em;line-height:1.15}
+h1 span{color:var(--green)}
+.version{color:var(--muted);font-size:.7rem;letter-spacing:.08em;font-weight:650}
+.filters{flex-wrap:wrap;justify-content:space-between;gap:6px}
+.filter-group{flex:1;gap:4px;padding:3px;background:var(--panel);border-radius:11px}
+button,.route{min-height:44px;border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:7px 12px;font-weight:650}
+button:active,.route:active{transform:translateY(1px)}
+.filter-group button{flex:1;padding:4px 6px;border:0;background:transparent;white-space:nowrap;font-size:.81rem}
+.filter-group button.active,.primary{background:var(--green);color:var(--bg);border-color:transparent}
+.map-area{position:relative;min-height:0;isolation:isolate}
+#map{height:100%;width:100%;background:#c9d4db}
+.leaflet-container .leaflet-control-zoom a{width:42px;height:42px;line-height:42px}
 .leaflet-popup-content{color:#101827}
-#nearest{margin-top:12px}
-#nearest button{text-align:left;overflow-wrap:anywhere}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #39df91;outline-offset:3px}
-.parking-details{line-height:1.4;overflow-wrap:anywhere}
-.parking-details:focus-visible{outline:2px solid #237655;outline-offset:-2px}
-.parking-details h2{margin:0 12px 8px 0;font-size:17px}
-.parking-details dl{margin:0}
-.parking-details dl div{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px 0;border-bottom:1px solid #dce5ee}
-.parking-details dt{font-weight:bold}
-.parking-details dd{margin:0;white-space:pre-line}
-.parking-details .detail-note{margin:8px 0;color:#41546b;font-size:12px}
-.routes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.leaflet-popup-content .routes a{
-display:grid;place-items:center;min-height:44px;padding:5px;
-border-radius:8px;background:#39df91;color:#101827;font-weight:bold;text-align:center;
-}
-.leaflet-container a.leaflet-popup-close-button{width:44px;height:44px;line-height:36px}
-.leaflet-popup-content:has(.parking-details){margin-right:22px}
-@media (max-width:380px){
-.stat{padding:12px;font-size:14px}
-.actions button{padding:10px 6px}
-}
+.parking-pin{border:2px solid #fff;border-radius:10px;background:#486284;color:white;display:grid;place-items:center;font-size:15px;font-weight:800;box-shadow:0 2px 6px #10182780}
+.parking-pin.free{background:#08794f}
+.parking-pin.paid{background:#2154af}
+.parking-pin.unknown{background:#4b5970}
+.gps-dot{border:3px solid white;border-radius:50%;background:#1671ed;box-shadow:0 0 0 4px #1671ed45}
+.toolbar{position:absolute;z-index:410;top:10px;right:max(10px,env(safe-area-inset-right));flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 70px)}
+.toolbar button{padding:6px 9px;background:var(--bg);box-shadow:0 2px 8px #10182742;font-size:.77rem}
+.toolbar button[aria-pressed=true]{color:var(--green)}
+.map-status{position:absolute;z-index:410;bottom:22px;left:max(10px,env(safe-area-inset-left));max-width:calc(100% - 20px);background:#101827f5;border:1px solid var(--line);border-radius:12px;padding:8px 11px;box-shadow:0 3px 12px #10182750;pointer-events:none}
+.count-line{display:flex;gap:12px;font-weight:700;font-size:.82rem}
+.count-line span span{color:var(--green)}
+.status-line{color:var(--muted);font-size:.75rem;line-height:1.35}
+.status-line.loading::before{content:'';display:inline-block;width:10px;height:10px;margin-right:6px;border:2px solid var(--line);border-top-color:var(--green);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bottom-nav{z-index:420;background:var(--bg);border-top:1px solid var(--line);padding:4px max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom,0px) max(8px,env(safe-area-inset-left));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.bottom-nav button{background:transparent;border:0;color:var(--muted);font-size:.74rem;display:grid;justify-items:center;align-content:center;gap:2px;padding:3px}
+.bottom-nav button[aria-current=page]{color:var(--green);background:var(--panel)}
+.nav-icon{font-size:1.25rem;line-height:1.1}
+.view-panel{position:absolute;z-index:430;inset:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));overflow:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 12px 38px #10182765;animation:enter .18s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:700px){.view-panel{width:390px;right:auto;left:12px}.bottom-nav{grid-template-columns:repeat(4,minmax(120px,180px));justify-content:center}.filter-group{flex:0 1 54%}}
+.panel-heading,.sheet-heading{justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+h2{font-size:1.25rem;line-height:1.25;overflow-wrap:anywhere}
+h3{font-size:.92rem;margin:16px 0 5px}
+.muted,.detail-note{color:var(--muted);font-size:.83rem}
+#search{display:flex;gap:6px}
+#address{min-width:0;width:100%;min-height:44px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:8px;font-size:16px}
+.results{display:grid;gap:6px;margin-top:8px}
+.results button,.favorite-row button:first-child{text-align:left;overflow-wrap:anywhere;min-width:0}
+.favorite-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{display:inline-block;padding:3px 8px;border-radius:20px;background:#364660;color:var(--text);font-size:.8rem;font-weight:650}
+.chip.free{background:#144c38;color:#a6f7ce}
+.chip.paid{background:#233e67;color:#d4e5ff}
+dialog{inset:auto 0 0;width:min(100%,560px);max-width:100%;margin:0 auto;border:1px solid var(--line);border-radius:20px 20px 0 0;padding:0;background:var(--panel);color:var(--text);box-shadow:0 -10px 50px #0007;max-height:88vh;max-height:88dvh}
+dialog[open]{animation:sheet-in .22s ease-out}
+dialog::backdrop{background:#08111c85}
+@keyframes sheet-in{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sheet{display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:87vh;max-height:87dvh}
+.sheet-heading,.sheet-content,.routes{padding:12px max(14px,env(safe-area-inset-right)) 12px max(14px,env(safe-area-inset-left))}
+.sheet-heading{margin:0;border-bottom:1px solid var(--line)}
+.sheet-heading .chip{margin-top:5px}
+.icon-button{min-width:44px;padding:4px;font-size:1.1rem}
+.sheet-content{overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+.sheet-content dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.sheet-content dl div{background:var(--surface);padding:8px;border-radius:10px}
+.sheet-content dt{color:var(--muted);font-size:.76rem}
+.sheet-content dd{margin:2px 0 0;font-weight:650}
+details{border:1px solid var(--line);border-radius:10px;margin-top:8px}
+summary{cursor:pointer;min-height:44px;padding:10px;font-weight:700}
+.rates{white-space:pre-line;padding:0 10px 10px}
+.routes{border-top:1px solid var(--line);padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.route{flex:1;display:grid;place-items:center;color:var(--text);text-align:center;text-decoration:none}
+.route.primary{color:var(--bg)}
+@media(max-height:400px){.sheet-heading,.sheet-content,.routes{padding-top:6px;padding-bottom:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
+<div class="app">
 <header>
-<h1>Park<span>Libre</span></h1>
-<p>Ne tourne plus en rond.</p>
-
-<form id="search">
-<input id="address" aria-label="Ville ou adresse" placeholder="Rechercher une ville ou adresse..." required>
-<button type="submit" aria-label="Rechercher">🔍</button>
-</form>
-
-<div class="filters" role="group" aria-label="Type de stationnement">
-<button id="all" onclick="filter('all')">Tout</button>
-<button id="parking" onclick="filter('parking')">Parkings</button>
-<button id="street" onclick="filter('street')">Rues</button>
-</div>
-
-<div class="filters" role="group" aria-label="Tarification">
-<button id="fee-all" onclick="filterFee('all')">Tous les tarifs</button>
-<button id="fee-free" onclick="filterFee('free')">Gratuits</button>
-<button id="fee-paid" onclick="filterFee('paid')">Payants</button>
-</div>
+ <div class="top"><h1>Park<span>Libre</span></h1><span class="version">V0.6 PREMIUM</span></div>
+ <div class="filters">
+  <div class="filter-group" role="group" aria-label="Type de stationnement">
+   <button id="all" onclick="filter('all')">Tout</button><button id="parking" onclick="filter('parking')">Parkings</button><button id="street" onclick="filter('street')">Rues</button>
+  </div>
+  <div class="filter-group" role="group" aria-label="Tarification">
+   <button id="fee-all" onclick="filterFee('all')">Tous les tarifs</button><button id="fee-free" onclick="filterFee('free')">Gratuits</button><button id="fee-paid" onclick="filterFee('paid')">Payants</button>
+  </div>
+ </div>
 </header>
-
-<div id="map"></div>
-
-<div class="panel">
-
-<div class="stats">
-<div class="stat">
-<div class="number" id="parkingCount">—</div>
-Parkings dans la zone
+<main class="map-area">
+ <div id="map" aria-label="Carte du stationnement"></div>
+ <div class="toolbar" aria-label="Actions sur la carte">
+  <button id="gps" onclick="locate()" aria-label="Recentrer sur ma position">◎ GPS</button>
+  <button id="satellite" onclick="satellite()" aria-label="Satellite ou plan" aria-pressed="false">◫ Plan</button>
+  <button onclick="nearest()" aria-label="Les plus proches">↕ Proches</button>
+  <button onclick="refresh()" aria-label="Actualiser">↻</button>
+ </div>
+ <div class="map-status">
+  <div class="count-line"><span><span id="parkingCount">—</span> parkings</span><span><span id="streetCount">—</span> zones en rue</span></div>
+  <p class="status-line" id="parkingStatus" role="status">Chargement…</p>
+  <p class="status-line" id="status" role="status"></p>
+  <p class="status-line" id="gpsStatus" role="status"></p>
+ </div>
+ <section class="view-panel" id="search-panel" aria-labelledby="search-title" hidden>
+  <div class="panel-heading"><h2 id="search-title">Rechercher une adresse</h2><button class="icon-button" data-map aria-label="Retour à la carte">×</button></div>
+  <form id="search" role="search">
+   <input id="address" aria-label="Ville ou adresse" placeholder="Ville ou adresse" autocomplete="off" required>
+   <button class="primary" type="submit">Rechercher</button>
+  </form>
+  <p class="status-line" id="searchStatus" role="status"></p>
+  <div id="suggestions" class="results" role="group" aria-label="Suggestions d’adresse"></div>
+  <h3>Historique des recherches</h3>
+  <div id="history" class="results"></div>
+ </section>
+ <section class="view-panel" id="favorites-panel" aria-labelledby="favorites-title" hidden>
+  <div class="panel-heading"><h2 id="favorites-title" tabindex="-1">Favoris</h2><button class="icon-button" data-map aria-label="Retour à la carte">×</button></div>
+  <div id="favorites" class="results"></div>
+ </section>
+ <section class="view-panel" id="settings-panel" aria-labelledby="settings-title" hidden>
+  <div class="panel-heading"><h2 id="settings-title" tabindex="-1">Réglages</h2><button class="icon-button" data-map aria-label="Retour à la carte">×</button></div>
+  <h3>Confidentialité</h3>
+  <p class="muted">L’adresse saisie est envoyée au service de géocodage. L’historique et les favoris sont enregistrés dans ce navigateur. La position GPS reste en mémoire pendant la session. Le chargement de la carte utilise la zone autour de cette position.</p>
+  <div class="results"><button id="clear-history">Effacer l’historique</button><button id="forget-gps">Oublier ma position GPS</button></div>
+  <p class="status-line" id="settingsStatus" role="status"></p>
+  <h3>Légende</h3>
+  <div class="legend"><span class="chip free">✓ Gratuit</span><span class="chip paid">€ Payant</span><span class="chip">? Tarif inconnu</span><span class="chip">● En rue</span></div>
+  <p class="muted">Disponibilités inconnues. Les images satellite ne sont pas en direct.</p>
+  <h3>Sources</h3>
+  <p class="muted"><a href="https://opendata.paris.fr/">Paris Data</a> et <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> via Overpass, licence ODbL. La couverture est partielle. À utiliser à l’arrêt.</p>
+ </section>
+ <section class="view-panel" id="nearest-panel" aria-labelledby="nearest-title" hidden>
+  <div class="panel-heading"><h2 id="nearest-title" tabindex="-1">Les plus proches</h2><button class="icon-button" data-map aria-label="Retour à la carte">×</button></div>
+  <p class="muted" id="nearestOrigin"></p><div id="nearest" class="results"></div>
+ </section>
+</main>
+<nav class="bottom-nav" aria-label="Navigation principale">
+ <button data-view="map" aria-current="page"><span class="nav-icon" aria-hidden="true">⌖</span>Carte</button>
+ <button data-view="search"><span class="nav-icon" aria-hidden="true">⌕</span>Recherche</button>
+ <button data-view="favorites"><span class="nav-icon" aria-hidden="true">☆</span>Favoris</button>
+ <button data-view="settings"><span class="nav-icon" aria-hidden="true">⚙</span>Réglages</button>
+</nav>
 </div>
-
-<div class="stat">
-<div class="number" id="streetCount">—</div>
-Zones proches en rue
-</div>
-</div>
-
-<div class="actions">
-<button onclick="locate()">📍 Ma position</button>
-<button onclick="satellite()">🛰️ Satellite / Plan</button>
-<button onclick="refresh()">🔄 Actualiser</button>
-<button onclick="nearest()">🅿️ Les plus proches</button>
-</div>
-
-<div id="nearest"></div>
-<p id="status" role="status">Chargement...</p>
-<p id="parkingStatus"></p>
-
-<div class="legend">
-<p>🔵 Parking répertorié</p>
-<p>⚪ Stationnement en rue</p>
-<p>🟢 Libre confirmé — non connecté</p>
-<p>🔴 Occupé confirmé — non connecté</p>
-<p>Les disponibilités sont actuellement inconnues.</p>
-</div>
-
-<p>Sources :
-<a href="https://opendata.paris.fr/">Paris Data</a>
-— Licence ODbL pour les données de voirie. <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL), via Overpass. Couverture non exhaustive.</p>
-<p>Les images satellite ne sont pas en direct.</p>
-<p>ParkLibre V0.5 — Bêta gratuite. À utiliser à l'arrêt.</p>
-</div>
-
+<dialog id="parking-sheet" aria-labelledby="sheet-title"><article class="sheet" id="sheet-content"></article></dialog>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
 <script>
+
 
 const status = document.getElementById('status');
 
@@ -135,7 +173,7 @@ status.textContent = 'Carte indisponible. Actualise la page.';
 throw new Error('Leaflet indisponible');
 }
 
-const map = L.map('map').setView([48.8566,2.3522],15);
+const map = L.map('map',{preferCanvas:true}).setView([48.8566,2.3522],15);
 
 const plan = L.tileLayer(
 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
@@ -193,7 +231,7 @@ function filter(value){
  map.removeLayer(streetLayer);
  if(value !== 'street') parkingLayer.addTo(map);
  if(value !== 'parking') streetLayer.addTo(map);
- document.getElementById('nearest').replaceChildren();
+ if(activeView === 'nearest') nearest(false);
 }
 
 function filterFee(value){
@@ -201,7 +239,7 @@ function filterFee(value){
  setActiveFilter(['fee-all','fee-free','fee-paid'],'fee-'+value);
  renderParkings();
  renderStreets();
- document.getElementById('nearest').replaceChildren();
+ if(activeView === 'nearest') nearest(false);
 }
 
 function matchesFee(item){
@@ -236,6 +274,7 @@ function osmParking(element){
  const tags = element.tags || {};
  const parking = sourceValue(tags,'parking');
  return {
+  id:'osm:'+element.type+':'+(element.id ?? [element.lat ?? element.center?.lat,element.lon ?? element.center?.lon].join(',')),
   coords:[element.lat ?? element.center?.lat,element.lon ?? element.center?.lon],
   name:sourceValue(tags,'name'),
   fee:feeCategory(sourceValue(tags,'fee')),
@@ -270,6 +309,7 @@ function parisParking(feature){
  const fee = freeFlag === '1' ? 'free' : freeFlag === '0' ? 'paid' : feeCategory(freeFlag);
  const height = sourceValue(fields,'hauteur_max');
  return {
+  id:'paris:'+(sourceValue(fields,'id','id_parc') || feature.geometry.coordinates?.join(',')),
   coords:[feature.geometry.coordinates?.[1],feature.geometry.coordinates?.[0]],
   name:sourceValue(fields,'nom','nom_parc','nom_du_parc'),
   fee,
@@ -297,97 +337,183 @@ function routeLinks(coords){
  return [['Apple Plans',apple],['Google Maps',google]];
 }
 
+const byId = id => document.getElementById(id);
+const sheet = byId('parking-sheet');
+let selectedParking;
+let gpsCoords;
+let gpsRequest = 0;
+const storageKeys = {favorites:'parklibre.favorites',history:'parklibre.history'};
+
+function readLocal(key){
+ try{
+  const value = JSON.parse(localStorage.getItem(storageKeys[key]));
+  return Array.isArray(value) ? value.filter(item=>item && Array.isArray(item.coords) &&
+   item.coords.length === 2 && item.coords.every(Number.isFinite)) : [];
+ }catch{
+  return [];
+ }
+}
+
+let favorites = readLocal('favorites');
+let historyItems = readLocal('history');
+
+function writeLocal(key,value){
+ try{
+  localStorage.setItem(storageKeys[key],JSON.stringify(value));
+  return true;
+ }catch{
+  return false;
+ }
+}
+
+function button(label,action){
+ const el = document.createElement('button');
+ el.type = 'button';
+ el.textContent = label;
+ el.addEventListener('click',action);
+ return el;
+}
+
+function announce(id,message,loading = false){
+ const el = byId(id);
+ el.textContent = message;
+ el.classList.toggle('loading',loading);
+}
+
+function distanceLabel(item){
+ return displayDistance(map.distance(gpsCoords || map.getCenter(),item.coords));
+}
+
+function originLabel(){
+ return gpsCoords ? 'À vol d’oiseau depuis ta position GPS.' : 'À vol d’oiseau depuis le centre de la carte.';
+}
+
 function parkingDetails(item){
- const popup = document.createElement('article');
- popup.className = 'parking-details';
- popup.tabIndex = 0;
- popup.setAttribute('aria-label','Fiche du parking');
- const heading = document.createElement('h2');
- heading.textContent = item.name || missing;
- const details = document.createElement('dl');
+ const content = byId('sheet-content');
+ const heading = document.createElement('div');
+ heading.className = 'sheet-heading';
+ const titleBlock = document.createElement('div');
+ const title = document.createElement('h2');
+ title.id = 'sheet-title';
+ title.textContent = item.name || missing;
+ const chip = document.createElement('span');
+ chip.className = 'chip '+item.fee;
+ chip.textContent = feeLabels[item.fee] || 'Tarif non renseigné';
+ titleBlock.append(title,chip);
+ const close = button('×',()=>sheet.close());
+ close.className = 'icon-button';
+ close.setAttribute('aria-label','Fermer la fiche');
+ close.autofocus = true;
+ heading.append(titleBlock,close);
 
- const rows = [
-  ['Tarifs',item.rates || (item.fee === 'free' && !item.feeConditions && !item.rateConditions ? 'Gratuit' : '')],
-  ['Tarification',feeLabels[item.fee]],
-  ['Horaires',item.hours],
-  ['Capacité totale',item.capacity],
-  ['Places PMR',item.accessibleSpaces],
-  ['Type',item.type],
-  ['Hauteur maximale autorisée',item.maxHeight],
-  ['Distance à vol d’oiseau',displayDistance(map.distance(map.getCenter(),item.coords)),'parking-distance']
- ];
-
- if(item.feeConditions) rows.splice(2,0,['Conditions de paiement',item.feeConditions]);
- if(item.rateConditions) rows.splice(2,0,['Tarifs sous conditions',item.rateConditions]);
-
- for(const [label,value,className] of rows){
+ const body = document.createElement('div');
+ body.className = 'sheet-content';
+ const distance = document.createElement('p');
+ distance.id = 'sheet-distance';
+ distance.textContent = distanceLabel(item)+' · '+originLabel();
+ const facts = document.createElement('dl');
+ for(const [label,value] of [
+  ['Horaires',item.hours],['Capacité totale',item.capacity],['Places PMR',item.accessibleSpaces],
+  ['Type',item.type],['Hauteur maximale autorisée',item.maxHeight]
+ ]){
   const row = document.createElement('div');
   const term = document.createElement('dt');
   const description = document.createElement('dd');
   term.textContent = label;
   description.textContent = value || missing;
-  if(className) description.className = className;
   row.append(term,description);
-  details.append(row);
+  facts.append(row);
  }
+
+ const tariffs = document.createElement('details');
+ const summary = document.createElement('summary');
+ summary.textContent = 'Tarifs détaillés';
+ const rates = document.createElement('div');
+ rates.className = 'rates';
+ const rate = item.rates || (item.fee === 'free' && !item.feeConditions && !item.rateConditions ? 'Gratuit' : missing);
+ rates.textContent = [rate,item.feeConditions && 'Conditions de paiement · '+item.feeConditions,
+  item.rateConditions && 'Tarifs sous conditions · '+item.rateConditions].filter(Boolean).join('\n');
+ tariffs.append(summary,rates);
 
  const note = document.createElement('p');
  note.className = 'detail-note';
- note.textContent = 'Distance depuis le centre de la carte. Disponibilité inconnue.';
+ note.textContent = 'Disponibilité inconnue.';
+ const feedback = document.createElement('p');
+ feedback.className = 'status-line';
+ feedback.setAttribute('role','status');
+ const favorite = button('',()=>{
+  const saved = favorites.some(p=>p.id === item.id);
+  favorites = saved ? favorites.filter(p=>p.id !== item.id) : [...favorites,item];
+  feedback.textContent = writeLocal('favorites',favorites) ? '' : 'Stockage indisponible. Modification valable pour cette session.';
+  updateFavoriteButton();
+  renderFavorites();
+ });
+ function updateFavoriteButton(){
+  const saved = favorites.some(p=>p.id === item.id);
+  favorite.textContent = saved ? '★ Favori enregistré' : '☆ Ajouter aux favoris';
+  favorite.setAttribute('aria-pressed',String(saved));
+ }
+ updateFavoriteButton();
+ body.append(distance,facts,note,favorite,feedback,tariffs);
 
  const routes = document.createElement('div');
  routes.className = 'routes';
-
- for(const [label,url] of routeLinks(item.coords)){
+ for(const [label,url] of routeLinks(item.coords).reverse()){
   const link = document.createElement('a');
   link.href = url.href;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   link.textContent = label;
+  link.className = label === 'Google Maps' ? 'route primary' : 'route';
   link.setAttribute('aria-label','Itinéraire avec '+label);
   routes.append(link);
  }
 
- popup.append(heading,details,note,routes);
- return popup;
+ selectedParking = item;
+ content.replaceChildren(heading,body,routes);
+ if(!sheet.open) sheet.showModal();
 }
 
-function marker(item,layer,color,radius,isParking = false){
- const pin = L.circleMarker(item.coords,{
-  radius,
-  color:'white',
-  weight:1.5,
-  fillColor:color,
-  fillOpacity:0.95
- }).addTo(layer);
+sheet.addEventListener('click',event=>{if(event.target === sheet) sheet.close();});
+sheet.addEventListener('close',()=>{selectedParking = undefined;});
 
+function updateSheetDistance(){
+ if(selectedParking && sheet.open) byId('sheet-distance').textContent = distanceLabel(selectedParking)+' · '+originLabel();
+}
+
+function marker(item,layer,isParking = false){
  if(isParking){
-  pin.bindPopup(()=>parkingDetails(item),{
-   maxWidth:300,
-   maxHeight:Math.max(145,Math.min(390,map.getSize().y-90)),
-   autoPanPadding:[12,12]
+  const symbols = {free:'✓',paid:'€'};
+  const icon = L.divIcon({
+   className:'parking-pin '+(item.fee || 'unknown'),html:symbols[item.fee] || '?',iconSize:[29,29]
   });
+  const title = (item.name || missing)+' · '+(feeLabels[item.fee] || 'Tarif non renseigné');
+  const pin = L.marker(item.coords,{icon,title}).addTo(layer);
+  pin.getElement()?.setAttribute('aria-label',title);
+  pin.on('click',()=>parkingDetails(item));
+  pin.on('add',()=>pin.getElement()?.setAttribute('aria-label',title));
   return;
  }
 
+ const pin = L.circleMarker(item.coords,{radius:5,color:'white',weight:1.5,fillColor:'#64748b',fillOpacity:0.95}).addTo(layer);
  const popup = document.createElement('div');
  const name = document.createElement('strong');
  name.textContent = item.name;
  popup.append(name,document.createElement('br'),'Disponibilité inconnue');
- pin.bindPopup(popup);
+ pin.bindPopup(popup,{autoPan:false});
 }
 
 function renderParkings(){
  parkingLayer.clearLayers();
  const visible = parkings.filter(matchesFee);
- for(const item of visible) marker(item,parkingLayer,'#2563eb',8,true);
+ for(const item of visible) marker(item,parkingLayer,true);
  document.getElementById('parkingCount').textContent = parkingsLoaded ? visible.length : '—';
 }
 
 function renderStreets(){
  streetLayer.clearLayers();
  const visible = streets.filter(matchesFee);
- for(const item of visible) marker(item,streetLayer,'#9ca3af',5);
+ for(const item of visible) marker(item,streetLayer);
  document.getElementById('streetCount').textContent = streetsLoaded ? visible.length : '—';
 }
 
@@ -451,19 +577,31 @@ async function fetchParkingOverpass(lat,lon,signal){
 }
 
 let parkingAbort;
-let parkingCache = new Map();
+const parkingCache = new Map();
+const streetCache = new Map();
+let streetAbort;
+
+function cacheRead(cache,key){
+ const entry = cache.get(key);
+ return entry && Date.now() - entry.time < 300000 ? entry.data : undefined;
+}
+
+function cacheWrite(cache,key,data){
+ if(cache.size >= 24) cache.delete(cache.keys().next().value);
+ cache.set(key,{data,time:Date.now()});
+}
 
 async function loadParking(){
  const id = ++parkingRequestId;
  if(parkingAbort) parkingAbort.abort();
- const info = document.getElementById('parkingStatus');
+
 
  parkings=[];
  parkingsLoaded=false;
  renderParkings();
 
  if(map.getZoom()<14){
-  info.textContent='Zoome pour afficher les parkings.';
+  announce('parkingStatus','Zoome pour afficher les parkings.');
   return;
  }
 
@@ -471,14 +609,14 @@ async function loadParking(){
  const paris=c.lat>=48.81 && c.lat<=48.91 && c.lng>=2.25 && c.lng<=2.42;
  const key=paris?'paris':`${c.lat.toFixed(2)},${c.lng.toFixed(2)}`;
 
- info.textContent='Recherche des parkings...';
+ announce('parkingStatus','Recherche des parkings…',true);
 
  const controller=new AbortController();
  parkingAbort=controller;
  const timeout=paris?setTimeout(()=>controller.abort(),30000):null;
 
  try{
-  let items=parkingCache.get(key);
+  let items=cacheRead(parkingCache,key);
 
   if(!items){
 
@@ -496,9 +634,8 @@ async function loadParking(){
 
    items=items.filter(p=>p.coords.every(Number.isFinite));
 
-   if(parkingCache.size>=30) parkingCache.delete(parkingCache.keys().next().value);
-
-   parkingCache.set(key,items);
+   if(id!==parkingRequestId)return;
+   cacheWrite(parkingCache,key,items);
   }
 
   if(id!==parkingRequestId)return;
@@ -507,13 +644,14 @@ async function loadParking(){
   parkingsLoaded=true;
   renderParkings();
 
-  info.textContent=paris?'Parkings de Paris Data.':'Parkings OpenStreetMap dans un rayon de 2,5 km. Accès à vérifier.';
+  announce('parkingStatus',paris ? 'Parkings de Paris Data.' : 'Parkings OpenStreetMap à 2,5 km. Accès à vérifier.');
+  if(activeView === 'nearest') nearest(false);
 
  }catch(e){
 
   if(id===parkingRequestId){
    if(!paris) console.warn('Chargement des parkings OpenStreetMap',e);
-   info.textContent='Données parkings indisponibles. Réessaie plus tard.';
+   announce('parkingStatus','Données parkings indisponibles. Utilise Actualiser pour réessayer.');
   }
 
  }finally{
@@ -524,22 +662,23 @@ async function loadParking(){
 async function loadStreets(){
 
  const id = ++requestId;
+ streetAbort?.abort();
 
  streets = [];
  streetsLoaded = false;
  renderStreets();
 
  if(map.getZoom() < 15){
-  status.textContent = 'Zoome pour afficher les stationnements en rue.';
+  announce('status','Zoome pour afficher les stationnements en rue.');
   return;
  }
 
- status.textContent = 'Recherche des zones proches...';
+ announce('status','Recherche du stationnement en rue…',true);
 
  const c = map.getCenter();
 
  if(c.lat<48.81 || c.lat>48.91 || c.lng<2.25 || c.lng>2.42){
-  status.textContent='Stationnement en rue : couverture limitée à Paris.';
+  announce('status','Stationnement en rue : couverture limitée à Paris.');
   return;
  }
 
@@ -552,14 +691,19 @@ async function loadStreets(){
   order_by:`${distance} ASC`
  });
 
+ const controller = new AbortController();
+ streetAbort = controller;
+ const timeout = setTimeout(()=>controller.abort(),12000);
+ const key = q.toString();
  try{
-
-  const r = await fetch(api+'stationnement-voie-publique-emplacements/records?'+q.toString());
-
-  if(!r.ok) throw new Error('API voirie');
-
-  const d = await r.json();
-
+  let d = cacheRead(streetCache,key);
+  if(!d){
+   const r = await fetch(api+'stationnement-voie-publique-emplacements/records?'+key,{signal:controller.signal});
+   if(!r.ok) throw new Error('API voirie');
+   d = await r.json();
+   if(id !== requestId) return;
+   cacheWrite(streetCache,key,d);
+  }
   if(id !== requestId) return;
 
   for(const p of d.results || []){
@@ -582,155 +726,270 @@ async function loadStreets(){
   streetsLoaded = true;
   renderStreets();
 
-  status.textContent = streets.length
+  announce('status',streets.length
    ? 'Zones répertoriées à proximité (700 m, maximum 100).'
-   : 'Aucune zone reçue à proximité.';
+   : 'Aucune zone de stationnement en rue à proximité.');
+  if(activeView === 'nearest') nearest(false);
 
  }catch(e){
 
   if(id !== requestId) return;
 
-  status.textContent = 'Données de voirie indisponibles. Les parkings restent accessibles.';
+  announce('status','Données de voirie indisponibles. Les parkings restent accessibles.');
+ }finally{
+  clearTimeout(timeout);
  }
 }
+
+let activeView = 'map';
+const views = ['search','favorites','settings','nearest'];
+const navigation = document.querySelectorAll('[data-view]');
+
+function showView(view,focus = true){
+ if(activeView === 'search' && view !== 'search') cancelSearch();
+ activeView = view;
+ byId('map').inert = view !== 'map';
+ document.querySelector('.toolbar').inert = view !== 'map';
+ for(const type of views) byId(type+'-panel').hidden = type !== view;
+ for(const tab of navigation){
+  if(tab.dataset.view === (view === 'nearest' ? 'map' : view)) tab.setAttribute('aria-current','page');
+  else tab.removeAttribute('aria-current');
+ }
+ if(view === 'favorites') renderFavorites();
+ if(view === 'search'){
+  byId('suggestions').replaceChildren();
+  announce('searchStatus','');
+  renderHistory();
+ }
+ if(focus){
+  const target = view === 'search' ? byId('address') :
+   view === 'map' ? document.querySelector('[data-view="map"]') : byId(view+'-title');
+  target.focus({preventScroll:true});
+ }
+}
+
+for(const tab of navigation) tab.addEventListener('click',()=>showView(tab.dataset.view));
+for(const back of document.querySelectorAll('[data-map]')) back.addEventListener('click',()=>showView('map'));
+document.addEventListener('keydown',event=>{
+ if(event.key === 'Escape' && !sheet.open && activeView !== 'map') showView('map');
+});
+
+function renderFavorites(message = ''){
+ const list = byId('favorites');
+ list.replaceChildren();
+ if(message){
+  const feedback = document.createElement('p');
+  feedback.setAttribute('role','status');
+  feedback.textContent = message;
+  list.append(feedback);
+ }
+ if(!favorites.length) list.append('Aucun parking favori.');
+ for(const item of favorites){
+  const row = document.createElement('div');
+  row.className = 'favorite-row';
+  const open = button((item.name || missing)+' · '+(feeLabels[item.fee] || 'Tarif non renseigné'),()=>{
+   showView('map',false);
+   map.setView(item.coords,17);
+   parkingDetails(item);
+  });
+  const remove = button('Retirer',()=>{
+   favorites = favorites.filter(p=>p.id !== item.id);
+   renderFavorites(writeLocal('favorites',favorites) ? 'Favori retiré.' : 'Stockage indisponible. Modification valable pour cette session.');
+   (list.querySelector('button') || byId('favorites-title')).focus();
+  });
+  remove.setAttribute('aria-label','Retirer '+(item.name || 'ce parking')+' des favoris');
+  row.append(open,remove);
+  list.append(row);
+ }
+}
+
+function renderHistory(){
+ const list = byId('history');
+ list.replaceChildren();
+ if(!historyItems.length) list.append('Aucune recherche enregistrée.');
+ for(const item of historyItems) list.append(button(item.label,()=>selectAddress(item)));
+}
+
+byId('clear-history').addEventListener('click',()=>{
+ historyItems = [];
+ let removed = false;
+ try{
+  localStorage.removeItem(storageKeys.history);
+  removed = true;
+ }catch{}
+ renderHistory();
+ announce('settingsStatus',removed ? 'Historique effacé.' : 'Historique effacé pour cette session.');
+});
 
 function locate(){
-
+ const gps = byId('gps');
  if(!navigator.geolocation){
-  status.textContent = 'GPS indisponible.';
+  announce('gpsStatus','La localisation GPS est indisponible dans ce navigateur.');
   return;
  }
-
- navigator.geolocation.getCurrentPosition(p=>{
-
-  const coords = [p.coords.latitude,p.coords.longitude];
-
-  if(positionMarker) map.removeLayer(positionMarker);
-
-  positionMarker = L.marker(coords).addTo(map).bindPopup('Ma position');
-
-  map.setView(coords,17);
-
- },()=>{
-
-  status.textContent = 'Autorise la localisation dans ton navigateur.';
-
- });
+ const id = ++gpsRequest;
+ gps.disabled = true;
+ announce('gpsStatus','Recherche de ta position…',true);
+ navigator.geolocation.getCurrentPosition(position=>{
+  if(id !== gpsRequest) return;
+  gpsCoords = [position.coords.latitude,position.coords.longitude];
+  positionMarker?.remove();
+  positionMarker = L.marker(gpsCoords,{
+   icon:L.divIcon({className:'gps-dot',iconSize:[16,16]}),title:'Ma position'
+  }).addTo(map).bindPopup('Ma position',{autoPan:false});
+  // Les requêtes utilisent le centre arrondi de la carte. Le calcul de distance reste local.
+  map.setView(gpsCoords.map(value=>Number(value.toFixed(3))),17);
+  updateSheetDistance();
+  gps.disabled = false;
+  announce('gpsStatus','');
+ },error=>{
+  if(id !== gpsRequest) return;
+  gps.disabled = false;
+  announce('gpsStatus',error.code === 1 ? 'Position refusée. Vérifie les autorisations du navigateur.' :
+   error.code === 3 ? 'Délai GPS dépassé. Réessaie.' : 'Position GPS introuvable.');
+ },{maximumAge:30000,timeout:10000});
 }
 
-function nearest(){
+byId('forget-gps').addEventListener('click',()=>{
+ gpsRequest++;
+ gpsCoords = undefined;
+ positionMarker?.remove();
+ positionMarker = undefined;
+ byId('gps').disabled = false;
+ announce('gpsStatus','');
+ announce('settingsStatus','Position GPS effacée de cette session.');
+ updateSheetDistance();
+});
 
- const origin = map.getCenter();
-
+function nearest(focus = true){
+ showView('nearest',focus);
+ const origin = gpsCoords || map.getCenter();
  const items = [
   ...(mode === 'street' ? [] : parkings),
   ...(mode === 'parking' ? [] : streets)
- ].filter(matchesFee).map(p=>({
-  ...p,
-  distance:map.distance(origin,p.coords)
- })).sort((a,b)=>a.distance-b.distance).slice(0,5);
-
- const box = document.getElementById('nearest');
-
- box.replaceChildren();
-
- const heading = document.createElement('strong');
-
- heading.textContent = 'Les plus proches du centre de la carte (à vol d’oiseau)';
-
- box.append(heading);
-
- if(!items.length){
-
-  box.append(document.createElement('br'),'Aucun résultat chargé.');
-
-  return;
- }
-
- for(const item of items){
-
-  const p = document.createElement('p');
-  const b = document.createElement('button');
-
-  b.textContent = (item.name || missing)+' — '+displayDistance(item.distance);
-
-  b.onclick = ()=>map.setView(item.coords,18);
-
-  p.append(b);
-  box.append(p);
+ ].filter(matchesFee).map(item=>({item,distance:map.distance(origin,item.coords)}))
+  .sort((a,b)=>a.distance-b.distance).slice(0,5);
+ byId('nearestOrigin').textContent = originLabel();
+ const list = byId('nearest');
+ list.replaceChildren();
+ if(!items.length) list.append('Aucun résultat chargé pour ces filtres.');
+ for(const {item,distance} of items){
+  list.append(button((item.name || missing)+' — '+displayDistance(distance),()=>{
+   showView('map',false);
+   map.setView(item.coords,18);
+   if(item.id) parkingDetails(item);
+  }));
  }
 }
 
-document.getElementById('search').addEventListener('submit',async e=>{
+const address = byId('address');
+const suggestionCache = new Map();
+let searchTimer;
+let searchAbort;
+let searchGeneration = 0;
 
- e.preventDefault();
+function cancelSearch(){
+ clearTimeout(searchTimer);
+ searchAbort?.abort();
+ return ++searchGeneration;
+}
 
- const address = document.getElementById('address').value.trim();
+function selectAddress(item){
+ historyItems = [item,...historyItems.filter(entry=>entry.label !== item.label)].slice(0,12);
+ const saved = writeLocal('history',historyItems);
+ address.value = item.label;
+ showView('map',false);
+ map.setView(item.coords,17);
+ if(!saved) announce('gpsStatus','Historique enregistré pour cette session uniquement.');
+}
 
- if(!address) return;
-
+async function searchAddress(query,selectFirst,generation){
+ const results = byId('suggestions');
+ const key = query.toLowerCase();
+ announce('searchStatus','Recherche d’adresses…',true);
+ const controller = new AbortController();
+ searchAbort = controller;
+ const timeout = setTimeout(()=>controller.abort(),9000);
  try{
-
-  const r = await fetch('https://data.geopf.fr/geocodage/search?q='+encodeURIComponent(address)+'&limit=1');
-
-  if(!r.ok) throw new Error('Recherche');
-
-  const d = await r.json();
-
-  if(!d.features?.length){
-
-   status.textContent = 'Adresse introuvable.';
+  let entries = suggestionCache.get(key);
+  if(!entries){
+   const params = new URLSearchParams({q:query,limit:'5'});
+   const response = await fetch('https://data.geopf.fr/geocodage/search?'+params,{signal:controller.signal});
+   if(!response.ok) throw new Error('Géocodage');
+   const data = await response.json();
+   if(generation !== searchGeneration) return;
+   entries = (data.features || []).flatMap(feature=>{
+    const coords = feature.geometry?.coordinates;
+    const label = feature.properties?.label;
+    return Array.isArray(coords) && coords.slice(0,2).length === 2 && coords.slice(0,2).every(Number.isFinite) && label
+     ? [{coords:[coords[1],coords[0]],label}] : [];
+   });
+   if(suggestionCache.size >= 24) suggestionCache.delete(suggestionCache.keys().next().value);
+   suggestionCache.set(key,entries);
+  }
+  if(generation !== searchGeneration) return;
+  results.replaceChildren();
+  if(!entries.length){
+   announce('searchStatus','Adresse introuvable. Essaie une ville ou une adresse plus précise.');
    return;
   }
-
-  const [lng,lat] = d.features[0].geometry.coordinates;
-
-  map.setView([lat,lng],17);
-
- }catch(e){
-
-  status.textContent = 'Recherche indisponible.';
+  if(selectFirst){
+   selectAddress(entries[0]);
+   return;
+  }
+  for(const entry of entries) results.append(button(entry.label,()=>selectAddress(entry)));
+  announce('searchStatus',entries.length === 1 ? '1 suggestion.' : entries.length+' suggestions.');
+ }catch{
+  if(generation === searchGeneration) announce('searchStatus','Service de recherche indisponible. Réessaie dans un instant.');
+ }finally{
+  clearTimeout(timeout);
  }
+}
+
+address.addEventListener('input',()=>{
+ const generation = cancelSearch();
+ byId('suggestions').replaceChildren();
+ const query = address.value.trim();
+ announce('searchStatus',query.length && query.length < 3 ? 'Saisis au moins 3 caractères pour les suggestions.' : '');
+ if(query.length >= 3) searchTimer = setTimeout(()=>searchAddress(query,false,generation),350);
+});
+
+byId('search').addEventListener('submit',event=>{
+ event.preventDefault();
+ const query = address.value.trim();
+ if(query) searchAddress(query,true,cancelSearch());
 });
 
 let timer;
-let popupPan = false;
-let openPopup;
-
-map.on('popupopen',event=>{openPopup = event.popup;});
-map.on('popupclose',()=>{openPopup = undefined;});
-map.on('autopanstart',()=>{popupPan = true;});
-
-map.on('moveend',()=>{
-
- const distance = openPopup?.getElement()?.querySelector('.parking-distance');
-
- if(distance){
-  distance.textContent = displayDistance(map.distance(map.getCenter(),openPopup.getLatLng()));
- }
-
- if(popupPan){
-  popupPan = false;
-  return;
- }
-
- document.getElementById('nearest').replaceChildren();
-
- clearTimeout(timer);
- timer = setTimeout(()=>{loadParking();loadStreets();},900);
-});
-
-function refresh(){
-
- document.getElementById('nearest').replaceChildren();
-
+function loadCurrentArea(){
  loadParking();
  loadStreets();
 }
 
+map.on('movestart',()=>{
+ clearTimeout(timer);
+ parkingRequestId++;
+ requestId++;
+ parkingAbort?.abort();
+ streetAbort?.abort();
+});
+
+map.on('moveend',()=>{
+ updateSheetDistance();
+ clearTimeout(timer);
+ timer = setTimeout(loadCurrentArea,650);
+});
+
+function refresh(){
+ clearTimeout(timer);
+ parkingCache.clear();
+ streetCache.clear();
+ loadCurrentArea();
+}
+
 filter('all');
 filterFee('all');
-refresh();
+loadCurrentArea();
 
 </script>
 </body>
