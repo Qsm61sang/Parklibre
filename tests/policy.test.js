@@ -55,3 +55,31 @@ test('distinct sides and distant objects stay independent and line distance work
  assert(policy.distance(official.coords,policy.nearest(official.coords,line))<1);
  assert(policy.cells([47.12,-1.76,47.13,-1.75]).some(key=>key.endsWith(',-88')));
 });
+
+test('free filters separate official confirmation, OSM reports and unknown rates',()=>{
+ const confirmed=visible({...official,fee:'free',confirmedFree:true});
+ const reported=visible({...osm,fee:'free',prices:{60:0},maxStay:'1 h'});
+ const unknown=visible({...osm,fee:'free',feeConditions:'yes @ (Mo-Fr)'});
+ assert(policy.matchesFee(confirmed,'free') && policy.matchesFee(confirmed,'confirmed'));
+ assert(policy.matchesFee(reported,'free') && policy.matchesFee(reported,'osm'));
+ assert(!policy.matchesFee(reported,'unknown') && !policy.matchesFee(reported,'confirmed'));
+ assert.equal(reported.maxStay,'1 h');
+ assert.equal(reported.prices,undefined);
+ assert(policy.matchesFee(unknown,'unknown') && !policy.matchesFee(unknown,'free'));
+ assert(!policy.matchesFee(visible({...osm,fee:'free',restricted:true}),'free'));
+});
+
+test('same-source matching flags nearby equivalent records and preserves identity and levels',()=>{
+ const pair=[{...osm,level:'-1'},{...osm,id:'osm:node:43',level:'-1'}];
+ const other={...osm,id:'osm:node:44',level:'1'};
+ const rows=policy.resolve([], [...pair,other],[],now).items;
+ assert.deepEqual(rows.map(row=>Boolean(row.possibleDuplicate)),[true,true,false]);
+ assert.equal(rows.length,3);
+});
+
+test('expiration and contradictions suppress conditional quotes',()=>{
+ const quote={minutes:60,price:2,conditions:'Tarif de jour'};
+ assert.deepEqual(visible({...official,officialQuotes:[quote]}).officialQuotes,[quote]);
+ assert.equal(visible({...official,officialQuotes:[quote],tariffState:'conflict'}).officialQuotes,undefined);
+ assert.equal(policy.display({...official,officialQuotes:[quote]},Date.parse('2027-01-02')).officialQuotes,undefined);
+});

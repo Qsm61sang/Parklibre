@@ -29,7 +29,8 @@ async function main(){
  try{
   browser=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium',headless:true,args:['--no-sandbox']});
   const base='http://127.0.0.1:'+server.address().port+'/parklibre/';
-  const page=await browser.newPage({viewport:{width:1366,height:900}});
+  const page=await browser.newPage({viewport:{width:1366,height:900},
+   geolocation:{latitude:45.764,longitude:4.836},permissions:['geolocation']});
   const failures=[],legacy=[];
   page.on('pageerror',error=>failures.push(error.message));
   page.on('console',message=>{if(/content security policy/i.test(message.text())) failures.push(message.text());});
@@ -57,7 +58,7 @@ async function main(){
    assert(stats.valid);
    const total=[...transfers.values()].reduce((acc,b)=>({raw:acc.raw+b.raw,gzip:acc.gzip+b.gzip}),{raw:0,gzip:0});
    console.log(JSON.stringify({city,ms:Math.round(performance.now()-start),requests:transfers.size,...total,...stats}));
-   await page.locator('#fee-free').click();
+   await page.locator('#fee-confirmed').click();
    assert(await page.evaluate(()=>[...parkings,...streets].filter(matchesFilters).every(row=>row.confirmedFree && row.tariffState!=='conflict')));
    await page.locator('#fee-all').click();
   }
@@ -89,7 +90,7 @@ async function main(){
   await page.locator('#nearby-button').click();
   await page.waitForFunction(()=>document.getElementById('nearest').children.length>0);
   await page.locator('#compare-button').click();
-  assert.equal(await page.locator('#compare-duration option').count(),6);
+  assert.equal(await page.locator('#compare-duration option').count(),19);
   await page.setViewportSize({width:390,height:844});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
 
@@ -133,7 +134,97 @@ async function main(){
   assert(legacy.length>0);
   assert.deepEqual(failures,[]);
   assert.equal(Object.keys(manifest.cities).length,3);
-  console.log('Navigation, adresse, favoris, comparaison, panne et secteur historique validés.');
+  await page.locator('#gps').click();
+  await page.waitForFunction(()=>gpsCoords?.[0]===45.764);
+  await page.evaluate(()=>map.setView([45.79,4.87],16,{animate:false}));
+  await page.locator('#nearby-button').click();
+  await page.waitForFunction(()=>Math.abs(map.getCenter().lat-45.764)<0.001 && document.querySelector('#nearest button'));
+  assert.deepEqual(failures,[]);
+
+  const edge=await browser.newPage();
+  await edge.route(/tile\.openstreetmap\.org/,route=>route.abort());
+  await edge.goto(base);
+  await edge.evaluate(()=>map.setView([45.778,4.681],15,{animate:false}));
+  await edge.waitForFunction(()=>parkings.some(row=>row.id==='lyon:gid:8353'));
+  await edge.evaluate(()=>parkingDetails(parkings.find(row=>row.id==='lyon:gid:8353')));
+  await edge.getByRole('button',{name:'Ajouter aux favoris'}).click();
+  await edge.evaluate(()=>document.querySelector('#parking-sheet').close());
+  await edge.locator('[data-view="favorites"]').click();
+  await edge.locator('#refresh-favorites').click();
+  await edge.waitForFunction(()=>document.querySelector('#favoritesStatus').textContent.includes('1 sur 1'));
+
+  const partial=await browser.newPage();
+  const broken=new Set();
+  await partial.route(/tile\.openstreetmap\.org/,route=>route.abort());
+  await partial.route('**/data/tiles/*.json',route=>{
+   const url=route.request().url();
+   if(broken.size<3) broken.add(url);
+   if(broken.has(url)) return route.fulfill({status:404});
+   return route.continue();
+  });
+  await partial.goto(base);
+  await partial.waitForFunction(()=>parkingsLoaded && parkings.length>0 &&
+   document.querySelector('#parkingStatus').textContent.includes('3 fichier(s)'));
+  assert.equal(broken.size,3);
+
+  const recovery=await browser.newContext();
+  await recovery.route(/tile\.openstreetmap\.org/,route=>route.abort());
+  const warm=await recovery.newPage();
+  await warm.goto(base);
+  await warm.waitForFunction(()=>parkingsLoaded && parkings.length===162);
+  await warm.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
+  await warm.waitForFunction(async urls=>{
+   const storage=await caches.open(tileRecoveryCache);
+   return (await Promise.all(urls.map(url=>storage.match(url)))).every(Boolean);
+  },[...broken]);
+  const recovered=await recovery.newPage();
+  await recovered.route('**/data/tiles/*.json',route=>broken.has(route.request().url()) ? route.fulfill({status:503}) : route.continue());
+  await recovered.goto(base);
+  await recovered.waitForFunction(()=>parkingsLoaded && parkings.length===162 && !document.querySelector('#parkingStatus').textContent.includes('Recherche'));
+  assert(!(await recovered.locator('#parkingStatus').textContent()).includes('Couverture partielle'));
+  await recovery.setOffline(true);
+  await recovered.reload();
+  await recovered.waitForFunction(()=>!navigator.onLine && parkingsLoaded && parkings.length>0 && currentSector().endsWith(':paris'));
+  await recovery.setOffline(false);
+  await recovered.waitForFunction(()=>navigator.onLine && parkingsLoaded &&
+   !document.querySelector('#parkingStatus').textContent.match(/Hors connexion|Recherche|Copie du/));
+  await recovered.route(/overpass|ovp\.dresel\.systems/,route=>route.fulfill({
+   json:{elements:[{type:'node',id:9001,lat:43.605,lon:1.445,tags:{amenity:'parking',name:'Parking synthétique'}}]},
+   headers:{'Access-Control-Allow-Origin':'*'}
+  }));
+  await recovered.evaluate(()=>map.setView([43.6045,1.444],15,{animate:false}));
+  await recovered.waitForFunction(()=>parkings.some(row=>row.id==='osm:node:9001'));
+  await recovery.setOffline(true);
+  await recovered.reload();
+  await recovered.waitForFunction(()=>!navigator.onLine && Math.abs(map.getCenter().lat-43.605)<0.001 &&
+   parkings.some(row=>row.id==='osm:node:9001'));
+  await recovery.close();
+
+  const api=await browser.newPage();
+  const attempted=[];
+  await api.route(/tile\.openstreetmap\.org/,route=>route.abort());
+  await api.route(/overpass|ovp\.dresel\.systems/,route=>{
+   const host=new URL(route.request().url()).hostname;
+   attempted.push(host);
+   const payload=host==='ovp.dresel.systems' ? {status:503,body:'Fixture de panne'} :
+    {json:{elements:[{type:'node',id:9002,lat:49.1825,lon:-0.37,tags:{amenity:'parking',name:'Parking de secours'}}]}};
+   return route.fulfill({...payload,headers:{'Access-Control-Allow-Origin':'*'}});
+  });
+  await api.goto(base);
+  await api.evaluate(()=>map.setView([49.1829,-0.3707],15,{animate:false}));
+  await api.waitForFunction(()=>parkings.some(row=>row.id==='osm:node:9002'));
+  assert.deepEqual(attempted,['ovp.dresel.systems','overpass.private.coffee']);
+
+  await api.route(/data\.geopf\.fr/,route=>route.fulfill({status:503,body:'Fixture de panne',
+   headers:{'Access-Control-Allow-Origin':'*'}}));
+  await api.locator('[data-view="search"]').first().click();
+  await api.locator('#address').fill('Place Bellecour');
+  await api.locator('#search').evaluate(form=>form.requestSubmit());
+  await api.waitForFunction(()=>document.querySelector('#searchStatus').textContent.includes('indisponible'));
+  assert.equal(await api.locator('#suggestions button').count(),0);
+  assert(await api.evaluate(()=>parkings.some(row=>row.id==='osm:node:9002')));
+
+  console.log('Navigation, GPS, tarifs, favoris, cellules partielles, cache hors connexion et reconnexion validés.');
  }finally{
   await browser?.close();
   server.close();

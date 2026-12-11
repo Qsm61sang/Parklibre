@@ -56,8 +56,10 @@ function paris(){
   const item=model.parisParking(row), p=row.properties;
   const updated=Date.parse(p.date_th)>0 ? p.date_th : item.updated;
   const contradictory=item.fee==='free' && Object.values(item.prices).some(price=>price>0);
-  return {...item,updated,tariffExpiry:expiry(updated,365),confirmedFree:item.fee==='free' && !item.excluded,
-   references:[p.id],accesses:p.parklibre_accesses,
+  return {...item,updated,tariffExpiry:expiry(updated,365),confirmedFree:item.fee==='free' && model.normalized(p.type_usagers)==='tous',
+   references:[p.id],accesses:p.parklibre_accesses?.map(entry=>({
+    ...entry,...(entry.coords && policy.distance(item.coords,entry.coords)>500 && {locationUnverified:true})
+   })),
    ...(contradictory && {tariffState:'conflict',paidEvidence:true})};
  });
  const streets=read('paris-street').map(row=>model.parisStreet(row)).filter(Boolean)
@@ -67,6 +69,17 @@ function paris(){
 }
 
 function lyon(){
+ const units={MIN:'min',HUR:'h',DAY:'jour(s)',Sortie:'sortie(s)'};
+ const terms=rate=>{
+  const window=[rate['schema:validFrom'],rate['schema:validThrough']].filter(Boolean).join(' – ');
+  const eligibility=rate['schema:eligibleQuantity'];
+  const unit=eligibility && (units[eligibility['schema:unitCode']] || eligibility['schema:unitCode']);
+  const limits=eligibility && [
+   Number.isFinite(eligibility['schema:minValue']) && 'minimum '+eligibility['schema:minValue']+' '+unit,
+   Number.isFinite(eligibility['schema:maxValue']) && 'maximum '+eligibility['schema:maxValue']+' '+unit
+  ].filter(Boolean).join(', ');
+  return [window && 'Horaires '+window,limits && 'Éligibilité · '+limits].filter(Boolean);
+ };
  const access=makeGroups(read('lyon-access'),row=>row.properties.parking_identifier);
  const inventories=read('lyon').map(row=>{
   const p=row.properties;
@@ -90,8 +103,16 @@ function lyon(){
   });
   const updated=offers.map(o=>o.updated).filter(Boolean).sort()[0];
   const rates=offers.flatMap(o=>o.prices.map(r=>
-   [o.name,r['schema:name'],r['schema:price'].toFixed(2)+' €',
-    r['schema:validFrom'] && [r['schema:validFrom'],r['schema:validThrough']].join('–')].filter(Boolean).join(' · '))).join('\n');
+   [o.name,r['schema:name'],r['schema:price'].toFixed(2)+' €',...terms(r)].filter(Boolean).join(' · '))).join('\n');
+  const minutesPerUnit={MIN:1,HUR:60,DAY:1440};
+  const officialQuotes=offers.flatMap(offer=>offer.prices.flatMap(rate=>{
+   const quantity=rate['schema:referenceQuantity']?.['schema:value'];
+   if(!Number.isFinite(quantity) || quantity<=0) return [];
+   const minutes=quantity*minutesPerUnit[rate['schema:unitCode']];
+   const conditions=[offer.name,rate['schema:name'],...terms(rate)].filter(Boolean).join(' · ');
+   if(!conditions) return [];
+   return [{minutes,price:rate['schema:price'],conditions}];
+  }));
   const parkingAccess=memo(p.identifier,access).map(row=>({id:row.properties.identifier,
    name:row.properties.address?.['schema:streetAddress'] || row.properties.category,coords:coords(row),
    mode:row.properties.pedestrianaccess===true ? 'foot' : row.properties.pedestrianaccess===false ? 'vehicle' : undefined,
@@ -105,7 +126,7 @@ function lyon(){
   return {id:'lpa:'+p.identifier,source:'Lyon Parc Auto / Métropole de Lyon',sourceUrl:sourceUrl.lpa,
    kind:'parking',name:p.name,coords:coords(row),excluded:p.publicaccess!==true,references:[p.identifier],
    fee:offers.some(o=>o.prices.some(r=>r['schema:price']>0))?'paid':'',rates,updated,
-   tariffExpiry:rates ? expiry(updated) : undefined,capacity,hours,accesses:parkingAccess,
+   tariffExpiry:rates ? expiry(updated) : undefined,officialQuotes,capacity,hours,accesses:parkingAccess,
    rateConditions:rates ? 'Se référer à la grille publiée pour la durée et les horaires.' : undefined,
    maxHeight:p.vehicleheightlimitinm ? p.vehicleheightlimitinm+' m' : ''};
  });
@@ -148,12 +169,21 @@ function nantes(){
   for(const [duration,key] of [[30,'30min'],[60,'1h'],[120,'2h']]){
    if(!controlled && t?.[key]>0 && t[key]===t['nuit_'+key]) prices[duration]=t[key];
   }
+  const durations={'10min':10,'20min':20,'30min':30,'40min':40,'50min':50,
+   '1h':60,'1h30':90,'2h':120,'2h30':150,'3h':180,'11h':660};
+  const officialQuotes=published.flatMap(([field,price])=>{
+   const night=field.startsWith('nuit_');
+   const minutes=durations[field.replace(/^nuit_/,'')];
+   if(!minutes || prices[minutes]===price) return [];
+   return [{minutes,price,conditions:[night ? 'Tarif de nuit' : 'Tarif de jour',
+    controlled && (conditions || 'Modalités d’accès à vérifier.')].filter(Boolean).join(' · ')}];
+  });
   const paid=published.some(([,value])=>value>0);
   return {id:(relay?'naolib-relay:':'naolib:')+p.idobj,kind:'parking',name:p.nom_complet,coords:coords(row),
    source:'Nantes Métropole / Naolib',sourceUrl:t ? sourceUrl.nantesRates : relay ? sourceUrl.relay : sourceUrl.nantes,
    fee:!controlled && paid ? 'paid' : '',paidEvidence:paid,
    tariffState:controlled ? 'conditional' : undefined,feeConditions:controlled ? conditions || 'Modalités d’accès à vérifier.' : '',
-   rates,prices,tariffExpiry:rates ? tariffExpiry : undefined,
+   rates,prices,officialQuotes,tariffExpiry:rates ? tariffExpiry : undefined,
    capacity:p.capacite_voiture,accessibleSpaces:p.capacite_pmr,pmr:p.capacite_pmr>0,
    type:relay ? 'Parc relais' : model.normalized(p.libtype)==='souterrain' ? 'Souterrain' : p.libcategorie,
    references:[p.idobj],operator:p.exploitant};

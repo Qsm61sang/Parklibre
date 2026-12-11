@@ -5,6 +5,14 @@ const staticCoverage = {
  nantes:[47.12,-1.76,47.36,-1.34]
 };
 const pilotAt = point => Object.keys(staticCoverage).find(city=>PARKLIBRE_DATA.contains(point,staticCoverage[city]));
+// The extract margin can supply favorites displayed from inside the pilot.
+const staticExtractCoverage = {
+ paris:[48.745,2.13,48.985,2.55],
+ lyon:[45.515,4.61,45.985,5.15],
+ nantes:[47.075,-1.83,47.405,-1.27]
+};
+const pilotForFavorite = item => Object.keys(staticExtractCoverage)
+ .find(city=>PARKLIBRE_DATA.contains(item.coords,staticExtractCoverage[city]));
 const datasetRoot = new URL('./data/',document.baseURI);
 const staticAreaKey = 'parklibre:manifest';
 
@@ -22,6 +30,53 @@ function staticCoordinates(item,center){
  return item.geometry ? {...item,coords:PARKLIBRE_DATA.nearest(center,item.geometry)} : item;
 }
 
+const tileRecoveryCache = 'parklibre-tiles:'+datasetRoot.pathname+':v075';
+const tileRecoveryLimit = 160;
+
+let tileStorage;
+const tileWrites=new Set();
+const openTileRecovery=()=>globalThis.caches &&
+ (tileStorage ??= caches.open(tileRecoveryCache).catch(()=>null));
+
+async function recoverableTile(hash,signal){
+ const url=new URL('tiles/'+hash+'.json',datasetRoot);
+ try{
+  const data=await fetchJSON(url,signal);
+  if(!validAreaData('static:tile',data)) throw new Error('Lot ParkLibre invalide');
+  if(globalThis.crypto?.subtle){
+   // Verify the canonical newline used by the builder before displaying or saving a tile.
+   const body=JSON.stringify(data)+'\n';
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body));
+   const actual=Array.from(new Uint8Array(digest).slice(0,10),b=>b.toString(16).padStart(2,'0')).join('');
+   if(actual!==hash) throw new Error('Empreinte de cellule invalide');
+   if(globalThis.caches){
+    const pending=openTileRecovery().then(storage=>storage?.put(url,new Response(body))).catch(()=>{});
+    tileWrites.add(pending);
+    void pending.finally(()=>tileWrites.delete(pending));
+   }
+  }
+  return data;
+ }catch(error){
+  if(signal.aborted) throw error;
+  const storage=await openTileRecovery();
+  const backup=await storage?.match(url).catch(()=>undefined);
+  if(!backup) throw error;
+  const data=await backup.json();
+  if(!validAreaData('static:tile',data)) throw error;
+  return data;
+ }
+}
+
+async function trimTileRecovery(){
+ if(!globalThis.caches) return;
+ try{
+  const storage=await openTileRecovery();
+  if(!storage) return;
+  const keys=await storage.keys();
+  await Promise.all(keys.slice(0,Math.max(0,keys.length-tileRecoveryLimit)).map(key=>storage.delete(key)));
+ }catch{}
+}
+
 async function loadStaticArea(city,center,includeStreets,signal){
  const manifest = await loadStaticManifest(signal);
  const region = manifest.cities[city];
@@ -29,19 +84,30 @@ async function loadStaticArea(city,center,includeStreets,signal){
  const [lat,lon] = center;
  const keys=PARKLIBRE_DATA.cells([lat-.035,lon-.054,lat+.035,lon+.054]).map(key=>'parking:'+key);
  if(includeStreets) keys.push(...PARKLIBRE_DATA.cells([lat-.012,lon-.018,lat+.012,lon+.018],.01).map(key=>'street:'+key));
- const hashes = [...new Set(keys.map(key=>region.tiles[key]).filter(value=>value!==undefined))];
- const tiles = await Promise.all(hashes.map(hash=>{
+ const hashes=new Map();
+ for(const key of keys){
+  const hash=region.tiles[key];
+  if(hash!==undefined) hashes.set(hash,key.split(':')[0]);
+ }
+ const scheduled=[...hashes.keys()];
+ const tiles = await Promise.allSettled(scheduled.map(async hash=>{
   if(!/^[a-f0-9]{20}$/.test(hash)) throw new Error('Référence de lot ParkLibre invalide');
-  return cached('tile:'+hash,async()=>{
-   const data=await fetchJSON(new URL('tiles/'+hash+'.json',datasetRoot),signal);
-   if(!validAreaData('static:tile',data)) throw new Error('Lot ParkLibre invalide');
-   return data;
-  },signal,3600000);
+  return cached('tile:'+hash,()=>recoverableTile(hash,signal),signal,3600000);
  }));
- const unique = new Map(tiles.flat().map(item=>[item.id,item]));
- return [...unique.values()].flatMap(row=>{
+ void Promise.allSettled([...tileWrites]).then(trimTileRecovery);
+ if(signal.aborted) throw signal.reason;
+ const successful=tiles.filter(tile=>tile.status==='fulfilled');
+ const missing=tiles.length-successful.length;
+ const available=Object.fromEntries(['parking','street'].map(kind=>{
+  const selected=scheduled.filter(hash=>hashes.get(hash)===kind);
+  return [kind,!selected.length || tiles.some((tile,index)=>hashes.get(scheduled[index])===kind && tile.status==='fulfilled')];
+ }));
+ if(missing && !successful.length) throw new Error('Toutes les cellules demandées sont indisponibles');
+ const unique = new Map(successful.flatMap(tile=>tile.value).map(item=>[item.id,item]));
+ const rows=[...unique.values()].flatMap(row=>{
   if(row.kind==='street' && !includeStreets) return [];
   const item=staticCoordinates(row,center);
   return PARKLIBRE_DATA.distance(center,item.coords) <= (item.kind==='street' ? 1250 : 3750) ? [item] : [];
  });
+ return {rows,missing,available};
 }

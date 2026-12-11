@@ -2,12 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-Lnh2W0BJpYiUgGrmki1/d1XdAO+CADXXl7TZpRIFO56kPldC4rcCwTDg89v81q3F'; script-src-attr 'none'; style-src 'self' 'sha384-Gd/oRgGJv05bfg/kxEycJepYJcL6Xbek+AEhD6+wtuKLPaOU7sZ0eDwjn7VqACfN'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-MGSRCL8hH1/iPLIKLdfTyDadSxkLrX79xJoM5M1e/VqxzLTLJrRGT+Drt7qEJoNK'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-Gd/oRgGJv05bfg/kxEycJepYJcL6Xbek+AEhD6+wtuKLPaOU7sZ0eDwjn7VqACfN'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="referrer" content="no-referrer">
-<title>ParkLibre V0.7.4 DATA</title>
+<title>ParkLibre V0.7.5 DATA STABLE</title>
 <link rel="icon" href="./favicon.ico" type="image/x-icon" sizes="64x64">
 <link rel="stylesheet" href="./vendor/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H">
 <link rel="stylesheet" href="./vendor/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV">
@@ -139,13 +139,13 @@ summary{cursor:pointer;min-height:44px;padding:10px;font-weight:700}
 <body>
 <div class="app">
 <header>
- <div class="top"><div><h1>Park<span>Libre</span></h1><p class="muted">Ne tourne plus en rond</p></div><span class="version">V0.7.4 DATA</span></div>
+ <div class="top"><div><h1>Park<span>Libre</span></h1><p class="muted">Ne tourne plus en rond</p></div><span class="version">V0.7.5 DATA STABLE</span></div>
  <div class="filters">
   <div class="filter-group" role="group" aria-label="Type de stationnement">
    <button id="all">Tout</button><button id="parking">Parkings</button><button id="street">Rues</button>
   </div>
   <div class="filter-group" role="group" aria-label="Tarification">
-   <button id="fee-all">Tous les tarifs</button><button id="fee-free">Gratuits</button><button id="fee-paid">Payants</button><button id="fee-unknown">Inconnus</button>
+   <button id="fee-all">Tous les tarifs</button><button id="fee-free">Gratuits</button><button id="fee-confirmed">Gratuité confirmée</button><button id="fee-osm">Gratuité OSM à vérifier</button><button id="fee-paid">Payants</button><button id="fee-unknown">Inconnus</button>
   </div>
  </div>
  <div class="criteria">
@@ -302,7 +302,7 @@ function filter(value){
 
 function filterFee(value){
  feeMode = value;
- setActiveFilter(['fee-all','fee-free','fee-paid','fee-unknown'],'fee-'+value);
+ setActiveFilter(['fee-all','fee-free','fee-confirmed','fee-osm','fee-paid','fee-unknown'],'fee-'+value);
  updateResults();
 }
 
@@ -311,7 +311,7 @@ function matchesFilters(item){
  const requestedHeight = byId('height-filter').valueAsNumber;
  const height = heightInMeters(item.maxHeight || '');
  return (mode === 'all' || mode === item.kind) &&
-  (feeMode === 'all' || (item.fee || 'unknown') === feeMode) &&
+  PARKLIBRE_DATA.matchesFee(item,feeMode) &&
   (!byId('pmr-filter').checked || item.pmr === true) &&
   (!(requestedHeight > 0) || (height !== null && height >= requestedHeight));
 }
@@ -451,6 +451,7 @@ function parkingDetails(item){
  if(Number.isFinite(updated)) provenance.append(' · Mise à jour de la source le '+new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC'}).format(updated));
  if(item.favoriteStatus === 'unconfirmed') provenance.append(' · Données du favori à vérifier');
  if(item.staleAt) provenance.append(' · '+savedDataMessage([item.staleAt]));
+ if(item.accesses?.some(access=>access.locationUnverified)) note.textContent += ' Certains accès éloignés ont des coordonnées à vérifier.';
  if(item.possibleDuplicate) note.textContent += ' Doublon possible avec une autre fiche proche. Les accès restent affichés séparément.';
  const quotedRows = comparisonFields.filter(([minutes])=>comparisonPrice(item,minutes)!==null);
  if(!item.rates && quotedRows.length){
@@ -498,8 +499,9 @@ function parkingDetails(item){
    const line = document.createElement('li');
    line.textContent = (entry.name || entry.id) +
     (entry.mode==='vehicle' ? ' · Véhicules' : entry.mode==='foot' ? ' · Piétons' : ' · Mode à vérifier') +
-    (entry.restricted ? ' · Accès restreint' : '');
-   if(entry.mode==='vehicle' && !entry.restricted && entry.coords?.every(Number.isFinite)){
+    (entry.restricted ? ' · Accès restreint' : '')+
+    (entry.locationUnverified ? ' · Point d’accès éloigné, à vérifier' : '');
+   if(entry.mode==='vehicle' && !entry.restricted && !entry.locationUnverified && entry.coords?.every(Number.isFinite)){
     const route = document.createElement('a');
     route.href = routeLinks(entry.coords)[1][1].href;
     route.target = '_blank';
@@ -512,7 +514,7 @@ function parkingDetails(item){
   accessList.append(list);
   body.append(accessList);
  }
- const destination=accesses.find(entry=>entry.mode==='vehicle' && !entry.restricted && entry.coords?.every(Number.isFinite))?.coords || item.coords;
+ const destination=accesses.find(entry=>entry.mode==='vehicle' && !entry.restricted && !entry.locationUnverified && entry.coords?.every(Number.isFinite))?.coords || item.coords;
  for(const [label,url] of routeLinks(destination).reverse()){
   const link = document.createElement('a');
   link.href = url.href;
@@ -740,8 +742,8 @@ const municipalProviders = [{
 }];
 
 function visibleTariff(item){
- if(item.favoriteStatus || (item.staleAt && item.fee==='free')) return {...item,fee:'',prices:undefined,
-  rates:undefined,tariffState:item.tariffState==='conflict' ? 'conflict' : 'unchecked'};
+ if(item.favoriteStatus || item.staleAt) return {...item,fee:'',prices:undefined,
+  rates:undefined,officialQuotes:undefined,tariffState:item.tariffState==='conflict' ? 'conflict' : 'unchecked'};
  return PARKLIBRE_DATA.display(item);
 }
 
@@ -875,6 +877,8 @@ async function loadCurrentArea(force = false){
  const legacySector=sector.replace(/:legacy$/,'');
  let previous = freshEntries(lastValidAreas.get(sector) || lastValidAreas.get(legacySector) || []);
  let current = new Map();
+ let partialCells = 0;
+ let partialAvailability;
  const failed = new Map();
  let loading = !offline;
  const city = pilotAt([map.getCenter().lat,map.getCenter().lng]);
@@ -933,14 +937,15 @@ async function loadCurrentArea(force = false){
    streets=includeStreets ? mergeSources(streetSources.flatMap(source=>items(source.key)).filter(within(900)),
     osm.filter(item=>item.kind==='street' && within(900)(item))) : [];
   }
-  parkingsLoaded = parkingKeys.some(read);
-  streetsLoaded = streetKeys.some(read);
+  parkingsLoaded = parkingKeys.some(read) && partialAvailability?.parking!==false;
+  streetsLoaded = streetKeys.some(read) && partialAvailability?.street!==false;
   function warning(keys){
    const errors = [...new Set(keys)].filter(key=>failed.has(key)).map(key=>failed.get(key));
    return [
     sourceMode+'.',
     offline ? 'Hors connexion.' : '',
     savedDataMessage(oldest(keys)),
+    partialCells ? 'Couverture partielle · '+partialCells+' fichier(s) de cellule indisponible(s). Réessaie pour compléter les résultats.' : '',
     errors.length ? 'Sources indisponibles · '+errors.join(' ; ')+'.' : ''
    ].filter(Boolean).join(' ');
   }
@@ -972,13 +977,19 @@ async function loadCurrentArea(force = false){
  publish();
  await Promise.all(sources.map(async source=>{
   try{
-   const data = await source.load();
+   const result = await source.load();
    if(signal.aborted) return;
+   const data = city ? result.rows : result;
    if(!validAreaData(source.key,data)) throw new Error('format de données invalide');
    const time = cache.get(source.cacheKey)?.time ?? Date.now();
    current.set(source.key,{data,time,expiresAt:time+areaLifetime});
-   rememberArea(sector,freshEntries(new Map([...previous,...current])));
-   persistAreas();
+   partialCells = city ? result.missing : 0;
+   partialAvailability = partialCells ? result.available : undefined;
+   // Keep the last complete sector for a later full outage. Current partial results remain visible.
+   if(!partialCells){
+    rememberArea(sector,freshEntries(new Map([...previous,...current])));
+    persistAreas();
+   }
    publish();
   }catch(error){
    if(!signal.aborted) failed.set(source.key,source.label+' ('+failureReason(error)+')');
@@ -1163,9 +1174,10 @@ byId('forget-gps').addEventListener('click',()=>{
 function nearest(focus = true){
  showView('nearest',focus);
  if(focus && gpsCoords && (map.distance(gpsCoords,map.getCenter())>100 || map.getZoom()<15)){
-  map.setView(gpsCoords.map(v=>Number(v.toFixed(3))),17);
-  clearTimeout(timer);
-  loadCurrentArea();
+  map.setView(gpsCoords.map(v=>Number(v.toFixed(3))),17,{animate:false});
+  clearTimeout(areaTimer);
+  loadCurrentArea(refreshPending);
+  refreshPending = false;
   byId('nearestOrigin').textContent='Recherche autour de ta position GPS…';
   return;
  }
@@ -1209,6 +1221,7 @@ function selectAddress(item){
 async function searchAddress(query,selectFirst,generation){
  const results = byId('suggestions');
  const key = query.toLowerCase();
+ results.replaceChildren();
  announce('searchStatus','Recherche d’adresses…',true);
  const controller = new AbortController();
  searchAbort = controller;
@@ -1319,21 +1332,24 @@ async function refreshFavorites(){
  announce('favoritesStatus','Actualisation des favoris…',true);
  const {signal} = new AbortController();
  const found = [];
- const historic=saved.filter(item=>!pilotAt(item.coords) && !/^(?:lpa|lyon|naolib(?:-relay)?):/.test(item.id));
+ const staticChecks=saved.flatMap(item=>{
+  const city=pilotForFavorite(item);
+  if(!city) return [];
+  return [(async()=>{
+   const {rows}=await loadStaticArea(city,item.coords,item.kind==='street',signal);
+   const match=rows.find(p=>p.id===item.id || p.aliases?.includes(item.id));
+   if(match) found.push(visibleTariff(match));
+  })()];
+ });
+ await Promise.allSettled(staticChecks);
+ const staticIds=new Set(found.flatMap(item=>[item.id,...(item.aliases || [])]));
+ const historic=saved.filter(item=>!staticIds.has(item.id) && !pilotAt(item.coords) &&
+  !/^(?:lpa|lyon|naolib(?:-relay)?):/.test(item.id));
  const osmRefs = historic.flatMap(item=>{
   const match = /^osm:(node|way|relation|street):(\d+)(?::(?:left|right))?$/.exec(item.id);
   return match ? [{item,type:match[1] === 'street' ? 'way' : match[1],id:match[2]}] : [];
  });
  const tasks = [];
- for(const item of saved){
-  const city=pilotAt(item.coords);
-  if(!city) continue;
-  tasks.push((async()=>{
-   const rows=await loadStaticArea(city,item.coords,item.kind==='street',signal);
-   const match=rows.find(p=>p.id===item.id || p.aliases?.includes(item.id));
-   if(match) found.push(visibleTariff(match));
-  })());
- }
  if(osmRefs.length) tasks.push((async()=>{
   const groups = new Map();
   for(const ref of osmRefs){
@@ -1422,7 +1438,8 @@ function comparisonHours(value){
 function renderComparison(){
  const duration = Number(byId('compare-duration').value);
  const origin = gpsCoords || map.getCenter();
- const ranked = [...parkings,...streets].filter(matchesFilters).flatMap(item=>{
+ const selected = [...parkings,...streets].filter(matchesFilters);
+ const ranked = selected.flatMap(item=>{
   const price = comparablePrice(item,duration);
   return price === null ? [] : [{item,price,distance:map.distance(origin,item.coords),hours:comparisonHours(item.hours)}];
  }).sort((a,b)=>a.price-b.price || a.distance-b.distance);
@@ -1454,6 +1471,23 @@ function renderComparison(){
   }
   results.append(section);
  }
+ const conditional=selected.flatMap(item=>(visibleTariff(item).officialQuotes || [])
+  .filter(quote=>quote.minutes===duration).map(quote=>({item,quote})));
+ if(conditional.length){
+  const section=document.createElement('section');
+  section.className='comparison-group';
+  const heading=document.createElement('h3');
+  heading.textContent='Tarifs officiels sous conditions';
+  section.append(heading);
+  for(const {item,quote} of conditional){
+   section.append(button(item.name+' · '+euros.format(quote.price)+' · '+quote.conditions,()=>{
+    showView('map',false);
+    map.setView(item.coords,17);
+    parkingDetails(item);
+   }));
+  }
+  results.append(section);
+ }
 }
 
 byId('refresh-favorites').addEventListener('click',refreshFavorites);
@@ -1474,7 +1508,7 @@ byId('compare-button').addEventListener('click',()=>{
 });
 
 for(const type of ['all','parking','street']) byId(type).addEventListener('click',()=>filter(type));
-for(const fee of ['all','free','paid','unknown']) byId('fee-'+fee).addEventListener('click',()=>filterFee(fee));
+for(const fee of ['all','free','confirmed','osm','paid','unknown']) byId('fee-'+fee).addEventListener('click',()=>filterFee(fee));
 byId('gps').addEventListener('click',locate);
 byId('satellite').addEventListener('click',satellite);
 byId('nearby-button').addEventListener('click',()=>nearest());
@@ -1483,7 +1517,19 @@ byId('refresh-area').addEventListener('click',refresh);
 filter('all');
 filterFee('all');
 persistAreas();
-loadCurrentArea();
+if(offline && lastValidAreas.size){
+ const lastSector=[...lastValidAreas.keys()].at(-1);
+ const [position,streetLevel]=lastSector.split(':');
+ const center=position.split(',').map(Number);
+ if(Math.abs(center[0])<=90 && Math.abs(center[1])<=180){
+  map.setView(center,streetLevel==='true' ? 15 : 14,{animate:false});
+  clearTimeout(areaTimer);
+ }
+}
+const firstArea=loadCurrentArea();
+if('serviceWorker' in navigator){
+ firstArea.finally(()=>navigator.serviceWorker.register('./sw.js')).catch(()=>{});
+}
 
 </script>
 </body>

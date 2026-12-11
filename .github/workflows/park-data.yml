@@ -3,11 +3,6 @@ on:
   schedule:
     - cron: '37 4 * * 2'
   workflow_dispatch:
-    inputs:
-      publish:
-        description: Publier sur GitHub Pages après les validations
-        type: boolean
-        default: false
 
 concurrency:
   group: parklibre-data
@@ -25,11 +20,13 @@ jobs:
       contents: read
       actions: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
       - name: Vérifier le code et préparer l’environnement
@@ -73,34 +70,18 @@ jobs:
           node scripts/verify-data.js "$RUNNER_TEMP/nouveau"
           python scripts/export-data.py "$RUNNER_TEMP/nouveau"
       - name: Conserver le lot validé
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: parklibre-data
           path: ${{ runner.temp }}/nouveau
           if-no-files-found: error
           retention-days: 90
-      - name: Préparer le site
-        if: inputs.publish || (github.event_name == 'schedule' && vars.PARKLIBRE_PAGES_AUTO == 'true')
-        run: |
-          mkdir -p "$RUNNER_TEMP/pages"
-          cp index.html favicon.ico parking-model.js data-policy.js static-data.js sources.html DATA-LICENSE.md "$RUNNER_TEMP/pages/"
-          cp -a vendor "$RUNNER_TEMP/pages/"
-          cp -a "$RUNNER_TEMP/nouveau" "$RUNNER_TEMP/pages/data"
-          touch "$RUNNER_TEMP/pages/.nojekyll"
-      - uses: actions/upload-pages-artifact@v3
-        if: inputs.publish || (github.event_name == 'schedule' && vars.PARKLIBRE_PAGES_AUTO == 'true')
+      - name: Préparer la version à valider
+        run: bash scripts/stage-site.sh "$RUNNER_TEMP/nouveau" "$RUNNER_TEMP/pages"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
+          name: parklibre-site
           path: ${{ runner.temp }}/pages
-  publish:
-    needs: collect
-    if: inputs.publish || (github.event_name == 'schedule' && vars.PARKLIBRE_PAGES_AUTO == 'true')
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30

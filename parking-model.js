@@ -45,7 +45,7 @@ function osmParking(element){
  };
 }
 
-const feeLabels = {free:'Gratuit',paid:'Payant'};
+const feeLabels = {free:'Gratuité confirmée par une source officielle',paid:'Payant'};
 const euros = new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'});
 
 const parisRateFields = [
@@ -85,8 +85,11 @@ function parisParking(feature){
 }
 
 const comparisonFields = [
- [30,'30 min','tf_30mn_e'],[60,'1 h','tarif_1h'],[120,'2 h','tarif_2h'],
- [180,'3 h','tarif_3h'],[240,'4 h','tarif_4h'],[1440,'24 h','tarif_24h']
+ [10,'10 min'],[15,'15 min','tf_15mn_e'],[20,'20 min'],[30,'30 min','tf_30mn_e'],
+ [40,'40 min'],[50,'50 min'],[60,'1 h','tarif_1h'],[90,'1 h 30','tf_1h30_e'],
+ [120,'2 h','tarif_2h'],[150,'2 h 30'],[180,'3 h','tarif_3h'],[240,'4 h','tarif_4h'],
+ [420,'7 h','tf_7h_e'],[480,'8 h','tf_8h_e'],[540,'9 h','tf_9h_e'],
+ [600,'10 h','tf_10h_e'],[660,'11 h','tf_11h_e'],[720,'12 h','tf_12h_e'],[1440,'24 h','tarif_24h']
 ];
 
 function normalized(value){
