@@ -1,6 +1,6 @@
 'use strict';
-// Run separately with Playwright and a Chromium executable installed.
-const { chromium }=require('playwright');
+// Run separately with Playwright, Chromium and WebKit installed.
+const { chromium, webkit }=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');
 const http=require('node:http');
@@ -8,9 +8,48 @@ const path=require('node:path');
 const zlib=require('node:zlib');
 const manifest=require('../data/manifest.json');
 
+// Playwright WebKit can reject navigations with setOffline(true) even when
+// a minimal worker responds unconditionally. Cut the origin connection instead.
+async function testOriginLoss(engine,base,setUnavailable){
+ const browser=await engine.launch(engine===chromium ? {executablePath:process.env.CHROMIUM || '/usr/bin/chromium'} : {});
+ try{
+  const context=await browser.newContext({isMobile:true,hasTouch:true,viewport:{width:390,height:844}});
+  await context.route(/tile[.]openstreetmap[.]org|server[.]arcgisonline[.]com/,route=>route.abort());
+  const page=await context.newPage();
+  await page.goto(base);
+  await page.waitForFunction(()=>navigator.serviceWorker.controller && parkingsLoaded);
+  await page.evaluate(()=>map.setView([45.764,4.8357],17,{animate:false}));
+  await page.waitForFunction(()=>currentSector().endsWith(':lyon') && !activeLoad && parkingsLoaded &&
+   JSON.parse(sessionStorage.getItem(viewKey))?.zoom===17);
+  const snapshot=()=>page.evaluate(()=>[currentSector(),map.getZoom(),parkings.map(p=>p.id).sort()]);
+  const before=await snapshot();
+  assert(before[2].length>0);
+  setUnavailable(true);
+  await page.reload();
+  const restored=tab=>tab.waitForFunction(()=>offline && loadedFromOfflineShell && parkingsLoaded &&
+   parkings.length>0 && currentSector().endsWith(':lyon'));
+  await restored(page);
+  assert.deepEqual(await snapshot(),before);
+  const tab=await context.newPage();
+  await tab.goto(base+'?source=test');
+  await restored(tab);
+  assert.equal(await tab.evaluate(()=>currentSector()),before[0]);
+  setUnavailable(false);
+  for(const view of [page,tab]){
+   await view.waitForFunction(()=>!offline && !activeLoad && parkingsLoaded && parkings.length && !parkings[0].staleAt);
+  }
+  console.log(engine.name(), 'origine indisponible, rechargement, nouvel onglet et reconnexion validés');
+ }finally{
+  setUnavailable(false);
+  await browser.close();
+ }
+}
+
 async function main(){
+ let originDown=false;
  const transfers=new Map();
  const server=http.createServer(async(req,res)=>{
+  if(originDown) return req.socket.destroy();
   try{
    const pathname=new URL(req.url,'http://localhost').pathname;
    if(!pathname.startsWith('/parklibre/')){res.writeHead(404).end();return;}
@@ -29,6 +68,7 @@ async function main(){
  try{
   browser=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium',headless:true,args:['--no-sandbox']});
   const base='http://127.0.0.1:'+server.address().port+'/parklibre/';
+  for(const engine of [chromium,webkit]) await testOriginLoss(engine,base,value=>{originDown=value;});
   const page=await browser.newPage({viewport:{width:1366,height:900},
    geolocation:{latitude:45.764,longitude:4.836},permissions:['geolocation']});
   const failures=[],legacy=[];
