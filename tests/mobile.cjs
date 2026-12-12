@@ -69,6 +69,12 @@ async function main(){
     await reachable('#close-filters,#apply-filters');
     await page.click('#apply-filters');
    }
+   await page.click('[data-view=car]');
+   await settle();
+   await reachable('#car-panel [data-map]');
+   await scrollPanel('#car-panel');
+   await reachable('#car-center');
+   await page.click('[data-view=map]');
    await page.click('#compare-button');
    await settle();
    await reachable('#compare-panel [data-map],#compare-duration');
@@ -86,6 +92,7 @@ async function main(){
   await page.setViewportSize({width:390,height:844});
   await settle();
   if(!before){
+   await page.waitForFunction(()=>innerWidth===390 && innerHeight===844 && byId('choices').parentNode.id==='filter-body');
    await page.click('#open-filters');
    await page.click('#fee-paid');
    await page.check('#pmr-filter');

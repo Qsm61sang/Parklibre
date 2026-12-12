@@ -2,7 +2,7 @@ name: ParkLibre validation
 on:
   pull_request:
   push:
-    branches: [v075, v076, v077]
+    branches: [v075, v076, v077, v08]
   workflow_dispatch:
 
 permissions:

@@ -2,12 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-bgJ6YKD37V0V3H2sOWDjgy4qXoUmBgqOM1kWhQ11E9ej3rIasVmd5sKx7tz449GS'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-kjbge4MkiSaWmP7HkMZ5lqWEt8JWkuazKs5CVDSd3h66XkJeQ6uO1jM5IAo6ajuD'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-rRkKoLexiJDFxmerLtQULqgAwH3o53Z/t2UXuPgO8P6MBtkJfNm3UmEKvvF95apd'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-l4YsLyAdmBfpjdwkgNs7niWSSsbhmLM0C50modLS1eoZDxDMEcrrcaRU4B9/Cj9i'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="referrer" content="no-referrer">
-<title>ParkLibre V0.7.7 FINAL STABLE</title>
+<title>ParkLibre V0.8 BÊTA</title>
 <link rel="icon" href="./favicon.ico" type="image/x-icon" sizes="64x64">
 <link rel="stylesheet" href="./vendor/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H">
 <link rel="stylesheet" href="./vendor/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV">
@@ -79,13 +79,13 @@ button:active,.route:active{transform:translateY(1px)}
 .status-line{color:var(--muted);font-size:.75rem;line-height:1.35}
 .status-line.loading::before{content:'';display:inline-block;width:10px;height:10px;margin-right:6px;border:2px solid var(--line);border-top-color:var(--green);border-radius:50%;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.bottom-nav{z-index:420;background:var(--bg);border-top:1px solid var(--line);padding:4px max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom,0px) max(8px,env(safe-area-inset-left));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.bottom-nav{z-index:420;background:var(--bg);border-top:1px solid var(--line);padding:4px max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom,0px) max(8px,env(safe-area-inset-left));display:grid;grid-template-columns:1fr 1.2fr 1fr 1fr 1.1fr;gap:1px}
 .bottom-nav button{background:transparent;border:0;color:var(--muted);font-size:.74rem;display:grid;justify-items:center;align-content:center;gap:2px;padding:3px}
 .bottom-nav button[aria-current=page]{color:var(--green);background:var(--panel)}
 .nav-icon{font-size:1.25rem;line-height:1.1}
 .view-panel{position:absolute;z-index:430;inset:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));overflow:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 12px 38px #10182765;animation:enter .18s ease-out}
 @keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@media(min-width:700px){.view-panel{width:390px;right:auto;left:12px}.bottom-nav{grid-template-columns:repeat(4,minmax(120px,180px));justify-content:center}.filter-group{flex:1 1 0}}
+@media(min-width:700px){.view-panel{width:390px;right:auto;left:12px}.bottom-nav{grid-template-columns:repeat(5,minmax(120px,180px));justify-content:center}.filter-group{flex:1 1 0}}
 .panel-heading,.sheet-heading{justify-content:space-between;align-items:flex-start;margin-bottom:10px}
 h2{font-size:1.25rem;line-height:1.25;overflow-wrap:anywhere}
 h3{font-size:.92rem;margin:16px 0 5px}
@@ -201,12 +201,22 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
  .toolbar button{padding-inline:5px}
  .bottom-nav button{font-size:.69rem}
 }
+.bottom-nav button{min-width:0;padding-inline:0}
+@media(max-width:370px){.bottom-nav button{font-size:.64rem}}
+.car-pin{background:var(--green);color:var(--bg);border:3px solid white;border-radius:50%;box-shadow:0 3px 10px #0006;display:grid;place-items:center}
+.car-icon{width:24px;height:22px;display:block}
+#car-panel button:not(.icon-button){width:100%;margin-block:4px;min-height:44px}
+#car-saved{border:1px solid var(--green);border-radius:16px;padding:12px;background:var(--bg)}
+#car-info{margin:0 0 8px;line-height:1.6}
+#car-title{display:flex;align-items:center;gap:8px}
+#car-title svg,[data-view=car].saved{color:var(--green)}
+#car-delete{color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
- <div class="top"><div><h1>Park<span>Libre</span></h1><p class="muted">Ne tourne plus en rond</p></div><span class="version">V0.7.7 FINAL STABLE</span></div>
+ <div class="top"><div><h1>Park<span>Libre</span></h1><p class="muted">Ne tourne plus en rond</p></div><span class="version">V0.8 BÊTA</span></div>
  <div id="filter-home">
  <div id="choices">
  <div class="filters">
@@ -256,6 +266,25 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
   <h3>Historique des recherches</h3>
   <div id="history" class="results"></div>
  </section>
+ <section class="view-panel" id="car-panel" aria-labelledby="car-title" hidden>
+  <div class="panel-heading"><h2 id="car-title" tabindex="-1">Ma voiture</h2><button class="icon-button" data-map aria-label="Retour à la carte">×</button></div>
+  <div id="car-saved" hidden>
+   <p id="car-info"></p>
+   <button id="car-find" class="primary">Retrouver ma voiture</button>
+   <button id="car-delete">Effacer la place</button>
+  </div>
+  <p id="car-status" role="status"></p>
+  <div id="car-actions">
+   <p class="muted">À l’arrêt, enregistre ta place ici. Sa position précise reste dans ce navigateur jusqu’à effacement. Aucun suivi en arrière-plan.</p>
+   <button id="car-gps" class="primary">Enregistrer ma place par GPS</button>
+   <button id="car-center">Utiliser le centre de la carte</button>
+   <p class="muted">Sans GPS, centre la carte sur ta place puis reviens ici. Pour un parking couvert, vise l’entrée.</p>
+  </div>
+  <div id="car-confirm" hidden>
+   <button class="primary" id="car-yes"></button>
+   <button id="car-no">Annuler</button>
+  </div>
+ </section>
  <section class="view-panel" id="favorites-panel" aria-labelledby="favorites-title" hidden>
   <div class="panel-heading"><h2 id="favorites-title" tabindex="-1">Favoris</h2><button class="icon-button" data-map aria-label="Retour à la carte">×</button></div>
   <button id="refresh-favorites" type="button">Actualiser les favoris</button>
@@ -269,7 +298,7 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
   <div class="results"><button id="clear-history">Effacer l’historique</button><button id="forget-gps">Oublier ma position GPS</button></div>
   <p class="status-line" id="settingsStatus" role="status"></p>
   <h3>Plan hors connexion</h3>
-  <p class="muted">Enregistre les rues autour du centre arrondi de la carte pour 24 h. Une demande à l’IGN remplace le plan précédent. Couverture locale limitée, sans guidage. Les identifiants des résultats et le zoom restent dans cet onglet pour restaurer la vue. Aucune coordonnée GPS précise n’est enregistrée.</p>
+  <p class="muted">Enregistre les rues autour du centre arrondi de la carte pour 24 h. Une demande à l’IGN remplace le plan précédent. Couverture locale limitée, sans guidage. Les identifiants des résultats et le zoom restent dans cet onglet pour restaurer la vue. Le plan ne conserve pas le GPS précis. Une place enregistrée dans Voiture reste séparée et se supprime depuis cet onglet.</p>
   <div class="results"><button id="save-roads">Télécharger le plan IGN du secteur</button><button id="delete-roads">Effacer le plan IGN</button></div>
   <p id="roads-status" class="status-line" role="status"></p>
   <h3>Légende</h3>
@@ -293,6 +322,7 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
 <nav class="bottom-nav" aria-label="Navigation principale">
  <button data-view="map" aria-current="page"><span class="nav-icon" aria-hidden="true">⌖</span>Carte</button>
  <button data-view="search"><span class="nav-icon" aria-hidden="true">⌕</span>Recherche</button>
+ <button data-view="car"><svg class="car-icon" aria-hidden="true" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10 6 4h12l3 6v8H3zM3 10h18M6 13h3m6 0h3M6 18v3m12-3v3"/></svg>Voiture</button>
  <button data-view="favorites"><span class="nav-icon" aria-hidden="true">☆</span>Favoris</button>
  <button data-view="settings"><span class="nav-icon" aria-hidden="true">⚙</span>Réglages</button>
 </nav>
@@ -1256,11 +1286,12 @@ map.on('moveend',()=>{
 new ResizeObserver(()=>map.invalidateSize({pan:true,debounceMoveend:true})).observe(document.getElementById('map'));
 
 let activeView = 'map';
-const views = ['search','favorites','settings','nearest','compare'];
+const views = ['car','search','favorites','settings','nearest','compare'];
 const navigation = document.querySelectorAll('[data-view]');
 
 function showView(view,focus = true){
  if(activeView === 'search' && view !== 'search') cancelSearch();
+ if(activeView==='car') cancelCar();
  activeView = view;
  document.querySelector('.map-surface').inert = view !== 'map';
  for(const type of views) byId(type+'-panel').hidden = type !== view;
@@ -1270,6 +1301,10 @@ function showView(view,focus = true){
  }
  if(view === 'settings') announce('roads-status',roadDescription(readRoads()));
  if(view === 'favorites') renderFavorites();
+ if(view==='car'){
+  renderCar();
+  byId('car-panel').scrollTop=0;
+ }
  if(view === 'search'){
   byId('suggestions').replaceChildren();
   announce('searchStatus','');
@@ -1334,6 +1369,95 @@ byId('clear-history').addEventListener('click',()=>{
  renderHistory();
  announce('settingsStatus',removed ? 'Historique effacé.' : 'Historique effacé pour cette session.');
 });
+
+// A deliberate, local-only parking bookmark, independent of the live GPS fix.
+const carKey='parklibre.car.v1';
+let carPin,carRequest=0,carPending;
+function readCar(){
+ const car=JSON.parse(localStorage.getItem(carKey));
+ if(car && Array.isArray(car.point) && car.point.length===2 && car.point.every(Number.isFinite) &&
+    Math.abs(car.point[0])<=90 && Math.abs(car.point[1])<=180 && Number.isFinite(car.time)) return car;
+}
+function cancelCar(){
+ carRequest++;
+ carPending=undefined;
+ byId('car-gps').disabled=false;
+ byId('car-center').disabled=false;
+ byId('car-confirm').hidden=true;
+ byId('car-actions').hidden=false;
+ announce('car-status','');
+}
+function renderCar(){
+ carPin?.remove();
+ carPin=undefined;
+ byId('car-saved').hidden=true;
+ try{
+  const car=readCar();
+  if(!car) return;
+  const time=new Date(car.time).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});
+  const source=Number.isFinite(car.accuracy)?'GPS ± '+Math.ceil(car.accuracy)+' m':'Centre de la carte';
+  byId('car-info').textContent=time+' · '+source+(gpsCoords?' · '+displayDistance(map.distance(gpsCoords,car.point))+' à vol d’oiseau depuis le dernier relevé GPS':'');
+  byId('car-saved').hidden=false;
+  carPin=L.marker(car.point,{title:'Ma voiture',zIndexOffset:2000,
+   icon:L.divIcon({className:'car-pin',html:document.querySelector('[data-view=car] svg').outerHTML,iconSize:[40,40]})
+  }).addTo(map).on('click',()=>showView('car'));
+ }catch{announce('car-status','Lecture de la place impossible dans ce navigateur.');}
+ finally{document.querySelector('[data-view=car]').classList.toggle('saved',!!carPin);}
+}
+function confirmCar(next){
+ cancelCar();
+ carPending=next;
+ byId('car-actions').hidden=true;
+ byId('car-confirm').hidden=false;
+ const label=next?(carPin?'Remplacer la place':'Confirmer la place'):'Confirmer la suppression';
+ announce('car-status',next?(next.accuracy==null?'Centre sélectionné':'Précision GPS ± '+Math.ceil(next.accuracy)+' m')+
+  (carPin?' · La place précédente sera remplacée.':' · Enregistrer ici ?'):'Effacer cette place de ce navigateur ?');
+ byId('car-yes').textContent=label;
+ byId('car-yes').focus();
+}
+byId('car-no').onclick=()=>{cancelCar();byId('car-gps').focus();};
+byId('car-yes').onclick=()=>{
+ if(carPending===undefined) return;
+ const next=carPending;
+ cancelCar();
+ try{
+  if(next) localStorage.setItem(carKey,JSON.stringify(next));
+  else localStorage.removeItem(carKey);
+ }catch{announce('car-status','Modification impossible. Vérifie le stockage du navigateur.');return;}
+ renderCar();
+ announce('car-status',next?'Place enregistrée sur cet appareil.':'Place effacée.');
+ byId(next?'car-find':'car-gps').focus();
+};
+byId('car-delete').onclick=()=>confirmCar(null);
+byId('car-find').onclick=()=>{
+ if(!carPin) return;
+ const point=carPin.getLatLng();
+ showView('map');
+ map.setView(point,18,{animate:false});
+};
+byId('car-center').onclick=()=>{
+ const {lat,lng}=map.getCenter().wrap();
+ confirmCar({point:[lat,lng],time:Date.now()});
+};
+byId('car-gps').onclick=()=>{
+ const id=++carRequest;
+ const failed=()=>{
+  if(id!==carRequest) return;
+  cancelCar();
+  announce('car-status','Position indisponible. Centre la carte sur ta place pour la marquer sans GPS.');
+ };
+ if(!navigator.geolocation) return failed();
+ byId('car-gps').disabled=true;
+ byId('car-center').disabled=true;
+ announce('car-status','Recherche GPS…',true);
+ navigator.geolocation.getCurrentPosition(({coords})=>{
+  if(id===carRequest) confirmCar({point:[coords.latitude,coords.longitude],accuracy:coords.accuracy,time:Date.now()});
+ },failed,{enableHighAccuracy:true,maximumAge:0,timeout:12000});
+};
+window.addEventListener('storage',event=>{
+ if(event.key===carKey || event.key===null){cancelCar();renderCar();}
+});
+renderCar();
 
 function locate(){
  const gps = byId('gps');

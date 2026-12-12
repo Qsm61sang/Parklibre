@@ -13,9 +13,11 @@ const manifest=require('../data/manifest.json');
 async function testOriginLoss(engine,base,setUnavailable){
  const browser=await engine.launch(engine===chromium ? {executablePath:process.env.CHROMIUM || '/usr/bin/chromium'} : {});
  try{
-  const context=await browser.newContext({isMobile:true,hasTouch:true,viewport:{width:390,height:844}});
+  const context=await browser.newContext({permissions:["geolocation"],geolocation:{latitude:45.764123,longitude:4.835789,accuracy:8},isMobile:true,hasTouch:true,viewport:{width:390,height:844}});
   await context.route(/tile[.]openstreetmap[.]org|server[.]arcgisonline[.]com/,route=>route.abort());
   const page=await context.newPage();
+  const errors=[];
+  context.on('weberror',event=>errors.push(event.error().message));
   await page.goto(base);
   await page.waitForFunction(()=>navigator.serviceWorker.controller && parkingsLoaded);
   await page.evaluate(()=>map.setView([45.764,4.8357],17,{animate:false}));
@@ -24,20 +26,37 @@ async function testOriginLoss(engine,base,setUnavailable){
   const snapshot=()=>page.evaluate(()=>[currentSector(),map.getZoom(),parkings.map(p=>p.id).sort()]);
   const before=await snapshot();
   assert(before[2].length>0);
+  await page.click('[data-view=car]');
+  await page.click('#car-gps');
+  await page.waitForSelector('#car-yes');
+  assert.equal(await page.evaluate(()=>localStorage.getItem(carKey)),null);
+  await page.click('#car-yes');
+  await page.click('#car-center');
+  await page.click('#car-no');
+  assert.deepEqual(await page.evaluate(()=>readCar().point),[45.764123,4.835789]);
   setUnavailable(true);
   await page.reload();
-  const restored=tab=>tab.waitForFunction(()=>offline && loadedFromOfflineShell && parkingsLoaded &&
+  const restored=tab=>tab.waitForFunction(()=>document.querySelector('#parkingStatus')?.textContent.includes('Hors connexion') &&
+   offline && loadedFromOfflineShell && parkingsLoaded &&
    parkings.length>0 && currentSector().endsWith(':lyon'));
-  await restored(page);
+  await restored(page).catch(async error=>{console.error(errors,await page.title(),(await page.innerText('body')).slice(0,350));throw error;});
   assert.deepEqual(await snapshot(),before);
   const tab=await context.newPage();
   await tab.goto(base+'?source=test');
   await restored(tab);
   assert.equal(await tab.evaluate(()=>currentSector()),before[0]);
+  await tab.click('[data-view=car]');
+  await tab.click('#car-find');
+  assert(await tab.evaluate(()=>map.getZoom()===18 && map.distance(map.getCenter(),[45.764123,4.835789])<2));
+  await tab.click('.car-pin');
+  await tab.click('#car-delete');
+  await tab.click('#car-yes');
+  await page.waitForFunction(()=>!carPin && !localStorage.getItem(carKey));
   setUnavailable(false);
   for(const view of [page,tab]){
    await view.waitForFunction(()=>!offline && !activeLoad && parkingsLoaded && parkings.length && !parkings[0].staleAt);
   }
+  assert.deepEqual(errors,[]);
   console.log(engine.name(), 'origine indisponible, rechargement, nouvel onglet et reconnexion validés');
  }finally{
   setUnavailable(false);
@@ -360,6 +379,13 @@ async function main(){
   await api.click('#gps');
   assert.match(await api.innerText('#gpsStatus'),/Position refusée/);
   assert(await api.isEnabled('#gps'));
+  await api.click('[data-view=car]');
+  await api.click('#car-gps');
+  assert.match(await api.innerText('#car-status'),/indisponible/);
+  await api.click('#car-center');
+  await api.click('#car-yes');
+  assert(await api.evaluate(()=>map.distance(map.getCenter(),readCar().point)<1));
+  await api.click('[data-view=map]');
   await api.evaluate(()=>map.setView([49.1829,-0.3707],15,{animate:false}));
   await api.waitForFunction(()=>parkings.some(row=>row.id==='osm:node:9002'));
   assert.deepEqual(attempted,['ovp.dresel.systems','overpass.private.coffee']);

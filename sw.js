@@ -2,7 +2,7 @@
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'parklibre-shell:'+scope.pathname+':';
-const cacheName = cachePrefix+'v077-2';
+const cacheName = cachePrefix+'v08-beta1';
 const shell = [
  './','./index.html','./favicon.ico','./data-policy.js','./parking-model.js','./static-data.js','./offline-map.js',
  './sources.html','./vendor/leaflet.js','./vendor/leaflet.css','./vendor/leaflet.markercluster.js',
@@ -35,6 +35,11 @@ self.addEventListener('fetch',event=>{
   key.hash='';
  }
  if(!shellUrls.has(key.href)) return;
+ // Serve pinned Leaflet assets locally even when the network appears online.
+ if(key.pathname.startsWith(scope.pathname+"vendor/")){
+  event.respondWith(caches.open(cacheName).then(cache=>cache.match(key.href)).then(saved=>saved || fetch(request)));
+  return;
+ }
  // Keep the installed shell coherent offline and let a rollback win as soon as the network responds.
  const savedShell=async()=>{
   const cache=await caches.open(cacheName);
