@@ -184,8 +184,16 @@ async function main(){
   assert(!(await recovered.locator('#parkingStatus').textContent()).includes('Couverture partielle'));
   await recovery.setOffline(true);
   await recovered.reload();
-  await recovered.waitForFunction(()=>!navigator.onLine && parkingsLoaded && parkings.length>0 && currentSector().endsWith(':paris'));
+  await recovered.waitForFunction(()=>parkingsLoaded && parkings.length>0 && currentSector().endsWith(':paris') &&
+   document.querySelector('#parkingStatus').textContent.includes('Hors connexion'));
+  assert(await recovered.evaluate(async()=>{
+   try{await fetch('./data/manifest.json',{method:'HEAD',cache:'no-store'});return false;}
+   catch{return true;}
+  }), 'Le réseau doit être réellement indisponible après le rechargement');
+  const refreshedManifest=recovered.waitForResponse(response=>
+   response.url()===base+'data/manifest.json' && response.request().method()==='GET' && response.ok());
   await recovery.setOffline(false);
+  await refreshedManifest;
   await recovered.waitForFunction(()=>navigator.onLine && parkingsLoaded &&
    !document.querySelector('#parkingStatus').textContent.match(/Hors connexion|Recherche|Copie du/));
   await recovered.route(/overpass|ovp\.dresel\.systems/,route=>route.fulfill({
@@ -196,7 +204,7 @@ async function main(){
   await recovered.waitForFunction(()=>parkings.some(row=>row.id==='osm:node:9001'));
   await recovery.setOffline(true);
   await recovered.reload();
-  await recovered.waitForFunction(()=>!navigator.onLine && Math.abs(map.getCenter().lat-43.605)<0.001 &&
+  await recovered.waitForFunction(()=>document.querySelector('#parkingStatus').textContent.includes('Hors connexion') && Math.abs(map.getCenter().lat-43.605)<0.001 &&
    parkings.some(row=>row.id==='osm:node:9001'));
   await recovery.close();
 

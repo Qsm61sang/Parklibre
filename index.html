@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-MGSRCL8hH1/iPLIKLdfTyDadSxkLrX79xJoM5M1e/VqxzLTLJrRGT+Drt7qEJoNK'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-Gd/oRgGJv05bfg/kxEycJepYJcL6Xbek+AEhD6+wtuKLPaOU7sZ0eDwjn7VqACfN'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-mDeg9ECHehR8SHwjUBOfLnTkOWmorvnJO20hyOCt4a/3uvo1K/2xPWaPb53nJedm'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-Gd/oRgGJv05bfg/kxEycJepYJcL6Xbek+AEhD6+wtuKLPaOU7sZ0eDwjn7VqACfN'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -835,7 +835,10 @@ let expiryTimer;
 let activeLoad;
 let renderSector;
 let refreshPending = false;
-let offline = !navigator.onLine;
+// A cached navigation can succeed even when Chromium still reports an online renderer.
+const loadedFromOfflineShell = performance.getEntriesByType('navigation')[0]?.serverTiming
+ ?.some(metric=>metric.name==='parklibre-offline-shell');
+let offline = !navigator.onLine || Boolean(loadedFromOfflineShell);
 
 function savedDataMessage(times){
  if(!times.length) return '';
@@ -1026,12 +1029,25 @@ window.addEventListener('offline',()=>{
  loadCurrentArea();
 });
 
-window.addEventListener('online',()=>{
+function resumeOnline(){
  if(!offline || !navigator.onLine) return;
  offline = false;
  refreshPending = true;
  scheduleArea(250);
-});
+}
+window.addEventListener('online',resumeOnline);
+
+async function checkOfflineShellConnection(){
+ if(!offline || !navigator.onLine) return;
+ try{
+  // HEAD bypasses the service worker cache, so a response proves the origin is reachable.
+  const response=await fetch(location.href,{method:'HEAD',cache:'no-store',signal:AbortSignal.timeout(3000)});
+  if(response.ok) resumeOnline();
+ }catch{
+  // Keep the saved sector visible while the network is unavailable.
+ }
+ if(offline && navigator.onLine) setTimeout(checkOfflineShellConnection,2000);
+}
 
 map.on('moveend',()=>{
  updateSheetDistance();
@@ -1527,6 +1543,7 @@ if(offline && lastValidAreas.size){
  }
 }
 const firstArea=loadCurrentArea();
+if(loadedFromOfflineShell && navigator.onLine) void checkOfflineShellConnection();
 if('serviceWorker' in navigator){
  firstArea.finally(()=>navigator.serviceWorker.register('./sw.js')).catch(()=>{});
 }

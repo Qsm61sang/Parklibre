@@ -31,7 +31,11 @@ self.addEventListener('fetch',event=>{
  // Keep the installed shell coherent offline and let a rollback win as soon as the network responds.
  const savedShell=async()=>{
   const cache=await caches.open(cacheName);
-  return await cache.match(request) || Response.error();
+  const saved=await cache.match(request);
+  if(!saved || request.mode!=='navigate') return saved || Response.error();
+  const headers=new Headers(saved.headers);
+  headers.append('Server-Timing','parklibre-offline-shell');
+  return new Response(saved.body,{status:saved.status,statusText:saved.statusText,headers});
  };
  event.respondWith(self.navigator.onLine===false ? savedShell() : fetch(request).catch(savedShell));
 });
