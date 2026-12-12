@@ -1,0 +1,190 @@
+/* Shared by the static dataset builder and the browser. */
+const PARKLIBRE_DATA = (() => {
+ const cellSize = 0.02;
+ const contains = ([lat,lon],[south,west,north,east]) =>
+  lat>=south && lat<=north && lon>=west && lon<=east;
+ const distance = (a,b) => {
+  const rad = Math.PI/180;
+  const h = Math.sin((b[0]-a[0])*rad/2)**2 +
+   Math.cos(a[0]*rad)*Math.cos(b[0]*rad)*Math.sin((b[1]-a[1])*rad/2)**2;
+  return 12742000*Math.asin(Math.min(1,Math.sqrt(h)));
+ };
+ function cells([south,west,north,east],size=cellSize){
+  const result = [];
+  for(let y=Math.floor(south/size);y<=Math.floor(north/size);y++){
+   for(let x=Math.floor(west/size);x<=Math.floor(east/size);x++) result.push(y+','+x);
+  }
+  return result;
+ }
+ const compact = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
+  .replace(/\b(parkings?|parc relais|saemes|indigo|effia|naolib|lpa|q[ -]?park|p\+r)\b/g,'')
+  .replace(/[^a-z0-9]/g,'');
+ const unquote = (item,state) => ({...item,fee:'',prices:undefined,officialQuotes:undefined,rates:undefined,tariffState:state});
+ const indications = {
+  conflict:'Tarif à vérifier · sources contradictoires',
+  expired:'Tarif à vérifier · information expirée',
+  osmFree:'Gratuité indiquée par OSM, à vérifier',
+  conditional:'Tarif sous conditions',
+  unchecked:'Tarif à vérifier',
+  officialFreeUnverified:'Gratuité publiée · date à vérifier'
+ };
+ function display(item,now=Date.now()){
+  if(item.tariffState === 'conflict') return unquote(item,'conflict');
+  if(item.tariffExpiry && Date.parse(item.tariffExpiry)<=now) return unquote(item,'expired');
+  if(item.source === 'OpenStreetMap' && item.fee==='free'){
+   if(item.excluded || item.restricted || item.feeConditions || item.rateConditions) return unquote(item,'conditional');
+   return unquote(item,'osmFree');
+  }
+  if(item.source === 'OpenStreetMap' && Object.values(item.prices || {}).includes(0)){
+   const prices = Object.fromEntries(Object.entries(item.prices).filter(([,price])=>price>0));
+   return {...item,prices};
+  }
+  if(item.fee==='free' && (item.feeConditions || item.rateConditions || item.maxStay)) return unquote(item,'conditional');
+  if(item.fee==='free' && !item.confirmedFree) return unquote(item,item.tariffState || 'unchecked');
+  return item;
+ }
+ function candidates(item,other){
+  if(item.kind!==other.kind) return false;
+  const sameName = compact(item.name) && compact(item.name) === compact(other.name) && compact(item.name)!=='stationnementenrue';
+  if(item.kind === 'street'){
+   if(item.side && other.side && item.side!==other.side) return false;
+   const line = item.geometry || other.geometry;
+   const point = item.geometry ? other.coords : item.coords;
+   const [s,w,n,e]=(item.geometry ? item.bounds : other.bounds) || [...other.coords,...other.coords];
+   if(!contains(point,[s-.00024,w-.00038,n+.00024,e+.00038])) return false;
+   return distance(line ? nearest(point,line) : item.coords,line ? point : other.coords)<25;
+  }
+  return (sameName && distance(item.coords,other.coords)<150) ||
+   (other.bounds && contains(item.coords,other.bounds)) ||
+   (item.bounds && contains(other.coords,item.bounds)) || distance(item.coords,other.coords)<28;
+ }
+ function nearest(point,line){
+  let nearestPoint=line[0], min=Infinity;
+  for(let i=1;i<line.length;i++){
+   const a=line[i-1], b=line[i];
+   const dy=b[0]-a[0], dx=(b[1]-a[1])*Math.cos(point[0]*Math.PI/180);
+   const ratio=Math.max(0,Math.min(1,((point[0]-a[0])*dy+(point[1]-a[1])*dx*Math.cos(point[0]*Math.PI/180))/(dy*dy+dx*dx || 1)));
+   const p=[a[0]+dy*ratio,a[1]+(b[1]-a[1])*ratio];
+   const d=distance(point,p);
+   if(d<min){min=d;nearestPoint=p;}
+  }
+  return nearestPoint;
+ }
+ function strong(a,b){
+  const first = a.references || [];
+  const second = b.references || [];
+  return first.some(ref=>second.includes(ref)) && distance(a.coords,b.coords)<400 &&
+   ((compact(a.name) && compact(a.name)===compact(b.name)) || (a.bounds && contains(b.coords,a.bounds))) &&
+   !((a.layer && b.layer && a.layer!==b.layer) || (a.level && b.level && a.level!==b.level));
+ }
+ function disagrees(a,b){
+  if((a.fee==='free' && (b.fee==='paid'||b.paidEvidence)) ||
+     (b.fee==='free' && (a.fee==='paid'||a.paidEvidence))) return true;
+  return a.prices && b.prices && Object.entries(a.prices).some(([duration,price])=>
+   Number.isFinite(b.prices?.[duration]) && b.prices[duration]!==price);
+ }
+ function resolve(official,osm,previous=[],now=Date.now()){
+  const byCell = new Map(), conflicts = new Set(previous), confirmed=new Map(), disagreements=[], duplicates=new Set();
+  const ownConflicts=new Set(official.filter(item=>item.tariffState==='conflict').map(item=>item.id));
+  const officialById = new Map(official.map(item=>[item.id,item]));
+  const osmById = new Map(osm.map(item=>[item.id,item]));
+  for(const item of official){
+   const bounds=item.bounds || [...item.coords,...item.coords];
+   for(const cell of cells(bounds)){
+    if(!byCell.has(cell)) byCell.set(cell,[]);
+    byCell.get(cell).push(item);
+   }
+  }
+  function nearby(item){
+   const [s,w,n,e]=item.bounds || [...item.coords,...item.coords];
+   const latPad=item.kind==='street' ? .00024 : .004;
+   const lonPad=item.kind==='street' ? .00038 : .007;
+   return [...new Set(cells([s-latPad,w-lonPad,n+latPad,e+lonPad]).flatMap(cell=>byCell.get(cell)||[]))];
+  }
+  for(const item of [...osm,...official]){
+   for(const other of nearby(item)){
+    if(item.kind!==other.kind || item.id===other.id || (officialById.has(item.id) && item.id>=other.id)) continue;
+    const conflict=disagrees(item,other);
+    if(item.kind==='street' && !conflict) continue;
+    const verified = osmById.has(item.id) && !item.excluded && !other.excluded &&
+     other.fee && display(other,now).fee===other.fee && strong(item,other);
+    if(!verified && !candidates(item,other)) continue;
+    if(!verified && item.kind==='parking' && !item.excluded && !other.excluded &&
+     !(item.level && other.level && item.level!==other.level) &&
+     !(item.layer && other.layer && item.layer!==other.layer) &&
+     ((compact(item.name) && compact(item.name)===compact(other.name)) ||
+      (distance(item.coords,other.coords)<8 && (!compact(item.name) || !compact(other.name))))){
+     duplicates.add(item.id);
+     duplicates.add(other.id);
+    }
+    if(verified){
+     if(!confirmed.has(item.id)) confirmed.set(item.id,[]);
+     confirmed.get(item.id).push(other);
+    }
+    if(conflict) disagreements.push([item.id,other.id]);
+   }
+  }
+  const matches = new Map([...confirmed].filter(([,items])=>items.length===1).map(([id,[item]])=>[id,item.id]));
+  const unresolved=new Set(disagreements.filter(([a,b])=>matches.get(a)!==b).flat());
+  for(const [a,b] of matches){
+   const authoritative=officialById.get(b);
+   if(!ownConflicts.has(b) && !unresolved.has(a) && !unresolved.has(b) && (authoritative.fee==='paid' || authoritative.confirmedFree)){
+    conflicts.delete(a);
+    conflicts.delete(b);
+   }
+  }
+  for(const [a,b] of disagreements){
+   if(matches.get(a)===b) continue;
+   conflicts.add(a);
+   // Une gratuité établie sur un autre accès/parking ambigu reste en suspens.
+   if(!osmById.has(a) || officialById.get(b).fee!=='paid') conflicts.add(b);
+  }
+  for(const id of ownConflicts) conflicts.add(id);
+  const aliases = new Map();
+  const officialRows = official.filter(item=>!item.excluded);
+  const osmRows = osm.filter(item=>{
+   const linked = matches.get(item.id);
+   if(!linked || conflicts.has(linked) || conflicts.has(item.id)) return !item.excluded;
+   if(!aliases.has(linked)) aliases.set(linked,[]);
+   aliases.get(linked).push(item.id);
+   return false;
+  });
+  // Detect same-source candidates separately. Shared coordinates or names alone never merge records.
+  const osmCells=new Map();
+  for(const item of osmRows.filter(row=>row.kind==='parking')){
+   const [lat,lon]=item.coords;
+   const neighbors=cells([lat-.0014,lon-.0022,lat+.0014,lon+.0022]);
+   for(const other of neighbors.flatMap(key=>osmCells.get(key)||[])){
+    if((item.layer && other.layer && item.layer!==other.layer) ||
+       (item.level && other.level && item.level!==other.level) || !candidates(item,other)) continue;
+    const name=compact(item.name);
+    if((name && name===compact(other.name)) ||
+       (distance(item.coords,other.coords)<8 && (!name || !compact(other.name)))){
+     duplicates.add(item.id);
+     duplicates.add(other.id);
+    }
+   }
+   const key=cells([lat,lon,lat,lon])[0];
+   if(!osmCells.has(key)) osmCells.set(key,[]);
+   osmCells.get(key).push(item);
+  }
+  const result = [...officialRows,...osmRows].map(item=>{
+   const refs = [...new Set([...(item.aliases || []),...(aliases.get(item.id) || [])])];
+   const accesses = [...new Map([...(item.accesses || []),...refs.flatMap(id=>osmById.get(id)?.accesses || [])].map(access=>[access.id,access])).values()];
+   const row = {...item,...(refs.length && {aliases:refs}),...(accesses.length && {accesses}),
+    ...(duplicates.has(item.id) && {possibleDuplicate:true})};
+   return conflicts.has(item.id) ? unquote(row,'conflict') : row;
+  });
+  return {items:result,conflicts:[...conflicts].sort(),disagreements:disagreements.length};
+ }
+ function matchesFee(item,mode){
+  const confirmed=item.fee==='free' && item.confirmedFree===true;
+  const reported=item.tariffState==='osmFree';
+  if(mode==='free') return confirmed || reported;
+  if(mode==='confirmed') return confirmed;
+  if(mode==='osm') return reported;
+  return mode==='all' || (item.fee || (reported ? 'osm' : 'unknown'))===mode;
+ }
+ return {cells,contains,distance,nearest,display,resolve,compact,indications,matchesFee};
+})();
+if(typeof module!=='undefined') module.exports=PARKLIBRE_DATA;

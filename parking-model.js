@@ -1,0 +1,261 @@
+function sourceValue(record,...keys){
+ for(const key of keys){
+  const value = record[key];
+  if(typeof value === 'string' && value.trim()) return value.trim();
+  if(typeof value === 'number' && Number.isFinite(value)) return String(value);
+ }
+ return '';
+}
+
+function feeCategory(value){
+ const normalized = value.toLowerCase();
+ if(['yes','oui','payant','payante'].includes(normalized)) return 'paid';
+ if(['no','non','gratuit','gratuite'].includes(normalized)) return 'free';
+ return '';
+}
+
+function parkingType(value){
+ const normalized = value.toLowerCase();
+ if(['underground','souterrain','souterraine'].includes(normalized)) return 'Souterrain';
+ if(['surface','extérieur','exterieur','plein air'].includes(normalized)) return 'Extérieur';
+ if(['covered','roofed','covered_surface','couvert','couverte','garage_boxes'].includes(normalized)) return 'Couvert';
+ return '';
+}
+
+function osmParking(element){
+ const tags = element.tags || {};
+ const parking = sourceValue(tags,'parking');
+ return {
+  ...osmProvenance(element),kind:'parking',
+  id:'osm:'+element.type+':'+(element.id ?? [element.lat ?? element.center?.lat,element.lon ?? element.center?.lon].join(',')),
+  coords:[element.lat ?? element.center?.lat,element.lon ?? element.center?.lon],
+  name:sourceValue(tags,'name'),
+  access:sourceValue(tags,'access'),
+  entrance:sourceValue(tags,'entrance'),level:sourceValue(tags,'level'),
+  reference:sourceValue(tags,'ref'),layer:sourceValue(tags,'layer'),
+  fee:osmFee(tags),prices:documentedFreePrices(tags),maxStay:sourceValue(tags,'maxstay'),
+  rates:sourceValue(tags,'charge'),
+  feeConditions:sourceValue(tags,'fee:conditional'),
+  rateConditions:sourceValue(tags,'charge:conditional'),
+  hours:sourceValue(tags,'opening_hours'),
+  capacity:sourceValue(tags,'capacity'),
+  accessibleSpaces:sourceValue(tags,'capacity:disabled'),pmr:accessibility(tags),
+  type:parking === 'underground' ? 'Souterrain' : tags.covered === 'yes' ? 'Couvert' : parkingType(parking),
+  maxHeight:sourceValue(tags,'maxheight')
+ };
+}
+
+const feeLabels = {free:'Gratuité confirmée par une source officielle',paid:'Payant'};
+const euros = new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'});
+
+const parisRateFields = [
+ ['tf_15mn_e','15 min'],['tf_30mn_e','30 min'],['tarif_1h','1 h'],
+ ['tf_1h30_e','1 h 30'],['tarif_2h','2 h'],['tarif_3h','3 h'],['tarif_4h','4 h'],
+ ['tf_7h_e','7 h'],['tf_8h_e','8 h'],['tf_9h_e','9 h'],['tf_10h_e','10 h'],
+ ['tf_11h_e','11 h'],['tf_12h_e','12 h'],['tarif_24h','24 h'],
+ ['abo_resident','Abonnement résident'],['abo_non_resident','Abonnement non-résident']
+];
+
+function parisParking(feature){
+ const fields = feature.properties || {};
+ const rates = parisRateFields
+  .filter(([key])=>Number.isFinite(fields[key]))
+  .map(([key,label])=>label+' · '+euros.format(fields[key]));
+ const freeFlag = sourceValue(fields,'gratuit');
+ const prices = Object.fromEntries(comparisonFields.flatMap(([minutes,,key])=>
+  Number.isFinite(fields[key]) && fields[key] >= 0 ? [[minutes,fields[key]]] : []));
+ const fee = freeFlag === '1' ? 'free' : freeFlag === '0' ? 'paid' : feeCategory(freeFlag);
+ const height = sourceValue(fields,'hauteur_max');
+ const users = normalized(fields.type_usagers);
+ return {
+  kind:'parking',source:'Paris Data',sourceUrl:'https://opendata.paris.fr/explore/dataset/stationnement-en-ouvrage/',
+  updated:sourceValue(fields,'mis_a_jour','date_maj','date_actualisation','date_mise_a_jour'),prices,
+  excluded:Boolean(users && users !== 'tous'),
+  id:'paris:'+(sourceValue(fields,'id','id_parc') || feature.geometry.coordinates?.join(',')),
+  coords:[feature.geometry.coordinates?.[1],feature.geometry.coordinates?.[0]],
+  name:sourceValue(fields,'nom','nom_parc','nom_du_parc'),
+  fee:fee || (Object.values(prices).some(price=>price>0) ? 'paid' : ''),
+  rates:rates.join('\n'),
+  hours:sourceValue(fields,'horaire_na'),
+  capacity:sourceValue(fields,'nb_places'),
+  accessibleSpaces:sourceValue(fields,'nb_pmr'),pmr:Number(fields.nb_pmr)>0,
+  type:parkingType(sourceValue(fields,'type_ouvrage')),
+  maxHeight:/^\d+(?:[.,]\d+)?$/.test(height) ? height+' cm' : height
+ };
+}
+
+const comparisonFields = [
+ [10,'10 min'],[15,'15 min','tf_15mn_e'],[20,'20 min'],[30,'30 min','tf_30mn_e'],
+ [40,'40 min'],[50,'50 min'],[60,'1 h','tarif_1h'],[90,'1 h 30','tf_1h30_e'],
+ [120,'2 h','tarif_2h'],[150,'2 h 30'],[180,'3 h','tarif_3h'],[240,'4 h','tarif_4h'],
+ [420,'7 h','tf_7h_e'],[480,'8 h','tf_8h_e'],[540,'9 h','tf_9h_e'],
+ [600,'10 h','tf_10h_e'],[660,'11 h','tf_11h_e'],[720,'12 h','tf_12h_e'],[1440,'24 h','tarif_24h']
+];
+
+function normalized(value){
+ return String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+}
+
+function heightInMeters(value){
+ const match = /^(\d+(?:[.,]\d+)?)\s*(cm|m)?$/i.exec(String(value ?? '').trim());
+ if(!match) return null;
+ const height = Number(match[1].replace(',','.')) / (match[2]?.toLowerCase() === 'cm' ? 100 : 1);
+ return height > 0 ? height : null;
+}
+
+function publicAccess(scope){
+ for(const key of ['access','vehicle','motor_vehicle','motorcar','restriction','condition','parking']){
+  const value = normalized(scope[key]);
+  if(/(?:^|[; ])(?:no|none|private|customers(?:_only)?|permit(?:_only)?|residents(?:_only)?|employees(?:_only)?|delivery|destination|members(?:_only)?|designated|discouraged|permissive|restricted|reserved|disabled|loading|loading_only|bus|taxi|emergency|separate|no[_ ](?:parking|stopping|standing))(?=$|[; ])/.test(value)) return false;
+  if(/^(?:access|vehicle|motor_vehicle|motorcar|restriction|condition)$/.test(key) && scope[key+':conditional']) return false;
+ }
+ return true;
+}
+
+function osmFee(tags){
+ if(tags['fee:conditional'] || tags['charge:conditional'] || tags['fee:interval']) return '';
+ const explicit = feeCategory(sourceValue(tags,'fee'));
+ if(explicit === 'free' && tags.charge && !/^0(?:[.,]0+)?\s*(?:EUR)?$/i.test(tags.charge)) return '';
+ return explicit || (/^\d+(?:[.,]\d+)?\s+EUR(?:\s*\/.*)?$/i.test(tags.charge || '') && Number.parseFloat(tags.charge) > 0 ? 'paid' : '');
+}
+
+function documentedFreePrices(tags){
+ if(osmFee(tags)!=='free' || tags.charge || tags['maxstay:conditional']) return undefined;
+ const value = normalized(tags.maxstay);
+ const parsed = /^(\d+(?:[.,]\d+)?)\s*(min(?:ute)?s?|h|hrs?|hours?|d(?:ays?)?)$/.exec(value);
+ const factor = {m:1,h:60,d:1440};
+ const maximum = ['no','unlimited'].includes(value) ? Infinity :
+  parsed ? Number(parsed[1].replace(',','.'))*factor[parsed[2][0]] : 0;
+ return Object.fromEntries(comparisonFields.filter(([minutes])=>minutes<=maximum).map(([minutes])=>[minutes,0]));
+}
+
+function osmProvenance(element){
+ return {
+  source:'OpenStreetMap',
+  sourceUrl:'https://www.openstreetmap.org/'+element.type+'/'+element.id,
+  updated:element.timestamp
+ };
+}
+
+function streetScope(tags,side){
+ const scope = {};
+ for(const field of ['access','vehicle','motor_vehicle','motorcar','restriction','fee','charge','fee:interval','fee:conditional','charge:conditional',
+  'access:conditional','vehicle:conditional','motor_vehicle:conditional','motorcar:conditional','restriction:conditional',
+  'condition','condition:conditional','condition:time_interval','wheelchair','capacity:disabled','maxheight','maxstay','maxstay:conditional']){
+  const legacyField = field === 'condition' ? '' : field.startsWith('condition:') ? field.slice('condition'.length) : ':'+field;
+  scope[field] = sourceValue(tags,
+   'parking:'+side+':'+field,'parking:condition:'+side+legacyField,'parking:lane:'+side+':'+field,
+   'parking:both:'+field,'parking:condition:both'+legacyField,'parking:lane:both:'+field,
+   'parking:'+field,field);
+ }
+ // Les conditions historiques peuvent aussi être numérotées.
+ for(const prefix of ['parking:condition:'+side+':','parking:condition:both:']){
+  for(const key of Object.keys(tags)){
+   if(key.startsWith(prefix) && /^\d+(?::|$)/.test(key.slice(prefix.length)) &&
+    (!publicAccess({condition:tags[key]}) || /:conditional$/.test(key))) return null;
+  }
+ }
+ if(!publicAccess(scope)) return null;
+ const layout = normalized(sourceValue(tags,'parking:'+side,'parking:lane:'+side,'parking:both','parking:lane:both',
+  'parking:'+side+':orientation','parking:both:orientation'));
+ if(!['yes','lane','street_side','on_kerb','half_on_kerb','shoulder','parallel','diagonal','perpendicular','marked'].includes(layout)) return null;
+ const condition = normalized(scope.condition);
+ if(condition === 'ticket' && !scope.fee) scope.fee = 'yes';
+ if(condition === 'free' && !scope.fee) scope.fee = 'no';
+ if(scope['condition:conditional'] || scope['condition:time_interval'] || (condition && !['free','ticket','disc','time_limit','maxstay'].includes(condition))) scope['fee:conditional'] = 'yes';
+ return scope;
+}
+
+function accessibility(tags){
+ const count = sourceValue(tags,'capacity:disabled');
+ return /^(yes|designated)$/i.test(sourceValue(tags,'wheelchair')) || /^yes$/i.test(count) ||
+  (/^\d+$/.test(count) && Number(count) > 0);
+}
+
+function osmStreets(element,center){
+ const tags = element.tags || {};
+ if(!tags.highway || !publicAccess(tags)) return [];
+ const geometry = (element.geometry || []).filter(p=>Number.isFinite(p?.lat) && Number.isFinite(p?.lon)).map(p=>[p.lat,p.lon]);
+ if(geometry.length < 2) return [];
+ const coords = nearestOnLine(center,geometry);
+ const items = ['left','right'].flatMap(side=>{
+  const scope = streetScope(tags,side);
+  if(!scope) return [];
+  return [{
+   ...osmProvenance(element),
+   id:'osm:street:'+element.id+':'+side,
+   kind:'street',coords,geometry,side,
+   name:'Stationnement en rue'+(tags.name ? ' — '+tags.name : ''),
+   fee:osmFee(scope),prices:documentedFreePrices(scope),maxStay:scope.maxstay,hours:sourceValue(tags,'parking:'+side+':opening_hours','parking:both:opening_hours'),rates:scope.charge,feeConditions:scope['fee:conditional'],rateConditions:scope['charge:conditional'],
+   accessibleSpaces:scope['capacity:disabled'],pmr:accessibility(scope),maxHeight:scope.maxheight
+  }];
+ });
+ return items;
+}
+
+function nearestOnLine(point,line){
+ let best = line[0], min = Infinity;
+ const scale = Math.cos(point[0]*Math.PI/180);
+ for(let i=1;i<line.length;i++){
+  const a = line[i-1], b = line[i];
+  const dy = b[0]-a[0], dx = (b[1]-a[1])*scale;
+  const fraction = Math.max(0,Math.min(1,((point[0]-a[0])*dy+(point[1]-a[1])*scale*dx)/(dy*dy+dx*dx || 1)));
+  const candidate = [a[0]+dy*fraction,a[1]+(b[1]-a[1])*fraction];
+  const squared = (point[0]-candidate[0])**2 + ((point[1]-candidate[1])*scale)**2;
+  if(squared < min){ min = squared; best = candidate; }
+ }
+ return best;
+}
+
+function comparisonPrice(item,minutes){
+ const quoted = item.prices?.[minutes];
+ return Number.isFinite(quoted) && quoted >= 0 ? quoted : null;
+}
+
+const streetTagPattern = '^parking:(lane:)?(left|right|both)(:orientation)?$';
+const streetAmenityPattern = '^(street_side|lane|on_street)$';
+
+function osmItems(elements,center){
+ return elements.flatMap(element=>{
+  const tags = element.tags || {};
+  if(tags.amenity !== 'parking') return tags.amenity === 'parking_entrance' ? [] : osmStreets(element,center);
+  if(!publicAccess(tags)) return [];
+  const item = osmParking(element);
+  if(new RegExp(streetAmenityPattern).test(tags.parking || '')){
+   item.kind = 'street';
+   item.name ||= 'Stationnement en rue';
+  }else item.name ||= 'Parking';
+  return item.coords.every(Number.isFinite) ? [item] : [];
+ });
+}
+
+const parisParkingDataset = 'stationnement-en-ouvrage';
+const parisStreetDataset = 'stationnement-voie-publique-emplacements';
+const parisPublicRules = new Map([
+ ['payant mixte','paid'],['payant rotatif','paid'],['gratuit','free']
+]);
+
+function parisStreet(record,updated){
+ const secondary = normalized(record.regpar);
+ if(/livraison|reserve|interdit|taxi|handicap|pmr|moto|deux roues|velo|autocar|autopartage|recharge|transport|ambulance|police|marche/.test(secondary)) return null;
+ const fee = parisPublicRules.get(normalized(record.regpri));
+ const coords = [record.geo_point_2d?.lat,record.geo_point_2d?.lon];
+ if(!fee || !coords.every(Number.isFinite)) return null;
+ const officialName = sourceValue(record,'nomvoie');
+ const streetName = officialName ? [sourceValue(record,'typevoie'),officialName].filter(Boolean).join(' ') : '';
+ const displayStreet = streetName.toLocaleLowerCase('fr-FR').replace(/(['’])\s+/g,'$1').replace(/(^|[\s’-])([\p{L}]+)/gu,(word,separator,part)=>
+  separator && ['du','de','des','la','le','les','d','l'].includes(part) ? word : separator+part[0].toLocaleUpperCase('fr-FR')+part.slice(1));
+ const recordId = sourceValue(record,'id','id_emplacement','identifiant');
+ const legacyId = sourceValue(record,'id_old');
+ return {
+  id:'paris-street:'+(recordId || (legacyId ? 'ancien:'+legacyId : coords.join(','))),recordId,legacyId,kind:'street',coords,fee,
+  name:'Stationnement en rue — '+(displayStreet || sourceValue(record,'nom_voie','libelle_voie','voie','regpri') || 'Paris'),
+  source:'Paris Data',sourceUrl:'https://opendata.paris.fr/explore/dataset/'+parisStreetDataset+'/',
+  updated:sourceValue(record,'mtlast_edit_date_field','date_maj','date_actualisation','date_mise_a_jour','datereleve') || updated
+ };
+}
+
+
+if (typeof module !== 'undefined') module.exports = {
+ osmItems, parisParking, parisStreet, normalized, nearestOnLine, publicAccess
+};
