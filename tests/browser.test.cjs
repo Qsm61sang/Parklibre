@@ -190,6 +190,12 @@ async function main(){
    try{await fetch('./data/manifest.json',{method:'HEAD',cache:'no-store'});return false;}
    catch{return true;}
   }), 'Le réseau doit être réellement indisponible après le rechargement');
+  for(const suffix of ['?source=test','index.html?source=test&lang=fr']){
+   const response=await recovered.goto(base+suffix);
+   assert(response.ok() && response.fromServiceWorker());
+   assert.equal(recovered.url(),base+suffix);
+   await recovered.waitForFunction(()=>offline && parkingsLoaded && parkings.length>0 && currentSector().endsWith(':paris'));
+  }
   const refreshedManifest=recovered.waitForResponse(response=>
    response.url()===base+'data/manifest.json' && response.request().method()==='GET' && response.ok());
   await recovery.setOffline(false);

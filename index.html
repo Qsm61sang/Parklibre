@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-+g7FFTjVC3KK5F1wfG8cIzrIOflP7Vxat1oj8AUdYFytmf0izhO+9TiRDj/BEi0E'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-6/trXKBXulkJx+PTembmMfQ65a7Lg8/4L2JSwxnYfhYQZjOP4QTtOFv1ewRimOHG'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-bgJ6YKD37V0V3H2sOWDjgy4qXoUmBgqOM1kWhQ11E9ej3rIasVmd5sKx7tz449GS'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-kjbge4MkiSaWmP7HkMZ5lqWEt8JWkuazKs5CVDSd3h66XkJeQ6uO1jM5IAo6ajuD'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -42,6 +42,8 @@ button:active,.route:active{transform:translateY(1px)}
 .map-surface[inert]{pointer-events:none}
 .map-area:has(.view-panel:not([hidden])) .map-status{visibility:hidden}
 .panel-heading{isolation:isolate}
+#compare-panel .panel-heading{position:sticky;top:0;z-index:2;background:var(--panel);box-shadow:0 -16px var(--panel);padding-bottom:4px}
+#compare-panel{scroll-padding-top:72px}
 .top>div,.criteria label,.compare-duration{min-width:0}
 .version{text-align:right;max-width:12ch;line-height:1.2}
 .filter-group{flex:1 1 max-content}
@@ -1735,6 +1737,7 @@ byId('apply-filters').onclick=()=>{
 };
 byId('compare-button').addEventListener('click',()=>{
  showView('compare');
+ byId('compare-panel').scrollTop=0;
  renderComparison();
 });
 

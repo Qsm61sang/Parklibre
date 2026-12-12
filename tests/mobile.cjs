@@ -74,6 +74,7 @@ async function main(){
    await reachable('#compare-panel [data-map],#compare-duration');
    assert.equal(await page.locator('#compare-duration option').count(),19);
    await scrollPanel('#compare-panel');
+   await reachable('#compare-panel [data-map],.bottom-nav [data-view="map"]');
    await page.locator('#compare-panel [data-map]').click();
    await page.evaluate(()=>parkingDetails(parkings[0]));
    await settle();
