@@ -40,6 +40,8 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
           export CHROMIUM="$(node -p "require('playwright').chromium.executablePath()")"
           node tests/browser.test.cjs
+          node tests/offline-tabs.cjs
+          RESET_SOCKETS=fin WEBKIT_OUTAGES=3 node tests/offline-tabs.cjs
       - name: Tester les 24 formats sous Chromium et WebKit
         env:
           BASE: http://127.0.0.1:8761/
