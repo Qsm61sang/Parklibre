@@ -2,7 +2,7 @@ name: ParkLibre validation
 on:
   pull_request:
   push:
-    branches: [v075, v076]
+    branches: [v075, v076, v077]
   workflow_dispatch:
 
 permissions:
@@ -31,15 +31,29 @@ jobs:
           python scripts/check-csp.py
           node tests/policy.test.js
           bash scripts/stage-site.sh data "$RUNNER_TEMP/pages"
-      - name: Installer Playwright et Chromium
+      - name: Installer Playwright, Chromium et WebKit
         run: |
           npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright@1.62.1
-          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium webkit
       - name: Tester les parcours et la résilience
         run: |
           export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
           export CHROMIUM="$(node -p "require('playwright').chromium.executablePath()")"
           node tests/browser.test.cjs
+      - name: Tester les 24 formats sous Chromium et WebKit
+        env:
+          BASE: http://127.0.0.1:8761/
+        run: |
+          set -euo pipefail
+          export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
+          export CHROMIUM="$(node -p "require('playwright').chromium.executablePath()")"
+          python -m http.server 8761 --bind 127.0.0.1 --directory "$RUNNER_TEMP/pages" >"$RUNNER_TEMP/mobile-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl -fsS --retry 8 --retry-connrefused --retry-delay 1 "${BASE}index.html" -o /dev/null
+          kill -0 "$server"
+          node tests/mobile.cjs
+          WEBKIT=1 node tests/mobile.cjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: parklibre-site
