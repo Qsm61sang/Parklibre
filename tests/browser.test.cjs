@@ -190,19 +190,96 @@ async function main(){
    try{await fetch('./data/manifest.json',{method:'HEAD',cache:'no-store'});return false;}
    catch{return true;}
   }), 'Le réseau doit être réellement indisponible après le rechargement');
+  for(const suffix of ['?source=test','index.html?source=test&lang=fr']){
+   const response=await recovered.goto(base+suffix);
+   assert(response.ok() && response.fromServiceWorker());
+   assert.equal(recovered.url(),base+suffix);
+   await recovered.waitForFunction(()=>offline && parkingsLoaded && parkings.length>0 && currentSector().endsWith(':paris'));
+  }
   const refreshedManifest=recovered.waitForResponse(response=>
    response.url()===base+'data/manifest.json' && response.request().method()==='GET' && response.ok());
   await recovery.setOffline(false);
   await refreshedManifest;
   await recovered.waitForFunction(()=>navigator.onLine && parkingsLoaded &&
    !document.querySelector('#parkingStatus').textContent.match(/Hors connexion|Recherche|Copie du/));
-  await recovered.route(/overpass|ovp\.dresel\.systems/,route=>route.fulfill({
+  // The downloaded layer is independent of the public raster services.
+  const roadRequests=[];
+  await recovered.route('https://data.geopf.fr/wfs/**',route=>{
+   roadRequests.push(new URL(route.request().url()));
+   return route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},json:{
+    numberMatched:2,features:[{geometry:{type:'LineString',coordinates:[[2.352,48.856],[2.353,48.857]]},
+     properties:{importance:'3',nom_collaboratif_gauche:'Voie test'}}]
+   }});
+  });
+  await recovered.click('[data-view=settings]');
+  assert.equal(roadRequests.length,0);
+  await recovered.click('#save-roads');
+  await recovered.waitForFunction(()=>readRoads()?.partial);
+  assert.equal(roadRequests.length,1);
+  assert.equal(roadRequests[0].searchParams.get('BBOX'),'2.3405,48.8495,2.3645,48.8655,EPSG:4326');
+  await recovery.setOffline(true);
+  await recovered.reload();
+  await recovered.waitForFunction(()=>offline && roads.ign && roads.getLayers().some(layer=>layer instanceof L.Polyline));
+  assert(await recovered.evaluate(()=>!map.hasLayer(plan) && !map.hasLayer(sat)));
+  assert.match(await recovered.innerText('#basemapStatus'),/partiel/);
+  await recovered.click('[data-view=settings]');
+  await recovered.click('#delete-roads');
+  assert(await recovered.evaluate(()=>!readRoads() && !roads.ign));
+  await recovery.setOffline(false);
+  await recovered.waitForFunction(()=>!offline && map.hasLayer(plan) && parkingsLoaded && !activeLoad);
+  await recovered.click('[data-view=map]');
+
+  // Same tab and same saved dataset. Only rounded sectors and public IDs may survive.
+  await recovery.grantPermissions(['geolocation']);
+  await recovery.setGeolocation({latitude:45.76418912345,longitude:4.83614654321});
+  await recovered.click('#gps');
+  await recovered.waitForFunction(()=>gpsCoords && currentSector().endsWith(':lyon') &&
+   currentSector()===displayedArea && streetsLoaded && !activeLoad);
+  const snapshot=()=>recovered.evaluate(()=>({
+   sector:currentSector(),zoom:map.getZoom(),ids:[...parkings,...streets].map(i=>i.id).sort()
+  }));
+  const lyon=await snapshot();
+  assert.equal(lyon.zoom,17);
+  assert(lyon.ids.length>0);
+  assert(await recovered.evaluate(()=>{
+   const v=JSON.parse(sessionStorage.getItem(viewKey));
+   return gpsCoords[0]===45.76418912345 && gpsCoords[1]===4.83614654321 &&
+    Object.keys(v).sort().join(',')==='ids,sector,time,zoom' &&
+    !/45[.]76418912345|4[.]83614654321/.test(JSON.stringify([sessionStorage,localStorage]));
+  }));
+  // Finish a Paris write from the other tab after Lyon has been saved.
+  await recovered.evaluate(()=>localStorage.removeItem(sectorPrefix+currentSector()));
+  await Promise.all([warm,recovered].map(tab=>tab.evaluate(()=>persistAreas(currentSector()))));
+  await warm.evaluate(()=>persistAreas(currentSector()));
+  assert(await recovered.evaluate(()=>readSavedAreas().has(currentSector()) && readView()?.sector===currentSector()));
+  await recovery.setOffline(true);
+  await recovered.reload();
+  await recovered.waitForFunction(()=>offline && parkingsLoaded && streetsLoaded);
+  assert.deepEqual(await snapshot(),lyon);
+  assert(await recovered.evaluate(()=>!gpsCoords && !positionMarker &&
+   [...parkings,...streets].every(row=>row.staleAt && !row.prices)));
+  await recovery.setOffline(false);
+  await recovered.waitForFunction(()=>!offline && !activeLoad && parkingsLoaded && !parkings[0].staleAt);
+  let queries=0;
+  await recovered.route(/overpass|ovp\.dresel\.systems/,route=>{
+   queries++;
+   return route.fulfill({
    json:{elements:[{type:'node',id:9001,lat:43.605,lon:1.445,tags:{amenity:'parking',name:'Parking synthétique'}}]},
    headers:{'Access-Control-Allow-Origin':'*'}
-  }));
+   });
+  });
   await recovered.evaluate(()=>map.setView([43.6045,1.444],15,{animate:false}));
   await recovered.waitForFunction(()=>parkings.some(row=>row.id==='osm:node:9001'));
-  const lastKey=()=>recovered.evaluate(()=>JSON.parse(localStorage.getItem(areaStorageKey)).at(-1)[0]);
+  for(const zoom of [14,15]){
+   await recovered.evaluate(z=>map.setZoom(z,{animate:false}),zoom);
+   await recovered.waitForFunction(()=>displayedArea===currentSector() && !activeLoad &&
+    parkings.some(row=>row.id==='osm:node:9001'));
+  }
+  assert.equal(queries,1,'Le changement de zoom ne doit pas relancer Overpass');
+  await recovered.click('#refresh-area');
+  await recovered.waitForFunction(()=>!activeLoad && !refreshPending && parkingsLoaded);
+  assert.equal(queries,2,'Une actualisation manuelle doit contourner le cache');
+  const lastKey=()=>recovered.evaluate(()=>[...readSavedAreas().keys()].at(-1));
   const toulouse=await lastKey();
   // Force the stale Paris tab to handle network loss last.
   await recovered.evaluate(()=>window.dispatchEvent(new Event('offline')));
@@ -212,6 +289,16 @@ async function main(){
   await recovered.reload();
   await recovered.waitForFunction(()=>document.querySelector('#parkingStatus').textContent.includes('Hors connexion') && Math.abs(map.getCenter().lat-43.605)<0.001 &&
    parkings.some(row=>row.id==='osm:node:9001'));
+  assert(await recovered.evaluate(()=>{
+   const time=Date.now()-areaLifetime-1000;
+   const key=sectorPrefix+'48,1:true:legacy';
+   const entries=[['osm',{time,expiresAt:time+areaLifetime,data:[]}]];
+   localStorage.setItem(key,JSON.stringify({entries,savedAt:time}));
+   localStorage.setItem(areaStorageKey,JSON.stringify([['48,1:true:legacy',entries]]));
+   localStorage.setItem(roadStore,JSON.stringify({time,center:[48,1],lines:[]}));
+   readSavedAreas();
+   return !readRoads() && [key,areaStorageKey,roadStore].every(k=>localStorage.getItem(k)===null);
+  }),'Les copies expirées doivent être supprimées à la lecture');
   await recovery.close();
 
   const api=await browser.newPage();
