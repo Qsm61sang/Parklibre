@@ -1,6 +1,6 @@
-# ParkLibre V0.7.5 DATA STABLE
+# ParkLibre V0.7.6 MOBILE PREMIUM
 
-Cette version reprend ParkLibre V0.7.3 et ajoute des lots statiques pour Paris, Lyon et Nantes. Le reste de la couverture conserve les consultations Overpass, signalées sur la carte. Les données incluses proviennent des publications ouvertes listées dans le manifeste. Le [rapport](RAPPORT.md) décrit les mesures, le rapprochement et les limites observées.
+Cette version reprend la V0.7.5, regroupe les filtres sur mobile et conserve les lots statiques pour Paris, Lyon et Nantes. Le reste de la couverture conserve les consultations Overpass, signalées sur la carte. Les données incluses proviennent des publications ouvertes listées dans le manifeste. Le [rapport](RAPPORT.md) décrit les mesures, le rapprochement et les limites observées.
 
 Le filtre **Gratuits** regroupe les gratuités officielles confirmées et les déclarations OSM à vérifier. Les filtres dédiés permettent de distinguer les deux. Les tarifs inconnus et les conflits restent identifiés. Le comparateur affiche les montants officiels sous conditions dans une section distincte du classement.
 
@@ -10,15 +10,15 @@ Une cellule indisponible laisse les autres cellules consultables. Le navigateur 
 
 Décompresser l’archive, ouvrir un terminal dans le dossier contenant `index.html`, puis exécuter `python3 -m http.server 8000`. Ouvrir `http://localhost:8000/`. Le serveur local est nécessaire pour les requêtes vers les lots. Les lots sont inclus, donc la carte pilote peut consulter les données sans exécuter le collecteur. Le fond de carte, la recherche d’adresse et les zones historiques utilisent des services distants. Après une première visite en HTTPS ou sur localhost, le navigateur peut rouvrir l’interface hors connexion et afficher les secteurs déjà sauvegardés.
 
-## Valider, publier ou revenir à la V0.7.3
+## Valider, publier ou revenir à la V0.7.5
 
-La branche `v075` produit un artefact de validation. Les workflows de cette branche ne disposent d'aucun droit Pages. Le dépôt a été observé en mode **Deploy from a branch → main / (root)**. Tant que ce réglage est actif, une mise à jour de `main` est une mise en ligne.
+La branche `v076` produit un artefact de validation. Les workflows de cette branche ne disposent d'aucun droit Pages. Le dépôt a été observé en mode **Deploy from a branch → main / (root)**. Tant que ce réglage est actif, une mise à jour de `main` est une mise en ligne.
 
-1. Garder `main` sur la V0.7.3 pendant la revue. Vérifier la réussite de **ParkLibre validation** pour le SHA exact de la branche `v075` et télécharger l'artefact `parklibre-site` de ce run. En local, produire le même paquet depuis la racine avec `bash scripts/stage-site.sh data /tmp/parklibre-site-v075`.
+1. Garder `main` sur la V0.7.5 pendant la revue. Vérifier la réussite de **ParkLibre validation** pour le SHA exact de la branche `v076` et télécharger l'artefact `parklibre-site` de ce run. En local, produire le même paquet depuis la racine avec `bash scripts/stage-site.sh data /tmp/parklibre-site-v076`.
 2. Servir ce répertoire en HTTP local sous un sous-chemin de type Pages. Vérifier un parcours Paris, Nantes, Lyon, puis une commune hors pilote, le rechargement hors connexion après installation du cache, et le comportement avec plusieurs cellules bloquées. Vérifier le manifeste, la version affichée et le ZIP avant d'approuver le SHA.
 3. Avant toute écriture de production, obtenir une autorisation explicite. Pour conserver le mode depuis la branche, traiter la mise à jour autorisée de `main` comme la publication elle-même. Pour séparer fusion et publication, configurer au préalable un processus Pages distinct, avec approbation de l'environnement `github-pages` et publication de l'artefact du SHA approuvé. Vérifier la page et la version du manifeste après publication.
-4. Si un retour est nécessaire, identifier le dernier SHA public V0.7.3. La référence validée est `79b26201b2d49687d9830f43804591be24952c92`. En mode depuis la branche, préparer un nouveau commit de restauration à partir de cet arbre dans une branche de retour et le soumettre à approbation. Vérifier que le diff de contenu face à cet arbre est vide, puis utiliser le même processus de publication autorisé. En mode artefact, soumettre une archive de cet arbre au circuit d'approbation. Dans les deux cas, vérifier le titre et l'empreinte du HTML public. Conserver l'historique Git.
-5. Les clients qui ont installé la V0.7.5 consultent le serveur en priorité et récupèrent la V0.7.3 au prochain chargement connecté. Si le retrait des caches hors connexion de la V0.7.5 est nécessaire, distribuer au même chemin `sw.js` un worker de retrait séparément approuvé, qui supprime uniquement les caches ParkLibre puis se désenregistre. Vérifier cette étape avec un profil ayant visité la V0.7.5.
+4. Si un retour est nécessaire, identifier le dernier SHA public V0.7.5. La référence validée est `11eb510bc10daca218e3caa9af76647790c526dd`. En mode depuis la branche, préparer un nouveau commit de restauration à partir de cet arbre dans une branche de retour et le soumettre à approbation. Vérifier que le diff de contenu face à cet arbre est vide, puis utiliser le même processus de publication autorisé. En mode artefact, soumettre une archive de cet arbre au circuit d'approbation. Dans les deux cas, vérifier le titre et l'empreinte du HTML public. Conserver l'historique Git.
+5. Les clients qui ont installé la V0.7.6 consultent le serveur en priorité et récupèrent la V0.7.5 au prochain chargement connecté. Si le retrait des caches hors connexion de la V0.7.6 est nécessaire, distribuer au même chemin `sw.js` un worker de retrait séparément approuvé, qui supprime uniquement les caches ParkLibre puis se désenregistre. Vérifier cette étape avec un profil ayant visité la V0.7.6.
 
 **ParkLibre DATA** continue à préparer un lot chaque mardi à 04 h 37 UTC sur la branche par défaut. Il produit les artefacts `parklibre-data` et `parklibre-site`. Conserver une copie du dernier lot validé pour restaurer le registre de conflits après expiration des artefacts.
 
@@ -45,3 +45,5 @@ Après une modification volontaire du script intégré à `index.html`, exécute
 ## Sources et licences
 
 Voir [la page Sources](sources.html), [les attributions de la base](DATA-LICENSE.md) et [le manifeste](data/manifest.json). Les bibliothèques conservées dans `vendor/` ont leurs propres [notices](vendor/LICENSES.txt).
+
+Pour tester les formats mobiles avec le serveur local en marche, lancer `node tests/mobile.cjs` puis `WEBKIT=1 node tests/mobile.cjs` avec les navigateurs Playwright installés.
