@@ -2,7 +2,7 @@
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'parklibre-shell:'+scope.pathname+':';
-const cacheName = cachePrefix+'v075';
+const cacheName = cachePrefix+'v076';
 const shell = [
  './','./index.html','./favicon.ico','./data-policy.js','./parking-model.js','./static-data.js',
  './sources.html','./vendor/leaflet.js','./vendor/leaflet.css','./vendor/leaflet.markercluster.js',

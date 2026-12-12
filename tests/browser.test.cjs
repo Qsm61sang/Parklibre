@@ -202,6 +202,12 @@ async function main(){
   }));
   await recovered.evaluate(()=>map.setView([43.6045,1.444],15,{animate:false}));
   await recovered.waitForFunction(()=>parkings.some(row=>row.id==='osm:node:9001'));
+  const lastKey=()=>recovered.evaluate(()=>JSON.parse(localStorage.getItem(areaStorageKey)).at(-1)[0]);
+  const toulouse=await lastKey();
+  // Force the stale Paris tab to handle network loss last.
+  await recovered.evaluate(()=>window.dispatchEvent(new Event('offline')));
+  await warm.evaluate(()=>window.dispatchEvent(new Event('offline')));
+  assert.equal(await lastKey(),toulouse);
   await recovery.setOffline(true);
   await recovered.reload();
   await recovered.waitForFunction(()=>document.querySelector('#parkingStatus').textContent.includes('Hors connexion') && Math.abs(map.getCenter().lat-43.605)<0.001 &&
@@ -209,6 +215,11 @@ async function main(){
   await recovery.close();
 
   const api=await browser.newPage();
+  await api.addInitScript(()=>{
+   Object.defineProperty(navigator,'geolocation',{value:{
+    getCurrentPosition:(_,reject)=>reject({code:1})
+   }});
+  });
   const attempted=[];
   await api.route(/tile\.openstreetmap\.org/,route=>route.abort());
   await api.route(/overpass|ovp\.dresel\.systems/,route=>{
@@ -219,6 +230,9 @@ async function main(){
    return route.fulfill({...payload,headers:{'Access-Control-Allow-Origin':'*'}});
   });
   await api.goto(base);
+  await api.click('#gps');
+  assert.match(await api.innerText('#gpsStatus'),/Position refusée/);
+  assert(await api.isEnabled('#gps'));
   await api.evaluate(()=>map.setView([49.1829,-0.3707],15,{animate:false}));
   await api.waitForFunction(()=>parkings.some(row=>row.id==='osm:node:9002'));
   assert.deepEqual(attempted,['ovp.dresel.systems','overpass.private.coffee']);
