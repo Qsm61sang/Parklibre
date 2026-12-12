@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-VAZV+jB540ylcVd3NLBl92utOr76cnFlR4nsYPG4WH0EW3VvEhcHF+fG1WfML+k7'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-Dd868K1aG4fJl+HOZWZM8RT+JTcusgYuPHjqPKRgpCu5vyAMMyHsAIicdRYFhBC5'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-f8GmAVsAgfxYBidAuCdP6nYzWQfMHD5ABgWq0WE2nxlV7KGXulaB/gLoPJIqVE/Y'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-Dd868K1aG4fJl+HOZWZM8RT+JTcusgYuPHjqPKRgpCu5vyAMMyHsAIicdRYFhBC5'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1638,7 +1638,8 @@ if(offline && lastValidAreas.size){
  }
 }
 const firstArea=loadCurrentArea();
-if(loadedFromOfflineShell && navigator.onLine) void checkOfflineShellConnection();
+// Let the offline document finish starting before probing the failed origin again.
+if(loadedFromOfflineShell && navigator.onLine) setTimeout(checkOfflineShellConnection,2000);
 if('serviceWorker' in navigator && !loadedFromOfflineShell){
  firstArea.finally(()=>navigator.serviceWorker.register('./sw.js')).catch(()=>{});
 }

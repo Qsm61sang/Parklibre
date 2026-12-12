@@ -41,6 +41,7 @@ jobs:
           export CHROMIUM="$(node -p "require('playwright').chromium.executablePath()")"
           node tests/browser.test.cjs
           node tests/offline-tabs.cjs
+          RESET_SOCKETS=fin WEBKIT_OUTAGES=3 node tests/offline-tabs.cjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: parklibre-site

@@ -2,7 +2,7 @@
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'parklibre-shell:'+scope.pathname+':';
-const cacheName = cachePrefix+'v076-offline-1';
+const cacheName = cachePrefix+'v076-offline-2';
 const shell = [
  './','./index.html','./favicon.ico','./data-policy.js','./parking-model.js','./static-data.js',
  './sources.html','./vendor/leaflet.js','./vendor/leaflet.css','./vendor/leaflet.markercluster.js',
@@ -55,15 +55,22 @@ self.addEventListener('activate',event=>{
   await self.clients.claim();
  })());
 });
-// A second tab can start immediately after an outage. A successful HEAD
-// probe from the restored page releases the short network backoff.
-let retryAt=0;
+// Avoid reusing a burst of live connections for a navigation just after
+// a tile batch. Serve the installed document during that window.
+// The page checks connectivity independently after restoring the sector.
+const tileRoot=new URL('./data/tiles/',scope).href;
+const quietPeriod=10000;
+let localUntil=0;
+let verifiedUntil=0;
 self.addEventListener('message',event=>{
- if(event.data==='parklibre-online') retryAt=0;
+ if(event.data==='parklibre-online'){
+  localUntil=0;
+  verifiedUntil=Date.now()+quietPeriod;
+ }
 });
 
 async function navigate(request){
- if(self.navigator.onLine!==false && Date.now()>=retryAt){
+ if(self.navigator.onLine!==false && Date.now()>=localUntil){
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),3000);
   try{
@@ -71,7 +78,8 @@ async function navigate(request){
    if(response.status<500 && response.status!==408) return response;
   }catch{ /* Restore the locally installed application below. */ }
   finally{clearTimeout(timer);}
-  retryAt=Date.now()+10000;
+  localUntil=Date.now()+quietPeriod;
+  verifiedUntil=0;
  }
  const cache=await caches.open(cacheName);
  const saved=await cache.match(offlineKey);
@@ -82,6 +90,10 @@ async function navigate(request){
 self.addEventListener('fetch',event=>{
  const {request}=event;
  if(request.method!=='GET') return;
+ if(request.url.startsWith(tileRoot)){
+  if(Date.now()>=verifiedUntil) localUntil=Date.now()+quietPeriod;
+  return;
+ }
  const key=new URL(request.url);
  if(request.mode==='navigate' && key.origin===scope.origin &&
     (key.pathname===scope.pathname || key.pathname===scope.pathname+'index.html')){
@@ -90,5 +102,5 @@ self.addEventListener('fetch',event=>{
  }
  if(!shellUrls.has(request.url)) return;
  const cached=async()=>await (await caches.open(cacheName)).match(request) || Response.error();
- event.respondWith(self.navigator.onLine===false ? cached() : fetch(request).catch(cached));
+ event.respondWith(self.navigator.onLine===false || Date.now()<localUntil && request.url.endsWith('/favicon.ico') ? cached() : fetch(request).catch(cached));
 });
