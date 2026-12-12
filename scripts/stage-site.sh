@@ -15,6 +15,7 @@ trap 'rm -rf -- "$staging"' EXIT
 cp index.html favicon.ico parking-model.js data-policy.js static-data.js offline-map.js sources.html DATA-LICENSE.md sw.js .nojekyll "$staging/"
 cp -a vendor "$staging/"
 mkdir "$staging/data"
+cp data/municipal.json "$staging/data/"
 cp -a "$data_root"/tiles "$data_root"/manifest.json "$data_root"/*-conflicts.json "$staging/data/"
 python scripts/export-data.py "$staging/data"
 python -m zipfile -t "$staging/data/parklibre-odbl.zip"

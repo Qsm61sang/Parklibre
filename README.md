@@ -1,3 +1,57 @@
+# ParkLibre V0.8 BÊTA — France Data Premium
+
+Branche de travail issue de `138270f`. Aucune publication automatique. La documentation
+V0.7.7 ci-dessous décrit la référence historique. Ne pas utiliser ses instructions de
+publication pour cette bêta.
+
+## Vérification de la bêta
+
+Depuis la racine, avec Node 22 ou supérieur et Python 3.
+
+```sh
+python scripts/check-csp.py
+node tests/policy.test.js
+node scripts/verify-data.js data 2026-12-12T00:00:00Z --json
+bash scripts/stage-site.sh data /tmp/parklibre-beta
+```
+
+Le répertoire de destination doit être nouveau. Pour contrôler le lot à la date courante,
+utiliser `node scripts/verify-data.js data --json`. La sortie standard est le rapport JSON.
+Les alertes de validité à 7 et 30 jours sont écrites sur la sortie d’erreur. Une fiche
+avec plusieurs offres conditionnelles pour une durée compte une seule fois dans cette
+colonne. Les compteurs portent sur les identifiants du lot avant filtrage géographique.
+Ils ne mesurent ni les places physiques ni la couverture réelle de la France.
+
+Au 12 décembre 2026, sur les 56 347 objets des trois pilotes, la règle de classement à
+une heure retient 56 fiches à Paris, aucune à Lyon et Nantes. À Nantes, 42 fiches
+présentent une offre conditionnelle pour une heure. Les échéances de 46 fiches à Paris
+et 43 à Nantes interviennent dans les 30 jours. Les échéances calculées par ParkLibre
+ne constituent pas des dates contractuelles de fin de validité des exploitants.
+
+## Inventaires locaux complémentaires
+
+La [BNLS](https://www.data.gouv.fr/api/1/datasets/5ea1add4a5a7dac3af82310a/)
+est déclarée obsolète par son éditeur et reste exclue. Les deux inventaires partiels
+du 12 décembre 2026 complètent Overpass sans remplacer la voirie. Leurs 26 fiches
+ne fournissent aucun prix ni aucune confirmation de gratuité. Les identifiants de
+source sont conservés avec un préfixe territorial. Des doublons OSM restent possibles.
+
+Le renouvellement de ces deux extraits est manuel. Télécharger les deux URL indiquées
+dans `data/municipal.json` sous les noms `rennes.geojson` et `toulouse.geojson` dans
+un dossier de travail. Exécuter `python scripts/municipal.py DOSSIER > candidat.json`.
+Contrôler les licences, la date, les retraits, les capacités et les changements
+d’identifiant avant de remplacer le fichier du dépôt. Actualiser les attributions.
+Le paquet du site et son archive ODbL incluent ce complément. Le lot hebdomadaire
+des trois pilotes reste indépendant.
+
+## Limites de validation
+
+Les tests navigateur locaux interceptent les services externes. Leurs durées de chargement
+ne mesurent pas la production. Tester sur appareils physiques avant publication.
+La branche distante `v08` suit un autre développement et reste indépendante.
+
+---
+
 # ParkLibre V0.7.7 FINAL STABLE
 
 Cette version conserve le design MOBILE PREMIUM de la V0.7.6 et les lots statiques pour Paris, Lyon et Nantes. Le reste de la couverture conserve les consultations Overpass, signalées sur la carte. Les données incluses proviennent des publications ouvertes listées dans le manifeste. Le [rapport](RAPPORT.md) décrit les mesures, le rapprochement et les limites observées.

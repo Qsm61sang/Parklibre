@@ -28,8 +28,16 @@ const PARKLIBRE_DATA = (() => {
   unchecked:'Tarif à vérifier',
   officialFreeUnverified:'Gratuité publiée · date à vérifier'
  };
+ // Older Lyon tiles and saved favorites stored the closure field as opening hours.
+ function schedule(item){
+  if(!item.id?.startsWith('lyon:gid:') || !item.hours || item.closingInformation!=null) return item;
+  const {hours,...rest}=item;
+  return {...rest,closingInformation:hours};
+ }
  function display(item,now=Date.now()){
+  item=schedule(item);
   if(item.tariffState === 'conflict') return unquote(item,'conflict');
+  if(item.tariffExpiry!=null && !Number.isFinite(Date.parse(item.tariffExpiry))) return unquote(item,'unchecked');
   if(item.tariffExpiry && Date.parse(item.tariffExpiry)<=now) return unquote(item,'expired');
   if(item.source === 'OpenStreetMap' && item.fee==='free'){
    if(item.excluded || item.restricted || item.feeConditions || item.rateConditions) return unquote(item,'conditional');
@@ -185,6 +193,6 @@ const PARKLIBRE_DATA = (() => {
   if(mode==='osm') return reported;
   return mode==='all' || (item.fee || (reported ? 'osm' : 'unknown'))===mode;
  }
- return {cells,contains,distance,nearest,display,resolve,compact,indications,matchesFee};
+ return {schedule,cells,contains,distance,nearest,display,resolve,compact,indications,matchesFee};
 })();
 if(typeof module!=='undefined') module.exports=PARKLIBRE_DATA;

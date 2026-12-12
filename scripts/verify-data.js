@@ -12,6 +12,9 @@ assert.match(manifest.version,/^[a-f0-9]{20}$/);
 assert(Number.isFinite(Date.parse(manifest.generatedAt)));
 const version=crypto.createHash('sha256');
 const referenced=new Set();
+const quality=require('./quality.js');
+const asOf=process.argv[3] && process.argv[3]!=='--json' ? Date.parse(process.argv[3]) : Date.now();
+const report={version:manifest.version,asOf:new Date(asOf).toISOString(),cities:{}};
 const validCoords=value=>Array.isArray(value) && value.length===2 &&
  value.every(Number.isFinite) && Math.abs(value[0])<=90 && Math.abs(value[1])<=180;
 assert.deepEqual(Object.keys(manifest.cities),Object.keys(coverage));
@@ -28,6 +31,10 @@ for(const [city,region] of Object.entries(manifest.cities)){
   const local=new Set();
   for(const item of JSON.parse(buffer)){
    assert(validCoords(item.coords));
+   if(item.tariffExpiry!=null) assert(Number.isFinite(Date.parse(item.tariffExpiry)),item.id);
+   for(const [duration,price] of Object.entries(item.prices || {})){
+    assert(/^[1-9]\d*$/.test(duration) && Number.isFinite(price) && price>=0,item.id);
+   }
    assert(!local.has(item.id),'Identifiant répété dans une cellule');
    local.add(item.id);
    if(item.geometry) assert(item.geometry.length>=2 && item.geometry.every(validCoords));
@@ -57,7 +64,21 @@ for(const [city,region] of Object.entries(manifest.cities)){
  }
  for(const [alias,id] of aliases) assert(!seen.has(alias) || alias===id,'Alias actif ambigu');
  assert.equal(seen.size,region.stats.parkings+region.stats.streets);
- console.log(city,seen.size,'objets validés');
+ const stats=report.cities[city]=quality(seen.values(),asOf);
+ console.error(city,seen.size,'objets validés · échéances à 7 j / 30 j',stats.within7Days,stats.within30Days);
+ if(stats.within30Days) console.error('::warning::'+city+' : vérifier les échéances tarifaires à 30 jours');
 }
 assert.equal(version.digest('hex').slice(0,20),manifest.version);
 assert.deepEqual(new Set(fs.readdirSync(path.join(root,'tiles'))),referenced);
+
+const municipal=require('../data/municipal.json');
+for(const [city,region] of Object.entries(municipal)){
+ assert.match(region.sha256,/^[a-f0-9]{64}$/);
+ assert(region.rows.length && new Set(region.rows.map(item=>item.id)).size===region.rows.length);
+ for(const item of region.rows){
+  assert(validCoords(item.coords) && item.id.startsWith(city+':') && item.name && item.sourceUrl);
+  assert(!item.prices && !item.fee && !item.officialQuotes && !item.rates);
+ }
+ report.cities[city]=quality(region.rows,asOf);
+}
+if(process.argv.includes('--json')) console.log(JSON.stringify(report,null,2));

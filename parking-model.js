@@ -207,6 +207,18 @@ function nearestOnLine(point,line){
  return best;
 }
 
+function comparablePrice(item,minutes){
+
+ if(item.feeConditions || item.rateConditions) return null;
+ if(item.maxStay){
+  const v=normalized(item.maxStay);
+  const m=/^(\d+(?:[.,]\d+)?)\s*(min(?:ute)?s?|h|hrs?|hours?|d(?:ays?)?)$/.exec(v);
+  if(!['no','unlimited'].includes(v) && (!m || Number(m[1].replace(',','.'))*({m:1,h:60,d:1440}[m[2][0]])<minutes)) return null;
+ }
+ const price=comparisonPrice(item,minutes);
+ return price===0 && item.fee!=='free' ? null : price;
+}
+
 function comparisonPrice(item,minutes){
  const quoted = item.prices?.[minutes];
  return Number.isFinite(quoted) && quoted >= 0 ? quoted : null;
@@ -257,5 +269,5 @@ function parisStreet(record,updated){
 
 
 if (typeof module !== 'undefined') module.exports = {
- osmItems, parisParking, parisStreet, normalized, nearestOnLine, publicAccess
+ comparisonFields, comparablePrice, osmItems, parisParking, parisStreet, normalized, nearestOnLine, publicAccess
 };

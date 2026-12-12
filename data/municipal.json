@@ -1,0 +1,366 @@
+{
+  "rennes": {
+    "url": "https://data.rennesmetropole.fr/api/explore/v2.1/catalog/datasets/parkings/exports/geojson",
+    "sha256": "866e08967327a2aebe48f4a33f7ad708b3ee40d235abfed4b1dec93d7dba31e7",
+    "rows": [
+      {
+        "id": "rennes:31",
+        "name": "Arsenal",
+        "kind": "parking",
+        "type": "Parking souterrain",
+        "coords": [
+          48.10509175408629,
+          -1.686123498544408
+        ],
+        "capacity": 623,
+        "source": "Rennes Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-sur-le-territoire-de-rennes-metropole"
+      },
+      {
+        "id": "rennes:130",
+        "name": "Kléber",
+        "kind": "parking",
+        "type": "Parking souterrain",
+        "coords": [
+          48.110918315704545,
+          -1.6733737084735418
+        ],
+        "capacity": 399,
+        "source": "Rennes Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-sur-le-territoire-de-rennes-metropole"
+      },
+      {
+        "id": "rennes:131",
+        "name": "Hoche",
+        "kind": "parking",
+        "type": "Parking souterrain",
+        "coords": [
+          48.11523666756966,
+          -1.677049045379671
+        ],
+        "capacity": 801,
+        "source": "Rennes Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-sur-le-territoire-de-rennes-metropole"
+      },
+      {
+        "id": "rennes:134",
+        "name": "Les Lices",
+        "kind": "parking",
+        "type": "Parking souterrain",
+        "coords": [
+          48.11278724926879,
+          -1.6831224985548927
+        ],
+        "capacity": 438,
+        "source": "Rennes Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-sur-le-territoire-de-rennes-metropole"
+      },
+      {
+        "id": "rennes:149",
+        "name": "Parking   Centre Commercial kennedy-Villejean",
+        "kind": "parking",
+        "type": "Parking souterrain",
+        "coords": [
+          48.12066813381928,
+          -1.7102905720465351
+        ],
+        "capacity": 193,
+        "source": "Rennes Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-sur-le-territoire-de-rennes-metropole"
+      },
+      {
+        "id": "rennes:151",
+        "name": "Parc relais Villejean - Université",
+        "kind": "parking",
+        "type": "Parc relais",
+        "coords": [
+          48.12190617448788,
+          -1.704055436296861
+        ],
+        "capacity": 385,
+        "source": "Rennes Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-sur-le-territoire-de-rennes-metropole"
+      },
+      {
+        "id": "rennes:152",
+        "name": "Parc relais J.F. Kennedy",
+        "kind": "parking",
+        "type": "Parc relais",
+        "coords": [
+          48.12107304391855,
+          -1.713402566638864
+        ],
+        "capacity": 369,
+        "source": "Rennes Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-sur-le-territoire-de-rennes-metropole"
+      },
+      {
+        "id": "rennes:211",
+        "name": "Colombier",
+        "kind": "parking",
+        "type": "Parking souterrain",
+        "coords": [
+          48.10476254288035,
+          -1.6786245229179493
+        ],
+        "capacity": 1163,
+        "source": "Rennes Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-sur-le-territoire-de-rennes-metropole"
+      },
+      {
+        "id": "rennes:241",
+        "name": "De Gaulle - Gare",
+        "kind": "parking",
+        "type": "Parking souterrain",
+        "coords": [
+          48.10623520558044,
+          -1.6760500173446597
+        ],
+        "capacity": 811,
+        "source": "Rennes Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-sur-le-territoire-de-rennes-metropole"
+      },
+      {
+        "id": "rennes:300",
+        "name": "EFFIA - Nord-gare",
+        "kind": "parking",
+        "type": "Parking souterrain",
+        "coords": [
+          48.104079442237854,
+          -1.6708018362483348
+        ],
+        "capacity": 641,
+        "source": "Rennes Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-sur-le-territoire-de-rennes-metropole"
+      },
+      {
+        "id": "rennes:364",
+        "name": "Chézy-Dinan",
+        "kind": "parking",
+        "type": "Parking souterrain",
+        "coords": [
+          48.11366158300037,
+          -1.6861055879848224
+        ],
+        "capacity": 427,
+        "source": "Rennes Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-sur-le-territoire-de-rennes-metropole"
+      },
+      {
+        "id": "rennes:371",
+        "name": "Rue du 7ème d'Artillerie",
+        "kind": "parking",
+        "type": "Parking sur dalle",
+        "coords": [
+          48.102444415849725,
+          -1.6814815101332612
+        ],
+        "capacity": 60,
+        "source": "Rennes Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-sur-le-territoire-de-rennes-metropole"
+      },
+      {
+        "id": "rennes:401",
+        "name": "Gare-sud",
+        "kind": "parking",
+        "type": "Parc relais",
+        "coords": [
+          48.10217565523827,
+          -1.6727864236430958
+        ],
+        "capacity": 1255,
+        "source": "Rennes Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-sur-le-territoire-de-rennes-metropole"
+      },
+      {
+        "id": "rennes:634",
+        "name": "Parc relais Henri Fréville",
+        "kind": "parking",
+        "type": "Parc relais",
+        "coords": [
+          48.087536976637644,
+          -1.6745548718390053
+        ],
+        "capacity": 391,
+        "source": "Rennes Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-sur-le-territoire-de-rennes-metropole"
+      },
+      {
+        "id": "rennes:941",
+        "name": "Rue des Forgerons",
+        "kind": "parking",
+        "type": "Parking sur dalle",
+        "coords": [
+          48.1321632702958,
+          -1.5361416499081793
+        ],
+        "capacity": 11,
+        "source": "Rennes Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-sur-le-territoire-de-rennes-metropole"
+      },
+      {
+        "id": "rennes:1102",
+        "name": "Rue du Docteur Wagner 1",
+        "kind": "parking",
+        "type": "Parking sur dalle",
+        "coords": [
+          48.09947293417673,
+          -1.7960853242735566
+        ],
+        "capacity": 21,
+        "source": "Rennes Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-sur-le-territoire-de-rennes-metropole"
+      },
+      {
+        "id": "rennes:3769",
+        "name": "Parc relais Les Gayeulles",
+        "kind": "parking",
+        "type": "Parc relais",
+        "coords": [
+          48.12959064385319,
+          -1.6574139859865116
+        ],
+        "capacity": 405,
+        "source": "Rennes Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-sur-le-territoire-de-rennes-metropole"
+      },
+      {
+        "id": "rennes:7081",
+        "name": "Parc relais La Poterie",
+        "kind": "parking",
+        "type": "Parc relais",
+        "coords": [
+          48.086141870077505,
+          -1.6427890590824716
+        ],
+        "capacity": 449,
+        "source": "Rennes Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-sur-le-territoire-de-rennes-metropole"
+      },
+      {
+        "id": "rennes:7098",
+        "name": "Hôtel Dieu",
+        "kind": "parking",
+        "type": "Parking souterrain",
+        "coords": [
+          48.11816755647575,
+          -1.6803202557597572
+        ],
+        "capacity": 330,
+        "source": "Rennes Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-sur-le-territoire-de-rennes-metropole"
+      }
+    ]
+  },
+  "toulouse": {
+    "url": "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/parkings-relais/exports/geojson",
+    "sha256": "c2ad3d0537e079d430e93593db458915e4fad8874d929260badf1558e0dd3352",
+    "rows": [
+      {
+        "id": "toulouse:31044-P-0001",
+        "name": "BALMA-GRAMONT",
+        "kind": "parking",
+        "type": "Parc relais",
+        "coords": [
+          43.627661910377434,
+          1.480872635179556
+        ],
+        "capacity": 1540,
+        "source": "Toulouse Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-relais-toulouse-metropole",
+        "accessibleSpaces": 30,
+        "pmr": true
+      },
+      {
+        "id": "toulouse:31446-P-0001",
+        "name": "RAMONVILLE",
+        "kind": "parking",
+        "type": "Parc relais",
+        "coords": [
+          43.55573514851235,
+          1.4775045766895967
+        ],
+        "capacity": 858,
+        "source": "Toulouse Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-relais-toulouse-metropole",
+        "accessibleSpaces": 20,
+        "pmr": true
+      },
+      {
+        "id": "toulouse:31555-P-0021",
+        "name": "ARGOULETS",
+        "kind": "parking",
+        "type": "Parc relais",
+        "coords": [
+          43.62520965510032,
+          1.47721777228153
+        ],
+        "capacity": 1039,
+        "source": "Toulouse Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-relais-toulouse-metropole",
+        "accessibleSpaces": 25,
+        "pmr": true
+      },
+      {
+        "id": "toulouse:31555-P-0022",
+        "name": "BASSO CAMBO",
+        "kind": "parking",
+        "type": "Parc relais",
+        "coords": [
+          43.569964527297444,
+          1.3918153441929524
+        ],
+        "capacity": 782,
+        "source": "Toulouse Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-relais-toulouse-metropole",
+        "accessibleSpaces": 22,
+        "pmr": true
+      },
+      {
+        "id": "toulouse:31555-P-0024",
+        "name": "ARENES",
+        "kind": "parking",
+        "type": "Parc relais",
+        "coords": [
+          43.5934095339682,
+          1.417030171615468
+        ],
+        "capacity": 522,
+        "source": "Toulouse Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-relais-toulouse-metropole",
+        "accessibleSpaces": 11,
+        "pmr": true
+      },
+      {
+        "id": "toulouse:31555-P-0025",
+        "name": "BORDEROUGE",
+        "kind": "parking",
+        "type": "Parc relais",
+        "coords": [
+          43.641858019030124,
+          1.4512742527860942
+        ],
+        "capacity": 1346,
+        "source": "Toulouse Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-relais-toulouse-metropole",
+        "accessibleSpaces": 28,
+        "pmr": true
+      },
+      {
+        "id": "toulouse:31555-P-0032",
+        "name": "ONCOPOLE",
+        "kind": "parking",
+        "type": "Parc relais",
+        "coords": [
+          43.55421348168142,
+          1.4326032915380895
+        ],
+        "capacity": 552,
+        "source": "Toulouse Métropole",
+        "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-relais-toulouse-metropole",
+        "accessibleSpaces": 11,
+        "pmr": true
+      }
+    ]
+  }
+}

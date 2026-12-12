@@ -91,6 +91,7 @@ async function main(){
   await page.waitForFunction(()=>document.getElementById('nearest').children.length>0);
   await page.locator('#compare-button').click();
   assert.equal(await page.locator('#compare-duration option').count(),19);
+  assert(await page.locator('#comparison-summary').isVisible());
   await page.setViewportSize({width:390,height:844});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
 
@@ -131,7 +132,11 @@ async function main(){
   await page.evaluate(()=>map.setView([43.6045,1.444],15));
   await page.waitForFunction(()=>document.querySelector('#parkingStatus').textContent.includes('Sources historiques'));
   await page.waitForFunction(()=>parkingsLoaded);
+  await page.waitForFunction(()=>parkings.some(p=>p.id==='toulouse:31555-P-0024'));
   assert(legacy.length>0);
+  await page.evaluate(()=>map.setView([48.111,-1.68],15,{animate:false}));
+  await page.waitForFunction(()=>parkings.some(p=>p.id.startsWith('rennes:')));
+  assert(await page.evaluate(()=>parkings.filter(p=>p.id.startsWith('rennes:')).every(p=>!p.fee && comparablePrice(p,60)===null)));
   assert.deepEqual(failures,[]);
   assert.equal(Object.keys(manifest.cities).length,3);
   await page.locator('#gps').click();
@@ -177,11 +182,23 @@ async function main(){
    const storage=await caches.open(tileRecoveryCache);
    return (await Promise.all(urls.map(url=>storage.match(url)))).every(Boolean);
   },[...broken]);
+  // A structurally valid but altered cell must be downloaded again.
+  const altered=await warm.evaluate(async excluded=>{
+   const storage=await caches.open(tileRecoveryCache);
+   const request=(await storage.keys()).find(key=>!excluded.includes(key.url));
+   await storage.put(request,new Response('[]'));
+   return request.url;
+  },[...broken]);
   const recovered=await recovery.newPage();
+  const tileRequests=[];
+  recovered.on('request',req=>{if(req.url().includes('/data/tiles/')) tileRequests.push(req.url());});
   await recovered.route('**/data/tiles/*.json',route=>broken.has(route.request().url()) ? route.fulfill({status:503}) : route.continue());
   await recovered.goto(base);
   await recovered.waitForFunction(()=>parkingsLoaded && parkings.length===162 && !document.querySelector('#parkingStatus').textContent.includes('Recherche'));
   assert(!(await recovered.locator('#parkingStatus').textContent()).includes('Couverture partielle'));
+  assert(!tileRequests.some(url=>broken.has(url)),'Une cellule intacte et déjà vérifiée doit rester locale');
+  assert(tileRequests.includes(altered),'La copie modifiée doit être remplacée');
+  console.log('Requêtes de cellules au retour à Paris avec une copie modifiée',tileRequests.length);
   await recovery.setOffline(true);
   await recovered.reload();
   await recovered.waitForFunction(()=>parkingsLoaded && parkings.length>0 && currentSector().endsWith(':paris') &&
@@ -333,6 +350,13 @@ async function main(){
   assert.equal(await api.locator('#suggestions button').count(),0);
   assert(await api.evaluate(()=>parkings.some(row=>row.id==='osm:node:9002')));
 
+  assert(await api.evaluate(()=>{
+   rememberHistory.click();
+   selectAddress({label:'Caen',coords:[49.1829,-0.3707]});
+   return localStorage.getItem(preferenceKey)==='false' && !historyItems.length && !localStorage.getItem(storageKeys.history);
+  }));
+  await api.reload();
+  assert.equal(await api.isChecked('#remember-history'),false);
   console.log('Navigation, GPS, tarifs, favoris, cellules partielles, cache hors connexion et reconnexion validés.');
  }finally{
   await browser?.close();

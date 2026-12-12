@@ -83,3 +83,27 @@ test('expiration and contradictions suppress conditional quotes',()=>{
  assert.equal(visible({...official,officialQuotes:[quote],tariffState:'conflict'}).officialQuotes,undefined);
  assert.equal(policy.display({...official,officialQuotes:[quote]},Date.parse('2027-01-02')).officialQuotes,undefined);
 });
+
+test('Lyon legacy closure remains readable without qualifying as opening hours',()=>{
+ const old={id:'lyon:gid:8201',hours:'Nuit'};
+ const migrated=policy.display(old,now);
+ assert.equal(migrated.hours,undefined);
+ assert.equal(migrated.closingInformation,old.hours);
+ assert.deepEqual(policy.display(migrated,now),migrated);
+ assert.equal(policy.display({id:'lpa:1',hours:'24/7'},now).hours,'24/7');
+});
+test('Invalid expiration cannot enter a ranking',()=>{
+ const row=policy.display({...official,tariffExpiry:'invalid',prices:{60:1}},now);
+ assert.equal(row.prices,undefined);
+});
+test('Quality counts use the same duration and expiry rules as the ranking',()=>{
+ const quality=require('../scripts/quality.js');
+ const rows=[{...official,prices:{60:1,120:2},maxStay:'1 h'},
+  {...official,tariffExpiry:new Date(now).toISOString(),prices:{60:1}},
+  {...official,officialQuotes:[{minutes:60},{minutes:60}]}];
+ const stats=quality(rows,now);
+ assert.equal(stats.expired,1);
+ assert.deepEqual(stats.durations[60],{ranked:1,conditional:1});
+ assert.equal(stats.durations[120].ranked,0);
+ assert.equal(stats.within30Days,2);
+});

@@ -38,33 +38,37 @@ const tileWrites=new Set();
 const openTileRecovery=()=>globalThis.caches &&
  (tileStorage ??= caches.open(tileRecoveryCache).catch(()=>null));
 
+async function verifiedBody(data,hash){
+ if(!validAreaData('static:tile',data)) throw new Error('Lot ParkLibre invalide');
+ if(!globalThis.crypto?.subtle) return null;
+ const body=JSON.stringify(data)+'\n';
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body));
+ const actual=Array.from(new Uint8Array(digest).slice(0,10),b=>b.toString(16).padStart(2,'0')).join('');
+ if(actual!==hash) throw new Error('Empreinte de cellule invalide');
+ return body;
+}
+
 async function recoverableTile(hash,signal){
  const url=new URL('tiles/'+hash+'.json',datasetRoot);
+ // The current manifest selects immutable content. Recheck even local bytes.
+ let storage;
  try{
-  const data=await fetchJSON(url,signal);
-  if(!validAreaData('static:tile',data)) throw new Error('Lot ParkLibre invalide');
-  if(globalThis.crypto?.subtle){
-   // Verify the canonical newline used by the builder before displaying or saving a tile.
-   const body=JSON.stringify(data)+'\n';
-   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body));
-   const actual=Array.from(new Uint8Array(digest).slice(0,10),b=>b.toString(16).padStart(2,'0')).join('');
-   if(actual!==hash) throw new Error('Empreinte de cellule invalide');
-   if(globalThis.caches){
-    const pending=openTileRecovery().then(storage=>storage?.put(url,new Response(body))).catch(()=>{});
-    tileWrites.add(pending);
-    void pending.finally(()=>tileWrites.delete(pending));
-   }
+  if(globalThis.crypto?.subtle) storage=await openTileRecovery();
+  const backup=await storage?.match(url);
+  if(backup){
+   const data=await backup.json();
+   if(await verifiedBody(data,hash)) return data;
   }
-  return data;
- }catch(error){
-  if(signal.aborted) throw error;
-  const storage=await openTileRecovery();
-  const backup=await storage?.match(url).catch(()=>undefined);
-  if(!backup) throw error;
-  const data=await backup.json();
-  if(!validAreaData('static:tile',data)) throw error;
-  return data;
+ }catch{ /* Corrupt or unavailable storage must not block a fresh download. */ }
+ if(signal.aborted) throw signal.reason;
+ const data=await fetchJSON(url,signal);
+ const body=await verifiedBody(data,hash);
+ if(body && storage){
+  const pending=storage.put(url,new Response(body)).catch(()=>{});
+  tileWrites.add(pending);
+  void pending.finally(()=>tileWrites.delete(pending));
  }
+ return data;
 }
 
 async function trimTileRecovery(){
@@ -110,4 +114,23 @@ async function loadStaticArea(city,center,includeStreets,signal){
   return PARKLIBRE_DATA.distance(center,item.coords) <= (item.kind==='street' ? 1250 : 3750) ? [item] : [];
  });
  return {rows,missing,available};
+}
+
+// Official supplements coexist with Overpass. Never treat a missing export as an empty list.
+const supplements=[
+ {city:'rennes',label:'Rennes Métropole',box:[47.85,-2.05,48.4,-1.3]},
+ {city:'toulouse',label:'Toulouse Métropole',box:[43.35,1.15,43.85,1.75]}
+];
+function supplementRows(region,signal){
+ return cached('municipal:'+region.city,async()=>{
+  const data=await fetchJSON(new URL('municipal.json',datasetRoot),signal);
+  const rows=data?.[region.city]?.rows;
+  if(!rows?.length || !validAreaData('static:municipal',rows) ||
+     !rows.every(row=>row.kind==='parking' && row.id.startsWith(region.city+':') &&
+       PARKLIBRE_DATA.contains(row.coords,region.box) && row.source===region.label &&
+       !row.prices && !row.fee && !row.officialQuotes && !row.rates)){
+   throw new Error('Inventaire local invalide');
+  }
+  return rows;
+ },signal);
 }

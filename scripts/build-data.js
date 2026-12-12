@@ -90,7 +90,7 @@ function lyon(){
   return {id:'lyon:gid:'+p.gid,source:'Métropole de Lyon',sourceUrl:sourceUrl.lyon,coords:coords(row),name:p.nom,
    kind:'parking',fee,confirmedFree:false,excluded,feeConditions:conditions,
    tariffState:conditions && !fee ? 'conditional' : fee==='free' ? 'officialFreeUnverified' : undefined,
-   type:p.situation,capacity:p.capacite,accessibleSpaces:p.capacitepmr,pmr:p.capacitepmr>0,hours:p.fermeture,maxHeight:p.gabarit,
+   type:p.situation,capacity:p.capacite,accessibleSpaces:p.capacitepmr,pmr:p.capacitepmr>0,closingInformation:p.fermeture,maxHeight:p.gabarit,
    references:[p.idparking,p.idfournisseur].filter(Boolean),operator:p.gestionnaire};
  });
  const lpa=read('lyon-lpa').map(row=>{
