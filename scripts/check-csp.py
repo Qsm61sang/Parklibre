@@ -18,6 +18,13 @@ for tag in ('script', 'style'):
     expected, count = re.subn(pattern, lambda m: m[1]+digest, expected)
     if count != 1:
         raise SystemExit(f'Directive CSP {tag} absente ou ambiguë.')
+# Verify the local scripts before embedding them in the offline document.
+def pin_script(match):
+    source = Path(match[1]).read_bytes()
+    digest = base64.b64encode(hashlib.sha384(source).digest()).decode()
+    return f'<script src="{match[1]}" integrity="sha384-{digest}"></script>'
+
+expected = re.sub(r'<script src="(\./(?:parking-model|data-policy|static-data)\.js)"(?: integrity="[^"]+")?></script>', pin_script, expected)
 if args.write:
     page.write_text(expected)
 elif html != expected:

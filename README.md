@@ -47,3 +47,11 @@ Après une modification volontaire du script intégré à `index.html`, exécute
 Voir [la page Sources](sources.html), [les attributions de la base](DATA-LICENSE.md) et [le manifeste](data/manifest.json). Les bibliothèques conservées dans `vendor/` ont leurs propres [notices](vendor/LICENSES.txt).
 
 Pour tester les formats mobiles avec le serveur local en marche, lancer `node tests/mobile.cjs` puis `WEBKIT=1 node tests/mobile.cjs` avec les navigateurs Playwright installés.
+
+### Nouvel onglet hors connexion
+
+Avec Playwright, Chromium et WebKit installés, exécuter `node tests/offline-tabs.cjs` depuis la racine. Le test démarre un serveur local sous `/Parklibre/`, charge Lyon, attend la fin des écritures des cellules, arrête le serveur, recharge la page et ouvre un nouvel onglet. Il vérifie le secteur, les résultats, l’absence de coordonnées GPS actives, puis la reconnexion des deux onglets. Il couvre aussi les paramètres d’URL et une réponse HTTP 503.
+
+Pour interrompre les connexions acceptées, utiliser `RESET_SOCKETS=1` (TCP RST) ou `RESET_SOCKETS=fin` (fermeture sans réponse). `WEBKIT_OUTAGES=30` répète le parcours dans 30 profils WebKit indépendants. Chaque échec compte dans le résultat.
+
+Une première visite en ligne doit avoir installé le service worker. La copie de secours contient le code et les styles de l’application. Les secteurs restent soumis aux règles de conservation existantes. Les fonds de carte externes ne sont pas téléchargés pour un usage hors connexion.

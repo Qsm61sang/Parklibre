@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-wqWNZXK+/jDRvVjDTpy2kw1fBzovY9grzgMUEYdijA6GAdquzl4SgeIp7Qh/mc1S'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-Dd868K1aG4fJl+HOZWZM8RT+JTcusgYuPHjqPKRgpCu5vyAMMyHsAIicdRYFhBC5'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-VAZV+jB540ylcVd3NLBl92utOr76cnFlR4nsYPG4WH0EW3VvEhcHF+fG1WfML+k7'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-Dd868K1aG4fJl+HOZWZM8RT+JTcusgYuPHjqPKRgpCu5vyAMMyHsAIicdRYFhBC5'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -293,9 +293,9 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
 <dialog id="parking-sheet" aria-labelledby="sheet-title"><article class="sheet" id="sheet-content"></article></dialog>
 <script src="./vendor/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script>
 <script src="./vendor/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr"></script>
-<script src="./parking-model.js"></script>
-<script src="./data-policy.js"></script>
-<script src="./static-data.js"></script>
+<script src="./parking-model.js" integrity="sha384-9TmDK/jYNE6HsgM4oXuWoakF4v29Yrg9Iex1rSDW5qrqzEZ011QgZSQo4YLCr1su"></script>
+<script src="./data-policy.js" integrity="sha384-I0TNqCh1Vrl5j0r1Zttb6rhqAVb4uZMFom6flH8T9DRMg8ovBLL8sl6Kkt5W3DLA"></script>
+<script src="./static-data.js" integrity="sha384-oj9f3OKZfI6KAPZlcFpOZMns5aFAaH11DG8ZwAPOEvPjsGsL6dWDQPguBK6DSwpw"></script>
 <script>
 
 
@@ -911,7 +911,7 @@ let activeLoad;
 let renderSector;
 let refreshPending = false;
 // A cached navigation can succeed even when Chromium still reports an online renderer.
-const loadedFromOfflineShell = performance.getEntriesByType('navigation')[0]?.serverTiming
+const loadedFromOfflineShell = document.documentElement.hasAttribute('data-offline') || performance.getEntriesByType('navigation')[0]?.serverTiming
  ?.some(metric=>metric.name==='parklibre-offline-shell');
 let offline = !navigator.onLine || Boolean(loadedFromOfflineShell);
 
@@ -1106,6 +1106,7 @@ window.addEventListener('offline',()=>{
 function resumeOnline(){
  if(!offline || !navigator.onLine) return;
  offline = false;
+ navigator.serviceWorker?.controller?.postMessage('parklibre-online');
  refreshPending = true;
  scheduleArea(250);
 }
@@ -1115,7 +1116,7 @@ async function checkOfflineShellConnection(){
  if(!offline || !navigator.onLine) return;
  try{
   // HEAD bypasses the service worker cache, so a response proves the origin is reachable.
-  const response=await fetch(location.href,{method:'HEAD',cache:'no-store',signal:AbortSignal.timeout(3000)});
+  const response=await fetch('./data/manifest.json',{method:'HEAD',cache:'no-store',signal:AbortSignal.timeout(3000)});
   if(response.ok) resumeOnline();
  }catch{
   // Keep the saved sector visible while the network is unavailable.
@@ -1638,7 +1639,7 @@ if(offline && lastValidAreas.size){
 }
 const firstArea=loadCurrentArea();
 if(loadedFromOfflineShell && navigator.onLine) void checkOfflineShellConnection();
-if('serviceWorker' in navigator){
+if('serviceWorker' in navigator && !loadedFromOfflineShell){
  firstArea.finally(()=>navigator.serviceWorker.register('./sw.js')).catch(()=>{});
 }
 
