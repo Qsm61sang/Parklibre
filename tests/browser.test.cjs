@@ -31,6 +31,28 @@ async function testOriginLoss(engine,base,setUnavailable){
   await page.waitForSelector('#car-yes');
   assert.equal(await page.evaluate(()=>localStorage.getItem(carKey)),null);
   await page.click('#car-yes');
+  await page.fill('#car-note','Niveau -2 <B14>');
+  await page.fill('#car-minutes','90');
+  await page.click('#car-save');
+  assert.equal(await page.innerText('#car-left'),'1 h 30');
+  const links=await page.evaluate(()=>{
+   const open=window.open,urls=[];
+   try{
+    window.open=url=>urls.push(url);
+    byId('car-apple').click();
+    byId('car-google').click();
+    return urls;
+   }finally{window.open=open;}
+  });
+  const [apple,google]=links.map(url=>new URL(url));
+  assert.equal(apple.hostname,'maps.apple.com');
+  assert.equal(apple.searchParams.get('dirflg'),'w');
+  assert.equal(google.hostname,'www.google.com');
+  assert.equal(google.searchParams.get('travelmode'),'walking');
+  for(const url of [apple,google]){
+   assert.equal(url.searchParams.get('daddr') || url.searchParams.get('destination'),'45.764123,4.835789');
+   assert(!url.href.includes('B14'));
+  }
   await page.click('#car-center');
   await page.click('#car-no');
   assert.deepEqual(await page.evaluate(()=>readCar().point),[45.764123,4.835789]);
@@ -46,6 +68,20 @@ async function testOriginLoss(engine,base,setUnavailable){
   await restored(tab);
   assert.equal(await tab.evaluate(()=>currentSector()),before[0]);
   await tab.click('[data-view=car]');
+  assert.equal(await tab.innerText('#car-note-text'),'Niveau -2 <B14>');
+  assert.equal(await tab.inputValue('#car-minutes'),'90');
+  const expired=await tab.evaluate(()=>{
+   const now=Date.now;
+   try{
+    Date.now=()=>displayedCar.time+91*60000;
+    updateCarClock();
+    return byId('car-left').textContent;
+   }finally{Date.now=now;}
+  });
+  assert.equal(expired,'Terminé');
+  await tab.fill('#car-minutes','');
+  await tab.click('#car-save');
+  assert.equal(await tab.innerText('#car-left'),'Désactivé');
   await tab.click('#car-find');
   assert(await tab.evaluate(()=>map.getZoom()===18 && map.distance(map.getCenter(),[45.764123,4.835789])<2));
   await tab.click('.car-pin');

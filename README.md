@@ -1,12 +1,14 @@
-# ParkLibre V0.8 BÊTA
+# ParkLibre V0.8 PREMIUM
 
 ## Retrouver ma voiture
 
 À l’arrêt, ouvre **Voiture** et choisis le GPS. Vérifie la précision annoncée et confirme. Sans GPS, zoome sur ta place, centre la carte dessus, puis choisis **Voiture → Utiliser le centre de la carte**. Un seul repère est conservé. Son remplacement et sa suppression demandent confirmation.
 
-Pour revenir à la place, touche **Voiture → Retrouver ma voiture**. Pour connaître la distance à vol d’oiseau, actualise d’abord ta position avec le bouton GPS sur la carte. Il n’y a ni suivi continu ni guidage. Hors connexion, le repère reste accessible après mise en cache de l’application. Pour voir les rues, télécharge le plan IGN du secteur à l’avance.
+Pour revenir à la place, touche **Voiture → Retrouver ma voiture**. Pour connaître la distance à vol d’oiseau, actualise d’abord ta position avec le bouton GPS sur la carte. Pour un trajet à pied, sélectionne **Apple Plans** ou **Google Maps**. Le service choisi reçoit les coordonnées de la place à l’ouverture. Aucun suivi continu. Hors connexion, le repère reste accessible après mise en cache de l’application. Pour voir les rues, télécharge le plan IGN du secteur à l’avance.
 
-Le point précis, l’heure et la précision GPS éventuelle restent dans le stockage local de ce navigateur, accessible aux autres utilisateurs du même profil. Efface le point dans **Voiture** après usage. Effacer les données du navigateur ou quitter une session privée peut supprimer la place. Le bouton **Oublier ma position GPS** efface le relevé de session indépendamment du repère enregistré.
+Dans **Voiture**, ajoute un mémo de 160 caractères maximum et indique la durée totale en minutes depuis l’enregistrement de la place. Enregistre ces réglages. Le décompte est recalculé à la réouverture. Une alerte visuelle apparaît dans la fiche pendant les dix dernières minutes puis à expiration. Aucune notification sur écran verrouillé. Efface la durée puis enregistre pour désactiver le minuteur. Remplacer ou supprimer la place efface aussi son mémo et son minuteur.
+
+Le mémo, la durée, le point précis, l’heure et la précision GPS éventuelle restent dans le stockage local de ce navigateur, accessible aux autres utilisateurs du même profil. Efface le point dans **Voiture** après usage. Effacer les données du navigateur ou quitter une session privée peut supprimer la place. Le bouton **Oublier ma position GPS** efface le relevé de session indépendamment du repère enregistré.
 
 ## Couverture et tarifs
 

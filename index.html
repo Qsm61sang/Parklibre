@@ -2,12 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-rRkKoLexiJDFxmerLtQULqgAwH3o53Z/t2UXuPgO8P6MBtkJfNm3UmEKvvF95apd'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-l4YsLyAdmBfpjdwkgNs7niWSSsbhmLM0C50modLS1eoZDxDMEcrrcaRU4B9/Cj9i'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-DspsLHkFdPnksufiurAvYNB237s/nTSbdGMx2ASwAuaHgZBQ02GHVYf8eKkyr6CC'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-+c8unGFT0UAxyUh71MrW68zjAfl7dh0aS45rTzRzEHZPEsDgVBOqzlIQlU2vUM1H'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="referrer" content="no-referrer">
-<title>ParkLibre V0.8 BÊTA</title>
+<title>ParkLibre V0.8 PREMIUM</title>
 <link rel="icon" href="./favicon.ico" type="image/x-icon" sizes="64x64">
 <link rel="stylesheet" href="./vendor/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H">
 <link rel="stylesheet" href="./vendor/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV">
@@ -211,12 +211,27 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
 #car-title{display:flex;align-items:center;gap:8px}
 #car-title svg,[data-view=car].saved{color:var(--green)}
 #car-delete{color:var(--muted)}
+#car-panel .panel-heading{position:sticky;top:0;background:var(--panel);box-shadow:0 -16px var(--panel);z-index:2}
+#car-panel{scroll-padding-top:70px}
+#car-saved{background:linear-gradient(145deg,#133337,var(--bg) 42%);border-color:#327163}
+#car-info,#car-panel small{color:var(--muted);font-size:.82rem}
+.car-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0}
+.car-pair strong{display:block;font-size:1.04rem;font-variant-numeric:tabular-nums;color:var(--green)}
+#car-left.urgent,[data-view=car].urgent{color:#ffbc63}
+#car-panel .car-pair button{padding-inline:3px;font-size:.85rem}
+#car-edit{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+#car-edit input{display:block;min-width:0;width:100%;margin:4px 0 10px;padding:10px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);font-size:16px}
+#car-edit label{font-size:.86rem;font-weight:650}
+#car-saved small{display:block;line-height:1.4;margin:4px 0}
+#car-note-text{overflow-wrap:anywhere;margin:8px 0;font-weight:650}
+#car-alert{color:#ffbc63}
+#car-alert:empty{display:none}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
- <div class="top"><div><h1>Park<span>Libre</span></h1><p class="muted">Ne tourne plus en rond</p></div><span class="version">V0.8 BÊTA</span></div>
+ <div class="top"><div><h1>Park<span>Libre</span></h1><p class="muted">Ne tourne plus en rond</p></div><span class="version">V0.8 PREMIUM</span></div>
  <div id="filter-home">
  <div id="choices">
  <div class="filters">
@@ -270,7 +285,25 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
   <div class="panel-heading"><h2 id="car-title" tabindex="-1">Ma voiture</h2><button class="icon-button" data-map aria-label="Retour à la carte">×</button></div>
   <div id="car-saved" hidden>
    <p id="car-info"></p>
+   <p id="car-note-text" hidden></p>
+   <div class="car-pair">
+    <div><small>Stationné depuis</small><strong id="car-elapsed"></strong></div>
+    <div><small>Temps restant</small><strong id="car-left"></strong></div>
+   </div>
+   <p id="car-alert" role="status"></p>
    <button id="car-find" class="primary">Retrouver ma voiture</button>
+   <h3>Retour à pied</h3>
+   <div class="car-pair"><button id="car-apple">Apple Plans</button><button id="car-google">Google Maps</button></div>
+   <small>Seul le service choisi recevra les coordonnées de la place à l’ouverture.</small>
+   <form id="car-edit">
+    <label for="car-note">Mémo de stationnement</label>
+    <input id="car-note" maxlength="160" autocomplete="off" placeholder="Niveau −2, place B14">
+    <label for="car-minutes">Durée totale en minutes</label>
+    <input id="car-minutes" type="number" inputmode="numeric" min="1" max="10080" step="1" placeholder="Ex. 90 pour 1 h 30">
+    <small>Depuis l’enregistrement de la place. Laisse vide pour désactiver le minuteur. Alerte visuelle dans ParkLibre uniquement, sans notification sur écran verrouillé.</small>
+    <button type="submit" id="car-save">Enregistrer le mémo et la durée</button>
+    <small id="car-feedback" role="status"></small>
+   </form>
    <button id="car-delete">Effacer la place</button>
   </div>
   <p id="car-status" role="status"></p>
@@ -1384,12 +1417,56 @@ function cancelCar(){
  byId('car-gps').disabled=false;
  byId('car-center').disabled=false;
  byId('car-confirm').hidden=true;
+ byId('car-saved').hidden=!carPin;
  byId('car-actions').hidden=false;
  announce('car-status','');
 }
+let displayedCar;
+function carDuration(minutes){
+ const h=Math.floor(minutes/60);
+ return h ? h+' h '+String(minutes%60).padStart(2,'0') : minutes+' min';
+}
+function updateCarClock(){
+ const car=displayedCar;
+ const elapsed=car ? Math.max(0,Date.now()-car.time) : 0;
+ const remaining=car?.minutes ? Math.ceil(car.minutes-elapsed/60000) : null;
+ const urgent=remaining!==null && remaining<=10;
+ document.querySelector('[data-view=car]').classList.toggle('urgent',urgent);
+ byId('car-left').classList.toggle('urgent',urgent);
+ byId('car-elapsed').textContent=carDuration(Math.floor(elapsed/60000));
+ byId('car-left').textContent=remaining===null?'Désactivé':remaining<=0?'Terminé':carDuration(remaining);
+ const alert=!urgent?'':remaining<=0?'Durée de stationnement écoulée.':'Il reste 10 minutes ou moins.';
+ if(byId('car-alert').textContent!==alert) byId('car-alert').textContent=alert;
+}
+setInterval(()=>{if(displayedCar && !document.hidden) updateCarClock();},1000);
+document.addEventListener('visibilitychange',updateCarClock);
+function walkingLink(service){
+ if(!displayedCar) return;
+ const destination=encodeURIComponent(displayedCar.point.join(','));
+ const url=service==='apple'?'https://maps.apple.com/?dirflg=w&daddr='+destination:
+  'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+destination;
+ window.open(url,'_blank','noopener,noreferrer');
+}
+byId('car-apple').onclick=()=>walkingLink('apple');
+byId('car-google').onclick=()=>walkingLink('google');
+byId('car-edit').onsubmit=event=>{
+ event.preventDefault();
+ try{
+  const car=readCar();
+  if(!car || car.time!==displayedCar?.time){renderCar();return;}
+  car.note=byId('car-note').value.trim();
+  car.minutes=byId('car-minutes').valueAsNumber || null;
+  localStorage.setItem(carKey,JSON.stringify(car));
+  renderCar();
+  announce('car-feedback','Enregistré sur cet appareil.');
+ }catch{announce('car-feedback','Enregistrement impossible. Vérifie le stockage local.');}
+};
 function renderCar(){
  carPin?.remove();
  carPin=undefined;
+ displayedCar=undefined;
+ byId('car-note').value=byId('car-minutes').value=byId('car-note-text').textContent='';
+ announce('car-feedback','');
  byId('car-saved').hidden=true;
  try{
   const car=readCar();
@@ -1397,17 +1474,22 @@ function renderCar(){
   const time=new Date(car.time).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});
   const source=Number.isFinite(car.accuracy)?'GPS ± '+Math.ceil(car.accuracy)+' m':'Centre de la carte';
   byId('car-info').textContent=time+' · '+source+(gpsCoords?' · '+displayDistance(map.distance(gpsCoords,car.point))+' à vol d’oiseau depuis le dernier relevé GPS':'');
+  displayedCar=car;
+  byId('car-note').value=byId('car-note-text').textContent=car.note || '';
+  byId('car-note-text').hidden=!car.note;
+  byId('car-minutes').value=car.minutes || '';
   byId('car-saved').hidden=false;
   carPin=L.marker(car.point,{title:'Ma voiture',zIndexOffset:2000,
    icon:L.divIcon({className:'car-pin',html:document.querySelector('[data-view=car] svg').outerHTML,iconSize:[40,40]})
   }).addTo(map).on('click',()=>showView('car'));
  }catch{announce('car-status','Lecture de la place impossible dans ce navigateur.');}
- finally{document.querySelector('[data-view=car]').classList.toggle('saved',!!carPin);}
+ finally{updateCarClock();document.querySelector('[data-view=car]').classList.toggle('saved',!!carPin);}
 }
 function confirmCar(next){
  cancelCar();
  carPending=next;
  byId('car-actions').hidden=true;
+ byId('car-saved').hidden=true;
  byId('car-confirm').hidden=false;
  const label=next?(carPin?'Remplacer la place':'Confirmer la place'):'Confirmer la suppression';
  announce('car-status',next?(next.accuracy==null?'Centre sélectionné':'Précision GPS ± '+Math.ceil(next.accuracy)+' m')+
