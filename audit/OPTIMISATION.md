@@ -82,3 +82,19 @@ Aires de covoiturage uniquement, sans attribution de prix ni d’horaires. 26 su
 | 31 | Montgiscard | 0 | 1 |
 | 31 | Saint-Paul-sur-Save | 0 | 1 |
 | 31 | Villemur-sur-Tarn | 0 | 1 |
+
+## Suivi du 13 décembre après 596b98f
+
+Nouvelle lecture des catalogues national et local Naolib et des exports de prix Naolib, des ouvrages parisiens et de Lyon Parc Auto. Les autres entrées proviennent des copies locales du contrôle précédent. Les catalogues indiquent toujours 2026. Alerte de renouvellement dès les 30 derniers jours civils, heure de Paris, sans reconduction automatique.
+
+Le contrôle compare désormais les horaires et les mentions de fermeture des fiches officielles appariées des trois pilotes, indépendamment des prix. Il convertit les anciens champs lyonnais avant comparaison. Les 900 différences de format initiales disparaissent après conversion. Aucun changement résiduel d’horaire sur ce lot. La qualification continue LPA exige sept jours distincts reconnus, une seule plage de 00 h 00 à 23 h 59 et aucune borne de validité renseignée.
+
+Reproduction avec les copies des sources utilisées lors du contrôle et un répertoire de sortie neuf, depuis la racine du dépôt.
+
+```sh
+python scripts/monitor.py controle --inputs "$EXPORTS"
+python scripts/conflict-report.py controle/review.json controle/conflits.csv
+cmp controle/conflits.csv audit/conflits-v08.csv
+```
+
+1 389 fiches surveillées, registre de 872 conflits identique. Les quatre alertes parisiennes persistent. Aucune modification du lot public ni des notes.

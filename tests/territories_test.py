@@ -12,6 +12,16 @@ from territories import CONFIG, LEGACY, ROOT, normalize
 
 
 class Inventories(unittest.TestCase):
+    def test_renewal(self):
+        from datetime import date
+        from period import renewal_due
+        self.assertFalse(renewal_due(2026,2026,date(2026,12,1)))
+        self.assertTrue(renewal_due(2026,2026,date(2026,12,2)))
+        self.assertTrue(renewal_due(2026,2026,date(2027,1,1)))
+        self.assertTrue(renewal_due(2027,2026,date(2026,11,1)))
+        self.assertFalse(renewal_due(2027,2027,date(2027,1,1)))
+
+
     def test_tariff_period(self):
         national={'license':'lov2','description':'année en vigueur (2026)'}
         source={'license':'Licence Ouverte-LO','description':national['description']}

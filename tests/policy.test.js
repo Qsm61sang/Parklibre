@@ -224,3 +224,27 @@ test('Night estimate needs a matching cap and one unambiguous band',()=>{
  for(const t of ['19:30','08:30','10:00']) assert.equal(quote(t),null);
  assert.equal(quote('23:30',undefined,{...row,officialQuotes:row.officialQuotes.slice(0,1)}),null);
 });
+
+test('LPA exige sept jours distincts sans restriction de validité',()=>{
+ const {continuous}=require('../scripts/schedules');
+ const dayOfWeek='Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split(' ').map(d=>'http://schema.org/'+d);
+ const row={opens:'00:00',closes:'23:59',dayOfWeek};
+ assert.equal(continuous([row]),true);
+ assert.equal(continuous([{...row,validThrough:'2026-12-31'}]),false);
+ assert.equal(continuous([{...row,dayOfWeek:dayOfWeek.slice(1).concat(dayOfWeek[1])}]),false);
+ assert.equal(continuous([{...row,dayOfWeek:dayOfWeek.slice(1).concat('Holiday')}]),false);
+});
+
+test('détection de modification, ajout et retrait des horaires officiels',()=>{
+ const {scheduleChange}=require('../scripts/schedules');
+ const open={hours:'24/7'};
+ assert.equal(scheduleChange(open,open),null);
+ assert.deepEqual(scheduleChange(open,{}),{hours:{before:'24/7',after:''}});
+ assert.deepEqual(scheduleChange({},open),{hours:{before:'',after:'24/7'}});
+ assert.deepEqual(scheduleChange(open,{hours:'lun.'}),{hours:{before:'24/7',after:'lun.'}});
+ const legacy={id:'lyon:gid:1',hours:'Nuit'};
+ assert.equal(scheduleChange(legacy,{closingInformation:'Nuit'}),null);
+ assert.deepEqual(scheduleChange(legacy,{closingInformation:'Marché'}),
+  {closingInformation:{before:'Nuit',after:'Marché'}});
+ assert.equal(scheduleChange(open,null),null);
+});

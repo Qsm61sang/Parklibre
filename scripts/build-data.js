@@ -123,8 +123,7 @@ function lyon(){
    mode:row.properties.pedestrianaccess===true ? 'foot' : row.properties.pedestrianaccess===false ? 'vehicle' : undefined,
    sourceUrl:'https://www.data.gouv.fr/datasets/acces-des-parkings-lyon-parc-auto-de-la-metropole-de-lyon'}));
   const schedules=p.openinghoursspecification || [];
-  const hours=schedules.length===1 && schedules[0].opens==='00:00' && schedules[0].closes==='23:59' &&
-   schedules[0].dayOfWeek?.length===7 ? '24/7' : schedules.map(o=>
+  const hours=require('./schedules').continuous(schedules) ? '24/7' : schedules.map(o=>
    [o.dayOfWeek?.map(d=>({Monday:'lun.',Tuesday:'mar.',Wednesday:'mer.',Thursday:'jeu.',Friday:'ven.',Saturday:'sam.',Sunday:'dim.'}[d.split('/').pop()] || d)).join(', '),
     [o.opens,o.closes].filter(Boolean).join('–')].filter(Boolean).join(' ')).join(' · ');
   const capacity=p.capacity?.find(c=>c['mv:validForVehicle']==='mv:Car' && !c['mv:userGroup'])?.['mv:maximumValue'];

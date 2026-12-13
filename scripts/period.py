@@ -16,3 +16,10 @@ def tariff_year(national, local):
     if years[0] != years[1]:
         raise ValueError('Naolib : millésimes divergents')
     return years[0]
+
+
+def renewal_due(year, published, today):
+    """Alert during the last 30 calendar days, even if both catalogues still agree."""
+    from datetime import date
+    remaining=(date(published+1, 1, 1)-today).days
+    return year!=published or published!=today.year or remaining<=30

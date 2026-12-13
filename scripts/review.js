@@ -55,7 +55,8 @@ module.exports=function review(fresh,dir,reference,now){
    }
    const change=!!current && !conflict && (profile(old)!==profile(current) ||
     (old.tariffExpiry||'')!==(current.tariffExpiry||'') || current.excluded===true);
-   if(!conflict && state!=='expired' && !soon && !change && (current || old.source==='OpenStreetMap')) continue;
+   const hoursChange=require('./schedules').scheduleChange(old,current);
+   if(!hoursChange && !conflict && state!=='expired' && !soon && !change && (current || old.source==='OpenStreetMap')) continue;
    const [y,x]=current?.coords || old.coords;
    const near=policy.cells([y-.004,x-.007,y+.004,x+.007]).flatMap(key=>grid.get(key)||[]);
    const peers=current && conflict ? near.filter(b=>b.id!==old.id && opposite(current,b) &&
@@ -66,13 +67,17 @@ module.exports=function review(fresh,dir,reference,now){
     baseline.get(old.id)!==digest || (old.tariffExpiry||'')!==(current.tariffExpiry||'')
    ) : null;
    const item={city,id:old.id,name:old.name,source:old.sourceUrl,
-    status:conflict?'conflict':state==='expired'?'expired':soon?'soon':change?'changed':'missing',
+    status:conflict?'conflict':state==='expired'?'expired':soon?'soon':change?'changed':current?'hours':'missing',
     expiry:old.tariffExpiry||'',soon,checked:!!current,sourceDate:current?.updated||'',
     statusPublished:current?.fee||'',pairs:peers.map(p=>p.id),change:conflict?drift:change,
     ...(digest && {fingerprint:digest}),
     newExpiry:current?.tariffExpiry||'',saemes:extra ? (extra.type_usagers==='tous'?'public sans date tarifaire':'accès à vérifier'):'',
     decision:conflict?(drift?'grille ou échéance différente, maintenir le conflit':'maintenir le conflit'):!current?'source manquante':change?'grille à contrôler':
      state==='expired'?'ne pas réactiver':'surveiller sans prolonger'};
+   if(hoursChange){
+    item.hoursChange=hoursChange;
+    item.decision=(item.status==='hours'?'':item.decision+' · ')+'horaires à contrôler';
+   }
    report.push(item);
   }
   const checkedOSM=new Map(touched.map(r=>[r.id,r]));

@@ -5,7 +5,9 @@ import subprocess
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
+from period import renewal_due
 from territories import ROOT, get, decode, metadata
 
 parser=argparse.ArgumentParser()
@@ -43,7 +45,8 @@ with TemporaryDirectory() as temp:
     else:
         year=json.loads((root/'metrics.json').read_text())['nantes']['tariffYear']
         published=json.loads((ROOT/'data/manifest.json').read_text())['sources']['nantes']['tariffYear']
-        if year!=published or year<date.today().year:
+        today=datetime.now(ZoneInfo('Europe/Paris')).date()
+        if renewal_due(year,published,today):
             print(f'::warning::Naolib : grille collectée {year}, lot publié {published}, contrôle requis')
         ids={'nodes':set(),'ways':set()}
         for ledger in (ROOT/'data').glob('*-conflicts.json'):
@@ -76,7 +79,7 @@ with TemporaryDirectory() as temp:
         rows=json.loads(subprocess.check_output(['node','scripts/build-data.js',temp,'--review']))
         (args.out/'review.json').write_text(json.dumps(rows,ensure_ascii=False,indent=1)+'\n')
         for row in rows:
-            if row['change'] or not row['checked']:
+            if row['change'] or row.get('hoursChange') or not row['checked']:
                 print('::warning::',row['id'],row['decision'])
         print('Fiches à surveiller',len(rows))
 if errors:
