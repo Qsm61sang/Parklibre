@@ -360,7 +360,16 @@
    "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
    "capacity": 338,
    "accessibleSpaces": 7,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "60": 3.2,
+    "120": 6.9,
+    "180": 8.7,
+    "240": 11.0,
+    "1440": 29.9
+   },
+   "referencePublished": "2026-02-28",
+   "tariffExpiry": "2026-12-31T23:00:00Z"
   },
   {
    "id": "bordeaux:225",
@@ -660,7 +669,16 @@
    "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
    "capacity": 540,
    "accessibleSpaces": 23,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "60": 3.4,
+    "120": 7.3,
+    "180": 10.6,
+    "240": 13.5,
+    "1440": 32.3
+   },
+   "referencePublished": "2026-02-28",
+   "tariffExpiry": "2026-12-31T23:00:00Z"
   },
   {
    "id": "bordeaux:246",
@@ -675,7 +693,16 @@
    "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
    "capacity": 379,
    "accessibleSpaces": 7,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "60": 3.6,
+    "120": 7.4,
+    "180": 11.1,
+    "240": 14.5,
+    "1440": 38.2
+   },
+   "referencePublished": "2026-02-28",
+   "tariffExpiry": "2026-12-31T23:00:00Z"
   },
   {
    "id": "bordeaux:247",
@@ -1200,7 +1227,16 @@
    "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
    "capacity": 520,
    "accessibleSpaces": 10,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "60": 2.8,
+    "120": 5.6,
+    "180": 8.4,
+    "240": 10.8,
+    "1440": 21.6
+   },
+   "referencePublished": "2026-02-28",
+   "tariffExpiry": "2026-12-31T23:00:00Z"
   },
   {
    "id": "bordeaux:333",
@@ -1395,7 +1431,16 @@
    "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
    "capacity": 424,
    "accessibleSpaces": 15,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "60": 2.8,
+    "120": 5.6,
+    "180": 8.4,
+    "240": 11.2,
+    "1440": 28.0
+   },
+   "referencePublished": "2026-02-28",
+   "tariffExpiry": "2026-12-31T23:00:00Z"
   },
   {
    "id": "bordeaux:773",
@@ -1428,6 +1473,8 @@
    "pmr": false
   }
  ],
+ "gridSha256": "9c91f802649bf5f0301b11d1f92333435f7d34a9d241c46552ecffd0fd5181cb",
+ "gridUrl": "https://datahub.bordeaux-metropole.fr/api/explore/v2.1/catalog/datasets/parkings-tarifs-2026-fevrier/exports/json",
  "modified": "2026-12-13T00:00:57+00:00",
  "license": "Licence Ouverte"
 }

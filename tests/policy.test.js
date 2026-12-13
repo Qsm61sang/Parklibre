@@ -330,3 +330,17 @@ test('Prévision à 90 jours sans double comptage des offres conditionnelles',()
   {total:2,rankedHour:1,conditionalHour:1,conflicts:0},
   {total:1,rankedHour:0,conditionalHour:0,conflicts:1}]);
 });
+
+test('Bordeaux conserve les exemples hors classement et les retire au changement d’année',()=>{
+ const {comparablePrice}=require('../parking-model');
+ const rows=require('../data/regions/bordeaux.json').rows.filter(r=>r.referenceRates);
+ assert.equal(rows.length,5);
+ for(const row of rows){
+  const cutoff=Date.parse('2026-12-31T23:00:00Z');
+  assert(policy.display(row,cutoff-1).referenceRates);
+  assert.equal(comparablePrice(policy.display(row,cutoff-1),60),null);
+  assert(!policy.display(row,cutoff).referenceRates);
+  assert(!visible({...row,id:'bordeaux:inconnu'}).referenceRates);
+  assert(!visible({...row,tariffExpiry:'2027-02-28T00:00:00Z'}).referenceRates);
+ }
+});

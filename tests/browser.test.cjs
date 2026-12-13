@@ -204,7 +204,7 @@ async function main(){
    },city);
    assert(ok,city);
   }
-  for(const city of ['angers','rouen','rochelle']){
+  for(const city of ['bordeaux','angers','rouen','rochelle']){
    const row=require('../data/regions/'+city+'.json').rows.find(r=>r.referenceRates?.[120]);
    assert(await page.evaluate(item=>{
     const original=[parkings,streets,Date.now,byId('compare-duration').value];

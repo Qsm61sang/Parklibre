@@ -77,3 +77,6 @@ Angers et Rouen conservent leurs fichiers et attributions distincts. Les montant
 [Département des Côtes d'Armor](https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor) · Aires de covoiturage · Licence Ouverte 2.0 · extraction du 13 décembre 2026.
 
 Nice · [Base nationale des lieux de stationnement](https://www.data.gouv.fr/datasets/base-nationale-des-lieux-de-stationnement), Point d’accès national transport.data.gouv.fr, ODbL 1.0. Sélection de six noms, identifiants et positions de la ressource du 17 septembre 2025, extraite le 13 décembre 2026.
+
+- [Bordeaux Métropole, exemples de février 2026](https://datahub.bordeaux-metropole.fr/explore/dataset/parkings-tarifs-2026-fevrier/) · Licence Ouverte · consultation du 13 décembre 2026.
+- [Ville de Paris, emprises de stationnement](https://opendata.paris.fr/explore/dataset/stationnement-sur-voie-publique-emprises/) · ODbL 1.0 · mesures dérivées dans le rapport de contrôle, le 13 décembre 2026.

@@ -12,6 +12,35 @@ from territories import CONFIG, LEGACY, ROOT, normalize
 
 
 class Inventories(unittest.TestCase):
+    def test_catalogue_watch(self):
+        from tariff_watch import check, bordeaux
+        self.assertTrue(all(w for _,w in check(lambda url: {})))
+        baseline=dict(dataset_id='parkings-tarifs-2026-fevrier',metas=dict(default=dict(
+            license='Licence Ouverte',modified='2026-02-28T14:35:25+00:00')))
+        self.assertIsNone(bordeaux(dict(results=[baseline],total_count=1)))
+        future=dict(baseline,dataset_id='parkings-tarifs-2027')
+        self.assertTrue(bordeaux(dict(results=[baseline,future],total_count=2)))
+
+    def test_bordeaux_examples(self):
+        from bordeaux import attach
+        rows=json.loads((ROOT/'data/regions/bordeaux.json').read_text())['rows']
+        self.assertEqual(sum('referenceRates' in r for r in rows),5)
+        with self.assertRaisesRegex(ValueError,'ambigu'):
+            attach(rows,b'[]',b'[]')
+        for r in rows:
+            if 'referenceRates' in r:
+                self.assertEqual(r['tariffExpiry'],'2026-12-31T23:00:00Z')
+                self.assertNotIn('prices',r)
+
+    def test_geometry(self):
+        from paris_geometry import compare
+        from shapely.geometry import box
+        a=box(0,0,1,1)
+        self.assertEqual(compare(a,None),('à contrôler',None))
+        self.assertEqual(compare(a,box(2,0,3,1)),('disjoint',1))
+        self.assertEqual(compare(a,box(1,0,2,1)),('contact',0))
+        self.assertEqual(compare(a,a),('chevauchement',0))
+
     def test_paris_sides(self):
         from paris_sides import relation
         a=dict(c_voie_vp='1010',n_sq_tv='250',parite='Pair')

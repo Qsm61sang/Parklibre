@@ -50,11 +50,14 @@ const PARKLIBRE_DATA = (() => {
   const local=/^rochelle:17300-P-(002|003|004|010|012|013|014)$/.test(item.id);
   if(local && (item.referencePeriod!=='Tous les jours de 8h à 20h' ||
     Object.keys(rates || {}).sort().join(',')!=='120,180,240')) return false;
-  return (local || /^(angers|rouen):/.test(item.id)) && item.source!=='OpenStreetMap' &&
+  const bordeaux=/^bordeaux:(224|245|246|331|743)$/.test(item.id);
+  if(bordeaux && (day!=='2026-02-28' || item.source!=='Bordeaux Métropole' ||
+     Object.keys(rates || {}).sort().join(',')!=='120,1440,180,240,60')) return false;
+  return (local || bordeaux || /^(angers|rouen):/.test(item.id)) && item.source!=='OpenStreetMap' &&
    !item.fee && !item.prices && !item.officialQuotes && !item.rates &&
    /^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isFinite(Date.parse(day)) &&
    new Date(day).toISOString().slice(0,10)===day &&
-   Date.parse(item.tariffExpiry)===Date.parse(day)+365*86400000 &&
+   Date.parse(item.tariffExpiry)===(bordeaux ? Date.parse('2026-12-31T23:00:00Z') : Date.parse(day)+365*86400000) &&
    rates && typeof rates==='object' && !Array.isArray(rates) && Object.keys(rates).length>0 &&
    Object.entries(rates).every(([key,v])=>['60','120','180','240','1440'].includes(key) && Number.isFinite(v) && v>0);
  }

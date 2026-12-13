@@ -30,8 +30,12 @@ jobs:
         run: |
           python scripts/check-csp.py
           node tests/policy.test.js
+          python -m pip install -r scripts/requirements.txt
           python tests/territories_test.py
           bash scripts/stage-site.sh data "$RUNNER_TEMP/pages"
+      - name: Surveiller les catalogues tarifaires
+        if: github.event_name == 'push' && github.ref_name == 'v08-france-data-premium'
+        run: python scripts/tariff_watch.py
       - name: Installer Playwright, Chromium et WebKit
         run: |
           npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright@1.62.1

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-sgxJE+tXE9tA0cZex0V54d/k6HVKFcvLA54i6/f/LC4Y/4mAcmixE/GZAI4cRRJp'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-dVUCwrPwPzUOvtGk3xsto5V2rSBPHf3xCQuEA/Z9tkvJ5TDmKURecqNvi2zeFZmn'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-3hB1MLvvH58AxgJfSw2KYBpBk4rOT6vYMzPNHjpoiJBMk6/hWvuGElpAtmPRmH96'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-dVUCwrPwPzUOvtGk3xsto5V2rSBPHf3xCQuEA/Z9tkvJ5TDmKURecqNvi2zeFZmn'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -314,7 +314,7 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
 <script src="./vendor/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script>
 <script src="./vendor/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr"></script>
 <script src="./parking-model.js" integrity="sha384-dEPF5RXqbJ9O7PJlV1WzzaPvc5GYLPb9vQ3SWU8T4bBEByPIszW/iOmyKH98Aaxk"></script>
-<script src="./data-policy.js" integrity="sha384-QpzA2izYPYXUDYECZbUOVy0SiEB3BYgrk47KpFvypRQDEd4zywVJJOS8mcqKrbLL"></script>
+<script src="./data-policy.js" integrity="sha384-DxzMcK2o7HIVPE/Ndc55vUKMsY/oponp5x4cLIdcgNxK3EfLiOsGR4lDNzwnZ/Xe"></script>
 <script src="./static-data.js" integrity="sha384-LiVVKGwdWBylpeCeBXcDS2VU05/hZe1z7EAAEVdCgpQdTR9ahNmnsrz0QpQ2h/eR"></script>
 <script src="./offline-map.js" integrity="sha384-Kw2khL0lMzqwu7OICTbzNRCg9D6nX3v1xpB6sAFMLSBxuJg5YrqABFRdmXVKeAnl"></script>
 <script>
@@ -590,6 +590,12 @@ function parkingDetails(item){
    : 'https://www.data.gouv.fr/datasets/parkings-publics-naolib-de-la-ville-de-nantes';
   inventory.textContent='Horaires publiés';
   if(inventory.href!==link.href) provenance.append(' · ',inventory);
+ }
+ if(item.referenceRates && item.id.startsWith('bordeaux:')){
+  const grid=link.cloneNode();
+  grid.href='https://datahub.bordeaux-metropole.fr/explore/dataset/parkings-tarifs-2026-fevrier/';
+  grid.textContent='Exemples de février 2026';
+  provenance.append(' · ',grid);
  }
  if(item.referenceRates && item.id.startsWith('rochelle:')){
   const grid=link.cloneNode();
@@ -916,6 +922,7 @@ const municipalProviders = [{
 }];
 
 function referenceNotice(item){
+ if(item.id.startsWith('bordeaux:')) return 'Exemple de février 2026 · vérifier le tarif actuel auprès de l’exploitant';
  return (item.id.startsWith('rochelle:') ? 'Séjour entièrement entre 8 h et 20 h · ' : '')+
   'catalogue du '+item.referencePublished+' · validité non précisée';
 }

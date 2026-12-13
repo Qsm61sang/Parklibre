@@ -13,6 +13,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 from municipal import extract
+import bordeaux
 from rochelle import attach_rates
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -367,6 +368,12 @@ def main():
                 dates=[r['last_modified'] for r in json.loads(grid_meta)['resources'] if r['url']==grid['url']]
                 if grid_license!=grid['license'] or dates!=[resource_date] or grid_modified!=modified:
                     raise ValueError('grille et inventaire non synchronisés ou licence modifiée')
+            if city=='bordeaux':
+                examples=cfg['examples']
+                raw_meta=decode((args.inputs/'bordeaux-tarifs.meta').read_bytes()) if args.inputs else get(examples['meta'])
+                licence,version=metadata(city,raw_meta)
+                if licence!=examples['license'] or version!='2026-02-28T14:35:25+00:00':
+                    raise ValueError('licence ou grille de Bordeaux à revoir')
             # Metadata for some catalogues does not change with their exports.
             if args.refresh or args.inputs or old.get('modified')!=modified:
                 if city=='antibes' and old and old['rows'][0]['updated']!=resource_date:
@@ -379,6 +386,13 @@ def main():
                     (args.out/filename).unlink()
                 else:
                     result=dict(url=cfg['url'],sha256=hashlib.sha256(binary).hexdigest(),rows=normalize(city,binary,resource_date))
+                if city=='bordeaux':
+                    grid=(decode((args.inputs/'bordeaux-tarifs.raw').read_bytes()) if args.inputs
+                          else get(examples['url']))
+                    result['gridSha256']=bordeaux.attach(result['rows'],binary,grid)
+                    result['gridUrl']=examples['url']
+                    if old.get('gridSha256') and result['gridSha256']!=old['gridSha256']:
+                        raise ValueError('nouvelle grille de Bordeaux à contrôler')
                 if city=='nice' and (len(result['rows'])!=6 or old and result['rows']!=old['rows']):
                     raise ValueError('nouvelle vérification des sites niçois requise')
                 if city=='rochelle':

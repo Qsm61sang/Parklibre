@@ -86,6 +86,11 @@ for(const [city,cfg] of Object.entries(config)){
  const region=municipal[city] || require('../data/regions/'+city+'.json');
  assert.equal(region.license,cfg.license);
  assert.equal(region.url,cfg.url);
+ if(cfg.examples){
+  assert.equal(region.gridUrl,cfg.examples.url);
+  assert.match(region.gridSha256,/^[a-f0-9]{64}$/);
+  assert.equal(region.rows.filter(item=>item.referenceRates).length,5);
+ }
  if(cfg.grid){
   assert.equal(region.gridUrl,cfg.grid.url);
   assert.match(region.gridSha256,/^[a-f0-9]{64}$/);

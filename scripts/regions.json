@@ -23,7 +23,12 @@
     "url": "https://datahub.bordeaux-metropole.fr/api/explore/v2.1/catalog/datasets/st_park_p/exports/json?select=geo_point_2d,ident,nom,insee,np_total,np_pmr,gid,type",
     "meta": "https://datahub.bordeaux-metropole.fr/api/explore/v2.1/catalog/datasets/st_park_p",
     "license": "Licence Ouverte",
-    "link": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/"
+    "link": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+    "examples": {
+      "meta": "https://datahub.bordeaux-metropole.fr/api/explore/v2.1/catalog/datasets/parkings-tarifs-2026-fevrier",
+      "url": "https://datahub.bordeaux-metropole.fr/api/explore/v2.1/catalog/datasets/parkings-tarifs-2026-fevrier/exports/json",
+      "license": "Licence Ouverte"
+    }
   },
   "lille": {
     "label": "Métropole Européenne de Lille",

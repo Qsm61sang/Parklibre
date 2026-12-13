@@ -9,6 +9,7 @@ from datetime import date, datetime
 from zoneinfo import ZoneInfo
 from period import renewal_due, deadlines
 from paris_sides import export_sides
+import paris_geometry
 from territories import ROOT, get, decode, metadata
 
 parser=argparse.ArgumentParser()
@@ -85,6 +86,16 @@ with TemporaryDirectory() as temp:
             if pair['status']!='consistent':
                 print('::warning::Saemes',pair['id'],pair['status'],pair['differences'])
         export_sides(rows,root/"paris-street.json",args.out/"voirie-paris.csv")
+        try:
+            meta=decode((args.inputs/'emprises.meta').read_bytes()) if args.inputs else get(paris_geometry.META)
+            licence,modified=metadata('emprises',meta)
+            age=(date.today()-date.fromisoformat(modified[:10])).days
+            if licence!='Open Database License (ODbL)' or not -1<=age<=365:
+                raise ValueError('licence ou date incohérente')
+            raw=decode((args.inputs/'emprises.raw').read_bytes()) if args.inputs else get(paris_geometry.URL)
+            paris_geometry.report(rows,root/'paris-street.json',raw,args.out)
+        except Exception as error:
+            errors.append(f'Emprises Paris: {error}')
         agenda=deadlines(rows)
         (args.out/'echeances.json').write_text(json.dumps(agenda,ensure_ascii=False,indent=1)+'\n')
         for day,cities in agenda.items():
