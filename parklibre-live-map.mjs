@@ -2,7 +2,7 @@ import {loadNantes} from './parklibre-live.mjs';
 export function attachLive(map,L){
  const layer=L.layerGroup();
  let timer, generation=0, active=false;
- const control=L.control({position:'topright'});
+ const control=L.control({position:'bottomleft'});
  let status;
  control.onAdd=()=>{
   const el=L.DomUtil.create('div','leaflet-bar');
