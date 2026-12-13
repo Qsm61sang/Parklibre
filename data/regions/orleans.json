@@ -1,0 +1,488 @@
+{
+ "url": "https://data.orleans-metropole.fr/api/explore/v2.1/catalog/datasets/om-mobilite-parcs-stationnement/exports/json?select=nom,insee,type_usagers,nb_places,nb_pmr,xlong,ylat,type_parking,info&order_by=nom",
+ "sha256": "2de7683a328b8ba9a68a5529b0deb9b53a9bfc1583285f8c2bcc545d32924bcf",
+ "rows": [
+  {
+   "id": "orleans:0a05739530c1981e83bf",
+   "name": "Saint-Paul",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.89961260585062,
+    1.901363663373761
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45234",
+   "capacity": 234,
+   "accessibleSpaces": 5,
+   "pmr": true
+  },
+  {
+   "id": "orleans:189a0f2bb85c331f0556",
+   "name": "Bustière",
+   "kind": "parking",
+   "type": "Parking Relais Tram",
+   "coords": [
+    47.929033,
+    1.912177
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45147",
+   "capacity": 69,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "orleans:1a16fa630008897537a3",
+   "name": "Libération",
+   "kind": "parking",
+   "type": "Parking Relais Tram",
+   "coords": [
+    47.918003127265685,
+    1.901255590519926
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45234",
+   "capacity": 146,
+   "accessibleSpaces": 6,
+   "pmr": true
+  },
+  {
+   "id": "orleans:1bd04702dae4ef302cc1",
+   "name": "Halles Charpenterie",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.898559873206025,
+    1.909292707758393
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45234",
+   "capacity": 485,
+   "accessibleSpaces": 8,
+   "pmr": true
+  },
+  {
+   "id": "orleans:20adc531a317f945532d",
+   "name": "Rol Tanguy",
+   "kind": "parking",
+   "type": "Parking Relais Tram",
+   "coords": [
+    47.902397100460554,
+    1.8714458317842089
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45285",
+   "capacity": 105,
+   "accessibleSpaces": 4,
+   "pmr": true
+  },
+  {
+   "id": "orleans:23ef0e8f702f61306de6",
+   "name": "Gare des Aubrais - ouvrage",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.9260053,
+    1.9082201
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45147",
+   "capacity": 800,
+   "accessibleSpaces": 10,
+   "pmr": true
+  },
+  {
+   "id": "orleans:274fe7c4b3197df1f9c1",
+   "name": "Clos du Hameau",
+   "kind": "parking",
+   "type": "Parking Relais Tram",
+   "coords": [
+    47.910202274520984,
+    1.9768901060108763
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45284",
+   "capacity": 204,
+   "accessibleSpaces": 5,
+   "pmr": true
+  },
+  {
+   "id": "orleans:29595c7496b97c1af998",
+   "name": "Médiathèque",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.9066841,
+    1.8999696
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45234",
+   "capacity": 410,
+   "accessibleSpaces": 10,
+   "pmr": true
+  },
+  {
+   "id": "orleans:2ac2b417f664c8cc6982",
+   "name": "Place d'Arc",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.908056,
+    1.906111
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45234",
+   "capacity": 678,
+   "accessibleSpaces": 15,
+   "pmr": true
+  },
+  {
+   "id": "orleans:2ec1b566b69138cdc472",
+   "name": "Gare des Aubrais - enclos",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.926092,
+    1.908697
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45147",
+   "capacity": 600,
+   "accessibleSpaces": 12,
+   "pmr": true
+  },
+  {
+   "id": "orleans:3ab590990bea990efb3c",
+   "name": "Patrimoine",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.9031887,
+    1.8933123
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45234",
+   "capacity": 434,
+   "accessibleSpaces": 6,
+   "pmr": true
+  },
+  {
+   "id": "orleans:4c31643f9201b770865e",
+   "name": "Pont de l'Europe",
+   "kind": "parking",
+   "type": "Parking Relais Tram",
+   "coords": [
+    47.898689,
+    1.876181
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45285",
+   "capacity": 118,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "orleans:51ec51b6d7382e3d2e72",
+   "name": "Cheval Rouge",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.900263836282605,
+    1.9024776386922277
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45234",
+   "capacity": 250,
+   "accessibleSpaces": 5,
+   "pmr": true
+  },
+  {
+   "id": "orleans:56ae770b508703c45088",
+   "name": "Parc Floral",
+   "kind": "parking",
+   "type": "Parking Relais Bus",
+   "coords": [
+    47.848215676560024,
+    1.9352761151398679
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45234",
+   "capacity": 10,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "orleans:5a8dadfa6c3397e20697",
+   "name": "Martroi",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.90300496710795,
+    1.9035172728529066
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45234",
+   "capacity": 288,
+   "accessibleSpaces": 8,
+   "pmr": true
+  },
+  {
+   "id": "orleans:5b5eeee9f0b29119c77b",
+   "name": "Gaudier Brzeska",
+   "kind": "parking",
+   "type": "Parking Relais Tram",
+   "coords": [
+    47.91094663300518,
+    1.945380187044224
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45284",
+   "capacity": 214,
+   "accessibleSpaces": 5,
+   "pmr": true
+  },
+  {
+   "id": "orleans:625d8128226e61b133fb",
+   "name": "Halles Châtelet",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.8985062,
+    1.9060689
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45234",
+   "capacity": 655,
+   "accessibleSpaces": 16,
+   "pmr": true
+  },
+  {
+   "id": "orleans:72c01ffafa5d5c6c7ca8",
+   "name": "Carmes",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.9011352,
+    1.900785
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45234",
+   "capacity": 371,
+   "accessibleSpaces": 8,
+   "pmr": true
+  },
+  {
+   "id": "orleans:91d41447e890eb051f1c",
+   "name": "Les Aulnaies",
+   "kind": "parking",
+   "type": "Parking Relais Tram",
+   "coords": [
+    47.84634073764875,
+    1.9175682495290425
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45232",
+   "capacity": 244,
+   "accessibleSpaces": 5,
+   "pmr": true
+  },
+  {
+   "id": "orleans:9b64ba3ee5b635bc28b5",
+   "name": "Gaston Galloux",
+   "kind": "parking",
+   "type": "Parking Relais Bus",
+   "coords": [
+    47.884428,
+    1.9248358
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45286",
+   "capacity": 8,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "orleans:ce01667284aff48a5326",
+   "name": "Hôtel de Ville",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.903311,
+    1.910044
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45234",
+   "capacity": 459,
+   "accessibleSpaces": 8,
+   "pmr": true
+  },
+  {
+   "id": "orleans:d9aeb496190c54bb5b48",
+   "name": "Victor Hugo",
+   "kind": "parking",
+   "type": "Parking Relais Tram",
+   "coords": [
+    47.85716555973191,
+    1.9046302931605894
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45232",
+   "capacity": 141,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "orleans:db1f5ae09666873b8527",
+   "name": "Zénith",
+   "kind": "parking",
+   "type": "Parking Relais Tram",
+   "coords": [
+    47.86938385027545,
+    1.9132893153846189
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45234",
+   "capacity": 190,
+   "accessibleSpaces": 5,
+   "pmr": true
+  },
+  {
+   "id": "orleans:e9c80eb9e70e091e1efc",
+   "name": "Pompidou",
+   "kind": "parking",
+   "type": "Parking Relais Tram",
+   "coords": [
+    47.8967,
+    1.8533
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45075",
+   "capacity": 169,
+   "accessibleSpaces": 4,
+   "pmr": true
+  },
+  {
+   "id": "orleans:eb92a211d165cb95f68a",
+   "name": "Droits de l'Homme",
+   "kind": "parking",
+   "type": "Parking Relais Tram",
+   "coords": [
+    47.912697418383296,
+    1.9225928618511234
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45234",
+   "capacity": 195,
+   "accessibleSpaces": 5,
+   "pmr": true
+  },
+  {
+   "id": "orleans:eed04871fd939e280b91",
+   "name": "Pierre Heuslin",
+   "kind": "parking",
+   "type": "Parking Relais Bus",
+   "coords": [
+    47.89059968954217,
+    1.9224044635853408
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45286",
+   "capacity": 5,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "orleans:f0933cf91ea90c2825e6",
+   "name": "Cathédrale",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.901405,
+    1.910913
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45234",
+   "capacity": 343,
+   "accessibleSpaces": 7,
+   "pmr": true
+  },
+  {
+   "id": "orleans:f179e3a4105f9a6f4c6c",
+   "name": "La Jonchère",
+   "kind": "parking",
+   "type": "Parking Relais Bus",
+   "coords": [
+    47.83308441566024,
+    1.9650591334615566
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45272",
+   "capacity": 15,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "orleans:f457a325c00ee28f6e52",
+   "name": "Münster",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.910992,
+    1.905502
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45234",
+   "capacity": 478,
+   "accessibleSpaces": 6,
+   "pmr": true
+  },
+  {
+   "id": "orleans:fee1a08232bd2f28f2f9",
+   "name": "Jules Verne",
+   "kind": "parking",
+   "type": "Parking Relais Tram",
+   "coords": [
+    47.928691244739674,
+    1.9261904938041003
+   ],
+   "source": "Orléans Métropole",
+   "sourceUrl": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/",
+   "insee": "45147",
+   "capacity": 43,
+   "accessibleSpaces": 2,
+   "pmr": true
+  }
+ ],
+ "modified": "2026-12-13T12:03:58+00:00",
+ "license": "Licence Ouverte v2.0 (Etalab)"
+}

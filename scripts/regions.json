@@ -193,5 +193,44 @@
     "meta": "https://www.data.gouv.fr/api/1/datasets/5908945888ee385b78d8f979/",
     "license": "fr-lo",
     "link": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc"
+  },
+  "annecy": {
+    "label": "Ville d'Annecy",
+    "box": [
+      45.85,
+      6.06,
+      45.97,
+      6.2
+    ],
+    "url": "https://static.data.gouv.fr/resources/lieux-de-stationnement-parkings-couverts-payants-ville-dannecy/20260527-133101/lieux-de-stationement-ouvrage-annecy-parking.csv",
+    "meta": "https://www.data.gouv.fr/api/1/datasets/6a16f215e6c3b59bbab4517f/",
+    "license": "lov2",
+    "link": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-parkings-couverts-payants-ville-dannecy"
+  },
+  "soissons": {
+    "label": "Ville de Soissons",
+    "box": [
+      49.33,
+      3.27,
+      49.43,
+      3.39
+    ],
+    "url": "https://static.data.gouv.fr/resources/localisation-des-parkings-poche-de-stationnement-sur-la-ville-de-soissons/20250624-122451/cartographie-des-parkings.geojson",
+    "meta": "https://www.data.gouv.fr/api/1/datasets/685a99132361b9e7e32098cf/",
+    "license": "lov2",
+    "link": "https://www.data.gouv.fr/datasets/localisation-des-parkings-poche-de-stationnement-sur-la-ville-de-soissons"
+  },
+  "orleans": {
+    "label": "Orléans Métropole",
+    "box": [
+      47.78,
+      1.8,
+      47.98,
+      2.03
+    ],
+    "url": "https://data.orleans-metropole.fr/api/explore/v2.1/catalog/datasets/om-mobilite-parcs-stationnement/exports/json?select=nom,insee,type_usagers,nb_places,nb_pmr,xlong,ylat,type_parking,info&order_by=nom",
+    "meta": "https://data.orleans-metropole.fr/api/explore/v2.1/catalog/datasets/om-mobilite-parcs-stationnement",
+    "license": "Licence Ouverte v2.0 (Etalab)",
+    "link": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/"
   }
 }

@@ -42,6 +42,21 @@ class Inventories(unittest.TestCase):
             self.assertEqual(json.loads((out/'municipal.json').read_text()),
                              json.loads((ROOT/'data/municipal.json').read_text()))
 
+    def test_soissons_homonyms(self):
+        rows=json.loads((ROOT/'data/regions/soissons.json').read_text())['rows']
+        matches=[row for row in rows if row['name'].startswith('Avenue de Reims')]
+        self.assertEqual(len({r['id'] for r in matches}),2)
+        self.assertEqual(len({tuple(r['coords']) for r in matches}),2)
+
+    def test_orleans_static(self):
+        fields=CONFIG['orleans']['url'].split('select=')[1].split('&')[0].split(',')
+        self.assertEqual(set(fields),{'nom','insee','type_usagers','nb_places','nb_pmr','xlong','ylat','type_parking','info'})
+        rows=json.loads((ROOT/'data/regions/orleans.json').read_text())['rows']
+        for row in rows:
+            self.assertNotIn('dépose minute',row['name'].lower())
+            self.assertTrue(set(row)<={'id','name','kind','type','coords','source','sourceUrl',
+                                       'insee','capacity','accessibleSpaces','pmr'})
+
     def test_no_empty_overwrite(self):
         with self.assertRaises(ValueError):
             normalize('angers',b'[]')

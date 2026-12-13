@@ -1,0 +1,203 @@
+{
+ "url": "https://static.data.gouv.fr/resources/localisation-des-parkings-poche-de-stationnement-sur-la-ville-de-soissons/20250624-122451/cartographie-des-parkings.geojson",
+ "sha256": "a370233d13900dc20a124de3b087dfd9ab6736be391abe0f6343056207b17a48",
+ "rows": [
+  {
+   "id": "soissons:319a4196a490f37b0460",
+   "name": "Mantoue · Place Mantoue",
+   "kind": "parking",
+   "type": "Parking · accès à vérifier",
+   "coords": [
+    49.38,
+    3.324722
+   ],
+   "source": "Ville de Soissons",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/localisation-des-parkings-poche-de-stationnement-sur-la-ville-de-soissons",
+   "updated": "2025-06-24T12:24:52.059000+00:00"
+  },
+  {
+   "id": "soissons:3693604b153fa5581629",
+   "name": "Avenue de Reims",
+   "kind": "parking",
+   "type": "Parking · accès à vérifier",
+   "coords": [
+    49.374722,
+    3.338333
+   ],
+   "source": "Ville de Soissons",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/localisation-des-parkings-poche-de-stationnement-sur-la-ville-de-soissons",
+   "updated": "2025-06-24T12:24:52.059000+00:00"
+  },
+  {
+   "id": "soissons:4a363fc12f89dc977025",
+   "name": "Gare · place de la Gare",
+   "kind": "parking",
+   "type": "Parking · accès à vérifier",
+   "coords": [
+    49.369167,
+    3.338056
+   ],
+   "source": "Ville de Soissons",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/localisation-des-parkings-poche-de-stationnement-sur-la-ville-de-soissons",
+   "updated": "2025-06-24T12:24:52.059000+00:00"
+  },
+  {
+   "id": "soissons:4d7d473ac2b031a3703d",
+   "name": "Saint Christophe · Place St Christophe",
+   "kind": "parking",
+   "type": "Parking · accès à vérifier",
+   "coords": [
+    49.3825,
+    3.321667
+   ],
+   "source": "Ville de Soissons",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/localisation-des-parkings-poche-de-stationnement-sur-la-ville-de-soissons",
+   "updated": "2025-06-24T12:24:52.059000+00:00"
+  },
+  {
+   "id": "soissons:4f394dd25b139c0f175e",
+   "name": "Gouraud · Allée Claude Debussy",
+   "kind": "parking",
+   "type": "Parking · accès à vérifier",
+   "coords": [
+    49.375833,
+    3.317778
+   ],
+   "source": "Ville de Soissons",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/localisation-des-parkings-poche-de-stationnement-sur-la-ville-de-soissons",
+   "updated": "2025-06-24T12:24:52.059000+00:00"
+  },
+  {
+   "id": "soissons:62d36f18735d4cca9704",
+   "name": "Dauphine · Place Dauphine",
+   "kind": "parking",
+   "type": "Parking · accès à vérifier",
+   "coords": [
+    49.3775,
+    3.326389
+   ],
+   "source": "Ville de Soissons",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/localisation-des-parkings-poche-de-stationnement-sur-la-ville-de-soissons",
+   "updated": "2025-06-24T12:24:52.059000+00:00"
+  },
+  {
+   "id": "soissons:6bb77bc5d2f9fb7589c9",
+   "name": "Grand Place · Grand Place Bernard et Jean Ancien",
+   "kind": "parking",
+   "type": "Parking · accès à vérifier",
+   "coords": [
+    49.383889,
+    3.325
+   ],
+   "source": "Ville de Soissons",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/localisation-des-parkings-poche-de-stationnement-sur-la-ville-de-soissons",
+   "updated": "2025-06-24T12:24:52.059000+00:00"
+  },
+  {
+   "id": "soissons:6effbc2f1ab3c8d2fb13",
+   "name": "Avenue de l'Aisne",
+   "kind": "parking",
+   "type": "Parking · accès à vérifier",
+   "coords": [
+    49.379722,
+    3.331111
+   ],
+   "source": "Ville de Soissons",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/localisation-des-parkings-poche-de-stationnement-sur-la-ville-de-soissons",
+   "updated": "2025-06-24T12:24:52.059000+00:00"
+  },
+  {
+   "id": "soissons:72738eac414eba8682d5",
+   "name": "Fernand Marquigny · Place Fernand Marquigny",
+   "kind": "parking",
+   "type": "Parking · accès à vérifier",
+   "coords": [
+    49.380914,
+    3.327039
+   ],
+   "source": "Ville de Soissons",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/localisation-des-parkings-poche-de-stationnement-sur-la-ville-de-soissons",
+   "updated": "2025-06-24T12:24:52.059000+00:00"
+  },
+  {
+   "id": "soissons:7d144b1cb187d7cf2c43",
+   "name": "Evêché · Place de l'Evêché",
+   "kind": "parking",
+   "type": "Parking · accès à vérifier",
+   "coords": [
+    49.380278,
+    3.325556
+   ],
+   "source": "Ville de Soissons",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/localisation-des-parkings-poche-de-stationnement-sur-la-ville-de-soissons",
+   "updated": "2025-06-24T12:24:52.059000+00:00"
+  },
+  {
+   "id": "soissons:a8b43abda6f267fc4a30",
+   "name": "Avenue de Reims · 9 ter avenue de Reims",
+   "kind": "parking",
+   "type": "Parking · accès à vérifier",
+   "coords": [
+    49.376238,
+    3.333287
+   ],
+   "source": "Ville de Soissons",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/localisation-des-parkings-poche-de-stationnement-sur-la-ville-de-soissons",
+   "updated": "2025-06-24T12:24:52.059000+00:00"
+  },
+  {
+   "id": "soissons:b57c8e5fd860ccebe325",
+   "name": "Esplanade du mail · Rue de la paix",
+   "kind": "parking",
+   "type": "Parking · accès à vérifier",
+   "coords": [
+    49.384167,
+    3.3275
+   ],
+   "source": "Ville de Soissons",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/localisation-des-parkings-poche-de-stationnement-sur-la-ville-de-soissons",
+   "updated": "2025-06-24T12:24:52.059000+00:00"
+  },
+  {
+   "id": "soissons:bbb496f29b4c8ab8113a",
+   "name": "Square Bonnenfant",
+   "kind": "parking",
+   "type": "Parking · accès à vérifier",
+   "coords": [
+    49.379596,
+    3.32647
+   ],
+   "source": "Ville de Soissons",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/localisation-des-parkings-poche-de-stationnement-sur-la-ville-de-soissons",
+   "updated": "2025-06-24T12:24:52.059000+00:00"
+  },
+  {
+   "id": "soissons:cff12d39c572167dc292",
+   "name": "Gambetta · 10 rue de l'arquebuse",
+   "kind": "parking",
+   "type": "Parking · accès à vérifier",
+   "coords": [
+    49.378056,
+    3.331389
+   ],
+   "source": "Ville de Soissons",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/localisation-des-parkings-poche-de-stationnement-sur-la-ville-de-soissons",
+   "updated": "2025-06-24T12:24:52.059000+00:00"
+  },
+  {
+   "id": "soissons:ea5e440ac75ae4ab0392",
+   "name": "Hôtel de ville · place de l'Hôtel de Ville",
+   "kind": "parking",
+   "type": "Parking · accès à vérifier",
+   "coords": [
+    49.383611,
+    3.327222
+   ],
+   "source": "Ville de Soissons",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/localisation-des-parkings-poche-de-stationnement-sur-la-ville-de-soissons",
+   "updated": "2025-06-24T12:24:52.059000+00:00"
+  }
+ ],
+ "modified": "2025-06-24T12:24:52.059000+00:00",
+ "license": "lov2"
+}

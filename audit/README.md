@@ -139,3 +139,34 @@ des échéances avec le lot signale aussi l’avenue d’Italie à Paris (identi
 475402D20081015130634), déjà documentée comme payante dans le CSV. Le conflit reste ouvert.
 Un essai hors publication retirant le montant de deux heures à Haluchère 1 a produit
 une seule alerte de changement supplémentaire, sans levée de conflit.
+
+## Extension municipale du 13 décembre 2026 depuis f1659c2
+
+Fiches statiques distinctes par identifiant de source, hors Overpass. Les 56 points
+ont des coordonnées distinctes. Le total passe de 57 522 à 57 578. Aucun prix,
+aucune gratuité ni disponibilité ne sont déduits de ces inventaires.
+
+| Commune | Avant | Après |
+|---|---:|---:|
+| Annecy | 0 | 11 |
+| Soissons | 0 | 15 |
+| Orléans | 0 | 16 |
+| Fleury-les-Aubrais | 0 | 4 |
+| Olivet | 0 | 2 |
+| Saint-Jean-de-Braye | 0 | 2 |
+| Saint-Jean-de-la-Ruelle | 0 | 2 |
+| Saint-Jean-le-Blanc | 0 | 2 |
+| La Chapelle-Saint-Mesmin | 0 | 1 |
+| Saint-Cyr-en-Val | 0 | 1 |
+
+Les liens, limites géographiques et licences figurent dans scripts/regions.json.
+Annecy publie les parkings couverts tous usagers (27 mai 2026). Soissons publie
+des points de stationnement (24 juin 2025), sans garantie d’accès actuel. Les
+deux sites avenue de Reims sont distingués par adresse et coordonnées.
+À Orléans Métropole, la requête limite les champs à l’inventaire et le traitement
+écarte la dépose-minute. La date du catalogue peut changer indépendamment de
+l’inventaire. Les identifiants locaux dépendent du nom et du code commune car
+le champ id est vide et id_interne incomplet. Un changement de nom peut donc
+nécessiter une vérification des favoris. Répartition contrôlée par codes INSEE
+avec https://geo.api.gouv.fr/departements/45/communes?fields=nom,code.
+L’export CSV des parcs relais de Rouen Normandie sans coordonnées est écarté.

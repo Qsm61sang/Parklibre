@@ -118,6 +118,9 @@ async function loadStaticArea(city,center,includeStreets,signal){
 
 // Official supplements coexist with Overpass. Never treat a missing export as an empty list.
 const supplements=[
+ {"city":"annecy","label":"Ville d'Annecy","box":[45.85,6.06,45.97,6.2]},
+ {"city":"soissons","label":"Ville de Soissons","box":[49.33,3.27,49.43,3.39]},
+ {"city":"orleans","label":"Orléans Métropole","box":[47.78,1.8,47.98,2.03]},
  {"city":"marseille","label":"Métropole Aix-Marseille-Provence","box":[43,4.8,43.85,5.85]},
  {"city":"bordeaux","label":"Bordeaux Métropole","box":[44.6,-0.9,45.1,-0.3]},
  {"city":"lille","label":"Métropole Européenne de Lille","box":[50.35,2.6,50.9,3.4]},

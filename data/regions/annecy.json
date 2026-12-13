@@ -1,0 +1,162 @@
+{
+ "url": "https://static.data.gouv.fr/resources/lieux-de-stationnement-parkings-couverts-payants-ville-dannecy/20260527-133101/lieux-de-stationement-ouvrage-annecy-parking.csv",
+ "sha256": "f1ce61454259aa84dd76fece8df6f45aae1c669f6de7f2b92d56b0747224095a",
+ "rows": [
+  {
+   "id": "annecy:74010-P-001",
+   "name": "Artisans",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    45.910547,
+    6.1385703
+   ],
+   "source": "Ville d'Annecy",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-parkings-couverts-payants-ville-dannecy",
+   "updated": "2026-05-27T13:31:01.952000+00:00",
+   "capacity": 143
+  },
+  {
+   "id": "annecy:74010-P-002",
+   "name": "Bonlieu/Préfecture",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    45.9022649,
+    6.129977
+   ],
+   "source": "Ville d'Annecy",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-parkings-couverts-payants-ville-dannecy",
+   "updated": "2026-05-27T13:31:01.952000+00:00",
+   "capacity": 693
+  },
+  {
+   "id": "annecy:74010-P-003",
+   "name": "Château",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    45.8964229,
+    6.1256373
+   ],
+   "source": "Ville d'Annecy",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-parkings-couverts-payants-ville-dannecy",
+   "updated": "2026-05-27T13:31:01.952000+00:00",
+   "capacity": 223
+  },
+  {
+   "id": "annecy:74010-P-004",
+   "name": "Chevêne",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    45.9008645,
+    6.1153499
+   ],
+   "source": "Ville d'Annecy",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-parkings-couverts-payants-ville-dannecy",
+   "updated": "2026-05-27T13:31:01.952000+00:00",
+   "capacity": 161
+  },
+  {
+   "id": "annecy:74010-P-005",
+   "name": "Courier",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    45.9046685,
+    6.1227733
+   ],
+   "source": "Ville d'Annecy",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-parkings-couverts-payants-ville-dannecy",
+   "updated": "2026-05-27T13:31:01.952000+00:00",
+   "capacity": 769
+  },
+  {
+   "id": "annecy:74010-P-006",
+   "name": "Gare",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    45.9025335,
+    6.1221503
+   ],
+   "source": "Ville d'Annecy",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-parkings-couverts-payants-ville-dannecy",
+   "updated": "2026-05-27T13:31:01.952000+00:00",
+   "capacity": 214
+  },
+  {
+   "id": "annecy:74010-P-007",
+   "name": "Hotel de ville",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    45.8998664,
+    6.1287844
+   ],
+   "source": "Ville d'Annecy",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-parkings-couverts-payants-ville-dannecy",
+   "updated": "2026-05-27T13:31:01.952000+00:00",
+   "capacity": 432
+  },
+  {
+   "id": "annecy:74010-P-008",
+   "name": "Marie Curie",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    45.9030288,
+    6.121817
+   ],
+   "source": "Ville d'Annecy",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-parkings-couverts-payants-ville-dannecy",
+   "updated": "2026-05-27T13:31:01.952000+00:00",
+   "capacity": 32
+  },
+  {
+   "id": "annecy:74010-P-009",
+   "name": "Palais de justice",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    45.9040343,
+    6.1294833
+   ],
+   "source": "Ville d'Annecy",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-parkings-couverts-payants-ville-dannecy",
+   "updated": "2026-05-27T13:31:01.952000+00:00",
+   "capacity": 110
+  },
+  {
+   "id": "annecy:74010-P-010",
+   "name": "Poste",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    45.9005139,
+    6.1215855
+   ],
+   "source": "Ville d'Annecy",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-parkings-couverts-payants-ville-dannecy",
+   "updated": "2026-05-27T13:31:01.952000+00:00",
+   "capacity": 317
+  },
+  {
+   "id": "annecy:74010-P-011",
+   "name": "Sainte-Claire",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    45.8978211,
+    6.1229173
+   ],
+   "source": "Ville d'Annecy",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-parkings-couverts-payants-ville-dannecy",
+   "updated": "2026-05-27T13:31:01.952000+00:00",
+   "capacity": 344
+  }
+ ],
+ "modified": "2026-05-27T13:31:01.952000+00:00",
+ "license": "lov2"
+}

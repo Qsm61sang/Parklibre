@@ -168,11 +168,14 @@ async function main(){
     }
    },row),city);
   }
-  for(const [city,center] of [['antibes',[43.5893,7.1227]],['mont',[48.6115,-1.5077]],['brieuc',[48.5146,-2.7475]]]){
+  for(const [city,center] of [['annecy',[45.90226,6.12998]],
+   ['soissons',[49.38,3.32472]],['orleans',[47.902,1.906]],['antibes',[43.5893,7.1227]],['mont',[48.6115,-1.5077]],['brieuc',[48.5146,-2.7475]]]){
    await page.evaluate(center=>map.setView(center,16,{animate:false}),center);
    await page.waitForFunction(city=>[...parkings,...streets].some(item=>item.id.startsWith(city+':')),city);
    assert(await page.evaluate(city=>{
     const rows=[...parkings,...streets].filter(item=>item.id.startsWith(city+':'));
+    if(['annecy','orleans','soissons'].includes(city)) return rows.every(item=>
+     !item.fee && !item.referenceRates && comparablePrice(item,120)===null);
     if(city==='brieuc') return rows.every(item=>item.pmrOnly && !matchesFilters(item));
     if(city==='mont') return rows.every(item=>item.hours==='24/7') && rows.some(item=>item.pmrOnly);
     return rows.every(item=>item.tariffState==='expired' || item.confirmedFree && item.fee==='free');
@@ -191,6 +194,10 @@ async function main(){
    return hidden && shown;
   }));
 
+  // The earlier synthetic 503 deliberately pauses manifest requests for 15 s.
+  // Wait for that specific cooldown before testing a healthy GPS journey.
+  await page.waitForFunction(()=>Date.now()>=(sourceRetryAt.get(location.hostname+
+   new URL('manifest.json',datasetRoot).pathname) || 0));
   await page.locator('#gps').click();
   await page.waitForFunction(()=>gpsCoords?.[0]===45.764);
   await page.evaluate(()=>map.setView([45.79,4.87],16,{animate:false}));

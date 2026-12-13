@@ -49,7 +49,15 @@ def get(url):
 
 
 def features(city, data):
-    if city == 'antibes':
+    if city == 'annecy':
+        yield from csv.DictReader(io.StringIO(data.decode('utf-8-sig')),delimiter=';')
+    elif city == 'soissons':
+        for feature in json.loads(data)['features']:
+            geo,props=feature['geometry'],feature['properties']
+            if geo['type']!='Point' or geo['coordinates']!=[props['longitude'],props['latitude']]:
+                raise ValueError('point incohérent')
+            yield props
+    elif city == 'antibes':
         from openpyxl import load_workbook
         workbook = load_workbook(io.BytesIO(data), read_only=True, data_only=True)
         try:
@@ -114,6 +122,24 @@ def normalize(city, data, resource_date=None):
             point = dict(lat=lat,lon=lon)
             key,kind = p['OBJECTID'],'street'
             name = 'Réservé PMR · '+(p['Adress'] or 'Saint-Brieuc')
+        elif city == 'soissons':
+            if p['commune']!='SOISSONS' or p['code_postal']!='02200':
+                raise ValueError('commune inattendue')
+            point=dict(lat=p['latitude'],lon=p['longitude'])
+            name=p['nom_parking'].strip()
+            address=p['adresse'].strip()
+            key=hashlib.sha256((name+'|'+address).encode()).hexdigest()[:20]
+            if address.casefold()!=name.casefold():
+                name+=' · '+address
+            label='Parking · accès à vérifier'
+        elif city == 'orleans':
+            if p['type_usagers']!='tous' or re.search(r'dépose[ -]minute',name,re.I) or p['info']:
+                continue
+            point=dict(lat=p['ylat'],lon=p['xlong'])
+            if not re.fullmatch('45[0-9]{3}',p['insee']) or not integer(cap):
+                raise ValueError('commune ou capacité non conforme')
+            label=p['type_parking']
+            key=hashlib.sha256((p['insee']+'|'+name).encode()).hexdigest()[:20]
         elif city == 'marseille':
             if p['statut'] != 'Public':
                 continue
@@ -152,6 +178,12 @@ def normalize(city, data, resource_date=None):
             raise ValueError(f'identité {key} {name}')
         row = dict(id=f'{city}:{key}', name=name.strip(), kind=kind, type=label,
                    coords=[lat,lon], source=cfg['label'], sourceUrl=cfg['link'])
+        if city=='annecy' and (p['insee']!='74010' or not integer(cap)):
+            raise ValueError('commune ou capacité non conforme')
+        if city in ('annecy','soissons'):
+            row['updated']=resource_date
+        if city=='orleans':
+            row['insee']=p['insee']
         if integer(cap):
             row['capacity'] = int(cap)
         if integer(pmr) is not None and (not integer(cap) or int(pmr) <= int(cap)):
@@ -211,12 +243,14 @@ def main():
             if age>365:
                 print(city,'métadonnées anciennes',modified[:10],file=sys.stderr)
             resource_date=modified if city in ("angers","rouen") else None
-            if city in ('antibes','mont','brieuc'):
+            if city in ('antibes','mont','brieuc','annecy','soissons'):
                 resources=json.loads(meta)['resources']
                 match=next((r for r in resources if r['url']==cfg['url']),None)
                 if not match:
                     raise ValueError('ressource remplacée, revue requise')
                 resource_date=match['last_modified']
+                if city in ('annecy','soissons') and date.fromisoformat(resource_date[:10])>date.today():
+                    raise ValueError('ressource future')
                 if city=='antibes' and resource_date[:10]!='2026-07-30':
                     raise ValueError('nouvelle édition, vérifier attribution et conditions')
             # Metadata for some catalogues does not change with their exports.

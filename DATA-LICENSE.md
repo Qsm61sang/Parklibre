@@ -44,3 +44,9 @@ dans ces compléments. Les extraits sont inclus sous data/regions dans l’archi
 - [Ville de Saint-Brieuc](https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc) · Licence Ouverte. Ville de Saint-Brieuc, emplacements réservés PMR. Les relevés peuvent être anciens. Vérifier la signalisation.
 
 Angers et Rouen conservent leurs fichiers et attributions distincts. Les montants positifs par durée sont extraits des exports ci-dessus, sans garantie de validité tarifaire. Les durées sont converties en minutes. Voir les critères dans audit/README.md.
+
+- [Ville d'Annecy](https://www.data.gouv.fr/datasets/lieux-de-stationnement-parkings-couverts-payants-ville-dannecy) · [Licence Ouverte 2.0](https://www.data.gouv.fr/api/1/datasets/6a16f215e6c3b59bbab4517f/). Inventaire du 2026-05-27. Parkings couverts, sans grille tarifaire.
+
+- [Ville de Soissons](https://www.data.gouv.fr/datasets/localisation-des-parkings-poche-de-stationnement-sur-la-ville-de-soissons) · [Licence Ouverte 2.0](https://www.data.gouv.fr/api/1/datasets/685a99132361b9e7e32098cf/). Inventaire du 2025-06-24. Accès à vérifier sur place.
+
+- [Orléans Métropole](https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/) · [Licence Ouverte 2.0](https://data.orleans-metropole.fr/api/explore/v2.1/catalog/datasets/om-mobilite-parcs-stationnement). Parcs et parcs relais, hors dépose-minute. Champs statiques uniquement.
