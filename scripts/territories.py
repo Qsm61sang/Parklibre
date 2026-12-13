@@ -13,6 +13,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 from municipal import extract
+from rochelle import attach_rates
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / 'scripts/regions.json').read_text())
@@ -81,7 +82,7 @@ def features(city, data):
                     yield dict(zip(names,values))
         finally:
             workbook.close()
-    elif city in ('montpellier','mont','brieuc'):
+    elif city in ('montpellier','mont','brieuc','rochelle'):
         yield from csv.DictReader(io.StringIO(data.decode('utf-8-sig')))
     elif city == 'havre':
         from pyproj import Transformer
@@ -203,6 +204,11 @@ def normalize(city, data, resource_date=None):
         else:
             if p['type_usagers'] != 'tous':
                 continue
+            if city=='rochelle':
+                if key=='17300-P-011' or 'camping-car' in name.lower():
+                    continue
+                if integer(p['nb_pr']):
+                    label='Parc relais · conditions de transport à vérifier'
             if city == 'montpellier' and p['domanialite'] != 'Public':
                 continue
             if city == 'saintlouis' and 'Voitures' not in p['type_vehic']:
@@ -217,7 +223,7 @@ def normalize(city, data, resource_date=None):
                    coords=[lat,lon], source=cfg['label'], sourceUrl=cfg['link'])
         if city=='annecy' and (p['insee']!='74010' or not integer(cap)):
             raise ValueError('commune ou capacité non conforme')
-        if city in ('annecy','soissons','tours','cannes','bayonne'):
+        if city in ('annecy','soissons','tours','cannes','bayonne','rochelle'):
             row['updated']=resource_date
         if city=='orleans':
             row['insee']=p['insee']
@@ -280,16 +286,23 @@ def main():
             if age>365:
                 print(city,'métadonnées anciennes',modified[:10],file=sys.stderr)
             resource_date=modified if city in ("angers","rouen") else None
-            if city in ('antibes','mont','brieuc','annecy','soissons','tours','cannes','bayonne'):
+            if city in ('antibes','mont','brieuc','annecy','soissons','tours','cannes','bayonne','rochelle'):
                 resources=json.loads(meta)['resources']
                 match=next((r for r in resources if r['url']==cfg['url']),None)
                 if not match:
                     raise ValueError('ressource remplacée, revue requise')
                 resource_date=match['last_modified']
-                if city in ('annecy','soissons','tours','cannes','bayonne') and date.fromisoformat(resource_date[:10])>date.today():
+                if city in ('annecy','soissons','tours','cannes','bayonne','rochelle') and date.fromisoformat(resource_date[:10])>date.today():
                     raise ValueError('ressource future')
                 if city=='antibes' and resource_date[:10]!='2026-07-30':
                     raise ValueError('nouvelle édition, vérifier attribution et conditions')
+            if city=='rochelle':
+                grid=cfg['grid']
+                grid_meta=decode((args.inputs/'rochelle-rates.meta').read_bytes()) if args.inputs else get(grid['meta'])
+                grid_license,grid_modified=metadata(city,grid_meta)
+                dates=[r['last_modified'] for r in json.loads(grid_meta)['resources'] if r['url']==grid['url']]
+                if grid_license!=grid['license'] or dates!=[resource_date] or grid_modified!=modified:
+                    raise ValueError('grille et inventaire non synchronisés ou licence modifiée')
             # Metadata for some catalogues does not change with their exports.
             if args.refresh or args.inputs or old.get('modified')!=modified:
                 if city=='antibes' and old and old['rows'][0]['updated']!=resource_date:
@@ -302,11 +315,17 @@ def main():
                     (args.out/filename).unlink()
                 else:
                     result=dict(url=cfg['url'],sha256=hashlib.sha256(binary).hexdigest(),rows=normalize(city,binary,resource_date))
+                if city=='rochelle':
+                    rates=decode((args.inputs/'rochelle-rates.raw').read_bytes()) if args.inputs else get(grid['url'])
+                    result['gridSha256']=attach_rates(result['rows'],binary,rates,resource_date)
+                    result['gridUrl']=grid['url']
+                    if old and (result['gridSha256']!=old['gridSha256'] or result['sha256']!=old['sha256']):
+                        raise ValueError('inventaire ou grille modifié, vérifier les conditions avant intégration')
                 if len(result['rows'])<len(old.get('rows',[]))*.8:
                     raise ValueError('baisse supérieure à 20 %')
                 if old and city=='antibes' and result['rows']!=old['rows']:
                     raise ValueError('liste de gratuités modifiée, nouvelle validation nécessaire')
-                if city in ('angers','rouen'):
+                if city in ('angers','rouen','rochelle'):
                     previous={r['id']:r for r in old.get('rows',[])}
                     for row in result['rows']:
                         prior=previous.pop(row['id'],{})

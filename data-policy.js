@@ -37,7 +37,10 @@ const PARKLIBRE_DATA = (() => {
  function validReference(item){
   const day=item.referencePublished;
   const rates=item.referenceRates;
-  return /^(angers|rouen):/.test(item.id) && item.source!=='OpenStreetMap' &&
+  const local=/^rochelle:17300-P-(002|003|004|010|012|013|014)$/.test(item.id);
+  if(local && (item.referencePeriod!=='Tous les jours de 8h à 20h' ||
+    Object.keys(rates || {}).sort().join(',')!=='120,180,240')) return false;
+  return (local || /^(angers|rouen):/.test(item.id)) && item.source!=='OpenStreetMap' &&
    !item.fee && !item.prices && !item.officialQuotes && !item.rates &&
    /^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isFinite(Date.parse(day)) &&
    new Date(day).toISOString().slice(0,10)===day &&

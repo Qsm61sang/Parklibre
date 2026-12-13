@@ -147,7 +147,7 @@ async function main(){
    },city);
    assert(ok,city);
   }
-  for(const city of ['angers','rouen']){
+  for(const city of ['angers','rouen','rochelle']){
    const row=require('../data/regions/'+city+'.json').rows.find(r=>r.referenceRates?.[120]);
    assert(await page.evaluate(item=>{
     const original=[parkings,streets,Date.now,byId('compare-duration').value];
@@ -160,7 +160,9 @@ async function main(){
       renderComparison();
       return byId('comparison-results').textContent.includes(item.name+' · '+euros.format(item.referenceRates[120])+' à vérifier');
      };
-     return check(120) && !document.querySelector('#comparison-results .quote') &&
+     return check(120) &&
+      (!item.id.startsWith('rochelle:') || byId('comparison-results').textContent.includes('Séjour entièrement entre 8 h et 20 h')) &&
+      !document.querySelector('#comparison-results .quote') &&
       !check(90) && !visibleTariff({...item,staleAt:1}).referenceRates;
     }finally{
      [parkings,streets,Date.now,byId('compare-duration').value]=original;

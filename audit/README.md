@@ -206,3 +206,32 @@ sont pas établies. Aucun prix ni statut de gratuité ajouté.
 La [grille de La Rochelle](https://www.data.gouv.fr/datasets/tarifs-des-parkings)
 contient 639 lignes pour 11 identifiants. Les conditions horaires, jours fériés
 et forfaits nécessitent une validation avant toute comparaison. Aucun import.
+
+## La Rochelle et communes voisines depuis d9496a5
+
+Contrôle du 13 décembre 2026 sur les deux CSV municipaux du 11 décembre.
+58 706 → 58 724 fiches statiques hors Overpass. Nouvelles fiches par commune
+selon les [codes INSEE](https://geo.api.gouv.fr/departements/17/communes?fields=nom,code).
+
+| Commune | Avant | Après | Montants hors classement |
+|---|---:|---:|---:|
+| La Rochelle | 0 | 12 | 21 |
+| Aytré | 0 | 1 | 0 |
+| Lagord | 0 | 2 | 0 |
+| Puilboreau | 0 | 2 | 0 |
+| Saint-Rogatien | 0 | 1 | 0 |
+
+Sur 19 lieux et 639 tranches pour 11 identifiants, exclusion de l’aire de camping-cars.
+Jean Moulin, Encan 1, Encan 2, Vieux-Port Ouest, Maubec, Les Salines et Cacaud ont
+chacun 3 montants positifs identiques dans les deux exports (2 h, 3 h, 4 h).
+L’identifiant et le nom doivent correspondre. La grille de jour vaut uniquement
+pour un séjour entièrement compris entre 8 h et 20 h. Aucun tarif de nuit, forfait,
+zéro ou tarif dépendant du jour n’est repris. Verdun et Verdun (surface) restent
+distincts. Les deux Verdun et Vieux-Port Sud ont des plages concurrentes.
+Les données sont issues du même producteur et ne prouvent pas le prix sur place.
+
+Le contrôle compare les licences, les dates des deux publications et les empreintes
+SHA-256 des fichiers. Tout changement de contenu exige une revue. Une republication
+identique ne renouvelle pas la limite interne de 365 jours. Pour le rejeu hors ligne
+de scripts/monitor.py, fournir rochelle.meta et rochelle-rates.meta (catalogues)
+avec rochelle.raw et rochelle-rates.raw (CSV). URL dans scripts/regions.json.

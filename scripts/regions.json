@@ -271,5 +271,24 @@
     "meta": "https://www.data.gouv.fr/api/1/datasets/61fa565c695f15efbe95288d/",
     "license": "lov2",
     "link": "https://www.data.gouv.fr/datasets/places-de-stationnement-pmr-2"
+  },
+  "rochelle": {
+    "label": "Ville de La Rochelle",
+    "box": [
+      46.11,
+      -1.22,
+      46.22,
+      -1.03
+    ],
+    "url": "https://opendata.agglo-larochelle.fr/sites/default/files/dataset/998/ac26f-0137-440e-a82f-4c94f3057ad9/parking_lieu_stationnement.csv",
+    "meta": "https://www.data.gouv.fr/api/1/datasets/lieux-de-stationnement-sur-la-rochelle/",
+    "license": "fr-lo",
+    "link": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-sur-la-rochelle",
+    "grid": {
+      "url": "https://opendata.agglo-larochelle.fr/sites/default/files/dataset/017/49dbe-2f8d-4387-b7c9-3af2a7e70e26/parking_tarif.csv",
+      "meta": "https://www.data.gouv.fr/api/1/datasets/tarifs-des-parkings/",
+      "license": "fr-lo",
+      "link": "https://www.data.gouv.fr/datasets/tarifs-des-parkings"
+    }
   }
 }

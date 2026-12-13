@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-axrzwEIbioxtRMurjRrh2VMF95BhXjR+hp9IVZa1KwzZbrEo0sR3pe3az1m6yQmJ'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-kjbge4MkiSaWmP7HkMZ5lqWEt8JWkuazKs5CVDSd3h66XkJeQ6uO1jM5IAo6ajuD'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-s1yDAn6d2J3EbliG4RzQJAc9y7UX1UHmcUGKCnT6r04GE1ZSIyhKni46EZuCeEEQ'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-kjbge4MkiSaWmP7HkMZ5lqWEt8JWkuazKs5CVDSd3h66XkJeQ6uO1jM5IAo6ajuD'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -307,8 +307,8 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
 <script src="./vendor/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script>
 <script src="./vendor/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr"></script>
 <script src="./parking-model.js" integrity="sha384-/Z+7I7/GzlWyV2NxWZebALjbfxNM5yjNw+1Hue8leqXyzYMZSl2AFKyXi37Pp1KE"></script>
-<script src="./data-policy.js" integrity="sha384-7w9qp4XVpkKN/kZTpnSPSoWBcJ6bkAVyDIpZ2tjnp8ktrZKOHVHdXzSeIP9OclJw"></script>
-<script src="./static-data.js" integrity="sha384-ZpkctmQNGEH1QF4GrwbrfnA241akpB9tLb7UkOQibnCrmsZPDeKjlAW+kEv93R51"></script>
+<script src="./data-policy.js" integrity="sha384-GR2nvzfO2gUqQvmnMD3DRfKlsWN6LyVCPhzLt3+uUnHAiXg9D/1bXD7clQOv/qdq"></script>
+<script src="./static-data.js" integrity="sha384-J6d6p3OqsfbuaVNTIkNcCv0HsRYT7tzWcF3oJOjPv5dbVLFWZhws9PH44pNQyIxZ"></script>
 <script src="./offline-map.js" integrity="sha384-Kw2khL0lMzqwu7OICTbzNRCg9D6nX3v1xpB6sAFMLSBxuJg5YrqABFRdmXVKeAnl"></script>
 <script>
 
@@ -547,7 +547,7 @@ function parkingDetails(item){
  summary.textContent = 'Tarifs détaillés';
  const rates = document.createElement('div');
  rates.className = 'rates';
- const rate = item.referenceRates ? ['Montants à vérifier · validité non précisée · catalogue du '+item.referencePublished,
+ const rate = item.referenceRates ? ['Montants à vérifier · '+referenceNotice(item),
   ...comparisonFields.filter(([m])=>item.referenceRates[m]).map(([m,label])=>label+' · '+euros.format(item.referenceRates[m]))].join('\n') : item.rates || (item.fee === 'free' && !item.feeConditions && !item.rateConditions ? 'Gratuit' : missing);
  rates.textContent = [rate,item.feeConditions && 'Conditions de paiement · '+item.feeConditions,
   item.rateConditions && 'Tarifs sous conditions · '+item.rateConditions].filter(Boolean).join('\n');
@@ -568,6 +568,12 @@ function parkingDetails(item){
  link.textContent = item.source || (item.id?.startsWith('paris:') ? 'Paris Data' : 'OpenStreetMap');
  const antibes=item.id?.startsWith('antibes:');
  provenance.append(antibes ? 'Source : ' : 'Source · ',link);
+ if(item.referenceRates && item.id.startsWith('rochelle:')){
+  const grid=link.cloneNode();
+  grid.href='https://www.data.gouv.fr/datasets/tarifs-des-parkings';
+  grid.textContent='Grille municipale';
+  provenance.append(' · ',grid);
+ }
  if(antibes) provenance.append(', disponible sur data.gouv.fr, mise à jour du 30/07/2026.');
  if(item.pmrOnly) note.textContent='Stationnement réservé aux titulaires du droit de stationnement PMR. Vérifie la signalisation.';
  const updated = Date.parse(item.updated);
@@ -867,6 +873,11 @@ const municipalProviders = [{
  parking:(_center,signal)=>parisParkings(signal),
  street:parisStreets
 }];
+
+function referenceNotice(item){
+ return (item.id.startsWith('rochelle:') ? 'Séjour entièrement entre 8 h et 20 h · ' : '')+
+  'catalogue du '+item.referencePublished+' · validité non précisée';
+}
 
 function visibleTariff(item){
  item=PARKLIBRE_DATA.schedule(item);
@@ -1754,7 +1765,7 @@ function renderComparison(){
  results.prepend(summary);
  for(const [title,describe] of [
   ['Montants publiés à vérifier',item=>item.referenceRates?.[duration] &&
-   euros.format(item.referenceRates[duration])+' à vérifier · catalogue du '+item.referencePublished+' · validité non précisée'],
+   euros.format(item.referenceRates[duration])+' à vérifier · '+referenceNotice(item)],
   ['Gratuité publiée',item=>item.confirmedFree && item.fee==='free' && comparablePrice(item,duration)===null &&
    'Gratuité à vérifier pour cette durée']
  ]){

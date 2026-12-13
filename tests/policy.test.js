@@ -142,7 +142,7 @@ test('Antibes records expire without inventing hourly quotes and conflicts stay 
 
 test('Municipal reference amounts are never ranked and fail closed',()=>{
  const {comparablePrice}=require('../parking-model.js');
- for(const city of ['angers','rouen']){
+ for(const city of ['angers','rouen','rochelle']){
   const rows=require('../data/regions/'+city+'.json').rows.filter(r=>r.referenceRates);
   assert(rows.length);
   for(const row of rows){
@@ -164,4 +164,14 @@ test('A nearby free declaration blocks municipal amounts without merging',()=>{
  const result=policy.resolve([row],[other],[],Date.parse(row.referencePublished));
  assert.equal(result.items.length,2);
  assert(result.items.every(r=>r.tariffState==='conflict' && !r.referenceRates));
+});
+
+test('La Rochelle requires explicit day conditions and exact published durations',()=>{
+ const rows=require('../data/regions/rochelle.json').rows;
+ assert(!rows.some(r=>r.id.endsWith('17300-P-011')));
+ for(const row of rows.filter(r=>r.referenceRates)){
+  const start=Date.parse(row.updated);
+  assert(!policy.display({...row,referencePeriod:null},start).referenceRates);
+  assert(!policy.display({...row,referenceRates:{...row.referenceRates,1440:row.referenceRates[120]}},start).referenceRates);
+ }
 });

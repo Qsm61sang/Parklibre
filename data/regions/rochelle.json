@@ -1,0 +1,346 @@
+{
+ "url": "https://opendata.agglo-larochelle.fr/sites/default/files/dataset/998/ac26f-0137-440e-a82f-4c94f3057ad9/parking_lieu_stationnement.csv",
+ "sha256": "33dae878ccc7fc7288325ba9b82fe2e3cab3741a02d7c739912adba7a3d9e7bb",
+ "rows": [
+  {
+   "id": "rochelle:17028-P-004",
+   "name": "Simone Veil",
+   "kind": "parking",
+   "type": "Parc relais · conditions de transport à vérifier",
+   "coords": [
+    46.1430681,
+    -1.1280115
+   ],
+   "source": "Ville de La Rochelle",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-sur-la-rochelle",
+   "updated": "2026-12-11T00:00:00+00:00",
+   "capacity": 130,
+   "accessibleSpaces": 12,
+   "pmr": true
+  },
+  {
+   "id": "rochelle:17200-P-001",
+   "name": "Les Greffières",
+   "kind": "parking",
+   "type": "Parc relais · conditions de transport à vérifier",
+   "coords": [
+    46.1918193,
+    -1.1459318
+   ],
+   "source": "Ville de La Rochelle",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-sur-la-rochelle",
+   "updated": "2026-12-11T00:00:00+00:00",
+   "capacity": 350,
+   "accessibleSpaces": 8,
+   "pmr": true
+  },
+  {
+   "id": "rochelle:17200-P-002",
+   "name": "Vieljeux",
+   "kind": "parking",
+   "type": "Parc relais · conditions de transport à vérifier",
+   "coords": [
+    46.1775898,
+    -1.1522352
+   ],
+   "source": "Ville de La Rochelle",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-sur-la-rochelle",
+   "updated": "2026-12-11T00:00:00+00:00",
+   "capacity": 50,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "rochelle:17291-P-001",
+   "name": "Beaulieu 1",
+   "kind": "parking",
+   "type": "Parc relais · conditions de transport à vérifier",
+   "coords": [
+    46.179112,
+    -1.102944
+   ],
+   "source": "Ville de La Rochelle",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-sur-la-rochelle",
+   "updated": "2026-12-11T00:00:00+00:00",
+   "capacity": 80
+  },
+  {
+   "id": "rochelle:17291-P-002",
+   "name": "Beaulieu 2",
+   "kind": "parking",
+   "type": "Parc relais · conditions de transport à vérifier",
+   "coords": [
+    46.1795143,
+    -1.1024413
+   ],
+   "source": "Ville de La Rochelle",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-sur-la-rochelle",
+   "updated": "2026-12-11T00:00:00+00:00",
+   "capacity": 70
+  },
+  {
+   "id": "rochelle:17300-P-002",
+   "name": "Jean Moulin",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    46.1536174,
+    -1.1406937
+   ],
+   "source": "Ville de La Rochelle",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-sur-la-rochelle",
+   "updated": "2026-12-11T00:00:00+00:00",
+   "capacity": 450,
+   "accessibleSpaces": 10,
+   "pmr": true,
+   "referenceRates": {
+    "120": 1.9,
+    "180": 3.5,
+    "240": 4.7
+   },
+   "referencePublished": "2026-12-11",
+   "referencePeriod": "Tous les jours de 8h à 20h",
+   "tariffExpiry": "2027-12-11T00:00:00Z"
+  },
+  {
+   "id": "rochelle:17300-P-003",
+   "name": "Encan 1",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    46.151382,
+    -1.1498269
+   ],
+   "source": "Ville de La Rochelle",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-sur-la-rochelle",
+   "updated": "2026-12-11T00:00:00+00:00",
+   "capacity": 420,
+   "accessibleSpaces": 6,
+   "pmr": true,
+   "referenceRates": {
+    "120": 1.9,
+    "180": 3.5,
+    "240": 4.7
+   },
+   "referencePublished": "2026-12-11",
+   "referencePeriod": "Tous les jours de 8h à 20h",
+   "tariffExpiry": "2027-12-11T00:00:00Z"
+  },
+  {
+   "id": "rochelle:17300-P-004",
+   "name": "Vieux-Port Ouest",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    46.1555279,
+    -1.1565183
+   ],
+   "source": "Ville de La Rochelle",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-sur-la-rochelle",
+   "updated": "2026-12-11T00:00:00+00:00",
+   "capacity": 420,
+   "accessibleSpaces": 8,
+   "pmr": true,
+   "referenceRates": {
+    "120": 1.9,
+    "180": 3.5,
+    "240": 4.7
+   },
+   "referencePublished": "2026-12-11",
+   "referencePeriod": "Tous les jours de 8h à 20h",
+   "tariffExpiry": "2027-12-11T00:00:00Z"
+  },
+  {
+   "id": "rochelle:17300-P-005",
+   "name": "Verdun (surface)",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    46.1627085,
+    -1.1541917
+   ],
+   "source": "Ville de La Rochelle",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-sur-la-rochelle",
+   "updated": "2026-12-11T00:00:00+00:00",
+   "capacity": 71,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "rochelle:17300-P-006",
+   "name": "Esplanade des Parcs",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    46.1660937,
+    -1.1546463
+   ],
+   "source": "Ville de La Rochelle",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-sur-la-rochelle",
+   "updated": "2026-12-11T00:00:00+00:00",
+   "capacity": 350
+  },
+  {
+   "id": "rochelle:17300-P-007",
+   "name": "Verdun",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    46.1625275,
+    -1.1533092
+   ],
+   "source": "Ville de La Rochelle",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-sur-la-rochelle",
+   "updated": "2026-12-11T00:00:00+00:00",
+   "capacity": 557,
+   "accessibleSpaces": 12,
+   "pmr": true
+  },
+  {
+   "id": "rochelle:17300-P-008",
+   "name": "Vieux-Port Sud",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    46.154343,
+    -1.149352
+   ],
+   "source": "Ville de La Rochelle",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-sur-la-rochelle",
+   "updated": "2026-12-11T00:00:00+00:00",
+   "capacity": 610,
+   "accessibleSpaces": 15,
+   "pmr": true
+  },
+  {
+   "id": "rochelle:17300-P-010",
+   "name": "Maubec",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    46.1577984,
+    -1.143707
+   ],
+   "source": "Ville de La Rochelle",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-sur-la-rochelle",
+   "updated": "2026-12-11T00:00:00+00:00",
+   "capacity": 209,
+   "accessibleSpaces": 3,
+   "pmr": true,
+   "referenceRates": {
+    "120": 1.9,
+    "180": 3.5,
+    "240": 4.7
+   },
+   "referencePublished": "2026-12-11",
+   "referencePeriod": "Tous les jours de 8h à 20h",
+   "tariffExpiry": "2027-12-11T00:00:00Z"
+  },
+  {
+   "id": "rochelle:17300-P-012",
+   "name": "Les Salines",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    46.1551465,
+    -1.13871
+   ],
+   "source": "Ville de La Rochelle",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-sur-la-rochelle",
+   "updated": "2026-12-11T00:00:00+00:00",
+   "capacity": 770,
+   "accessibleSpaces": 10,
+   "pmr": true,
+   "referenceRates": {
+    "120": 1.9,
+    "180": 3.5,
+    "240": 4.7
+   },
+   "referencePublished": "2026-12-11",
+   "referencePeriod": "Tous les jours de 8h à 20h",
+   "tariffExpiry": "2027-12-11T00:00:00Z"
+  },
+  {
+   "id": "rochelle:17300-P-013",
+   "name": "Cacaud",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    46.1634896,
+    -1.1470762
+   ],
+   "source": "Ville de La Rochelle",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-sur-la-rochelle",
+   "updated": "2026-12-11T00:00:00+00:00",
+   "capacity": 70,
+   "accessibleSpaces": 0,
+   "pmr": false,
+   "referenceRates": {
+    "120": 1.9,
+    "180": 3.5,
+    "240": 4.7
+   },
+   "referencePublished": "2026-12-11",
+   "referencePeriod": "Tous les jours de 8h à 20h",
+   "tariffExpiry": "2027-12-11T00:00:00Z"
+  },
+  {
+   "id": "rochelle:17300-P-014",
+   "name": "Encan 2",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    46.1491434,
+    -1.150546
+   ],
+   "source": "Ville de La Rochelle",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-sur-la-rochelle",
+   "updated": "2026-12-11T00:00:00+00:00",
+   "capacity": 130,
+   "accessibleSpaces": 2,
+   "pmr": true,
+   "referenceRates": {
+    "120": 1.9,
+    "180": 3.5,
+    "240": 4.7
+   },
+   "referencePublished": "2026-12-11",
+   "referencePeriod": "Tous les jours de 8h à 20h",
+   "tariffExpiry": "2027-12-11T00:00:00Z"
+  },
+  {
+   "id": "rochelle:17300-P-522",
+   "name": "Parking Foch",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    46.1570063,
+    -1.1565693
+   ],
+   "source": "Ville de La Rochelle",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-sur-la-rochelle",
+   "updated": "2026-12-11T00:00:00+00:00",
+   "capacity": 68
+  },
+  {
+   "id": "rochelle:17391-P-001",
+   "name": "Saint-Rogatien",
+   "kind": "parking",
+   "type": "Parc relais · conditions de transport à vérifier",
+   "coords": [
+    46.1485234,
+    -1.0628322
+   ],
+   "source": "Ville de La Rochelle",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/lieux-de-stationnement-sur-la-rochelle",
+   "updated": "2026-12-11T00:00:00+00:00",
+   "capacity": 25,
+   "accessibleSpaces": 1,
+   "pmr": true
+  }
+ ],
+ "gridSha256": "8272c3094d9912db9c04611ada86afcf7cc05c3d63a805c4cc8f85f7e848d454",
+ "gridUrl": "https://opendata.agglo-larochelle.fr/sites/default/files/dataset/017/49dbe-2f8d-4387-b7c9-3af2a7e70e26/parking_tarif.csv",
+ "modified": "2026-12-11T00:00:00+00:00",
+ "license": "fr-lo"
+}

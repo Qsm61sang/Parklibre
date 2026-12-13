@@ -56,3 +56,8 @@ Angers et Rouen conservent leurs fichiers et attributions distincts. Les montant
 - [Ville de Bayonne](https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne) · PMR · Licence Ouverte 2.0 · 2026-12-09.
 
 - [Mairie de Cannes](https://www.data.gouv.fr/datasets/places-de-stationnement-pmr-2) · PMR · Licence Ouverte 2.0 · 2026-12-01.
+
+- Ville de La Rochelle · Licence Ouverte (fr-lo) · 11 décembre 2026.
+  [Inventaire](https://www.data.gouv.fr/datasets/lieux-de-stationnement-sur-la-rochelle)
+  et [tarifs](https://www.data.gouv.fr/datasets/tarifs-des-parkings).
+  Jointure sur identifiant et nom, exclusion des camping-cars, sélection de trois durées de jour.

@@ -66,6 +66,18 @@ class Inventories(unittest.TestCase):
                 self.assertEqual(r['kind'],'street')
                 self.assertFalse({'prices','rates','referenceRates','fee','confirmedFree'} & r.keys())
 
+    def test_rochelle_rejects_bad_join(self):
+        from rochelle import attach_rates, PERIOD
+        rows=json.loads((ROOT/'data/regions/rochelle.json').read_text())['rows']
+        row=next(r for r in rows if r.get('referenceRates'))
+        key=row['id'].split(':')[1]
+        header='ID,NOM,PERIODE,PERIODE_OPENINGHOURS,DUREE_MIN,DUREE_MAX,TARIF_CUMULE\n'
+        line=f"{key},{row['name']},{PERIOD},08:00-20:00,105,120,{row['referenceRates']['120']}\n"
+        for grid,reason in [(line+line,'ambiguë'),(line.replace(row['name'],'?'),'identité'),
+                            (line.replace('08:00-20:00',''),'période')]:
+            with self.assertRaisesRegex(ValueError,reason):
+                attach_rates(rows,b'',(header+grid).encode(),row['updated'])
+
     def test_no_empty_overwrite(self):
         with self.assertRaises(ValueError):
             normalize('angers',b'[]')
