@@ -1,5 +1,6 @@
 // Source: Nantes Métropole, ODbL. Standalone adapter, not yet integrated.
 export function normalize(r, now = Date.now()) {
+ if (!r || typeof r !== 'object' || !((typeof r.grp_identifiant === 'string' && r.grp_identifiant.trim() !== '') || Number.isFinite(r.grp_identifiant))) throw new TypeError('Invalid parking identifier');
  const age = now - Date.parse(r.grp_horodatage);
  const fresh = Number.isFinite(age) && age >= 0 && age <= 900000;
  const n = r.grp_disponible, capacity = r.grp_exploitation;
