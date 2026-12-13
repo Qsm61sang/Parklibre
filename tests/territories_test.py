@@ -57,6 +57,15 @@ class Inventories(unittest.TestCase):
             self.assertTrue(set(row)<={'id','name','kind','type','coords','source','sourceUrl',
                                        'insee','capacity','accessibleSpaces','pmr'})
 
+    def test_reserved_street_inventory(self):
+        for city in ('tours','bayonne','cannes'):
+            rows=json.loads((ROOT/'data/regions'/(city+'.json')).read_text())['rows']
+            self.assertEqual(len(rows),len({tuple(r['coords']) for r in rows}))
+            for r in rows:
+                self.assertTrue(r['pmrOnly'] and r['pmr'] and r['restricted'])
+                self.assertEqual(r['kind'],'street')
+                self.assertFalse({'prices','rates','referenceRates','fee','confirmedFree'} & r.keys())
+
     def test_no_empty_overwrite(self):
         with self.assertRaises(ValueError):
             normalize('angers',b'[]')

@@ -1,0 +1,1272 @@
+{
+ "url": "https://www.bayonne.fr/fileadmin/open-data/geojson/stationnement_pmr.geojson",
+ "sha256": "f998f2dab80a0be0ae58d71b815d816d82bc7df7c6eff7dcac77be861de1eaae",
+ "rows": [
+  {
+   "id": "bayonne:64102:STA:0634ee03-45d0-4a2c-9c84-a093841a31f9:LOC",
+   "name": "Réservé PMR · Rue Charles Floquet",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4924491423,
+    -1.4640133093
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:0a41ca8a-af61-4869-b3fb-0db2293ca1d3:LOC",
+   "name": "Réservé PMR · Chemin de Chauron",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4765078396,
+    -1.4836217889
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:0b275c65-7ba0-4243-a4fb-2adfda0aae19:LOC",
+   "name": "Réservé PMR · Rue Neuve",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4953023444,
+    -1.4707731596
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:0fffb9e5-d11d-4da7-b42d-29314476de8b:LOC",
+   "name": "Réservé PMR · Rue Louis Colas",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4770482173,
+    -1.4943454665
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:13dd3442-0dc1-4d67-b53e-389b6af10811:LOC",
+   "name": "Réservé PMR · Avenue Henri de Navarre",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.5058180759,
+    -1.4455583025
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:147d2943-bf58-48a3-a996-fe2cc92509c4:LOC",
+   "name": "Réservé PMR · Chemin de Sabalce",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.492550633,
+    -1.4913543248
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:153b74dd-12e0-461d-bcd9-9a5a3c59cb62:LOC",
+   "name": "Réservé PMR · Place de l'Erebi",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.479571244,
+    -1.5003366147
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:15a09dff-4fc1-4df1-b14f-3154b1c02506:LOC",
+   "name": "Réservé PMR · Avenue de Mounédé",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.5009159984,
+    -1.4574376471
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:1756a96b-00a0-4911-999d-54aa79512b89:LOC",
+   "name": "Réservé PMR · Avenue Henri de Navarre",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.5056837473,
+    -1.4456402692
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:1e50154e-87f0-4920-87f9-ae1016632b00:LOC",
+   "name": "Réservé PMR · Avenue de Mounédé",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.5009114561,
+    -1.4574805313
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:231adcc4-352e-45e8-ba6b-24c27cfbfb4c:LOC",
+   "name": "Réservé PMR · Place Paul Bert",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4900274006,
+    -1.4712787052
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:26245789-33e7-4486-83ae-78365d5b696b:LOC",
+   "name": "Réservé PMR · Avenue de Mounédé",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4999479307,
+    -1.457334575
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:26d1fc82-29a0-47b7-8b8d-ee1c4e20f561:LOC",
+   "name": "Réservé PMR · Rue Albert 1er",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4928366121,
+    -1.4771383615
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:2a0e1b72-0b89-4b58-aeeb-6a1e5ad2b2c2:LOC",
+   "name": "Réservé PMR · Rue Gentil Ader",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4984679131,
+    -1.4613109446
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:2e2c4f1f-b938-4b13-83c2-d4dfe2903cc0:LOC",
+   "name": "Réservé PMR · Boulevard Jean Jaurès",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4924443999,
+    -1.4628351394
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:3173a555-07f4-4309-8dac-b58a80bca009:LOC",
+   "name": "Réservé PMR · Avenue de Sainte-Croix",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.5000304341,
+    -1.4546682277
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:31a607d7-b03f-4694-956b-e99813328054:LOC",
+   "name": "Réservé PMR · Avenue Henri de Navarre",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.5057903251,
+    -1.4455770342
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:37cd0064-b27d-4654-b5b1-c9cf6077aff3:LOC",
+   "name": "Réservé PMR · Boulevard du Rempart Lachepaillet",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.491299401,
+    -1.4785300123
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:3d111127-d9c6-4505-b3ee-a1c9cf76e9c5:LOC",
+   "name": "Réservé PMR · Place de l'Erebi",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4795646158,
+    -1.5002901676
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:3d471c43-4a7d-4b5a-bc4a-7b822245b565:LOC",
+   "name": "Réservé PMR · Avenue de la Citadelle",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.5008096332,
+    -1.4675615533
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:3db19723-1391-4d1c-9836-90fc476d05e8:LOC",
+   "name": "Réservé PMR · Avenue de Sainte-Croix",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4995326445,
+    -1.4560899369
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:40c382c4-a079-4b85-8428-6eab71214f14:LOC",
+   "name": "Réservé PMR · Avenue Henri de Navarre",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.5056568732,
+    -1.4456568803
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:454b1197-bd2a-4450-9b30-269989dc2a4e:LOC",
+   "name": "Réservé PMR · Rue Neuve",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4953301135,
+    -1.4707467586
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:483d7b2f-5fd2-4210-bd3e-5ccbd36165a0:LOC",
+   "name": "Réservé PMR · Avenue Jean Molinié",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4917397573,
+    -1.4836138687
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:4a0c7688-a4ed-4c95-8092-4d352f9d6651:LOC",
+   "name": "Réservé PMR · Boulevard du Rempart Lachepaillet",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4910057898,
+    -1.4787353607
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:4abdaf7c-b136-4325-8f1b-54f0c76092f4:LOC",
+   "name": "Réservé PMR · Rue de Codry",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.5078434518,
+    -1.4644305909
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:50a6c10c-96fd-4e14-bc7e-00deea61ba76:LOC",
+   "name": "Réservé PMR · Avenue de Mounédé",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4999243023,
+    -1.457880532
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:522bc7c4-3ad3-420d-8f81-67e79ce439a7:LOC",
+   "name": "Réservé PMR · Avenue de Mounédé",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.5010032617,
+    -1.4575756843
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:546aefca-c8d4-4113-a0bd-b2e5e69ae812:LOC",
+   "name": "Réservé PMR · Chemin de Sabalce",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.49337175,
+    -1.4915340382
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:597eb652-70da-421e-bb9d-ad5ee8fd1ee5:LOC",
+   "name": "Réservé PMR · Rue du 49e Régiment d'Infanterie",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4931929521,
+    -1.4773955062
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:59f27483-c7b7-4081-81a4-24660d0b3ffc:LOC",
+   "name": "Réservé PMR · Quai de Lesseps",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4958593637,
+    -1.4724786341
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:60c4de01-d527-480a-a716-206885f32105:LOC",
+   "name": "Réservé PMR · Rue Charles Floquet",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4924817496,
+    -1.4640562266
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:612284e0-8ec3-473e-a957-c3c94f68d1fc:LOC",
+   "name": "Réservé PMR · Rue Jules Labat",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4933020135,
+    -1.4778853787
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:6854aea9-d6df-4ffa-9ecb-7121d331426d:LOC",
+   "name": "Réservé PMR · Rue Jules Labat",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4940700911,
+    -1.4772336188
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:6b578efd-13a7-4338-bf7b-12a55e3a0302:LOC",
+   "name": "Réservé PMR · Rue Frédéric Bastiat",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4925224558,
+    -1.4729989174
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:6c92b68d-5019-4f29-865b-42a8ce493ae1:LOC",
+   "name": "Réservé PMR · Avenue Louis de Foix",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.5074259059,
+    -1.467257759
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:710f819d-1bc8-46a5-a2e4-139fc687bfcb:LOC",
+   "name": "Réservé PMR · Avenue André Malraux",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.5001264005,
+    -1.4530951764
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:71c308f1-3f65-4090-b764-bf21520761bd:LOC",
+   "name": "Réservé PMR · Avenue Louise Darracq",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4948230801,
+    -1.484043447
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:78cd2185-9a53-4e85-b101-08faf9458688:LOC",
+   "name": "Réservé PMR · Parc de stationnement des Glacis",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4918545715,
+    -1.4806976355
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:7941e254-b858-46f8-944b-a3f13502db02:LOC",
+   "name": "Réservé PMR · Avenue Docteur Léon Moynac",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4846092997,
+    -1.4811541174
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:7970ec38-84d7-41b6-b855-e64a1b4796aa:LOC",
+   "name": "Réservé PMR · Avenue du 14 Avril 1814",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.5025798685,
+    -1.4625353132
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:7a08f96c-4af7-45c5-b8af-b52a204f79e7:LOC",
+   "name": "Réservé PMR · Allées Marines",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4954690285,
+    -1.4795296525
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:7b0c330f-de9b-4942-bc7b-e6c675629a7f:LOC",
+   "name": "Réservé PMR · Avenue Henri de Navarre",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.5058457848,
+    -1.4455406598
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:80c382e1-6167-4e61-a993-a6e1ab109c5e:LOC",
+   "name": "Réservé PMR · Boulevard du BAB",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4955323879,
+    -1.4803547287
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:80c958e6-5a1f-4dc9-9835-4329b642f774:LOC",
+   "name": "Réservé PMR · Avenue André Malraux",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.5001234691,
+    -1.4531299089
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:86fdd189-946f-470d-bc32-e2da084d898b:LOC",
+   "name": "Réservé PMR · Rue Louis Colas",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4772422166,
+    -1.4943038514
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:8bd18bc5-2146-42d5-905f-777c36dc68cb:LOC",
+   "name": "Réservé PMR · Avenue Maréchal Foch",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4936483629,
+    -1.4814221276
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:9252fa31-fcb3-4b19-9e78-934329cf6e4c:LOC",
+   "name": "Réservé PMR · Avenue Benjamin Gomez",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4903688772,
+    -1.462046154
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:9582d348-5301-4c66-94c1-da7601cb9c9a:LOC",
+   "name": "Réservé PMR · Avenue de l'Ursuya",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4791452261,
+    -1.4994629707
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:9b53d3e4-397d-4459-a52e-bc74c02264ac:LOC",
+   "name": "Réservé PMR · Avenue Jean Darrigrand",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4810915285,
+    -1.4884163279
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:9c9e6bbc-82c0-439a-88ac-6cd445e491aa:LOC",
+   "name": "Réservé PMR · Boulevard Jean Jaurès",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4927884003,
+    -1.4623728979
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:a32f9687-5159-4efd-9841-eaa1986c383f:LOC",
+   "name": "Réservé PMR · Rue Jules Labat",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4941001784,
+    -1.4772098146
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:a47d29e1-5f70-44ba-a1b8-e3257ab259a5:LOC",
+   "name": "Réservé PMR · Rue Aristide Briand",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4938641088,
+    -1.4663972019
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:abc6db52-5806-40a4-a0dc-f19d14c42cb6:LOC",
+   "name": "Réservé PMR · Avenue de Sainte-Croix",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4996270236,
+    -1.45579828
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:b0d6117f-0573-42f2-b27d-955889bdf2f8:LOC",
+   "name": "Réservé PMR · Chemin de Sabalce",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4925225814,
+    -1.4913501581
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:b13f4ef3-2756-4840-bcfd-87efd471d33b:LOC",
+   "name": "Réservé PMR · Avenue de Mounédé",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.5009098755,
+    -1.4575137649
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:b1c213a7-b8fb-4714-93a4-fd995b78da1e:LOC",
+   "name": "Réservé PMR · Avenue Maréchal Foch",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4937522446,
+    -1.4815104442
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:b3a546c4-d90d-4764-a36a-ba5079951635:LOC",
+   "name": "Réservé PMR · Avenue de Mounédé",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4995630245,
+    -1.4566285591
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:b502c2f9-2209-4a19-b91a-427927fa5448:LOC",
+   "name": "Réservé PMR · Rue Jules Labat",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4940334412,
+    -1.4772679849
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:bb2365ef-5882-4582-9ead-ebe223f162c5:LOC",
+   "name": "Réservé PMR · Avenue André Malraux",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.5002213603,
+    -1.4531064659
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:bcf253ce-f805-491b-8106-dcf4f3685b85:LOC",
+   "name": "Réservé PMR · Avenue Maréchal Foch",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.494386695,
+    -1.4841715018
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:bff10009-c72a-47c1-9dc0-46d8e3ef2961:LOC",
+   "name": "Réservé PMR · Boulevard du Rempart Lachepaillet",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4911875737,
+    -1.4785801302
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:c3872cfd-e5b5-4644-a759-566c0abd660e:LOC",
+   "name": "Réservé PMR · Rue Eugène Pascau",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4964969697,
+    -1.4883919616
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:c7626ea9-87b5-4297-968f-04a82caebdb4:LOC",
+   "name": "Réservé PMR · Boulevard du Rempart Lachepaillet",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4909504934,
+    -1.4787623696
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:ce84e179-07db-4b06-893e-9517803c8cae:LOC",
+   "name": "Réservé PMR · Avenue de Sainte-Croix",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.5000320329,
+    -1.4546268457
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:d180f919-9d6e-4923-ad96-a573de933d4b:LOC",
+   "name": "Réservé PMR · Rue du 21 Juin 1940",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4790801443,
+    -1.4855024977
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:d4c4b322-ca9f-4380-9bc9-66bd3db585f4:LOC",
+   "name": "Réservé PMR · Rue du Sequé",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.5078920664,
+    -1.4339332656
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:de0231cf-de49-4bca-a3d3-89235eaa7faa:LOC",
+   "name": "Réservé PMR · Avenue André Malraux",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.5002183448,
+    -1.4531433765
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:e1295d33-663d-4c1a-9abc-30d12b8fa219:LOC",
+   "name": "Réservé PMR · Avenue de Sainte-Croix",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4999984223,
+    -1.4553330722
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:e335a969-9d3e-4c7c-a355-dafcbe7e3b5c:LOC",
+   "name": "Réservé PMR · Rue Aristide Briand",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4949892961,
+    -1.4648981049
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:e75473e3-bab3-40e6-aa98-d76db230b393:LOC",
+   "name": "Réservé PMR · Avenue de Sainte-Croix",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4995324391,
+    -1.45605327
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:ea1b65b6-ac32-4c1d-a0c8-711ec0b9e216:LOC",
+   "name": "Réservé PMR · Rue Albert 1er",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4930968141,
+    -1.4768675813
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:edfc536e-6ad7-4920-bf66-af142d3cafe7:LOC",
+   "name": "Réservé PMR · Rue Joseph Szydlowski",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.467829282,
+    -1.4902903614
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:f3523a5a-12bf-4899-8f7f-922e3fbcfa3f:LOC",
+   "name": "Réservé PMR · Rue des Basques",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4938087627,
+    -1.478700456
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:f69f5d39-6b7b-4f6b-9b65-f019329d6c3d:LOC",
+   "name": "Réservé PMR · Rue Philippe Veyrin",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4964929907,
+    -1.4870072549
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:fb07100d-ab95-46e0-a8e3-4da22f0399f2:LOC",
+   "name": "Réservé PMR · Rue Paul Jean Toulet",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4763869606,
+    -1.4953972584
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:fba759c1-0c72-46f1-bc83-3f69dfba7b96:LOC",
+   "name": "Réservé PMR · Avenue de l'Iparla",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.477896202,
+    -1.5007659817
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:fc6b7b1d-d98f-4030-8605-de035bd85b16:LOC",
+   "name": "Réservé PMR · Rue de la Caserne des Douanes",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4959573136,
+    -1.4824507841
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "bayonne:64102:STA:fe27c030-b21a-4483-953c-8b11fa6897c5:LOC",
+   "name": "Réservé PMR · Avenue de Sainte-Croix",
+   "kind": "street",
+   "type": "Stationnement réservé PMR",
+   "coords": [
+    43.4996928383,
+    -1.4558025845
+   ],
+   "source": "Ville de Bayonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne",
+   "updated": "2026-12-09T00:00:00+00:00",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  }
+ ],
+ "modified": "2026-12-09T00:00:00+00:00",
+ "license": "lov2"
+}

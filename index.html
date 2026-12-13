@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-XUGCpIf09D/9m0GhA3hAiNO08Ad62uYxfYMcnuGkk9hKmD7ZNJkw0TYqscip8hkp'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-kjbge4MkiSaWmP7HkMZ5lqWEt8JWkuazKs5CVDSd3h66XkJeQ6uO1jM5IAo6ajuD'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-axrzwEIbioxtRMurjRrh2VMF95BhXjR+hp9IVZa1KwzZbrEo0sR3pe3az1m6yQmJ'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-kjbge4MkiSaWmP7HkMZ5lqWEt8JWkuazKs5CVDSd3h66XkJeQ6uO1jM5IAo6ajuD'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -308,7 +308,7 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
 <script src="./vendor/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr"></script>
 <script src="./parking-model.js" integrity="sha384-/Z+7I7/GzlWyV2NxWZebALjbfxNM5yjNw+1Hue8leqXyzYMZSl2AFKyXi37Pp1KE"></script>
 <script src="./data-policy.js" integrity="sha384-7w9qp4XVpkKN/kZTpnSPSoWBcJ6bkAVyDIpZ2tjnp8ktrZKOHVHdXzSeIP9OclJw"></script>
-<script src="./static-data.js" integrity="sha384-pRylEg0gHvQFPTUay97hgbJXHplrhsM21luoMM0QAo5Iwvbve6L6CNGQNSnmj31j"></script>
+<script src="./static-data.js" integrity="sha384-ZpkctmQNGEH1QF4GrwbrfnA241akpB9tLb7UkOQibnCrmsZPDeKjlAW+kEv93R51"></script>
 <script src="./offline-map.js" integrity="sha384-Kw2khL0lMzqwu7OICTbzNRCg9D6nX3v1xpB6sAFMLSBxuJg5YrqABFRdmXVKeAnl"></script>
 <script>
 
@@ -1071,8 +1071,8 @@ async function loadCurrentArea(force = false){
  const failed = new Map();
  let loading = !offline;
  const city = pilotAt([map.getCenter().lat,map.getCenter().lng]);
- const supplement=supplements.find(region=>(includeStreets || !['caen','brieuc'].includes(region.city)) && PARKLIBRE_DATA.contains(center,region.box));
- const sourceMode = city ? 'Lots ParkLibre DATA · '+{paris:'Paris',lyon:'Lyon',nantes:'Nantes'}[city] : 'Sources historiques · OpenStreetMap via Overpass'+(supplement ? ' + '+supplement.label : '');
+ const localSources=localInventories(center,includeStreets);
+ const sourceMode = city ? 'Lots ParkLibre DATA · '+{paris:'Paris',lyon:'Lyon',nantes:'Nantes'}[city] : 'Sources historiques · OpenStreetMap via Overpass'+localSources.map(region=>' + '+region.label).join('');
  // A detailed response contains the same car parks. Reuse it for zoom 14
  // only in the same cell, within the original TTL, never on a forced refresh.
  const detailed='osm:'+sector.replace(':false:',':true:');
@@ -1099,7 +1099,7 @@ async function loadCurrentArea(force = false){
   key:provider.name+':street',label:provider.name+' – voirie',
   cacheKey:'paris:street:'+center.join(','),load:()=>provider.street(center,signal)
  })) : [];
- if(supplement) (['caen','brieuc'].includes(supplement.city) ? streetSources : parkingSources).push({
+ for(const supplement of localSources) (reservedStreetSources.has(supplement.city) ? streetSources : parkingSources).push({
   key:'static:'+supplement.city,label:supplement.label,
   cacheKey:'municipal:'+supplement.city,load:()=>supplementRows(supplement,signal)
  });

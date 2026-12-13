@@ -49,7 +49,20 @@ def get(url):
 
 
 def features(city, data):
-    if city == 'annecy':
+    if city=='bayonne':
+        for f in json.loads(data)['features']:
+            if f['geometry']['type']!='Point':
+                raise ValueError('géométrie inattendue')
+            lon,lat=f['geometry']['coordinates']
+            yield dict(f['properties'],geo_point_2d=dict(lat=lat,lon=lon))
+    elif city=='cannes':
+        from collections import Counter
+        entries=json.loads(data)
+        def coords(r):
+            return tuple(r['geo_point_2d'][k] for k in ('lat','lon'))
+        counts=Counter(map(coords,entries))
+        yield from (r for r in entries if counts[coords(r)]==1)
+    elif city == 'annecy':
         yield from csv.DictReader(io.StringIO(data.decode('utf-8-sig')),delimiter=';')
     elif city == 'soissons':
         for feature in json.loads(data)['features']:
@@ -112,6 +125,30 @@ def normalize(city, data, resource_date=None):
                 continue
             point = dict(lat=p['Ylat'],lon=p['Xlong'])
             key = hashlib.sha256((name+'|'+p['adresse']).encode()).hexdigest()[:20]
+        elif city in ('tours','bayonne','cannes'):
+            kind='street'
+            label='Stationnement réservé PMR'
+            if city=='tours':
+                if ((p['norme_largeur'] or '').lower()!='oui' or p['observation'] or
+                        re.search(r'priv[ée]|travaux|interdit|supprim|temporaire|fermé',p['localisation'] or '',re.I) or
+                        not p['commune'] or not p['nom_rue'] or not integer(p['nbre_place'])):
+                    continue
+                key=hashlib.sha256(f"{p['codcomm']}|{point['lat']}|{point['lon']}".encode()).hexdigest()[:20]
+                pmr=p['nbre_place']
+                road=p['nom_rue']+' · '+p['commune']
+            elif city=='cannes':
+                if p['categorie']!='SURFACE' or p['observations'] or not integer(p['nombre']) or not p['nom_voie']:
+                    continue
+                key,pmr=p['objectid'],p['nombre']
+                road=' · '.join(filter(None,[p['nom_voie'],p['position']]))
+            else:
+                if (p['situation']!='en voirie' or p['gestionnaire']!='commune' or p['comm'] or
+                    p['signalPMR']!=1 or p['marquageSol']!=1 or not p['adr_rue'] or
+                    p['signalPMRConforme']==0 or p['marquageSolConforme']==0):
+                    continue
+                key=p['idStationnement']
+                road=p['adr_rue']
+            name='Réservé PMR · '+road
         elif city == 'brieuc':
             if p['Signal_Ver'] != 'Conforme-Bon':
                 continue
@@ -180,7 +217,7 @@ def normalize(city, data, resource_date=None):
                    coords=[lat,lon], source=cfg['label'], sourceUrl=cfg['link'])
         if city=='annecy' and (p['insee']!='74010' or not integer(cap)):
             raise ValueError('commune ou capacité non conforme')
-        if city in ('annecy','soissons'):
+        if city in ('annecy','soissons','tours','cannes','bayonne'):
             row['updated']=resource_date
         if city=='orleans':
             row['insee']=p['insee']
@@ -188,7 +225,7 @@ def normalize(city, data, resource_date=None):
             row['capacity'] = int(cap)
         if integer(pmr) is not None and (not integer(cap) or int(pmr) <= int(cap)):
             row.update(accessibleSpaces=int(pmr), pmr=int(pmr)>0)
-        if city in ('caen','brieuc') or (city=='mont' and integer(cap) and integer(pmr)==integer(cap)):
+        if city in ('caen','brieuc','tours','cannes','bayonne') or (city=='mont' and integer(cap) and integer(pmr)==integer(cap)):
             row.update(pmrOnly=True, restricted=True, pmr=True)
         if city=='mont':
             row['name']='Mont-Saint-Michel · '+name
@@ -243,13 +280,13 @@ def main():
             if age>365:
                 print(city,'métadonnées anciennes',modified[:10],file=sys.stderr)
             resource_date=modified if city in ("angers","rouen") else None
-            if city in ('antibes','mont','brieuc','annecy','soissons'):
+            if city in ('antibes','mont','brieuc','annecy','soissons','tours','cannes','bayonne'):
                 resources=json.loads(meta)['resources']
                 match=next((r for r in resources if r['url']==cfg['url']),None)
                 if not match:
                     raise ValueError('ressource remplacée, revue requise')
                 resource_date=match['last_modified']
-                if city in ('annecy','soissons') and date.fromisoformat(resource_date[:10])>date.today():
+                if city in ('annecy','soissons','tours','cannes','bayonne') and date.fromisoformat(resource_date[:10])>date.today():
                     raise ValueError('ressource future')
                 if city=='antibes' and resource_date[:10]!='2026-07-30':
                     raise ValueError('nouvelle édition, vérifier attribution et conditions')

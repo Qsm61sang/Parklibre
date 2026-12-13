@@ -170,3 +170,39 @@ le champ id est vide et id_interne incomplet. Un changement de nom peut donc
 nécessiter une vérification des favoris. Répartition contrôlée par codes INSEE
 avec https://geo.api.gouv.fr/departements/45/communes?fields=nom,code.
 L’export CSV des parcs relais de Rouen Normandie sans coordonnées est écarté.
+
+## Voirie PMR du 13 décembre 2026 depuis 07c06fb
+
+Le lot passe de 57 578 à 58 706 fiches par identifiant de source, hors Overpass.
+Les 1 128 nouveaux points sont réservés au filtre PMR en vue détaillée. Un point
+peut regrouper plusieurs places. La conformité complète et la disponibilité ne
+sont pas établies. Aucun prix ni statut de gratuité ajouté.
+
+| Commune | Fiches PMR de ces sources avant | Après |
+|---|---:|---:|
+| Cannes | 0 | 526 |
+| Tours | 0 | 427 |
+| Bayonne | 0 | 79 |
+| Saint-Pierre-des-Corps | 0 | 43 |
+| Fondettes | 0 | 43 |
+| Joué-lès-Tours | 0 | 5 |
+| Saint-Cyr-sur-Loire | 0 | 2 |
+| Ballan-Miré | 0 | 1 |
+| Saint-Avertin | 0 | 1 |
+| Notre-Dame-d’Oé | 0 | 1 |
+
+- Tours Métropole, 523 points sur 1 192. Largeur déclarée conforme, effectif positif,
+  rue et commune renseignées, exclusion des observations et mentions de domaine privé.
+  Une correction de coordonnées peut modifier l’identifiant dérivé du point.
+- Cannes, 526 sur 555. Surface uniquement, nombre positif, sans observation.
+  Quatre fiches à coordonnées partagées sont écartées sans fusion.
+- Bayonne, 79 sur 786. Voirie communale avec panneau et marquage déclarés présents,
+  sans non-conformité explicite ni commentaire, rue renseignée. Les champs de
+  conformité peuvent être inconnus. Seul le fichier CNIG est utilisé.
+- Les licences et ressources figurent dans scripts/regions.json. Les dates d’export
+  ne datent pas les observations de terrain. Les zones de Cannes et Antibes se
+  recouvrent, les deux inventaires peuvent être chargés simultanément.
+
+La [grille de La Rochelle](https://www.data.gouv.fr/datasets/tarifs-des-parkings)
+contient 639 lignes pour 11 identifiants. Les conditions horaires, jours fériés
+et forfaits nécessitent une validation avant toute comparaison. Aucun import.

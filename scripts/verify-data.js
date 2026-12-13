@@ -84,7 +84,7 @@ for(const [city,cfg] of Object.entries(config)){
  for(const item of region.rows){
   assert(validCoords(item.coords) && item.id.startsWith(city+':') && item.name && item.sourceUrl);
   assert(policy.contains(item.coords,cfg.box) && item.source===cfg.label && item.sourceUrl===cfg.link);
-  assert(['caen','brieuc'].includes(city) ? item.pmrOnly && item.pmr && item.kind==='street' : item.kind==='parking');
+  assert(['caen','brieuc','tours','cannes','bayonne'].includes(city) ? item.pmrOnly && item.pmr && item.kind==='street' : item.kind==='parking');
   assert(!item.prices && !item.officialQuotes && !item.rates);
   if(item.referenceRates!==undefined) assert(policy.validReference(item));
   if(city==='antibes'){

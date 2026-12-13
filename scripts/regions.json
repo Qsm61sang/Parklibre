@@ -232,5 +232,44 @@
     "meta": "https://data.orleans-metropole.fr/api/explore/v2.1/catalog/datasets/om-mobilite-parcs-stationnement",
     "license": "Licence Ouverte v2.0 (Etalab)",
     "link": "https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/"
+  },
+  "tours": {
+    "label": "Tours Métropole Val de Loire",
+    "box": [
+      47.28,
+      0.48,
+      47.5,
+      0.79
+    ],
+    "url": "https://data.tours-metropole.fr/api/explore/v2.1/catalog/datasets/stationnement-pmr-tmvl/exports/json",
+    "meta": "https://www.data.gouv.fr/api/1/datasets/5e315da8dee7e72da2f5c8eb/",
+    "license": "lov2",
+    "link": "https://www.data.gouv.fr/datasets/stationnement-pmr-tours-metropole-val-de-loire"
+  },
+  "bayonne": {
+    "label": "Ville de Bayonne",
+    "box": [
+      43.44,
+      -1.53,
+      43.53,
+      -1.4
+    ],
+    "url": "https://www.bayonne.fr/fileadmin/open-data/geojson/stationnement_pmr.geojson",
+    "meta": "https://www.data.gouv.fr/api/1/datasets/6afb9a946db5de53043446f1/",
+    "license": "lov2",
+    "link": "https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne"
+  },
+  "cannes": {
+    "label": "Mairie de Cannes",
+    "box": [
+      43.51,
+      6.93,
+      43.59,
+      7.07
+    ],
+    "url": "https://data.cannes.fr/api/explore/v2.1/catalog/datasets/places-pmr/exports/json",
+    "meta": "https://www.data.gouv.fr/api/1/datasets/61fa565c695f15efbe95288d/",
+    "license": "lov2",
+    "link": "https://www.data.gouv.fr/datasets/places-de-stationnement-pmr-2"
   }
 }

@@ -117,7 +117,11 @@ async function loadStaticArea(city,center,includeStreets,signal){
 }
 
 // Official supplements coexist with Overpass. Never treat a missing export as an empty list.
+const reservedStreetSources=new Set(['caen','brieuc','tours','cannes','bayonne']);
 const supplements=[
+ {"city":"cannes","label":"Mairie de Cannes","box":[43.51,6.93,43.59,7.07]},
+ {"city":"bayonne","label":"Ville de Bayonne","box":[43.44,-1.53,43.53,-1.4]},
+ {"city":"tours","label":"Tours Métropole Val de Loire","box":[47.28,0.48,47.5,0.79]},
  {"city":"annecy","label":"Ville d'Annecy","box":[45.85,6.06,45.97,6.2]},
  {"city":"soissons","label":"Ville de Soissons","box":[49.33,3.27,49.43,3.39]},
  {"city":"orleans","label":"Orléans Métropole","box":[47.78,1.8,47.98,2.03]},
@@ -144,7 +148,7 @@ function supplementRows(region,signal){
   const data=await fetchJSON(new URL(file,datasetRoot),signal);
   const rows=(legacy ? data?.[region.city] : data)?.rows;
   if(!rows?.length || !validAreaData('static:municipal',rows) ||
-     !rows.every(row=>(['caen','brieuc'].includes(region.city) ? row.kind==='street' && row.pmrOnly && row.pmr : row.kind==='parking') && row.id.startsWith(region.city+':') &&
+     !rows.every(row=>(reservedStreetSources.has(region.city) ? row.kind==='street' && row.pmrOnly && row.pmr : row.kind==='parking') && row.id.startsWith(region.city+':') &&
        PARKLIBRE_DATA.contains(row.coords,region.box) && row.source===region.label &&
        (row.referenceRates===undefined || PARKLIBRE_DATA.validReference(row)) &&
        !row.prices && !row.officialQuotes && !row.rates &&
@@ -154,4 +158,8 @@ function supplementRows(region,signal){
   }
   return rows;
  },signal);
+}
+
+function localInventories(center,includeStreets){
+ return supplements.filter(region=>(includeStreets || !reservedStreetSources.has(region.city)) && PARKLIBRE_DATA.contains(center,region.box));
 }

@@ -50,3 +50,9 @@ Angers et Rouen conservent leurs fichiers et attributions distincts. Les montant
 - [Ville de Soissons](https://www.data.gouv.fr/datasets/localisation-des-parkings-poche-de-stationnement-sur-la-ville-de-soissons) · [Licence Ouverte 2.0](https://www.data.gouv.fr/api/1/datasets/685a99132361b9e7e32098cf/). Inventaire du 2025-06-24. Accès à vérifier sur place.
 
 - [Orléans Métropole](https://data.orleans-metropole.fr/explore/dataset/om-mobilite-parcs-stationnement/) · [Licence Ouverte 2.0](https://data.orleans-metropole.fr/api/explore/v2.1/catalog/datasets/om-mobilite-parcs-stationnement). Parcs et parcs relais, hors dépose-minute. Champs statiques uniquement.
+
+- [Tours Métropole Val de Loire](https://www.data.gouv.fr/datasets/stationnement-pmr-tours-metropole-val-de-loire) · PMR · Licence Ouverte 2.0 · 2026-12-09.
+
+- [Ville de Bayonne](https://www.data.gouv.fr/datasets/stationnement-pmr-selon-le-standard-cnig-accessibilite-bayonne) · PMR · Licence Ouverte 2.0 · 2026-12-09.
+
+- [Mairie de Cannes](https://www.data.gouv.fr/datasets/places-de-stationnement-pmr-2) · PMR · Licence Ouverte 2.0 · 2026-12-01.
