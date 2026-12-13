@@ -6,7 +6,7 @@ const parisDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',dateStyl
 
 // Each count uses distinct identifiers, never the number of occurrences in tiles.
 module.exports=function quality(rows,now){
- const result={total:0,parkings:0,hours:0,daysUnknown:0,closures:0,expired:0,conflicts:0,
+ const result={total:0,parkings:0,hours:0,daysUnknown:0,closures:0,expired:0,disputed:0,conflicts:0,
   reportedFree:0,confirmedFree:0,possibleDuplicates:0,within7Days:0,within30Days:0,deadlines:{},
   durations:Object.fromEntries(comparisonFields.map(([minutes])=>[minutes,{ranked:0,conditional:0}]))};
  for(const row of rows){
@@ -18,6 +18,7 @@ module.exports=function quality(rows,now){
   if(item.closingInformation) result.closures++;
   if(item.possibleDuplicate) result.possibleDuplicates++;
   if(item.tariffState==='conflict') result.conflicts++;
+  if(item.tariffState==='disputed') result.disputed++;
   if(item.tariffState==='expired') result.expired++;
   if(item.tariffState==='osmFree') result.reportedFree++;
   if(item.confirmedFree && item.fee==='free') result.confirmedFree++;

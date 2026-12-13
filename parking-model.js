@@ -302,6 +302,26 @@ function nightEstimate(item,minutes,arrival,stay,now=Date.now()){
  return {...base,cap:cap.price,total:Math.min(base.total,cap.price)};
 }
 
+// Reviewed against https://naolib.fr/fr/tarifs/stationnement for the 2026 grid only.
+const naolibNightSites=new Map([
+ ['1043','Aristide Briand'],['3652','Cathédrale'],['1044','Cité des Congrès'],
+ ['677','Commerce'],['284','Decré-Bouffay'],['4320','Feydeau'],['288','Graslin'],
+ ['134','Médiathèque'],['1046','Talensac'],['299','Tour Bretagne']
+].map(([id,name])=>['naolib:'+id,'Parking '+name]));
+
+function naolibNight(item,minutes,arrival,stay,now=Date.now()){
+ if(!stay || stay.error || stay.holiday || stay.clockChange || stay.start<now ||
+    item.source!=='Nantes Métropole / Naolib' || !naolibNightSites.has(item.id) ||
+    naolibNightSites.get(item.id)!==item.name || item.staleAt || item.favoriteStatus ||
+    item.tariffState || item.feeConditions || item.fee!=='paid' ||
+    item.tariffExpiry!=='2027-01-01T00:00:00+01:00' || !(stay.end<Date.parse(item.tariffExpiry)) ||
+    stay.end-stay.start!==minutes*60000 || parisWallTime(stay.start).slice(11)!==arrival || !parisWallTime(stay.start).startsWith('2026-') ||
+    !(insideDayBand(arrival,minutes,19,32) || insideDayBand(arrival,minutes,0,8))) return null;
+ const matches=(item.officialQuotes || []).filter(q=>q.minutes===minutes && q.conditions==='Tarif de nuit');
+ return matches.length===1 && Number.isFinite(matches[0].price) && matches[0].price>0 && matches[0].price<=3.80 ?
+  matches[0] : null;
+}
+
 function comparablePrice(item,minutes){
 
  if(item.feeConditions || item.rateConditions) return null;
@@ -364,5 +384,5 @@ function parisStreet(record,updated){
 
 
 if (typeof module !== 'undefined') module.exports = {
- nightEstimate, plannedStay, comparisonFields, comparablePrice, insideDayBand, daytimeEstimate, osmItems, parisParking, parisStreet, normalized, nearestOnLine, publicAccess
+ naolibNight, nightEstimate, plannedStay, comparisonFields, comparablePrice, insideDayBand, daytimeEstimate, osmItems, parisParking, parisStreet, normalized, nearestOnLine, publicAccess
 };

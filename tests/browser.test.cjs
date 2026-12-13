@@ -68,9 +68,13 @@ async function main(){
       const both=Array.from(results.querySelectorAll('button')).some(row=>
        row.textContent.includes('Tarif de jour') && row.textContent.includes('Tarif de nuit'));
       const grouped=both && results.textContent.includes('Naolib') && !results.querySelector('.quote');
+      arrival.value='23:30';
+      byId('compare-date').value='2026-12-15';
+      renderComparison();
+      const night=results.textContent.includes('plage Naolib') && !results.querySelector('.quote');
       byId('compare-date').value='2027-01-01';
       renderComparison();
-      return grouped && !results.textContent.includes('Naolib') && byId('stay-status').textContent.includes('Jour férié');
+      return grouped && night && !results.textContent.includes('Naolib') && byId('stay-status').textContent.includes('Jour férié');
      }
      const estimate=results.textContent.includes('4 ×') && !results.querySelector('.quote');
      arrival.value='19:30';

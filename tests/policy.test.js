@@ -283,3 +283,38 @@ test('LPA Arlès-Dufour conserve le premier palier et applique le plafond unique
  assert.equal(nightEstimate(reversed,240,'23:30',plannedStay('2026-12-15','23:30',240),now).total,4.1);
  assert.equal(daytimeEstimate(row,240,'16:01',now),null);
 });
+
+test('Saemes ne valide jamais un parking sur son seul identifiant',()=>{
+ const compare=require('../scripts/saemes');
+ const park={id:'paris:A',name:'Test',coords:[48.85,2.34],fee:'paid',prices:{60:2,120:4}};
+ const other={id:'A',nom:'TEST',ylat:48.85,xlong:2.34,type_usagers:'tous',gratuit:0,tarif_1h:'2,00',tarif_2h:'4'};
+ assert.equal(compare(park,other).status,'consistent');
+ assert.deepEqual(compare(park,{...other,tarif_1h:'2.10'}).differences,[1]);
+ assert.equal(compare(park,{...other,nom:'Autre'}).status,'identity');
+ assert.equal(compare(park,{...other,ylat:48.88}).status,'identity');
+ assert.equal(compare(park,{...other,type_usagers:'abonnés'}).status,'access');
+ assert.equal(compare(park,{...other,tarif_1h:null,tarif_2h:null}).status,'unknown');
+});
+
+test('Lagrange-Maubert ne réaffiche pas un ancien prix sauvegardé',()=>{
+ const row={...official,id:'paris:75105-P-077',fee:'paid',rates:'ancien',prices:{60:4.9}};
+ const view=visible(row);
+ assert.equal(view.tariffState,'disputed');
+ assert(!view.rates && !view.prices && !view.fee);
+ assert.equal(policy.display(row,Date.parse(row.tariffExpiry)).tariffState,'expired');
+});
+
+test('Naolib de nuit exige le bon site et une durée publiée entièrement dans la plage',()=>{
+ const {naolibNight,plannedStay}=require('../parking-model');
+ const rows=Object.values(require('../data/manifest').cities.nantes.tiles).flatMap(h=>require('../data/tiles/'+h));
+ const quote=(r,t='23:30',date='2026-12-15',n=60)=>naolibNight(r,n,t,plannedStay(date,t,n),now);
+ const item=rows.find(r=>r.id==='naolib:677');
+ assert.equal(rows.filter(r=>quote(r)).length,10);
+ assert.equal(quote(item,'19:00').price,1.6);
+ assert(quote(item,'07:00'));
+ for(const time of ['07:01','18:59','08:00']) assert.equal(quote(item,time),null);
+ for(const date of ['2026-12-24','2026-12-31','2027-01-02']) assert.equal(quote(item,'23:30',date),null);
+ for(const patch of [{name:'Autre'},{tariffState:'conflict'},{staleAt:1},{tariffExpiry:'2028-01-01'}, {officialQuotes:item.officialQuotes.concat(item.officialQuotes)}])
+  assert.equal(quote({...item,...patch}),null);
+ assert.equal(quote(item,'20:00','2026-12-15',180),null);
+});

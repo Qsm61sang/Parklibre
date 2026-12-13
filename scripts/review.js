@@ -23,7 +23,12 @@ module.exports=function review(fresh,dir,reference,now){
   if(!fs.existsSync(dir+'/'+kind)) continue;
   for(const row of read(dir+'/'+kind).elements) osm.set(row.type+':'+row.id,row);
  }
- if(fs.existsSync(dir+'/saemes')) for(const row of read(dir+'/saemes')) saemes.set('paris:'+row.id,row);
+ if(fs.existsSync(dir+'/saemes')) for(const row of read(dir+'/saemes')){
+  const id='paris:'+row.id;
+  if(saemes.has(id)) throw Error('Identifiant Saemes ambigu '+id);
+  saemes.set(id,row);
+ }
+ const comparisons=[];
  const report=[];
  for(const [city,region] of Object.entries(manifest.cities)){
   const rows=new Map(Object.values(region.tiles).flatMap(hash=>read('data/tiles/'+hash+'.json')).map(row=>[row.id,row]));
@@ -53,15 +58,17 @@ module.exports=function review(fresh,dir,reference,now){
      touched.push(current);
     }
    }
+   const extra=saemes.get(old.id);
+   const comparison=extra && current ? require('./saemes')(current,extra) : null;
+   if(comparison) comparisons.push(comparison);
    const change=!!current && !conflict && (profile(old)!==profile(current) ||
     (old.tariffExpiry||'')!==(current.tariffExpiry||'') || current.excluded===true);
    const hoursChange=require('./schedules').scheduleChange(old,current);
-   if(!hoursChange && !conflict && state!=='expired' && !soon && !change && (current || old.source==='OpenStreetMap')) continue;
+   if(!policy.disputed(old) && comparison?.status!=='divergent' && !hoursChange && !conflict && state!=='expired' && !soon && !change && (current || old.source==='OpenStreetMap')) continue;
    const [y,x]=current?.coords || old.coords;
    const near=policy.cells([y-.004,x-.007,y+.004,x+.007]).flatMap(key=>grid.get(key)||[]);
    const peers=current && conflict ? near.filter(b=>b.id!==old.id && opposite(current,b) &&
     policy.candidates(current,b)) : [];
-   const extra=saemes.get(old.id);
    const digest=conflict && current && official.has(old.id) ? fingerprint(current) : null;
    const drift=digest && baseline.has(old.id) ? (
     baseline.get(old.id)!==digest || (old.tariffExpiry||'')!==(current.tariffExpiry||'')
@@ -71,9 +78,13 @@ module.exports=function review(fresh,dir,reference,now){
     expiry:old.tariffExpiry||'',soon,checked:!!current,sourceDate:current?.updated||'',
     statusPublished:current?.fee||'',pairs:peers.map(p=>p.id),change:conflict?drift:change,
     ...(digest && {fingerprint:digest}),
-    newExpiry:current?.tariffExpiry||'',saemes:extra ? (extra.type_usagers==='tous'?'public sans date tarifaire':'accès à vérifier'):'',
+    newExpiry:current?.tariffExpiry||'',saemes:comparison?.status || '',
     decision:conflict?(drift?'grille ou échéance différente, maintenir le conflit':'maintenir le conflit'):!current?'source manquante':change?'grille à contrôler':
      state==='expired'?'ne pas réactiver':'surveiller sans prolonger'};
+   if(!conflict && (policy.disputed(old) || comparison?.status==='divergent')){
+    if(state!=='expired') item.status='disputed';
+    item.decision='écart tarifaire à instruire, ne pas réactiver';
+   }
    if(hoursChange){
     item.hoursChange=hoursChange;
     item.decision=(item.status==='hours'?'':item.decision+' · ')+'horaires à contrôler';
@@ -109,5 +120,6 @@ module.exports=function review(fresh,dir,reference,now){
 
   }
  }
+ fs.writeFileSync(dir+'/saemes-review.json',JSON.stringify(comparisons.sort((a,b)=>a.id.localeCompare(b.id)),null,1)+'\n');
  console.log(JSON.stringify(report.sort((a,b)=>a.id.localeCompare(b.id,'en')),null,1));
 };

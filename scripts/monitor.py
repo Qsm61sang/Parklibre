@@ -78,6 +78,11 @@ with TemporaryDirectory() as temp:
             errors.append(f'Saemes: {error}')
         rows=json.loads(subprocess.check_output(['node','scripts/build-data.js',temp,'--review']))
         (args.out/'review.json').write_text(json.dumps(rows,ensure_ascii=False,indent=1)+'\n')
+        comparisons=(root/'saemes-review.json').read_text()
+        (args.out/'saemes-review.json').write_text(comparisons)
+        for pair in json.loads(comparisons):
+            if pair['status']!='consistent':
+                print('::warning::Saemes',pair['id'],pair['status'],pair['differences'])
         agenda=deadlines(rows)
         (args.out/'echeances.json').write_text(json.dumps(agenda,ensure_ascii=False,indent=1)+'\n')
         for day,cities in agenda.items():

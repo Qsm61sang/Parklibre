@@ -20,7 +20,10 @@ const PARKLIBRE_DATA = (() => {
   .replace(/\b(parkings?|parc relais|saemes|indigo|effia|naolib|lpa|q[ -]?park|p\+r)\b/g,'')
   .replace(/[^a-z0-9]/g,'');
  const unquote = (item,state) => ({...item,fee:'',referenceRates:undefined,prices:undefined,officialQuotes:undefined,rates:undefined,tariffState:state});
+ // Operator and municipal grids disagree. Lift only after a documented review.
+ const disputed=item=>item.id==='paris:75105-P-077' || item.tariffState==='disputed';
  const indications = {
+  disputed:'Grilles Ville et exploitant divergentes · prix suspendu',
   conflict:'Tarif à vérifier · sources contradictoires',
   expired:'Tarif à vérifier · information expirée',
   osmFree:'Gratuité indiquée par OSM, à vérifier',
@@ -70,6 +73,7 @@ const PARKLIBRE_DATA = (() => {
   }
   if(item.tariffExpiry!=null && !Number.isFinite(Date.parse(item.tariffExpiry))) return unquote(item,'unchecked');
   if(item.tariffExpiry && Date.parse(item.tariffExpiry)<=now) return unquote(item,'expired');
+  if(disputed(item)) return unquote(item,'disputed');
   if(item.source === 'OpenStreetMap' && item.fee==='free'){
    if(item.excluded || item.restricted || item.feeConditions || item.rateConditions) return unquote(item,'conditional');
    return unquote(item,'osmFree');
@@ -230,6 +234,6 @@ const PARKLIBRE_DATA = (() => {
   if(mode==='osm') return reported;
   return mode==='all' || (item.fee || (reported ? 'osm' : 'unknown'))===mode;
  }
- return {validReference,candidates,disagrees,schedule,cells,contains,distance,nearest,display,resolve,compact,indications,matchesFee};
+ return {disputed,validReference,candidates,disagrees,schedule,cells,contains,distance,nearest,display,resolve,compact,indications,matchesFee};
 })();
 if(typeof module!=='undefined') module.exports=PARKLIBRE_DATA;

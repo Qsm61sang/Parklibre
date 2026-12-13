@@ -57,6 +57,7 @@ for(const [city,region] of Object.entries(manifest.cities)){
    }
    assert(item.id && ['street','parking'].includes(item.kind) && item.source);
    if(seen.has(item.id)) assert.deepEqual(seen.get(item.id),item);
+   if(policy.disputed(item)) assert(!item.rates && !item.prices && !item.officialQuotes && !item.fee);
    if(conflictLedger.has(item.id) || item.tariffState==='conflict'){
     assert.notEqual(policy.display(item).fee,'free');
     assert.equal(item.prices,undefined);

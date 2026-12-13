@@ -262,7 +262,7 @@ try{
   for(const item of resolved.items){
    if(ids.has(item.id)) throw Error('Identifiant en double : '+item.id);
    ids.add(item.id);
-   const {bounds,references,excluded,paidEvidence,...fields}=item;
+   const {bounds,references,excluded,paidEvidence,...fields}=policy.disputed(item) ? policy.display(item,now) : item;
    const row=Object.fromEntries(Object.entries(fields).filter(([,value])=>value!=='' && value!=null));
    const box=row.geometry?.length ? bounds : [...row.coords,...row.coords];
    for(const tile of policy.cells(box,row.kind==='street' ? .01 : .02)){
