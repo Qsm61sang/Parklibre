@@ -19,6 +19,7 @@ cp -a data/regions "$staging/data/"
 cp data/municipal.json "$staging/data/"
 cp -a "$data_root"/tiles "$data_root"/manifest.json "$data_root"/*-conflicts.json "$staging/data/"
 python scripts/export-data.py "$staging/data"
+python scripts/pack-tiles.py "$staging/data"
 python -m zipfile -t "$staging/data/parklibre-odbl.zip"
 mv -nT -- "$staging" "$site_root"
 if [[ -d "$staging" ]]; then

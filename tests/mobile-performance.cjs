@@ -22,7 +22,9 @@ async function run(){
    times.push(await page.evaluate(()=>Math.round(performance.now())));
    await ctx.close();
   }
-  console.log({times,medianMs:[...times].sort((a,b)=>a-b)[1]});
+  const medianMs=[...times].sort((a,b)=>a-b)[1];
+  console.log({times,medianMs});
+  if(process.env.BUDGET_MS) assert(medianMs<Number(process.env.BUDGET_MS),'Budget de chargement dépassé');
  }finally{await browser.close();}
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});

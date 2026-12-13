@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-Oh3q+nA2F/+rJ9vy18bfitPH5Yr4DhSgZi7dvFeZ4Sm7KgiTn6Py4B5BczcPC0rg'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-dVUCwrPwPzUOvtGk3xsto5V2rSBPHf3xCQuEA/Z9tkvJ5TDmKURecqNvi2zeFZmn'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-cyV2/QU1++UvmrwlGaNWZ+/2kHoNIXJE+1zwbUQ3F6VJIbmcVwBsI5VqxQOBqqmL'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-dVUCwrPwPzUOvtGk3xsto5V2rSBPHf3xCQuEA/Z9tkvJ5TDmKURecqNvi2zeFZmn'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -289,7 +289,9 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
   <label class="compare-duration">Durée <select id="compare-duration"></select></label>
   <label class="compare-duration">Trier par <select id="compare-sort"><option value="price">Prix croissant</option><option value="distance">Distance</option></select></label>
   <label class="compare-duration">Arrivée locale <input type="time" id="compare-arrival" aria-describedby="arrival-help"></label>
-  <p id="arrival-help" class="muted">Facultatif · vérifie les plages de jour de Lyon et La Rochelle. Les jours fériés et les forfaits spéciaux restent à vérifier.</p>
+  <label class="compare-duration">Date facultative <input type="date" id="compare-date" min="2026-01-01" max="2027-12-31"></label>
+  <p id="stay-status" class="muted" role="status"></p>
+  <p id="arrival-help" class="muted">Date et heure locales pour la nuit à Lyon et les jours fériés nationaux. Aucun calcul si le séjour traverse deux plages tarifaires LPA. Vérifie les forfaits spéciaux.</p>
   <p id="compare-origin" class="muted"></p>
   <p class="muted">Tarifs publiés pour la durée choisie. Le classement sépare les ouvertures confirmées 7 j/7 des horaires à vérifier.</p>
   <p id="compare-data-status" class="status-line" role="status"></p>
@@ -311,9 +313,9 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
 <dialog id="parking-sheet" aria-labelledby="sheet-title"><article class="sheet" id="sheet-content"></article></dialog>
 <script src="./vendor/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script>
 <script src="./vendor/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr"></script>
-<script src="./parking-model.js" integrity="sha384-ORTnv7J8gg+qr+R3Pof4/BoPoogjGqGMyDwoaOOmI9Lm1eRSkOXRmRxOGibz+i4C"></script>
+<script src="./parking-model.js" integrity="sha384-j48t2BL9KrTyfGR79b4r1Wk8yQR/272fPTp+aCAkFt79FQjBmUJvWHX44MMtCikb"></script>
 <script src="./data-policy.js" integrity="sha384-GR2nvzfO2gUqQvmnMD3DRfKlsWN6LyVCPhzLt3+uUnHAiXg9D/1bXD7clQOv/qdq"></script>
-<script src="./static-data.js" integrity="sha384-IFIRqikRMxf9p4lfcCW5Or7dBpe1whO65yqY3ZcPmh/EvBcphH+owaoYR4RmLY+K"></script>
+<script src="./static-data.js" integrity="sha384-g8xPwkOi40/7WmrrcW7q4z+giUUkW+tQQ6eGtSHsDxGE3PhRjalSoV3WXB/5YYTq"></script>
 <script src="./offline-map.js" integrity="sha384-Kw2khL0lMzqwu7OICTbzNRCg9D6nX3v1xpB6sAFMLSBxuJg5YrqABFRdmXVKeAnl"></script>
 <script>
 
@@ -581,7 +583,7 @@ function parkingDetails(item){
   provenance.append(' · ',grid);
  }
  if(antibes) provenance.append(', disponible sur data.gouv.fr, mise à jour du 30/07/2026.');
- if(/^(aude|loircher):/.test(item.id)) note.textContent='Aire destinée au covoiturage. Vérifie les conditions d’accès et la signalisation avant de stationner.';
+ if(/^(aude|loircher|herault|garonne):/.test(item.id)) note.textContent='Aire destinée au covoiturage. Vérifie les conditions d’accès et la signalisation avant de stationner.';
  if(item.pmrOnly) note.textContent='Stationnement réservé aux titulaires du droit de stationnement PMR. Vérifie la signalisation.';
  const updated = Date.parse(item.updated);
  if(!antibes && Number.isFinite(updated)) provenance.append(' · Mise à jour de la source le '+new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC'}).format(updated));
@@ -745,7 +747,7 @@ function failureReason(error){
  return error?.message || 'réponse indisponible';
 }
 
-async function fetchJSON(url,signal,timeout = 9500,expectOverpass = false){
+async function fetchJSON(url,signal,timeout = 9500,expectOverpass = false,gunzip = false){
  if(signal.aborted) throw signal.reason;
  const attempt = new AbortController();
  const cancel = ()=>attempt.abort(signal.reason);
@@ -774,6 +776,10 @@ async function fetchJSON(url,signal,timeout = 9500,expectOverpass = false){
    throw new Error('Overpass a renvoyé du XML ou du HTML au lieu de JSON');
   }
   try{
+   if(gunzip){
+    const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
+    return await new Response(stream).json();
+   }
    return await response.json();
   }catch(error){
    if(expectOverpass && error instanceof SyntaxError) throw new Error('Réponse Overpass non JSON');
@@ -1728,20 +1734,39 @@ function comparisonHours(value){
 function renderComparison(){
  const duration = Number(byId('compare-duration').value);
  const origin = gpsCoords || map.getCenter();
- const selected = [...parkings,...streets].filter(matchesFilters).map(visibleTariff);
  const arrival=byId('compare-arrival').value;
+ const stay=plannedStay(byId('compare-date').value,arrival,duration);
+ const status=byId('stay-status');
+ if(stay?.error || (stay && stay.start<Date.now()-60000)){
+  status.textContent=stay.error || 'Choisis une arrivée à venir pour consulter les tarifs.';
+  byId('comparison-results').replaceChildren();
+  return;
+ }
+ status.textContent=stay ? ['Fin locale · '+stay.finish,
+  stay.holiday && 'Jour férié · '+stay.holiday+' · horaires et tarifs exceptionnels possibles.',
+  stay.clockChange && 'Changement d’heure pendant le séjour.',
+  'Vérifie les règles locales.'].filter(Boolean).join(' ') : '';
+ const special=stay?.holiday || stay?.clockChange;
+ const selected = [...parkings,...streets].filter(matchesFilters).map(item=>{
+  const view=visibleTariff(item);
+  return stay ? PARKLIBRE_DATA.display(view,stay.end) : view;
+ });
  const references=item=>item.referenceRates?.[duration] &&
-  (!arrival || !item.id.startsWith('rochelle:') || insideDayBand(arrival,duration,8,20));
- const estimates=new Map();
- if(arrival) for(const item of selected){
+  (!item.id.startsWith('rochelle:') || !arrival || (!special && insideDayBand(arrival,duration,8,20)));
+ const estimates=new Map(),nightRates=new Map();
+ if(arrival && !special) for(const item of selected){
   const estimate=daytimeEstimate(item,duration,arrival);
   if(estimate) estimates.set(item,estimate);
+  else if(stay && item.id.startsWith('lpa:')){
+   const night=nightEstimate(item,duration,arrival,stay);
+   if(night) nightRates.set(item,night);
+  }
  }
  const nearestFirst=byId('compare-sort').value==='distance';
  byId('compare-origin').textContent=originLabel();
  const ranked = selected.flatMap(item=>{
   const price = comparablePrice(item,duration);
-  return price === null ? [] : [{item,price,distance:map.distance(origin,item.coords),hours:comparisonHours(item.hours)}];
+  return price === null ? [] : [{item,price,distance:map.distance(origin,item.coords),hours:special ? 'schedule' : comparisonHours(item.hours)}];
   }).sort((a,b)=>nearestFirst ? a.distance-b.distance || a.price-b.price :
   a.price-b.price || a.distance-b.distance);
  const results = byId('comparison-results');
@@ -1794,9 +1819,10 @@ function renderComparison(){
   const reason=comparablePrice(item,duration)!==null ? 'comparables' :
    item.officialQuotes?.some(q=>q.minutes===duration) ? 'sous conditions' :
    item.tariffState==='expired' ? 'expirées' : item.tariffState==='conflict' ? 'en conflit' :
+   nightRates.has(item) ? 'estimations de nuit' :
    estimates.has(item) ? 'estimations de jour' :
    references(item) ? 'montants à vérifier' :
-   item.referenceRates?.[duration] ? 'hors plage publiée' :
+   item.referenceRates?.[duration] ? 'plage ou jour à vérifier' :
    item.confirmedFree && item.fee==='free' ? 'gratuités sans durée confirmée' :
    item.tariffState==='osmFree' ? 'gratuités OSM à vérifier' :
    'sans tarif comparable pour cette durée';
@@ -1806,6 +1832,10 @@ function renderComparison(){
   'Aucune fiche chargée pour ces filtres.';
  results.prepend(summary);
  for(const [title,describe] of [
+  ['Estimations de nuit à vérifier',item=>{
+   const e=nightRates.get(item);
+   return e && euros.format(e.total)+' estimés · '+e.count+' × '+euros.format(e.unit)+' · plafond '+euros.format(e.cap)+' · hors forfaits';
+  }],
   ['Estimations de jour à vérifier',item=>{
    const e=estimates.get(item);
    return e && euros.format(e.total)+' estimés · '+e.count+' × '+euros.format(e.unit)+' par quart d’heure · hors forfaits';
@@ -1878,6 +1908,7 @@ for(const [minutes,label] of comparisonFields){
 }
 durationSelect.value = '60';
 durationSelect.addEventListener('change',renderComparison);
+byId('compare-date').addEventListener('input',renderComparison);
 byId('compare-arrival').addEventListener('input',renderComparison);
 byId('compare-sort').addEventListener('change',renderComparison);
 const compact=matchMedia('(max-width:1100px), (max-height:520px)');

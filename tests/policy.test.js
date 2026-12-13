@@ -203,3 +203,24 @@ test('LPA day arithmetic stays outside ranking and rejects ambiguous or expired 
  assert(!insideDayBand('18:01',120,8,20));
  console.log('LPA · estimations de jour à 10 h pour une heure',records.filter(r=>estimate(r)).length);
 });
+
+test('Paris calendar rejects missing or repeated hours and flags holidays across midnight',()=>{
+ const {plannedStay}=require('../parking-model.js');
+ for(const day of ['2027-03-28','2027-10-31','2027-02-29']) assert(plannedStay(day,'02:30',60).error);
+ assert.equal(plannedStay('2027-03-28','01:30',60).finish,'2027-03-28 03:30');
+ assert(plannedStay('2027-03-28','01:30',60).clockChange);
+ assert(plannedStay('2026-12-31','23:30',60).holiday);
+ assert(!plannedStay('2026-12-15','23:30',60).holiday);
+});
+
+test('Night estimate needs a matching cap and one unambiguous band',()=>{
+ const {plannedStay,nightEstimate}=require('../parking-model.js');
+ const row=Object.values(require('../data/manifest.json').cities.lyon.tiles)
+  .flatMap(h=>require('../data/tiles/'+h+'.json')).find(r=>r.id==='lpa:LPA0774');
+ const quote=(time,day='2026-12-15',item=row)=>nightEstimate(item,60,time,plannedStay(day,time,60),now);
+ assert.equal(quote('23:30').total,2.4);
+ assert.equal(quote('23:30').cap,5.4);
+ assert.equal(quote('23:30','2026-12-24'),null);
+ for(const t of ['19:30','08:30','10:00']) assert.equal(quote(t),null);
+ assert.equal(quote('23:30',undefined,{...row,officialQuotes:row.officialQuotes.slice(0,1)}),null);
+});

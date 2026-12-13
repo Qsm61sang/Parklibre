@@ -67,15 +67,23 @@ async function main(){
      if(city==='nantes'){
       const both=Array.from(results.querySelectorAll('button')).some(row=>
        row.textContent.includes('Tarif de jour') && row.textContent.includes('Tarif de nuit'));
-      return both && results.textContent.includes('Naolib') && !results.querySelector('.quote');
+      const grouped=both && results.textContent.includes('Naolib') && !results.querySelector('.quote');
+      byId('compare-date').value='2027-01-01';
+      renderComparison();
+      return grouped && !results.textContent.includes('Naolib') && byId('stay-status').textContent.includes('Jour férié');
      }
      const estimate=results.textContent.includes('4 ×') && !results.querySelector('.quote');
      arrival.value='19:30';
      renderComparison();
-     return estimate && !results.textContent.includes('Estimations de jour');
+     const noDay=!results.textContent.includes('Estimations de jour');
+     arrival.value='23:30';
+     byId('compare-date').value='2026-12-15';
+     renderComparison();
+     return estimate && noDay && results.textContent.includes('Estimations de nuit') && !results.querySelector('.quote');
     }finally{
      Date.now=clock;
      byId('compare-arrival').value='';
+     byId('compare-date').value='';
      renderComparison();
     }
    },city),city);
@@ -219,14 +227,14 @@ async function main(){
    const ids=await page.evaluate(detail=>localInventories([43.55,7.04],detail).map(r=>r.city).sort(),detailed);
    assert.deepEqual(ids,detailed ? ['antibes','cannes'] : ['antibes']);
   }
-  for(const [city,center] of [['aude',[43.236707,2.103279]],['loircher',[47.52409,1.25032]],['loiret',[47.93382,1.92907]],['tours',[47.393,0.73027]],
+  for(const [city,center] of [['herault',[43.476713,3.435468]],['garonne',[43.337,1.48002]],['aude',[43.236707,2.103279]],['loircher',[47.52409,1.25032]],['loiret',[47.93382,1.92907]],['tours',[47.393,0.73027]],
    ['bayonne',[43.49245,-1.46401]],['cannes',[43.54987,6.97922]],['annecy',[45.90226,6.12998]],
    ['soissons',[49.38,3.32472]],['orleans',[47.902,1.906]],['antibes',[43.5893,7.1227]],['mont',[48.6115,-1.5077]],['brieuc',[48.5146,-2.7475]]]){
    await page.evaluate(center=>map.setView(center,16,{animate:false}),center);
    await page.waitForFunction(city=>[...parkings,...streets].some(item=>item.id.startsWith(city+':')),city);
    assert(await page.evaluate(city=>{
     const rows=[...parkings,...streets].filter(item=>item.id.startsWith(city+':'));
-    if(['annecy','orleans','soissons','aude','loircher'].includes(city)) return rows.every(item=>
+    if(['annecy','orleans','soissons','aude','loircher','herault','garonne'].includes(city)) return rows.every(item=>
      !item.fee && !item.referenceRates && comparablePrice(item,120)===null);
     if(['loiret','tours','bayonne','cannes','brieuc'].includes(city)){
      const filter=byId('pmr-filter');
@@ -301,6 +309,18 @@ async function main(){
   await edge.locator('[data-view="favorites"]').click();
   await edge.locator('#refresh-favorites').click();
   await edge.waitForFunction(()=>document.querySelector('#favoritesStatus').textContent.includes('1 sur 1'));
+
+  // The staged site keeps raw JSON as a fallback if a compressed tile is corrupt.
+  const hash=Object.values(manifest.cities.nantes.tiles)[0];
+  const rawURL=base+'data/tiles/'+hash+'.json';
+  let compressedHits=0;
+  await edge.route(rawURL+'.gz',route=>{
+   compressedHits++;
+   return route.fulfill({body:zlib.gzipSync('[]')});
+  });
+  const restored=await edge.evaluate(hash=>recoverableTile(hash,new AbortController().signal,true),hash);
+  assert.equal(compressedHits,1);
+  assert.deepEqual(restored,JSON.parse(await fs.readFile('data/tiles/'+hash+'.json','utf8')));
 
   const partial=await browser.newPage();
   const broken=new Set();

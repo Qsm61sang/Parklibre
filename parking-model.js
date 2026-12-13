@@ -207,6 +207,55 @@ function nearestOnLine(point,line){
  return best;
 }
 
+// France métropolitaine, calendrier national Etalab, export du 13 décembre 2026.
+const nationalHolidays={
+ "2026-01-01": "1er janvier",
+ "2026-04-06": "Lundi de Pâques",
+ "2026-05-01": "1er mai",
+ "2026-05-08": "8 mai",
+ "2026-05-14": "Ascension",
+ "2026-05-25": "Lundi de Pentecôte",
+ "2026-07-14": "14 juillet",
+ "2026-08-15": "Assomption",
+ "2026-11-01": "Toussaint",
+ "2026-11-11": "11 novembre",
+ "2026-12-25": "Jour de Noël",
+ "2027-01-01": "1er janvier",
+ "2027-03-29": "Lundi de Pâques",
+ "2027-05-01": "1er mai",
+ "2027-05-06": "Ascension",
+ "2027-05-08": "8 mai",
+ "2027-05-17": "Lundi de Pentecôte",
+ "2027-07-14": "14 juillet",
+ "2027-08-15": "Assomption",
+ "2027-11-01": "Toussaint",
+ "2027-11-11": "11 novembre",
+ "2027-12-25": "Jour de Noël"
+};
+const parisClock=new Intl.DateTimeFormat('sv-SE',{
+ timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+});
+function parisWallTime(t){
+ const parts=Object.fromEntries(parisClock.formatToParts(t).map(p=>[p.type,p.value]));
+ return parts.year+'-'+parts.month+'-'+parts.day+' '+parts.hour+':'+parts.minute;
+}
+function plannedStay(date,time,minutes){
+ if(!date) return null;
+ if(!/^202[67]-\d\d-\d\d$/.test(date) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time) ||
+    !Number.isInteger(minutes) || minutes<=0 || minutes>1440) return {error:'Choisis une date de 2026 ou 2027 et une heure d’arrivée.'};
+ const local=date+' '+time;
+ const utc=Date.parse(date+'T'+time+':00Z');
+ const candidates=[utc-3600000,utc-7200000].filter(t=>Number.isFinite(t) && parisWallTime(t)===local);
+ if(candidates.length!==1) return {error:'Heure inexistante ou ambiguë en France métropolitaine. Choisis une autre heure.'};
+ const start=candidates[0],end=start+minutes*60000;
+ const finish=parisWallTime(end);
+ const day=finish.slice(0,10);
+ if(day>'2027-12-31') return {error:'Fin du séjour hors calendrier 2026–2027.'};
+ const holiday=nationalHolidays[date] || nationalHolidays[day];
+ const clockChange=finish!==new Date(utc+minutes*60000).toISOString().slice(0,16).replace('T',' ');
+ return {start,end,finish,holiday,clockChange};
+}
+
 // Local wall clock, same day. No night, weekend package or partial unit inference.
 function insideDayBand(arrival,minutes,start,end){
  if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(arrival) || !Number.isInteger(minutes) || minutes<=0) return false;
@@ -228,6 +277,25 @@ function daytimeEstimate(item,minutes,arrival,now=Date.now()){
     !Number.isFinite(price) || price<=0 || Math.round(price*100)/100!==price) return null;
  const count=minutes/15;
  return {count,unit:price,total:Math.round(price*100)*count/100};
+}
+
+// A night cap is not a flat fee. Require matching start, end and unit.
+function nightEstimate(item,minutes,arrival,stay,now=Date.now()){
+ if(!stay || stay.error || stay.holiday || stay.clockChange || stay.start<now ||
+    parisWallTime(stay.start).slice(11)!==arrival || stay.end-stay.start!==minutes*60000 ||
+    !(Date.parse(item.tariffExpiry)>stay.end)) return null;
+ const base=daytimeEstimate(item,minutes,'10:00',now);
+ if(!base) return null;
+ const caps=item.officialQuotes.filter(q=>q.conditions.includes('Plafond nocturne'));
+ if(caps.length!==1) return null;
+ const cap=caps[0];
+ const unit=item.officialQuotes.find(q=>q.minutes===15);
+ const prefix=unit.conditions.split(' · ')[0];
+ const start=prefix.includes('20h') ? 20 : 19;
+ if(cap.conditions!==prefix+' · Plafond nocturne · Horaires '+start+':00:00 – 08:59:59' ||
+    cap.minutes!==(33-start)*60 || !Number.isFinite(cap.price) || cap.price<=0) return null;
+ if(!insideDayBand(arrival,minutes,0,9) && !insideDayBand(arrival,minutes,start,33)) return null;
+ return {...base,cap:cap.price,total:Math.min(base.total,cap.price)};
 }
 
 function comparablePrice(item,minutes){
@@ -292,5 +360,5 @@ function parisStreet(record,updated){
 
 
 if (typeof module !== 'undefined') module.exports = {
- comparisonFields, comparablePrice, insideDayBand, daytimeEstimate, osmItems, parisParking, parisStreet, normalized, nearestOnLine, publicAccess
+ nightEstimate, plannedStay, comparisonFields, comparablePrice, insideDayBand, daytimeEstimate, osmItems, parisParking, parisStreet, normalized, nearestOnLine, publicAccess
 };

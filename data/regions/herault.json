@@ -1,0 +1,448 @@
+{
+ "url": "https://www.herault-data.fr/api/explore/v2.1/catalog/datasets/aires-de-covoiturage-dans-lherault/exports/json",
+ "sha256": "eec2ea94e87a1d042280283def1d3c7886853ffd2565e06607753b4d88bcbd20",
+ "rows": [
+  {
+   "id": "herault:1",
+   "name": "Covoiturage · Pézénas · Pézenas Nord",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier · portique, hauteur à vérifier",
+   "coords": [
+    43.476713,
+    3.435468
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34199",
+   "capacity": 43,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "herault:10",
+   "name": "Covoiturage · Saint-Bauzille-de-Putois · Saint-Bauzille-de-Putois",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.88736,
+    3.740792
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34243",
+   "capacity": 9,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "herault:11",
+   "name": "Covoiturage · Laroque · Laroque",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.924507,
+    3.721164
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34128",
+   "capacity": 41,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "herault:12",
+   "name": "Covoiturage · Ganges · Ganges",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.931089,
+    3.70845
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34111",
+   "capacity": 13,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "herault:13",
+   "name": "Covoiturage · Magalas · Magalas",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier · portique, hauteur à vérifier",
+   "coords": [
+    43.471094,
+    3.2111539
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34147",
+   "capacity": 24,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "herault:14",
+   "name": "Covoiturage · Saint-Félix-de-Lodez · Saint-Félix-de-Lodez",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier · portique, hauteur à vérifier",
+   "coords": [
+    43.656716,
+    3.472389
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34254",
+   "capacity": 48,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "herault:15",
+   "name": "Covoiturage · Paulhan · Paulhan",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.522823,
+    3.445255
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34194",
+   "capacity": 19,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "herault:16",
+   "name": "Covoiturage · Montbazin · Montbazin",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.51597818,
+    3.68342943
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34165",
+   "capacity": 11,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "herault:17",
+   "name": "Covoiturage · Sauteyrargues · Sauteyrargues",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.842045,
+    3.917318
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34297",
+   "capacity": 11,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "herault:18",
+   "name": "Covoiturage · Saint-Martin-de-Londres · Saint-Martin-de-Londres",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier · portique, hauteur à vérifier",
+   "coords": [
+    43.789124,
+    3.736994
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34274",
+   "capacity": 36,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "herault:19",
+   "name": "Covoiturage · Hérépian · Hérépian 2",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier · portique, hauteur à vérifier",
+   "coords": [
+    43.587088,
+    3.12251
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34119",
+   "capacity": 37,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "herault:2",
+   "name": "Covoiturage · Béziers · Béziers Mercorent",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier · portique, hauteur à vérifier",
+   "coords": [
+    43.367095,
+    3.224205
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34032",
+   "capacity": 35,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "herault:20",
+   "name": "Covoiturage · Lodève · Lodève",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier · portique, hauteur à vérifier",
+   "coords": [
+    43.75894753,
+    3.32882674
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34142",
+   "capacity": 38,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "herault:21",
+   "name": "Covoiturage · Béziers · Béziers Ouest Bayssan",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier · portique, hauteur à vérifier",
+   "coords": [
+    43.304545,
+    3.216576
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34032",
+   "capacity": 165,
+   "accessibleSpaces": 4,
+   "pmr": true
+  },
+  {
+   "id": "herault:22",
+   "name": "Covoiturage · Gignac · Gignac Est",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.641824,
+    3.573078
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34114",
+   "capacity": 33,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "herault:23",
+   "name": "Covoiturage · Saturargues · Saturargues",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier · portique, hauteur à vérifier",
+   "coords": [
+    43.703198,
+    4.122351
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34294",
+   "capacity": 70,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "herault:24",
+   "name": "Covoiturage · Saint-Just · Saint-Just",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.652596,
+    4.110917
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34272",
+   "capacity": 13,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "herault:25",
+   "name": "Covoiturage · Saint-Gély-du-Fesc · Saint-Gély-du-Fesc",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier · portique, hauteur à vérifier",
+   "coords": [
+    43.67369697,
+    3.81754147
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34255",
+   "capacity": 100,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "herault:26",
+   "name": "Covoiturage · Aniane · Aniane",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier · portique, hauteur à vérifier",
+   "coords": [
+    43.682314,
+    3.575499
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2026-03-17",
+   "insee": "34010",
+   "capacity": 28
+  },
+  {
+   "id": "herault:3",
+   "name": "Covoiturage · Poussan · Poussan",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.470889,
+    3.681645
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34213",
+   "capacity": 14,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "herault:4",
+   "name": "Covoiturage · Servian · Servian",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier · portique, hauteur à vérifier",
+   "coords": [
+    43.39638705,
+    3.33535621
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34300",
+   "capacity": 64,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "herault:5",
+   "name": "Covoiturage · Gignac · Gignac",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier · portique, hauteur à vérifier",
+   "coords": [
+    43.64683,
+    3.544436
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34114",
+   "capacity": 43,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "herault:6",
+   "name": "Covoiturage · Villeveyrac · Villeveyrac",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier · portique, hauteur à vérifier",
+   "coords": [
+    43.501732,
+    3.614977
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34341",
+   "capacity": 15,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "herault:7",
+   "name": "Covoiturage · Montarnaud · Montarnaud",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier · portique, hauteur à vérifier",
+   "coords": [
+    43.628512,
+    3.692084
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34163",
+   "capacity": 47,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "herault:8",
+   "name": "Covoiturage · Hérépian · Hérépian 1",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.587644,
+    3.123042
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34119",
+   "capacity": 14,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "herault:9",
+   "name": "Covoiturage · Bédarieux · Bédarieux",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.61037,
+    3.171659
+   ],
+   "source": "Département de l'Hérault",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault",
+   "updated": "2025-04-10",
+   "insee": "34028",
+   "capacity": 8,
+   "accessibleSpaces": 0,
+   "pmr": false
+  }
+ ],
+ "modified": "2026-12-12T04:04:29+00:00",
+ "license": "lov2"
+}

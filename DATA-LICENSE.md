@@ -67,3 +67,9 @@ Angers et Rouen conservent leurs fichiers et attributions distincts. Les montant
 - [Département de l'Aude](https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-laude) · Aires de covoiturage · Licence Ouverte 2.0 · 2026-12-12.
 
 - [Direction Départementale des Territoires de Loir-et-Cher](https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher) · Aires de covoiturage · Licence Ouverte 2.0 · 2026-01-13.
+
+- [Département de l'Hérault](https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-lherault) · Aires de covoiturage · Licence Ouverte 2.0 · 2026-12-12.
+
+- [Conseil départemental de la Haute-Garonne](https://www.data.gouv.fr/datasets/les-aires-de-covoiturage-en-haute-garonne) · Aires de covoiturage · Licence Ouverte 2.0 · 2026-12-12.
+
+[Jours fériés en France](https://www.data.gouv.fr/datasets/jours-feries-en-france), Licence Ouverte 2.0. [Calendrier métropolitain](https://calendrier.api.gouv.fr/jours-feries/metropole.json), extrait le 13 décembre 2026 pour 2026–2027.

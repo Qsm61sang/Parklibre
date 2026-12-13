@@ -1,0 +1,125 @@
+{
+ "url": "https://data.haute-garonne.fr/api/explore/v2.1/catalog/datasets/aire_covoiturage/exports/json",
+ "sha256": "a757a90fb8ac4b92900f4d06aef68a462bfe686d00e6b902bb3737345afafa70",
+ "rows": [
+  {
+   "id": "garonne:31033-C-002",
+   "name": "Covoiturage · Auterive · Aire du Bouet",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.337,
+    1.48002
+   ],
+   "source": "Conseil départemental de la Haute-Garonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/les-aires-de-covoiturage-en-haute-garonne",
+   "updated": "2025-07-08",
+   "insee": "31033",
+   "capacity": 24,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "garonne:31259-C-001",
+   "name": "Covoiturage · Lacroix-Falgarde · Aire de Del Riu",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.49214,
+    1.43949
+   ],
+   "source": "Conseil départemental de la Haute-Garonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/les-aires-de-covoiturage-en-haute-garonne",
+   "updated": "2025-09-05",
+   "insee": "31259",
+   "capacity": 10
+  },
+  {
+   "id": "garonne:31311-C-001",
+   "name": "Covoiturage · La Magdelaine-sur-Tarn · Aire de la Magdelaine-sur-Tarn (future aire de covoiturage)",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.81626,
+    1.5441
+   ],
+   "source": "Conseil départemental de la Haute-Garonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/les-aires-de-covoiturage-en-haute-garonne",
+   "updated": "2026-05-22",
+   "insee": "31311",
+   "capacity": 27,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "garonne:31331-C-001",
+   "name": "Covoiturage · Maureville · Aire de Lourman",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.53931,
+    1.72787
+   ],
+   "source": "Conseil départemental de la Haute-Garonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/les-aires-de-covoiturage-en-haute-garonne",
+   "updated": "2025-05-16",
+   "insee": "31331",
+   "capacity": 16,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "garonne:31381-C-001",
+   "name": "Covoiturage · Montgiscard · Aire de Montgiscard",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.46008,
+    1.5928
+   ],
+   "source": "Conseil départemental de la Haute-Garonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/les-aires-de-covoiturage-en-haute-garonne",
+   "updated": "2026-01-28",
+   "insee": "31381",
+   "capacity": 80,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "garonne:31507-C-001",
+   "name": "Covoiturage · Saint-Paul-sur-Save · Aire de Saint-Paul-sur-Save",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.69443,
+    1.22801
+   ],
+   "source": "Conseil départemental de la Haute-Garonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/les-aires-de-covoiturage-en-haute-garonne",
+   "updated": "2026-05-22",
+   "insee": "31507",
+   "capacity": 21,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "garonne:31584-C-001",
+   "name": "Covoiturage · Villemur-sur-Tarn · Aire de Roosevelt",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.85938,
+    1.49691
+   ],
+   "source": "Conseil départemental de la Haute-Garonne",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/les-aires-de-covoiturage-en-haute-garonne",
+   "updated": "2025-04-01",
+   "insee": "31584",
+   "capacity": 15,
+   "accessibleSpaces": 1,
+   "pmr": true
+  }
+ ],
+ "modified": "2026-12-12T15:02:06+00:00",
+ "license": "lov2"
+}

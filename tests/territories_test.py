@@ -79,7 +79,7 @@ class Inventories(unittest.TestCase):
                 attach_rates(rows,b'',(header+grid).encode(),row['updated'])
 
     def test_carpool_services(self):
-        for city in ('aude','loircher'):
+        for city in ('aude','loircher','garonne','herault'):
             rows=json.loads((ROOT/'data/regions'/(city+'.json')).read_text())['rows']
             for row in rows:
                 self.assertIn('covoiturage',row['type'])

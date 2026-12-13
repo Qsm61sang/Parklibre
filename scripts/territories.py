@@ -185,17 +185,23 @@ def normalize(city, data, resource_date=None):
                 raise ValueError('commune ou capacité non conforme')
             label=p['type_parking']
             key=hashlib.sha256((p['insee']+'|'+name).encode()).hexdigest()[:20]
-        elif city in ('aude','loircher'):
-            if p['type']!='Aire de covoiturage' or p['ouvert']!='true' or p['duree']:
+        elif city in ('herault','garonne','aude','loircher'):
+            if (p['type'].casefold()!='aire de covoiturage' or p['ouvert']!=('oui' if city=='herault' else 'true')
+                    or p.get('duree') or p.get('horaires') and city in ('garonne','herault')):
+                continue
+            if city in ('garonne','herault') and (p['date_maj']<'2025-01-01' or p['comm'] not in (None,'portique')
+                    or not integer(p['nbre_pl']) or 'PROJET' in (p['ad_lieu'] or '').upper()):
                 continue
             if city=='aude' and (p['statut']!='En service' or p['control_ac']!='false'):
                 continue
             if city=='loircher' and p['comm']:
                 continue
-            if not p['insee'].startswith('11' if city=='aude' else '41') or date.fromisoformat(p['date_maj'])>date.today():
+            if not p['insee'].startswith({'aude':'11','loircher':'41','herault':'34','garonne':'31'}[city]) or date.fromisoformat(p['date_maj'])>date.today():
                 raise ValueError('commune ou date incohérente')
-            key=p['id_local']
+            key=p['id_lieu'] if city=='garonne' else p['id_local']
             label='Aire de covoiturage · accès à vérifier'
+            if p.get('comm')=='portique':
+                label+=' · portique, hauteur à vérifier'
             name='Covoiturage · '+p['com_lieu']+' · '+p['nom_lieu']
             point=dict(lat=p.get('ylat',p.get('Ylat')),lon=p.get('xlong',p.get('Xlong')))
             cap,pmr=p['nbre_pl'],p['nbre_pmr']
@@ -246,7 +252,7 @@ def normalize(city, data, resource_date=None):
             raise ValueError('commune ou capacité non conforme')
         if city in ('annecy','soissons','loiret','tours','cannes','bayonne','rochelle'):
             row['updated']=resource_date
-        if city in ('aude','loircher'):
+        if city in ('herault','garonne','aude','loircher'):
             row.update(updated=p['date_maj'],insee=p['insee'])
             height=p.get('limite_h')
             if height and re.fullmatch(r'[1-3]([.,][0-9]+)?',height):
@@ -312,7 +318,7 @@ def main():
             if age>365:
                 print(city,'métadonnées anciennes',modified[:10],file=sys.stderr)
             resource_date=modified if city in ("angers","rouen") else None
-            if city in ('aude','loircher','antibes','mont','brieuc','annecy','soissons','loiret','tours','cannes','bayonne','rochelle'):
+            if city in ('herault','garonne','aude','loircher','antibes','mont','brieuc','annecy','soissons','loiret','tours','cannes','bayonne','rochelle'):
                 resources=json.loads(meta)['resources']
                 match=next((r for r in resources if r['url']==cfg['url']),None)
                 if not match:

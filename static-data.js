@@ -48,7 +48,7 @@ async function verifiedBody(data,hash){
  return body;
 }
 
-async function recoverableTile(hash,signal){
+async function recoverableTile(hash,signal,compressed){
  const url=new URL('tiles/'+hash+'.json',datasetRoot);
  // The current manifest selects immutable content. Recheck even local bytes.
  let storage;
@@ -61,8 +61,20 @@ async function recoverableTile(hash,signal){
   }
  }catch{ /* Corrupt or unavailable storage must not block a fresh download. */ }
  if(signal.aborted) throw signal.reason;
- const data=await fetchJSON(url,signal);
- const body=await verifiedBody(data,hash);
+ let data,body;
+ if(compressed && globalThis.DecompressionStream && globalThis.crypto?.subtle){
+  try{
+   data=await fetchJSON(url.href+'.gz',signal,9500,false,true);
+   body=await verifiedBody(data,hash);
+  }catch(error){
+   if(signal.aborted || error.status===429 || error.status===503 || error.name==='TimeoutError') throw error;
+   // Old deployments or damaged gzip copies can still serve the original tile.
+  }
+ }
+ if(!body){
+  data=await fetchJSON(url,signal);
+  body=await verifiedBody(data,hash);
+ }
  if(body && storage){
   const pending=storage.put(url,new Response(body)).catch(()=>{});
   tileWrites.add(pending);
@@ -96,7 +108,7 @@ async function loadStaticArea(city,center,includeStreets,signal){
  const scheduled=[...hashes.keys()];
  const tiles = await Promise.allSettled(scheduled.map(async hash=>{
   if(!/^[a-f0-9]{20}$/.test(hash)) throw new Error('Référence de lot ParkLibre invalide');
-  return cached('tile:'+hash,()=>recoverableTile(hash,signal),signal,3600000);
+  return cached('tile:'+hash,()=>recoverableTile(hash,signal,manifest.gzipTiles===true),signal,3600000);
  }));
  void Promise.allSettled([...tileWrites]).then(trimTileRecovery);
  if(signal.aborted) throw signal.reason;
@@ -119,6 +131,8 @@ async function loadStaticArea(city,center,includeStreets,signal){
 // Official supplements coexist with Overpass. Never treat a missing export as an empty list.
 const reservedStreetSources=new Set(['caen','brieuc','loiret','tours','cannes','bayonne']);
 const supplements=[
+ {"city":"garonne","label":"Conseil départemental de la Haute-Garonne","box":[42.74,0.54,43.9,1.96]},
+ {"city":"herault","label":"Département de l'Hérault","box":[43.26,3.07,43.97,4.18]},
  {"city":"loircher","label":"Direction Départementale des Territoires de Loir-et-Cher","box":[47.2,0.82,48.1,2.1]},
  {"city":"aude","label":"Département de l'Aude","box":[42.8,1.7,43.45,3.2]},
  {"city":"loiret","label":"Orléans Métropole","box":[47.8,1.78,47.99,2.1]},
