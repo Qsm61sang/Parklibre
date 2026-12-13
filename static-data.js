@@ -129,7 +129,10 @@ const supplements=[
  {"city":"strasbourg","label":"Eurométropole de Strasbourg","box":[48.4,7.45,48.8,8.0]},
  {"city":"rouen","label":"Métropole Rouen Normandie","box":[49.2,0.9,49.6,1.3]},
  {"city":"rennes","label":"Rennes Métropole","box":[47.85,-2.05,48.4,-1.3]},
- {"city":"toulouse","label":"Toulouse Métropole","box":[43.35,1.15,43.85,1.75]}
+ {"city":"toulouse","label":"Toulouse Métropole","box":[43.35,1.15,43.85,1.75]},
+ {"city":"antibes","label":"Ville d’Antibes","box":[43.53,7.02,43.65,7.17]},
+ {"city":"mont","label":"Établissement public national du Mont-Saint-Michel","box":[48.56,-1.56,48.66,-1.45]},
+ {"city":"brieuc","label":"Ville de Saint-Brieuc","box":[48.45,-2.84,48.56,-2.66]}
 ];
 function supplementRows(region,signal){
  return cached('municipal:'+region.city,async()=>{
@@ -138,9 +141,11 @@ function supplementRows(region,signal){
   const data=await fetchJSON(new URL(file,datasetRoot),signal);
   const rows=(legacy ? data?.[region.city] : data)?.rows;
   if(!rows?.length || !validAreaData('static:municipal',rows) ||
-     !rows.every(row=>(region.city==='caen' ? row.kind==='street' && row.pmrOnly && row.pmr : row.kind==='parking') && row.id.startsWith(region.city+':') &&
+     !rows.every(row=>(['caen','brieuc'].includes(region.city) ? row.kind==='street' && row.pmrOnly && row.pmr : row.kind==='parking') && row.id.startsWith(region.city+':') &&
        PARKLIBRE_DATA.contains(row.coords,region.box) && row.source===region.label &&
-       !row.prices && !row.fee && !row.officialQuotes && !row.rates)){
+       !row.prices && !row.officialQuotes && !row.rates &&
+       (region.city==='antibes' ? row.fee==='free' && row.confirmedFree===true &&
+        Date.parse(row.tariffExpiry)===Date.parse(row.updated)+180*86400000 : !row.fee))){
    throw new Error('Inventaire local invalide');
   }
   return rows;

@@ -1,0 +1,233 @@
+{
+ "url": "https://static.data.gouv.fr/resources/parkings-du-mont-saint-michel/20260227-090636/parkings-du-mont-saint-michel.csv",
+ "sha256": "4912386587827463012141c8f65f108d2ec0982326c3964400ef560835226391",
+ "rows": [
+  {
+   "id": "mont:50170-P-002",
+   "name": "Mont-Saint-Michel · P2",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.611324,
+    -1.507658
+   ],
+   "source": "Établissement public national du Mont-Saint-Michel",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-du-mont-saint-michel-etablissement-public-national-du-mont-saint-michel",
+   "capacity": 45,
+   "accessibleSpaces": 45,
+   "pmr": true,
+   "pmrOnly": true,
+   "restricted": true,
+   "hours": "24/7",
+   "maxHeight": "210 cm"
+  },
+  {
+   "id": "mont:50170-P-003",
+   "name": "Mont-Saint-Michel · P3",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.611085,
+    -1.507709
+   ],
+   "source": "Établissement public national du Mont-Saint-Michel",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-du-mont-saint-michel-etablissement-public-national-du-mont-saint-michel",
+   "capacity": 175,
+   "hours": "24/7",
+   "maxHeight": "210 cm"
+  },
+  {
+   "id": "mont:50170-P-004",
+   "name": "Mont-Saint-Michel · P4",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.610658,
+    -1.507749
+   ],
+   "source": "Établissement public national du Mont-Saint-Michel",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-du-mont-saint-michel-etablissement-public-national-du-mont-saint-michel",
+   "capacity": 199,
+   "hours": "24/7",
+   "maxHeight": "210 cm"
+  },
+  {
+   "id": "mont:50170-P-005",
+   "name": "Mont-Saint-Michel · P5",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.6099,
+    -1.507838
+   ],
+   "source": "Établissement public national du Mont-Saint-Michel",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-du-mont-saint-michel-etablissement-public-national-du-mont-saint-michel",
+   "capacity": 223,
+   "hours": "24/7",
+   "maxHeight": "210 cm"
+  },
+  {
+   "id": "mont:50170-P-006",
+   "name": "Mont-Saint-Michel · P6",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.609675,
+    -1.507878
+   ],
+   "source": "Établissement public national du Mont-Saint-Michel",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-du-mont-saint-michel-etablissement-public-national-du-mont-saint-michel",
+   "capacity": 242,
+   "hours": "24/7",
+   "maxHeight": "210 cm"
+  },
+  {
+   "id": "mont:50170-P-007",
+   "name": "Mont-Saint-Michel · P7",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.609154,
+    -1.507907
+   ],
+   "source": "Établissement public national du Mont-Saint-Michel",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-du-mont-saint-michel-etablissement-public-national-du-mont-saint-michel",
+   "capacity": 64,
+   "hours": "24/7"
+  },
+  {
+   "id": "mont:50170-P-008",
+   "name": "Mont-Saint-Michel · P8",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.608377,
+    -1.508041
+   ],
+   "source": "Établissement public national du Mont-Saint-Michel",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-du-mont-saint-michel-etablissement-public-national-du-mont-saint-michel",
+   "capacity": 244,
+   "hours": "24/7"
+  },
+  {
+   "id": "mont:50170-P-009",
+   "name": "Mont-Saint-Michel · P9",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.613472,
+    -1.501452
+   ],
+   "source": "Établissement public national du Mont-Saint-Michel",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-du-mont-saint-michel-etablissement-public-national-du-mont-saint-michel",
+   "capacity": 100,
+   "hours": "24/7"
+  },
+  {
+   "id": "mont:50170-P-010",
+   "name": "Mont-Saint-Michel · P10",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.613322,
+    -1.501361
+   ],
+   "source": "Établissement public national du Mont-Saint-Michel",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-du-mont-saint-michel-etablissement-public-national-du-mont-saint-michel",
+   "capacity": 606,
+   "hours": "24/7",
+   "maxHeight": "210 cm"
+  },
+  {
+   "id": "mont:50170-P-011",
+   "name": "Mont-Saint-Michel · P11",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.6128,
+    -1.501133
+   ],
+   "source": "Établissement public national du Mont-Saint-Michel",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-du-mont-saint-michel-etablissement-public-national-du-mont-saint-michel",
+   "capacity": 640,
+   "hours": "24/7",
+   "maxHeight": "210 cm"
+  },
+  {
+   "id": "mont:50170-P-012",
+   "name": "Mont-Saint-Michel · P12",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.612135,
+    -1.500781
+   ],
+   "source": "Établissement public national du Mont-Saint-Michel",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-du-mont-saint-michel-etablissement-public-national-du-mont-saint-michel",
+   "capacity": 651,
+   "hours": "24/7",
+   "maxHeight": "210 cm"
+  },
+  {
+   "id": "mont:50170-P-013",
+   "name": "Mont-Saint-Michel · P13",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.611355,
+    -1.502442
+   ],
+   "source": "Établissement public national du Mont-Saint-Michel",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-du-mont-saint-michel-etablissement-public-national-du-mont-saint-michel",
+   "capacity": 865,
+   "hours": "24/7",
+   "maxHeight": "210 cm"
+  },
+  {
+   "id": "mont:50170-P-014",
+   "name": "Mont-Saint-Michel · P14",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.612188,
+    -1.500537
+   ],
+   "source": "Établissement public national du Mont-Saint-Michel",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-du-mont-saint-michel-etablissement-public-national-du-mont-saint-michel",
+   "capacity": 1300,
+   "hours": "24/7",
+   "maxHeight": "210 cm"
+  },
+  {
+   "id": "mont:50170-P-015",
+   "name": "Mont-Saint-Michel · P7B",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.608558,
+    -1.507993
+   ],
+   "source": "Établissement public national du Mont-Saint-Michel",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-du-mont-saint-michel-etablissement-public-national-du-mont-saint-michel",
+   "capacity": 233,
+   "hours": "24/7",
+   "maxHeight": "210 cm"
+  },
+  {
+   "id": "mont:50170-P-016",
+   "name": "Mont-Saint-Michel · P9B",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.612711,
+    -1.505252
+   ],
+   "source": "Établissement public national du Mont-Saint-Michel",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-du-mont-saint-michel-etablissement-public-national-du-mont-saint-michel",
+   "capacity": 190,
+   "hours": "24/7"
+  }
+ ],
+ "modified": "2026-03-27T09:45:10.691000+00:00",
+ "license": "lov2"
+}

@@ -1,0 +1,255 @@
+{
+ "url": "https://static.data.gouv.fr/resources/parkings-gratuits-a-antibes-juan-les-pins/20260730-065442/antibes-parkings-gratuits.xlsx",
+ "sha256": "2cb4a46befd80f1bd1488610eed943b7a85d1b44c062c4724fdf8e993864edcb",
+ "rows": [
+  {
+   "id": "antibes:2c8db0923358e941efc5",
+   "name": "Martyrs de la Résistance",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.59572189716664,
+    7.092031205771585
+   ],
+   "source": "Ville d’Antibes",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-gratuits-a-antibes-juan-les-pins",
+   "capacity": 62,
+   "accessibleSpaces": 1,
+   "pmr": true,
+   "fee": "free",
+   "confirmedFree": true,
+   "updated": "2026-07-30T06:54:42.506000+00:00",
+   "tariffExpiry": "2027-01-26T06:54:42.506000+00:00"
+  },
+  {
+   "id": "antibes:50c95b22ec765a8e57a2",
+   "name": "Fort Carré 1",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.58929560729316,
+    7.122690706318355
+   ],
+   "source": "Ville d’Antibes",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-gratuits-a-antibes-juan-les-pins",
+   "capacity": 270,
+   "accessibleSpaces": 8,
+   "pmr": true,
+   "fee": "free",
+   "confirmedFree": true,
+   "updated": "2026-07-30T06:54:42.506000+00:00",
+   "tariffExpiry": "2027-01-26T06:54:42.506000+00:00"
+  },
+  {
+   "id": "antibes:5f4220564348d65c7621",
+   "name": "Jean Bunoz",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.592278,
+    7.118528
+   ],
+   "source": "Ville d’Antibes",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-gratuits-a-antibes-juan-les-pins",
+   "capacity": 130,
+   "accessibleSpaces": 1,
+   "pmr": true,
+   "fee": "free",
+   "confirmedFree": true,
+   "updated": "2026-07-30T06:54:42.506000+00:00",
+   "tariffExpiry": "2027-01-26T06:54:42.506000+00:00"
+  },
+  {
+   "id": "antibes:6a87f29858aa8bc11cf5",
+   "name": "Bus Tram",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.59379532669844,
+    7.112576361449037
+   ],
+   "source": "Ville d’Antibes",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-gratuits-a-antibes-juan-les-pins",
+   "capacity": 38,
+   "accessibleSpaces": 2,
+   "pmr": true,
+   "fee": "free",
+   "confirmedFree": true,
+   "updated": "2026-07-30T06:54:42.506000+00:00",
+   "tariffExpiry": "2027-01-26T06:54:42.506000+00:00"
+  },
+  {
+   "id": "antibes:7e90b0df425481d8299a",
+   "name": "Nation",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.571667,
+    7.112194
+   ],
+   "source": "Ville d’Antibes",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-gratuits-a-antibes-juan-les-pins",
+   "capacity": 24,
+   "accessibleSpaces": 0,
+   "pmr": false,
+   "fee": "free",
+   "confirmedFree": true,
+   "updated": "2026-07-30T06:54:42.506000+00:00",
+   "tariffExpiry": "2027-01-26T06:54:42.506000+00:00"
+  },
+  {
+   "id": "antibes:96c8450af6bb8b24064e",
+   "name": "Tennis Jules Grec",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.59190776033298,
+    7.117187948675365
+   ],
+   "source": "Ville d’Antibes",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-gratuits-a-antibes-juan-les-pins",
+   "capacity": 56,
+   "accessibleSpaces": 2,
+   "pmr": true,
+   "fee": "free",
+   "confirmedFree": true,
+   "updated": "2026-07-30T06:54:42.506000+00:00",
+   "tariffExpiry": "2027-01-26T06:54:42.506000+00:00"
+  },
+  {
+   "id": "antibes:9d7ce85e4621fdb43af6",
+   "name": "Azurarena",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.60614,
+    7.076735
+   ],
+   "source": "Ville d’Antibes",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-gratuits-a-antibes-juan-les-pins",
+   "capacity": 350,
+   "accessibleSpaces": 28,
+   "pmr": true,
+   "fee": "free",
+   "confirmedFree": true,
+   "updated": "2026-07-30T06:54:42.506000+00:00",
+   "tariffExpiry": "2027-01-26T06:54:42.506000+00:00"
+  },
+  {
+   "id": "antibes:9e18d3a303081fe67680",
+   "name": "Associations",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.59369784830529,
+    7.112200051169699
+   ],
+   "source": "Ville d’Antibes",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-gratuits-a-antibes-juan-les-pins",
+   "capacity": 110,
+   "accessibleSpaces": 9,
+   "pmr": true,
+   "fee": "free",
+   "confirmedFree": true,
+   "updated": "2026-07-30T06:54:42.506000+00:00",
+   "tariffExpiry": "2027-01-26T06:54:42.506000+00:00"
+  },
+  {
+   "id": "antibes:becc49afe6b5efe771c0",
+   "name": "Cerruti",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.59381412577253,
+    7.09504878190971
+   ],
+   "source": "Ville d’Antibes",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-gratuits-a-antibes-juan-les-pins",
+   "capacity": 18,
+   "accessibleSpaces": 0,
+   "pmr": false,
+   "fee": "free",
+   "confirmedFree": true,
+   "updated": "2026-07-30T06:54:42.506000+00:00",
+   "tariffExpiry": "2027-01-26T06:54:42.506000+00:00"
+  },
+  {
+   "id": "antibes:c2314e22124163de2f2a",
+   "name": "Fort Carré 2",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.592664404214226,
+    7.124742143602161
+   ],
+   "source": "Ville d’Antibes",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-gratuits-a-antibes-juan-les-pins",
+   "capacity": 145,
+   "accessibleSpaces": 3,
+   "pmr": true,
+   "fee": "free",
+   "confirmedFree": true,
+   "updated": "2026-07-30T06:54:42.506000+00:00",
+   "tariffExpiry": "2027-01-26T06:54:42.506000+00:00"
+  },
+  {
+   "id": "antibes:cdb17022ad55702906bc",
+   "name": "Val Claret",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.598639,
+    7.124278
+   ],
+   "source": "Ville d’Antibes",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-gratuits-a-antibes-juan-les-pins",
+   "capacity": 115,
+   "accessibleSpaces": 3,
+   "pmr": true,
+   "fee": "free",
+   "confirmedFree": true,
+   "updated": "2026-07-30T06:54:42.506000+00:00",
+   "tariffExpiry": "2027-01-26T06:54:42.506000+00:00"
+  },
+  {
+   "id": "antibes:dcda213bc2b919f60665",
+   "name": "Prestinari",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.599948,
+    7.121783
+   ],
+   "source": "Ville d’Antibes",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-gratuits-a-antibes-juan-les-pins",
+   "capacity": 41,
+   "accessibleSpaces": 1,
+   "pmr": true,
+   "fee": "free",
+   "confirmedFree": true,
+   "updated": "2026-07-30T06:54:42.506000+00:00",
+   "tariffExpiry": "2027-01-26T06:54:42.506000+00:00"
+  },
+  {
+   "id": "antibes:e13d976e18c8afd5db4a",
+   "name": "Sarrazine",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.59308011660495,
+    7.106262977000406
+   ],
+   "source": "Ville d’Antibes",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-gratuits-a-antibes-juan-les-pins",
+   "capacity": 37,
+   "accessibleSpaces": 1,
+   "pmr": true,
+   "fee": "free",
+   "confirmedFree": true,
+   "updated": "2026-07-30T06:54:42.506000+00:00",
+   "tariffExpiry": "2027-01-26T06:54:42.506000+00:00"
+  }
+ ],
+ "modified": "2026-07-30T06:54:50.719000+00:00",
+ "license": "lov2"
+}

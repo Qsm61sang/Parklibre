@@ -126,3 +126,16 @@ test('Unverified quotes never enter a ranking',()=>{
  assert.equal(visible({...official,tariffExpiry:undefined,prices:{60:1}}).prices,undefined);
  assert.equal(visible({...osm,fee:'paid',prices:{60:1}}).prices,undefined);
 });
+
+test('Antibes records expire without inventing hourly quotes and conflicts stay hidden',()=>{
+ const rows=require('../data/regions/antibes.json').rows;
+ assert.equal(rows.length,13);
+ for(const row of rows){
+  const expiry=Date.parse(row.tariffExpiry);
+  assert(policy.matchesFee(policy.display(row,expiry-1),'confirmed'));
+  assert.equal(policy.display(row,expiry).tariffState,'expired');
+  assert(!policy.matchesFee(policy.display(row,expiry),'free'));
+  assert.equal(row.prices,undefined);
+  assert.equal(policy.display({...row,tariffState:'conflict'},expiry-1).fee,'');
+ }
+});

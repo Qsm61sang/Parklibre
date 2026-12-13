@@ -36,3 +36,9 @@ Les fiches de licence et les URL d’export sont référencées dans scripts/reg
 La licence ODbL du Havre figure dans le champ licence de la fiche du producteur.
 Coordonnées du Havre dérivées des polygones EPSG:3950. Aucun prix ni flux de disponibilité
 dans ces compléments. Les extraits sont inclus sous data/regions dans l’archive ODbL.
+
+## Compléments du 13 décembre 2026, deuxième collecte
+
+- [Ville d’Antibes](https://www.data.gouv.fr/datasets/parkings-gratuits-a-antibes-juan-les-pins) · Licence Ouverte 2.0. Source : Ville d’Antibes, disponible sur data.gouv.fr, mise à jour du 30/07/2026. Gratuité publiée pour tous, à vérifier sur place.
+- [Établissement public national du Mont-Saint-Michel](https://www.data.gouv.fr/datasets/parkings-du-mont-saint-michel-etablissement-public-national-du-mont-saint-michel) · Licence Ouverte 2.0. Syndicat mixte Atoumod, informations de l’Établissement public national du Mont-Saint-Michel. Les points indiquent les entrées, certaines sont réservées.
+- [Ville de Saint-Brieuc](https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc) · Licence Ouverte. Ville de Saint-Brieuc, emplacements réservés PMR. Les relevés peuvent être anciens. Vérifier la signalisation.

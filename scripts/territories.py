@@ -8,7 +8,7 @@ import json
 import re
 import sys
 import zipfile
-from datetime import date
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
@@ -49,7 +49,18 @@ def get(url):
 
 
 def features(city, data):
-    if city == 'montpellier':
+    if city == 'antibes':
+        from openpyxl import load_workbook
+        workbook = load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+        try:
+            rows = iter(workbook.active.values)
+            names = next(rows)
+            for values in rows:
+                if any(values):
+                    yield dict(zip(names,values))
+        finally:
+            workbook.close()
+    elif city in ('montpellier','mont','brieuc'):
         yield from csv.DictReader(io.StringIO(data.decode('utf-8-sig')))
     elif city == 'havre':
         from pyproj import Transformer
@@ -79,7 +90,7 @@ def integer(value):
     return int(value) if re.fullmatch(r'[0-9]+', str(value)) else None
 
 
-def normalize(city, data):
+def normalize(city, data, resource_date=None):
     cfg = CONFIG[city]
     south, west, north, east = cfg['box']
     rows = {}
@@ -88,7 +99,22 @@ def normalize(city, data):
         cap, pmr = p.get('nb_places'), p.get('nb_pmr')
         key, name, kind = p.get('id'), p.get('nom'), 'parking'
         label = 'Parking'
-        if city == 'marseille':
+        if city == 'antibes':
+            if (str(p['insee']).strip(),p['type_usagers'],p['gratuit']) != ('06004','tous','oui'):
+                continue
+            point = dict(lat=p['Ylat'],lon=p['Xlong'])
+            key = hashlib.sha256((name+'|'+p['adresse']).encode()).hexdigest()[:20]
+        elif city == 'brieuc':
+            if p['Signal_Ver'] != 'Conforme-Bon':
+                continue
+            geo = json.loads(p['geometry'])
+            if geo['type']!='Point':
+                raise ValueError('géométrie inattendue')
+            lon,lat = geo['coordinates']
+            point = dict(lat=lat,lon=lon)
+            key,kind = p['OBJECTID'],'street'
+            name = 'Réservé PMR · '+(p['Adress'] or 'Saint-Brieuc')
+        elif city == 'marseille':
             if p['statut'] != 'Public':
                 continue
             key, cap = p['objectid'], p['nb_place']
@@ -130,8 +156,18 @@ def normalize(city, data):
             row['capacity'] = int(cap)
         if integer(pmr) is not None and (not integer(cap) or int(pmr) <= int(cap)):
             row.update(accessibleSpaces=int(pmr), pmr=int(pmr)>0)
-        if city == 'caen':
-            row.update(pmrOnly=True, restricted=True)
+        if city in ('caen','brieuc') or (city=='mont' and integer(cap) and integer(pmr)==integer(cap)):
+            row.update(pmrOnly=True, restricted=True, pmr=True)
+        if city=='mont':
+            row['name']='Mont-Saint-Michel · '+name
+            if p['info']=='Ouvert 24h/24 et 7j/7':
+                row['hours']='24/7'
+            if integer(p['hauteur_max']):
+                row['maxHeight']=p['hauteur_max']+' cm'
+        if city=='antibes':
+            updated=datetime.fromisoformat(resource_date)
+            row.update(fee='free',confirmedFree=True,updated=resource_date,
+                       tariffExpiry=(updated+timedelta(days=180)).isoformat())
         rows[key] = row
     if not rows:
         raise ValueError('inventaire vide')
@@ -161,8 +197,19 @@ def main():
                 raise ValueError('date incohérente')
             if age>365:
                 print(city,'métadonnées anciennes',modified[:10],file=sys.stderr)
+            resource_date=None
+            if city in ('antibes','mont','brieuc'):
+                resources=json.loads(meta)['resources']
+                match=next((r for r in resources if r['url']==cfg['url']),None)
+                if not match:
+                    raise ValueError('ressource remplacée, revue requise')
+                resource_date=match['last_modified']
+                if city=='antibes' and resource_date[:10]!='2026-07-30':
+                    raise ValueError('nouvelle édition, vérifier attribution et conditions')
             # Metadata for some catalogues does not change with their exports.
             if args.refresh or args.inputs or old.get('modified')!=modified:
+                if city=='antibes' and old and old['rows'][0]['updated']!=resource_date:
+                    raise ValueError('date de ressource modifiée, nouvelle validation nécessaire')
                 filename=city+('.geojson' if city in LEGACY else '.raw')
                 binary=decode((args.inputs/filename).read_bytes()) if args.inputs else get(cfg['url'])
                 if city in LEGACY:
@@ -170,9 +217,11 @@ def main():
                     result=extract(city,args.out)
                     (args.out/filename).unlink()
                 else:
-                    result=dict(url=cfg['url'],sha256=hashlib.sha256(binary).hexdigest(),rows=normalize(city,binary))
+                    result=dict(url=cfg['url'],sha256=hashlib.sha256(binary).hexdigest(),rows=normalize(city,binary,resource_date))
                 if len(result['rows'])<len(old.get('rows',[]))*.8:
                     raise ValueError('baisse supérieure à 20 %')
+                if old and city=='antibes' and result['rows']!=old['rows']:
+                    raise ValueError('liste de gratuités modifiée, nouvelle validation nécessaire')
                 new=dict(result,modified=modified,license=license_name)
             print(city,len(new['rows']), 'identique' if old==new else 'candidat')
         except Exception as error:

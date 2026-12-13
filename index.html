@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-TSUymSd8qHaeOtEFHkeTbvIYw0cehIz0CakZdlE/myaqUvlCfAe43nKoJe6Tii0l'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-kjbge4MkiSaWmP7HkMZ5lqWEt8JWkuazKs5CVDSd3h66XkJeQ6uO1jM5IAo6ajuD'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-6Tx++3ric94fSMIy5tyU/TVhwervnLyy1JHRnLDKInLf1648yVfppxBVZ91kjbbR'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-kjbge4MkiSaWmP7HkMZ5lqWEt8JWkuazKs5CVDSd3h66XkJeQ6uO1jM5IAo6ajuD'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -308,7 +308,7 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
 <script src="./vendor/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr"></script>
 <script src="./parking-model.js" integrity="sha384-/Z+7I7/GzlWyV2NxWZebALjbfxNM5yjNw+1Hue8leqXyzYMZSl2AFKyXi37Pp1KE"></script>
 <script src="./data-policy.js" integrity="sha384-PEJnRmunipEpvLGIQasNNpYsX697T+dzJytEIAbb//sAW2rUJ9TL3N6iN05SuqnE"></script>
-<script src="./static-data.js" integrity="sha384-zYjCKM5t5sk+YYsAOInJ/UZmNIrdT2yHVoU5EXIQNRZfg0loVeHXDHcvfFaKYZO2"></script>
+<script src="./static-data.js" integrity="sha384-2cuFDWh9f6UhJ1+wyvjtLEbIHT+ePIvbSMDaJrx0yj+qczs5QbGGHOp8ryMMdwJ0"></script>
 <script src="./offline-map.js" integrity="sha384-Kw2khL0lMzqwu7OICTbzNRCg9D6nX3v1xpB6sAFMLSBxuJg5YrqABFRdmXVKeAnl"></script>
 <script>
 
@@ -565,10 +565,12 @@ function parkingDetails(item){
  link.target = '_blank';
  link.rel = 'noopener noreferrer';
  link.textContent = item.source || (item.id?.startsWith('paris:') ? 'Paris Data' : 'OpenStreetMap');
- provenance.append('Source · ',link);
+ const antibes=item.id?.startsWith('antibes:');
+ provenance.append(antibes ? 'Source : ' : 'Source · ',link);
+ if(antibes) provenance.append(', disponible sur data.gouv.fr, mise à jour du 30/07/2026.');
  if(item.pmrOnly) note.textContent='Stationnement réservé aux titulaires du droit de stationnement PMR. Vérifie la signalisation.';
  const updated = Date.parse(item.updated);
- if(Number.isFinite(updated)) provenance.append(' · Mise à jour de la source le '+new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC'}).format(updated));
+ if(!antibes && Number.isFinite(updated)) provenance.append(' · Mise à jour de la source le '+new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC'}).format(updated));
  if(item.favoriteStatus === 'unconfirmed') provenance.append(' · Données du favori à vérifier');
  if(item.staleAt) provenance.append(' · '+savedDataMessage([item.staleAt]));
  if(item.accesses?.some(access=>access.locationUnverified)) note.textContent += ' Certains accès éloignés ont des coordonnées à vérifier.';
@@ -1067,7 +1069,7 @@ async function loadCurrentArea(force = false){
  const failed = new Map();
  let loading = !offline;
  const city = pilotAt([map.getCenter().lat,map.getCenter().lng]);
- const supplement=supplements.find(region=>(includeStreets || region.city!=='caen') && PARKLIBRE_DATA.contains(center,region.box));
+ const supplement=supplements.find(region=>(includeStreets || !['caen','brieuc'].includes(region.city)) && PARKLIBRE_DATA.contains(center,region.box));
  const sourceMode = city ? 'Lots ParkLibre DATA · '+{paris:'Paris',lyon:'Lyon',nantes:'Nantes'}[city] : 'Sources historiques · OpenStreetMap via Overpass'+(supplement ? ' + '+supplement.label : '');
  // A detailed response contains the same car parks. Reuse it for zoom 14
  // only in the same cell, within the original TTL, never on a forced refresh.
@@ -1095,7 +1097,7 @@ async function loadCurrentArea(force = false){
   key:provider.name+':street',label:provider.name+' – voirie',
   cacheKey:'paris:street:'+center.join(','),load:()=>provider.street(center,signal)
  })) : [];
- if(supplement) (supplement.city==='caen' ? streetSources : parkingSources).push({
+ if(supplement) (['caen','brieuc'].includes(supplement.city) ? streetSources : parkingSources).push({
   key:'static:'+supplement.city,label:supplement.label,
   cacheKey:'municipal:'+supplement.city,load:()=>supplementRows(supplement,signal)
  });
@@ -1552,7 +1554,9 @@ function updateFavoriteSnapshots(items,checked = []){
  let changed = false;
  favorites = favorites.map(item=>{
   const update = fresh.get(item.id);
-  const next = update ? favoriteSnapshot(update) : verifiedIds.has(item.id) ? {...item,favoriteStatus:'unconfirmed'} : item;
+  const preserveConflict=item.tariffState==='conflict' && item.id?.startsWith('antibes:') && update;
+  const next = preserveConflict ? favoriteSnapshot(visibleTariff({...update,tariffState:'conflict'})) :
+   update ? favoriteSnapshot(update) : verifiedIds.has(item.id) ? {...item,favoriteStatus:'unconfirmed'} : item;
   changed ||= JSON.stringify(next) !== JSON.stringify(item);
   return next;
  });
@@ -1632,7 +1636,14 @@ async function refreshFavorites(){
  for(const region of supplements){
   if(!historic.some(item=>item.id.startsWith(region.city+':'))) continue;
   cache.delete('municipal:'+region.city);
-  tasks.push(supplementRows(region,signal).then(rows=>found.push(...rows)));
+  tasks.push(supplementRows(region,signal).then(rows=>{
+   // Refreshing one inventory alone cannot resolve an outstanding cross-source conflict.
+   const previous=new Map(historic.map(item=>[item.id,item]));
+   for(const row of rows){
+    const old=previous.get(row.id);
+    if(old) found.push(old.tariffState==='conflict' ? visibleTariff({...row,tariffState:'conflict'}) : visibleTariff(row));
+   }
+  }));
  }
  const officialParking = historic.filter(item=>item.id?.startsWith('paris:'));
  if(officialParking.length) tasks.push((async()=>{

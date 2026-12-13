@@ -147,6 +147,16 @@ async function main(){
    },city);
    assert(ok,city);
   }
+  for(const [city,center] of [['antibes',[43.5893,7.1227]],['mont',[48.6115,-1.5077]],['brieuc',[48.5146,-2.7475]]]){
+   await page.evaluate(center=>map.setView(center,16,{animate:false}),center);
+   await page.waitForFunction(city=>[...parkings,...streets].some(item=>item.id.startsWith(city+':')),city);
+   assert(await page.evaluate(city=>{
+    const rows=[...parkings,...streets].filter(item=>item.id.startsWith(city+':'));
+    if(city==='brieuc') return rows.every(item=>item.pmrOnly && !matchesFilters(item));
+    if(city==='mont') return rows.every(item=>item.hours==='24/7') && rows.some(item=>item.pmrOnly);
+    return rows.every(item=>item.tariffState==='expired' || item.confirmedFree && item.fee==='free');
+   },city));
+  }
   await page.evaluate(()=>map.setView([49.18,-0.36],16,{animate:false}));
   await page.waitForFunction(()=>streets.some(item=>item.pmrOnly));
   assert(await page.evaluate(()=>{

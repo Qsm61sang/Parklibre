@@ -154,5 +154,44 @@
     "meta": "https://www.data.gouv.fr/api/1/datasets/56b0c2f8a3a7294d38b88a83/",
     "license": "lov2",
     "link": "https://www.data.gouv.fr/datasets/parkings-relais-toulouse-metropole"
+  },
+  "antibes": {
+    "label": "Ville d’Antibes",
+    "box": [
+      43.53,
+      7.02,
+      43.65,
+      7.17
+    ],
+    "url": "https://static.data.gouv.fr/resources/parkings-gratuits-a-antibes-juan-les-pins/20260730-065442/antibes-parkings-gratuits.xlsx",
+    "meta": "https://www.data.gouv.fr/api/1/datasets/5efd9b0cf26775fe06019f6d/",
+    "license": "lov2",
+    "link": "https://www.data.gouv.fr/datasets/parkings-gratuits-a-antibes-juan-les-pins"
+  },
+  "mont": {
+    "label": "Établissement public national du Mont-Saint-Michel",
+    "box": [
+      48.56,
+      -1.56,
+      48.66,
+      -1.45
+    ],
+    "url": "https://static.data.gouv.fr/resources/parkings-du-mont-saint-michel/20260227-090636/parkings-du-mont-saint-michel.csv",
+    "meta": "https://www.data.gouv.fr/api/1/datasets/69a15e9cb52078b9d3fcdc33/",
+    "license": "lov2",
+    "link": "https://www.data.gouv.fr/datasets/parkings-du-mont-saint-michel-etablissement-public-national-du-mont-saint-michel"
+  },
+  "brieuc": {
+    "label": "Ville de Saint-Brieuc",
+    "box": [
+      48.45,
+      -2.84,
+      48.56,
+      -2.66
+    ],
+    "url": "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/places-pmr-de-la-ville-de-saint-brieuc/raw",
+    "meta": "https://www.data.gouv.fr/api/1/datasets/5908945888ee385b78d8f979/",
+    "license": "fr-lo",
+    "link": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc"
   }
 }

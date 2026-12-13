@@ -77,3 +77,23 @@ Les dépôts de métadonnées peuvent être en retard. Faire régulièrement un 
 Comparer review.json et les identifiants avant toute promotion manuelle.
 Le rapport porte sur les identifiants du lot publié. Il ne reconstitue pas les grilles
 supprimées en amont et ne remplace pas un examen des nouvelles conditions d’accès.
+
+## Deuxième collecte du 13 décembre, référence 1d8c8db
+
+| Périmètre | Avant | Après | Sélection |
+|---|---:|---:|---|
+| Antibes | 0 | 13 | Classeur de la Ville, tous usagers et gratuité explicite. Codes 06005 et 06006 écartés. |
+| Mont-Saint-Michel | 0 | 15 | Entrées accessibles à tous selon la source, P1 abonnés exclu. P2 uniquement avec le filtre PMR. |
+| Saint-Brieuc | 0 | 287 | 328 points examinés. Signalisation verticale « Conforme-Bon » requise. Vue voirie et filtre PMR. |
+| Ensemble des lots | 57 207 | 57 522 | 315 fiches supplémentaires, sans flux d’occupation. |
+
+Source : Ville d’Antibes, disponible sur data.gouv.fr, mise à jour du 30/07/2026.
+Le classeur XLSX fait foi sur le texte tronqué. Identifiants dérivés du nom et de
+l’adresse, la colonne id étant vide. La limite interne de 180 jours tombe le 26 janvier
+2027. Elle ne représente pas une date contractuelle. Les 13 déclarations officielles
+portent le compteur statique à 16 avant rapprochement OSM. Aucune durée tarifaire
+n’est extrapolée. Un désaccord détecté sur la carte peut suspendre une gratuité.
+Les données PMR ne certifient pas l’accessibilité de tout le cheminement.
+La collecte du catalogue Naolib n’a identifié que la grille 2026. Les contrôles
+des trois pilotes ont été rejoués sur les exports déjà recueillis. Les 427 échéances
+dépassées, 872 conflits et 89 alertes à 30 jours restent ouverts.

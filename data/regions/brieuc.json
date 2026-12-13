@@ -1,0 +1,4313 @@
+{
+ "url": "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/places-pmr-de-la-ville-de-saint-brieuc/raw",
+ "sha256": "22e9389b37829454b46f43e8add40c9bdd64c8176edce02effec2af9e6f6c704",
+ "rows": [
+  {
+   "id": "brieuc:1",
+   "name": "Réservé PMR · St Michel",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51626957345738,
+    -2.757361345518121
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:10",
+   "name": "Réservé PMR · O. Brillaud",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.505066175107544,
+    -2.763361781909297
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:104",
+   "name": "Réservé PMR · Pré St Léger",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50225700751898,
+    -2.754977129726512
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:105",
+   "name": "Réservé PMR · St V. de Paul",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51534544384529,
+    -2.760076151168319
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:106",
+   "name": "Réservé PMR · S. 71 RI",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51128413528701,
+    -2.763014976881793
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:107",
+   "name": "Réservé PMR · S. 74 RI",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.510182713117516,
+    -2.767166570033948
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:108",
+   "name": "Réservé PMR · S. 74 RI",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51043983725734,
+    -2.767028601897365
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:109",
+   "name": "Réservé PMR · St Pierre",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51243802787907,
+    -2.767112875018217
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:11",
+   "name": "Réservé PMR · O. Brillaud",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50503615583844,
+    -2.76338005991559
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:110",
+   "name": "Réservé PMR · St Pierre",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51229633655438,
+    -2.767298304401792
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:111",
+   "name": "Réservé PMR · S. 71 RI",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.511737746444346,
+    -2.76535225088675
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:112",
+   "name": "Réservé PMR · Ste Thérèse",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50666698065305,
+    -2.750581881539273
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:113",
+   "name": "Réservé PMR · Vicairie",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51342830055386,
+    -2.764301605793969
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:114",
+   "name": "Réservé PMR · Voltaire",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50915016137196,
+    -2.758295821188424
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:115",
+   "name": "Réservé PMR · Vau Gicquel",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.52449783178043,
+    -2.789218830925718
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:116",
+   "name": "Réservé PMR · Vau Gicquel",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.524455531036416,
+    -2.789098656750109
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:117",
+   "name": "Réservé PMR · Venise",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.515584412533194,
+    -2.742107523242351
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:12",
+   "name": "Réservé PMR · O. Brillaud",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.505077054079656,
+    -2.763398039961532
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:13",
+   "name": "Réservé PMR · O. Brillaud",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.505046978953445,
+    -2.763417567012196
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:14",
+   "name": "Réservé PMR · Clemenceau 6",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51003831867791,
+    -2.759675264152911
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:143",
+   "name": "Réservé PMR · J.Verne",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.52087704437075,
+    -2.730988987173276
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:144",
+   "name": "Réservé PMR · Jean Guéhénno",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.495622801839225,
+    -2.745808093413596
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:145",
+   "name": "Réservé PMR · Promenades",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.513203141686425,
+    -2.758685586012836
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:146",
+   "name": "Réservé PMR · du Guesclin",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.511244093004485,
+    -2.758338475359096
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:147",
+   "name": "Réservé PMR · Balzac",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.513780130186376,
+    -2.747699236539509
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:148",
+   "name": "Réservé PMR · Balzac",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51388284938116,
+    -2.747822311134917
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:149",
+   "name": "Réservé PMR · Balzac",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.513780889524654,
+    -2.747839567689586
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:15",
+   "name": "Réservé PMR · Clemenceau 34",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50853868094692,
+    -2.760271832174572
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:150",
+   "name": "Réservé PMR · Promenades",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51383352682152,
+    -2.75728436271086
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:151",
+   "name": "Réservé PMR · Promenades",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.5138829643538,
+    -2.757276144238362
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:152",
+   "name": "Réservé PMR · Promenades",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.514489271655535,
+    -2.757139087240005
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:153",
+   "name": "Réservé PMR · A. Duval",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.495754887018755,
+    -2.746162416136586
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:154",
+   "name": "Réservé PMR · Ab.Garnier",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50439941201724,
+    -2.762136089593345
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:155",
+   "name": "Réservé PMR · N. Mandela",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.513069339309645,
+    -2.7739117819647
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:156",
+   "name": "Réservé PMR · Mgr Morelle",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51173719198402,
+    -2.757211095299465
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:157",
+   "name": "Réservé PMR · Rochard",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51832764159911,
+    -2.755230255707863
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:158",
+   "name": "Réservé PMR · N. Mandela",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51336460049933,
+    -2.774498954929185
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:159",
+   "name": "Réservé PMR · Curie",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50716529936289,
+    -2.754005454638713
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:16",
+   "name": "Réservé PMR · Gouedic 8",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51103379131884,
+    -2.757459796628242
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:160",
+   "name": "Réservé PMR · Col. Fabien",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.49706375756909,
+    -2.741316541874593
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:161",
+   "name": "Réservé PMR · Lamenais",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.5156555220772,
+    -2.756898734658123
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:162",
+   "name": "Réservé PMR · Rue du Havre",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51883178477562,
+    -2.734390486729616
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:163",
+   "name": "Réservé PMR · Minquiers",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.523448096392634,
+    -2.733975551871295
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:164",
+   "name": "Réservé PMR · Minquiers",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.523435046582705,
+    -2.734040536719486
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:165",
+   "name": "Réservé PMR · Carnot",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.506145790913784,
+    -2.764538439197842
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:166",
+   "name": "Réservé PMR · J. Guehenno",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.49455999574725,
+    -2.745587499019422
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:167",
+   "name": "Réservé PMR · J. Guehenno",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.49458242637344,
+    -2.74562565481394
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:168",
+   "name": "Réservé PMR · Le Floch",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.522398323909876,
+    -2.728074354486687
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:169",
+   "name": "Réservé PMR · République",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.522423735742606,
+    -2.728701667119042
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:17",
+   "name": "Réservé PMR · Gouedic 7",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51126668253989,
+    -2.757653925712098
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:170",
+   "name": "Réservé PMR · W. Rousseau",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.510007377062664,
+    -2.756796733394668
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:171",
+   "name": "Réservé PMR · W. Rousseau",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.509990392246486,
+    -2.756754544291552
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:172",
+   "name": "Réservé PMR · W. Rousseau",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.5099726033073,
+    -2.75670890138527
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:176",
+   "name": "Réservé PMR · O. Brillaud",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50484365431396,
+    -2.762394325019333
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:177",
+   "name": "Réservé PMR · X. Grall",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.4950215715614,
+    -2.745074619453117
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:178",
+   "name": "Réservé PMR · Massignon",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51278532953035,
+    -2.752042514856018
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:179",
+   "name": "Réservé PMR · Massignon",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51295299274033,
+    -2.751824240924068
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:18",
+   "name": "Réservé PMR · F.Miterrand",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50781002150068,
+    -2.764815641626972
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:180",
+   "name": "Réservé PMR · A. Camus",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51287919827147,
+    -2.747008658687356
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:184",
+   "name": "Réservé PMR · Promenades",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51452879364736,
+    -2.75712919682077
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:185",
+   "name": "Réservé PMR · H. Servain",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51376090956195,
+    -2.763791894889681
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:186",
+   "name": "Réservé PMR · F. Le Dantec",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.506619383797684,
+    -2.752470788289754
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:187",
+   "name": "Réservé PMR · Doct. Calmette",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51001135994554,
+    -2.747400673886612
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:188",
+   "name": "Réservé PMR · Rue de l'Etablette",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.49903969604555,
+    -2.745589459578925
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:189",
+   "name": "Réservé PMR · Rue de l'Etablette",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.49902972383395,
+    -2.745666733529263
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:19",
+   "name": "Réservé PMR · F.Miterrand",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50783170310921,
+    -2.764909623578902
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:190",
+   "name": "Réservé PMR · Cx St Lambert",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.49785922921039,
+    -2.747610561194049
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:191",
+   "name": "Réservé PMR · Cx St Lambert",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.49784237963953,
+    -2.747645620926916
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:192",
+   "name": "Réservé PMR · Cx St Lambert",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.49796356925049,
+    -2.746629501750386
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:193",
+   "name": "Réservé PMR · Cx St Lambert",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.49791380012009,
+    -2.74658776234438
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:194",
+   "name": "Réservé PMR · Promenades",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51416306227977,
+    -2.757591487923826
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:195",
+   "name": "Réservé PMR · Promenades",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51417926596075,
+    -2.757520034694262
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:196",
+   "name": "Réservé PMR · Promenades",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.514194678944115,
+    -2.757616809827648
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:197",
+   "name": "Réservé PMR · Promenades",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51422472637387,
+    -2.757526367547223
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:198",
+   "name": "Réservé PMR · Promenades",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51424542806794,
+    -2.757618581668506
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:199",
+   "name": "Réservé PMR · Promenades",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51427840903577,
+    -2.7575131380535
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:2",
+   "name": "Réservé PMR · Tregueux 34",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50252124003687,
+    -2.760599697699491
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:20",
+   "name": "Réservé PMR · Gare",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50924149973199,
+    -2.763291865740319
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:200",
+   "name": "Réservé PMR · Promenades",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51408837474877,
+    -2.758008895022892
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:201",
+   "name": "Réservé PMR · Promenades",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.5140870502666,
+    -2.757536139344207
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:202",
+   "name": "Réservé PMR · Promenades",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51417309689612,
+    -2.757770168219838
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:203",
+   "name": "Réservé PMR · Promenades",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51421777639213,
+    -2.757768771314663
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:204",
+   "name": "Réservé PMR · Manche",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.52070669600819,
+    -2.735804785922827
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:205",
+   "name": "Réservé PMR · Rue C. Bouglé",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51964110636267,
+    -2.785983228510402
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:206",
+   "name": "Réservé PMR · Armorique",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51549034857129,
+    -2.79284215702147
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:207",
+   "name": "Réservé PMR · Armorique",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.515125110464396,
+    -2.792328499319952
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:208",
+   "name": "Réservé PMR · Penthiève",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.5196280988083,
+    -2.794685500728634
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:209",
+   "name": "Réservé PMR · Carnot",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50649586789397,
+    -2.767402797020549
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:21",
+   "name": "Réservé PMR · Gare",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.509990061981554,
+    -2.762871713245507
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:210",
+   "name": "Réservé PMR · St Michel",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51588257104496,
+    -2.757662668951667
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:211",
+   "name": "Réservé PMR · Gallois",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.49528291930402,
+    -2.744255147369471
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:212",
+   "name": "Réservé PMR · C. Guerin",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51130559514046,
+    -2.742851970646255
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:213",
+   "name": "Réservé PMR · J. Nicolas",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51627879344599,
+    -2.779019334614298
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:214",
+   "name": "Réservé PMR · N. Simone",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.5198394064416,
+    -2.785207360144372
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:215",
+   "name": "Réservé PMR · N. Simone",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51984959463867,
+    -2.785246618561446
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:216",
+   "name": "Réservé PMR · Europe",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51499032901749,
+    -2.742433257375761
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:217",
+   "name": "Réservé PMR · H. Boucher",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51740365544387,
+    -2.781626855648251
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:218",
+   "name": "Réservé PMR · Espérance",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.516022436699345,
+    -2.73712514285986
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:219",
+   "name": "Réservé PMR · Gouédic",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50978052136921,
+    -2.756552732054235
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:22",
+   "name": "Réservé PMR · Gare",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51064502691751,
+    -2.76248153160658
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:220",
+   "name": "Réservé PMR · Gouédic",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.509732773108986,
+    -2.75652123059965
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:221",
+   "name": "Réservé PMR · Gouédic",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50974787417182,
+    -2.756579003091498
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:222",
+   "name": "Réservé PMR · Gouédic",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50977313029415,
+    -2.756673325721525
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:223",
+   "name": "Réservé PMR · Gouédic",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.5097884961881,
+    -2.75672520640736
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:224",
+   "name": "Réservé PMR · Gouédic",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50974622376731,
+    -2.756703142098644
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:225",
+   "name": "Réservé PMR · Gouédic",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.509711221734236,
+    -2.756738051511349
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:226",
+   "name": "Réservé PMR · Gouédic",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50967452757398,
+    -2.756766870374791
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:227",
+   "name": "Réservé PMR · Gouédic",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.509635477703036,
+    -2.756804327569044
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:228",
+   "name": "Réservé PMR · Gouédic",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.509711445019434,
+    -2.756601928851644
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:229",
+   "name": "Réservé PMR · Gouédic",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.5096983018904,
+    -2.756544355104964
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:23",
+   "name": "Réservé PMR · Gare",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50838852550536,
+    -2.764048387050795
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:230",
+   "name": "Réservé PMR · Gouédic",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.509678930743085,
+    -2.756625253255617
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:231",
+   "name": "Réservé PMR · Massignon",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51273986616618,
+    -2.752639580306109
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:232",
+   "name": "Réservé PMR · Ab. Garnier",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50437196004182,
+    -2.76214078347712
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:235",
+   "name": "Réservé PMR · Roche Gauthier",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.49579271342396,
+    -2.75346781312811
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:236",
+   "name": "Réservé PMR · G. Ropartz",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.516826675019864,
+    -2.76086414172448
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:237",
+   "name": "Réservé PMR · St Michel",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.516097750962565,
+    -2.756512114492245
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:238",
+   "name": "Réservé PMR · Clement Marot",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.509199333479955,
+    -2.75114128926469
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:24",
+   "name": "Réservé PMR · Général de Gaulle",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.513857075270664,
+    -2.76462818799425
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:240",
+   "name": "Réservé PMR · Ed. Prigent",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50879794096989,
+    -2.772407034480695
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:241",
+   "name": "Réservé PMR · Roche Jano",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.5137718689148,
+    -2.734512338981229
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:242",
+   "name": "Réservé PMR · Maurice Denis",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.518294412645254,
+    -2.784907627662359
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:243",
+   "name": "Réservé PMR · Rabelais",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.504641670463485,
+    -2.746293628123583
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:244",
+   "name": "Réservé PMR · Rabelais",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.504665994291365,
+    -2.746276148592373
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:245",
+   "name": "Réservé PMR · Le Notre",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.519856841337194,
+    -2.781794101574266
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:246",
+   "name": "Réservé PMR · Le Notre",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51998184730568,
+    -2.781919489369311
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:247",
+   "name": "Réservé PMR · Le Notre",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.52034091769881,
+    -2.782438313325789
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:248",
+   "name": "Réservé PMR · Le Notre",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.520382630501366,
+    -2.782398199128806
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:249",
+   "name": "Réservé PMR · Le Notre",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.520665324752954,
+    -2.782679245888283
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:25",
+   "name": "Réservé PMR · Résistance",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.5132066802799,
+    -2.7612984401962
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:250",
+   "name": "Réservé PMR · Massignon",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.512808231116914,
+    -2.752012595392901
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:251",
+   "name": "Réservé PMR · Curie",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50664415269383,
+    -2.753544514106745
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:252",
+   "name": "Réservé PMR · Jean Rioche",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51455796682983,
+    -2.778683442248116
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:253",
+   "name": "Réservé PMR · Jean Rioche",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.514466709621225,
+    -2.778609235665856
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:254",
+   "name": "Réservé PMR · valais",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.52662470406915,
+    -2.71730507600688
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:255",
+   "name": "Réservé PMR · Beaufeuillage",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50602127999895,
+    -2.7434548957269
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:256",
+   "name": "Réservé PMR · Louis Aragon",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.498771291039176,
+    -2.741993931907897
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:257",
+   "name": "Réservé PMR · Corneille",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51225555591151,
+    -2.746391694827084
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:258",
+   "name": "Réservé PMR · Ville Guyomard",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.525394341641196,
+    -2.784307952395384
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:259",
+   "name": "Réservé PMR · Poissonnerie",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51404456008962,
+    -2.762104746087785
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:26",
+   "name": "Réservé PMR · Résistance",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51361150425374,
+    -2.760935176671019
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:260",
+   "name": "Réservé PMR · Centre Curie",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50712662669148,
+    -2.753400514857216
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:261",
+   "name": "Réservé PMR · Vau méno, résidence des Villages",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.52521261728075,
+    -2.790694501204628
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:262",
+   "name": "Réservé PMR · rue de Gernugan",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51517481477908,
+    -2.744321447145393
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:263",
+   "name": "Réservé PMR · rue Anatole France",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.506475017412335,
+    -2.743875114413081
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:264",
+   "name": "Réservé PMR · Rue Courteline",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51447676206442,
+    -2.77962287828109
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:265",
+   "name": "Réservé PMR · 20 bd Herrault",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51687947266465,
+    -2.754245298140282
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:268",
+   "name": "Réservé PMR · Rue de la Croix de Santé",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.5154297963283,
+    -2.753138593412336
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:269",
+   "name": "Réservé PMR · Rue Jacques-Yves Cousteau",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51915610501665,
+    -2.798889750568734
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:27",
+   "name": "Réservé PMR · Résistance",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.513764547606065,
+    -2.761741442998925
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:270",
+   "name": "Réservé PMR · Rue Georges Charpak",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.514428863664186,
+    -2.748259072944514
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:271",
+   "name": "Réservé PMR · Rue Georges Charpak",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51436976355763,
+    -2.748258108919304
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:272",
+   "name": "Réservé PMR · Rue de la Concorde",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.514611141981966,
+    -2.747488529029642
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:273",
+   "name": "Réservé PMR · Rue de la Concorde",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51449270669679,
+    -2.747493048275305
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:274",
+   "name": "Réservé PMR · Rue de l'Avenir",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.515518391631375,
+    -2.736872192871624
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:275",
+   "name": "Réservé PMR · Avenue Loucheur",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.516189220637045,
+    -2.736048023726766
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:276",
+   "name": "Réservé PMR · Rue de Genéve",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51721202158442,
+    -2.742952331907913
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:277",
+   "name": "Réservé PMR · Rue de Genéve",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51717937987793,
+    -2.741960644472735
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:280",
+   "name": "Réservé PMR · Rue Victor Segalen",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.49975201788728,
+    -2.747538890547476
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:281",
+   "name": "Réservé PMR · Rue Victor Segalen",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.49993552331734,
+    -2.747185849870128
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:283",
+   "name": "Réservé PMR · Rue Roger Nimier",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50016110740999,
+    -2.746290020661421
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:284",
+   "name": "Réservé PMR · Rue Roger Nimier",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50015646206232,
+    -2.746377849630974
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:285",
+   "name": "Réservé PMR · Rue Roger Nimier",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.500200038193064,
+    -2.745720298181715
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:286",
+   "name": "Réservé PMR · Chemin des Courses cimetiére",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.518687881140146,
+    -2.729920339775684
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:287",
+   "name": "Réservé PMR · Chemin des Courses cimetiére",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51842176588849,
+    -2.726965000095559
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:288",
+   "name": "Réservé PMR · Rue Coquelin (maison de quartier)",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.5071010410202,
+    -2.782068822065069
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:289",
+   "name": "Réservé PMR · Place de la Liberté",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50947039937189,
+    -2.751345381177757
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:29",
+   "name": "Réservé PMR · Maréchal Foch",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51525187812982,
+    -2.760573082308275
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:290",
+   "name": "Réservé PMR · Rue de Gernugan",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51532381957334,
+    -2.744124422795434
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:292",
+   "name": "Réservé PMR · Rue de l'Etablette",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50011854728195,
+    -2.744967425251356
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:293",
+   "name": "Réservé PMR · Rue de l'Etablette",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50008257202356,
+    -2.744902525903113
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:294",
+   "name": "Réservé PMR · Rue de l'Etablette",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.500023016169216,
+    -2.744812498017505
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:295",
+   "name": "Réservé PMR · Place d'Alsdorf",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51896815173055,
+    -2.743531217665466
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:296",
+   "name": "Réservé PMR · Rue René Cassin",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.506708444431354,
+    -2.780494355104157
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:297",
+   "name": "Réservé PMR · Rue René Cassin",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50667639299627,
+    -2.780490731836038
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:298",
+   "name": "Réservé PMR · Esplanade Raoul Poupard",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51119972546001,
+    -2.755346972861047
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:299",
+   "name": "Réservé PMR · Esplanade Raoul Poupard",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.511373660762125,
+    -2.755246050397465
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:3",
+   "name": "Réservé PMR · Ab.Garnier",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50610616960964,
+    -2.761154195711951
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:30",
+   "name": "Réservé PMR · Victor Hugo",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51637339478925,
+    -2.753412530436541
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:300",
+   "name": "Réservé PMR · Esplanade Raoul Poupard",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51137142097996,
+    -2.755290887761468
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:301",
+   "name": "Réservé PMR · Rue Maurice Denis",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.518382426239505,
+    -2.784585756740113
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:302",
+   "name": "Réservé PMR · Rue Amiral Courbet",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.52127671913922,
+    -2.728700901363525
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:303",
+   "name": "Réservé PMR · Rue Vaclav Havel",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.500552085773926,
+    -2.746771919124295
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:304",
+   "name": "Réservé PMR · Rue Vaclav Havel",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50063705642405,
+    -2.745436156570935
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:306",
+   "name": "Réservé PMR · Rue de l'Etablette",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.49968651780801,
+    -2.744201895629542
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:307",
+   "name": "Réservé PMR · Rue de l'Etablette",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.49902416863975,
+    -2.744648444705127
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:308",
+   "name": "Réservé PMR · Rue de l'Etablette",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.4992244069717,
+    -2.744314337464645
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:309",
+   "name": "Réservé PMR · Rue de l'Etablette",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.49925497477942,
+    -2.744263210006616
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:31",
+   "name": "Réservé PMR · Renan",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51791276146292,
+    -2.760336351940694
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:310",
+   "name": "Réservé PMR · Rue de l'Etablette",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.499496593335806,
+    -2.743864392651521
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:311",
+   "name": "Réservé PMR · Rue de l'Etablette",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.49952753249803,
+    -2.743813210037764
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:312",
+   "name": "Réservé PMR · Rue Parmentier",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50888932114184,
+    -2.751949263764599
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:313",
+   "name": "Réservé PMR · Rue Bir Hakeim",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.504560405720646,
+    -2.761768640658468
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:314",
+   "name": "Réservé PMR · Place F Mitterrand",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50763146048848,
+    -2.76465802371838
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:315",
+   "name": "Réservé PMR · Rue de la Roche Gautier parking école",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.49579055944504,
+    -2.753363828910123
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:316",
+   "name": "Réservé PMR · Rue Mansart",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.52002573637965,
+    -2.779153968496538
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:317",
+   "name": "Réservé PMR · Rue Mansart",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.5200681745322,
+    -2.778781618054858
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:318",
+   "name": "Réservé PMR · Rue Jean Rioche",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51443852543491,
+    -2.77923427239871
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:320",
+   "name": "Réservé PMR · Place Baratoux",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.5164482521727,
+    -2.761622841410962
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:321",
+   "name": "Réservé PMR · Rue Xavier Grall",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.49514631536307,
+    -2.745254703623699
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:322",
+   "name": "Réservé PMR · Rue Christine de Pisan",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.491504572482,
+    -2.754236678683313
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:323",
+   "name": "Réservé PMR · Rue C Guérin",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51143525811476,
+    -2.743746928799919
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:324",
+   "name": "Réservé PMR · Rue du Colombier",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.5053105658643,
+    -2.750045402137808
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:325",
+   "name": "Réservé PMR · Rue E Lemoine",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50488064007747,
+    -2.775593596094673
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:326",
+   "name": "Réservé PMR · Rue E Lemoine",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50485849517422,
+    -2.77553444735787
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:327",
+   "name": "Réservé PMR · 9 bd Herault",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.516204864010426,
+    -2.754004925980509
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:328",
+   "name": "Réservé PMR · Rabelais",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50468788763862,
+    -2.746260287745817
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:329",
+   "name": "Réservé PMR · Rue C Guérin",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.510920452338006,
+    -2.744150289054166
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:330",
+   "name": "Réservé PMR · Rue dePenthiévre école Y Dollo",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.52257153190333,
+    -2.798415554665715
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:331",
+   "name": "Réservé PMR · Rue Balzac",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.514223271686454,
+    -2.745995827406581
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:332",
+   "name": "Réservé PMR · Avenue Antoine Mazier",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51414212083559,
+    -2.742099070572053
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:333",
+   "name": "Réservé PMR · Avenue Antoine Mazier",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.5141546814238,
+    -2.741306671545278
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:334",
+   "name": "Réservé PMR · Rue Mathurin Méheut",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51459079503016,
+    -2.741517409888201
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:335",
+   "name": "Réservé PMR · Rue de Venise",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.515718940963005,
+    -2.741877458042199
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:336",
+   "name": "Réservé PMR · Rue de Lisbonne",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51687744338768,
+    -2.741782350689017
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:337",
+   "name": "Réservé PMR · Rue de Lisbonne",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51680245320348,
+    -2.7427075390239
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:338",
+   "name": "Réservé PMR · Rue de Lisbonne",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.516809781592194,
+    -2.743180327329956
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:339",
+   "name": "Réservé PMR · Place du Luxembourg",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51841557658006,
+    -2.742215189262716
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:34",
+   "name": "Réservé PMR · H. Dunant",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51837572694531,
+    -2.763111546554215
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:340",
+   "name": "Réservé PMR · Rue Alsdorf",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.518939691373305,
+    -2.741966968906147
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:341",
+   "name": "Réservé PMR · Rue Aristide Briand",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.5029700135522,
+    -2.765789750524193
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:342",
+   "name": "Réservé PMR · Rue Henri Avril",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.501744656733145,
+    -2.753877273652119
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:343",
+   "name": "Réservé PMR · Rue Henri Avril",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50205670955176,
+    -2.754647329781471
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:35",
+   "name": "Réservé PMR · Pasteur",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.519037810534705,
+    -2.753755110784351
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:36",
+   "name": "Réservé PMR · St Benoit",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51456438637836,
+    -2.759592437018379
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:369",
+   "name": "Réservé PMR · Rue Balzac",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.513586530035,
+    -2.747203712162106
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:37",
+   "name": "Réservé PMR · St Benoit",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.514449233927714,
+    -2.76003455444895
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:370",
+   "name": "Réservé PMR · Rue de la Gare, espace Griffon",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.510803249075906,
+    -2.761983490206447
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:371",
+   "name": "Réservé PMR · Rue de la Gare, espace Griffon",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.510421778904146,
+    -2.762055873910442
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:372",
+   "name": "Réservé PMR · Rue Balzac",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51387303851812,
+    -2.745657507005997
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:38",
+   "name": "Réservé PMR · St Benoit",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.514465668615586,
+    -2.759975914036729
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:39",
+   "name": "Réservé PMR · M. Le Vaillant",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.512769630978134,
+    -2.758189868584314
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:4",
+   "name": "Réservé PMR · Ab. Garnier",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.505665457536544,
+    -2.761566446105471
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:40",
+   "name": "Réservé PMR · A. Camus 19",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.5128552009823,
+    -2.745468918045931
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:41",
+   "name": "Réservé PMR · A. Camus 15",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51285900466006,
+    -2.746015764174076
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:43",
+   "name": "Réservé PMR · A. Camus 13",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.512872141867064,
+    -2.746589520856805
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:44",
+   "name": "Réservé PMR · A. Camus 17",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51285422456505,
+    -2.745514289586477
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:45",
+   "name": "Réservé PMR · Boileau",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51347416789589,
+    -2.748548299300985
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:46",
+   "name": "Réservé PMR · Beaumarchais",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.513437662264685,
+    -2.748041519911524
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:47",
+   "name": "Réservé PMR · Beaumarchais",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.513408652536825,
+    -2.748026833778222
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:48",
+   "name": "Réservé PMR · A. Daudet",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50982857958581,
+    -2.747414836393117
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:49",
+   "name": "Réservé PMR · A de Vigny",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.512834356747334,
+    -2.743366680854446
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:5",
+   "name": "Réservé PMR · Ab.Garnier",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.505843501481515,
+    -2.761452549472825
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:50",
+   "name": "Réservé PMR · A de Vigny",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51255845914608,
+    -2.743386995844264
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:52",
+   "name": "Réservé PMR · Balzac 12",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51387406537053,
+    -2.745351942541314
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:53",
+   "name": "Réservé PMR · Balzac 12",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51388861886499,
+    -2.746889107410642
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:54",
+   "name": "Réservé PMR · Balzac 10",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51391739542923,
+    -2.746399753688827
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:55",
+   "name": "Réservé PMR · Balzac 10",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.513565484590764,
+    -2.745653109292591
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:56",
+   "name": "Réservé PMR · C. Guerin",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.511468820876665,
+    -2.744072179205752
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:57",
+   "name": "Réservé PMR · C. Guerin",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51155214908794,
+    -2.743877447579218
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:58",
+   "name": "Réservé PMR · C. Guerin",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.511553201620515,
+    -2.743761118582037
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:6",
+   "name": "Réservé PMR · Kleber",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50832098826488,
+    -2.760654979674172
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:60",
+   "name": "Réservé PMR · Baratoux",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.515961968271704,
+    -2.761888763146068
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:61",
+   "name": "Réservé PMR · Bd Arago",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51722581919832,
+    -2.769268416310115
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:62",
+   "name": "Réservé PMR · S.Allende",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51183983281767,
+    -2.761324222232747
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:63",
+   "name": "Réservé PMR · S.Allende",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51184068444901,
+    -2.761373709694309
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:65",
+   "name": "Réservé PMR · Charner",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50868168981917,
+    -2.770669225653644
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:66",
+   "name": "Réservé PMR · Chateaubriand",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51841884730852,
+    -2.756820065050624
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:69",
+   "name": "Réservé PMR · Rue de l'Etablette",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.49905392759972,
+    -2.744593974146582
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:7",
+   "name": "Réservé PMR · Clemenceau CAF",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50722116887893,
+    -2.760656615004641
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:70",
+   "name": "Réservé PMR · Rue du Havre",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51885388620702,
+    -2.734401164911651
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:71",
+   "name": "Réservé PMR · Cx St Lambert",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.497655223255705,
+    -2.746978102877595
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:72",
+   "name": "Réservé PMR · Cx St Lambert",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.49770671976588,
+    -2.747024101921192
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:73",
+   "name": "Réservé PMR · La Fayette 122",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51383564334319,
+    -2.743825571100846
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:74",
+   "name": "Réservé PMR · La Fayette 131",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51382441794842,
+    -2.744632208533576
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:75",
+   "name": "Réservé PMR · Place de la Liberté",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50998068267267,
+    -2.7514367095895
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:76",
+   "name": "Réservé PMR · Place de la Liberté",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50992464481428,
+    -2.751428211640051
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:79",
+   "name": "Réservé PMR · Place de la Liberté",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50992377102709,
+    -2.752545595462194
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:8",
+   "name": "Réservé PMR · O. Brillaud",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50504749822497,
+    -2.763313430946759
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:81",
+   "name": "Réservé PMR · Place de la Liberté",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50986428241355,
+    -2.752540881637949
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:83",
+   "name": "Réservé PMR · J.Métairie",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51124092776658,
+    -2.766412730158423
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:84",
+   "name": "Réservé PMR · Massignon",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51307161734921,
+    -2.752276404308837
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:85",
+   "name": "Réservé PMR · Massignon",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.513092367573755,
+    -2.75224123007787
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:86",
+   "name": "Réservé PMR · Loucheur",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.515013724691265,
+    -2.738998289928575
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:87",
+   "name": "Réservé PMR · Loucheur",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51498666784147,
+    -2.73907423566261
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:88",
+   "name": "Réservé PMR · Loucheur",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.514970909200606,
+    -2.739108222665265
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:89",
+   "name": "Réservé PMR · Loucheur",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.515893054179806,
+    -2.736745201358567
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:9",
+   "name": "Réservé PMR · O. Brillaud",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50502168746681,
+    -2.76333088315188
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:90",
+   "name": "Réservé PMR · Place de la Liberté",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.50944752171509,
+    -2.751844345934774
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:91",
+   "name": "Réservé PMR · Place de la Liberté",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.5094441585993,
+    -2.751904799275098
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:92",
+   "name": "Réservé PMR · Liège",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51764206195834,
+    -2.742653143565568
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:93",
+   "name": "Réservé PMR · Liège 8",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.517493548532094,
+    -2.742230186568507
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:94",
+   "name": "Réservé PMR · Liège 8",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51749267875645,
+    -2.742179076128131
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:95",
+   "name": "Réservé PMR · N.Dame",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51550949742429,
+    -2.766069444212553
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:96",
+   "name": "Réservé PMR · N.dame 7",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51600486408627,
+    -2.769437504826863
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:97",
+   "name": "Réservé PMR · Parc",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.514971858460136,
+    -2.768034834131978
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  },
+  {
+   "id": "brieuc:98",
+   "name": "Réservé PMR · P. Corbion",
+   "kind": "street",
+   "type": "Parking",
+   "coords": [
+    48.51325088722717,
+    -2.763801163377108
+   ],
+   "source": "Ville de Saint-Brieuc",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/places-de-parking-pmr-de-la-ville-de-saint-brieuc",
+   "pmrOnly": true,
+   "restricted": true,
+   "pmr": true
+  }
+ ],
+ "modified": "2026-11-12T12:20:55.943000+00:00",
+ "license": "fr-lo"
+}
