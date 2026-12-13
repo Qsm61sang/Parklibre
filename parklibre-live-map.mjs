@@ -37,7 +37,7 @@ export function attachLive(map,L){
      const detail=document.createElement('p');detail.textContent=label;
      const source=document.createElement('small');source.textContent='Nantes Métropole · ODbL · '+(p.updatedAt||'Horodatage inconnu');
      popup.append(name,detail,source);
-     L.circleMarker([lat,lon],{radius:10,color:p.status==='available'?'#16803c':p.status==='unknown'?'#777':'#b45309',fillOpacity:0.8}).bindPopup(popup).addTo(layer);
+     L.circleMarker([lat,lon],{radius:10,color:({available:'#16803c',full:'#dc2626',closed:'#374151',restricted:'#b45309',unknown:'#777'})[p.status],fillOpacity:0.8}).bindPopup(popup).addTo(layer);
      count++;
     }
    }
