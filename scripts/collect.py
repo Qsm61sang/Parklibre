@@ -9,6 +9,7 @@ import tempfile
 import time
 from urllib.request import Request, urlopen
 
+from period import tariff_year
 import osmium
 from pyproj import Transformer
 
@@ -208,12 +209,25 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('output', type=Path)
     parser.add_argument('--inputs', type=Path, help='Exports locaux authentiques, pour reproduire une collecte')
+    parser.add_argument('--national-meta', type=Path, help='Catalogue déjà contrôlé par monitor.py')
     parser.add_argument('--official-only', action='store_true')
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     cities = json.loads(Path('scripts/cities.json').read_text())
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
+
+        def catalogue(name, url):
+            path = (args.inputs or tmp) / name
+            if not args.inputs and not path.exists():
+                download(url, path)
+            binary = path.read_bytes()
+            return json.loads(gzip.decompress(binary) if binary.startswith(b'\x1f\x8b') else binary)
+
+        producer = URLS['nantes'].removesuffix('/exports/json')
+        national = json.loads(args.national_meta.read_bytes()) if args.national_meta else catalogue('nantes-meta.json', NANTES_META)
+        year = tariff_year(national,
+                           catalogue('nantes-local.meta', producer))
 
         def official(source):
             path = args.inputs / f'{source}.json' if args.inputs else tmp / source
@@ -231,15 +245,7 @@ def main():
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
             metrics = dict(executor.map(official, URLS))
 
-        meta_path = args.inputs / 'nantes-meta.json' if args.inputs else tmp / 'nantes-meta'
-        if not args.inputs:
-            download(NANTES_META, meta_path)
-        meta = meta_path.read_bytes()
-        meta = gzip.decompress(meta) if meta.startswith(b'\x1f\x8b') else meta
-        description = json.loads(meta)['description']
-        match = re.search(r"année en vigueur\s*\((20\d{2})\)", description, re.I)
-        metrics['nantes']['tariffYear'] = int(match[1]) if match else None
-        metrics['nantes']['periodSource'] = NANTES_META
+        metrics['nantes'].update(tariffYear=year,periodSource=NANTES_META,producerPeriodSource=producer)
 
         # One regional extract at a time bounds peak memory and disk usage.
         for city, region in ([] if args.official_only else REGIONS.items()):

@@ -13,6 +13,7 @@ const read = (file,root=input)=>JSON.parse(fs.readFileSync(path.join(root,file+'
 const write = (file,value,root)=>fs.writeFileSync(path.join(root,file+'.json'),JSON.stringify(value)+'\n');
 const now = Date.now();
 const newDate = new Date(now).toISOString();
+const parisYear = Number(new Intl.DateTimeFormat('fr-FR',{year:'numeric',timeZone:'Europe/Paris'}).format(now));
 const day = 864e5;
 const metrics = read('metrics');
 const old = output!=='--review' && previous && read('manifest',previous);
@@ -151,7 +152,7 @@ function nantes(){
  const nameKey=value=>policy.compact(String(value || '').replace(/^P\s*\+\s*R\s*/i,''));
  const tariff=makeGroups(read('nantes'),row=>nameKey(row.nom_parking));
  const year=metrics.nantes.tariffYear;
- const tariffExpiry=year && Number(newDate.slice(0,4))>=year ? (year+1)+'-01-01T00:00:00+01:00' : '1970-01-01T00:00:00Z';
+ const tariffExpiry=year===parisYear ? (year+1)+'-01-01T00:00:00+01:00' : '1970-01-01T00:00:00Z';
  const locations=[...read('nantes-parking').map(row=>[row,false]),...read('nantes-relay').map(row=>[row,true])];
  const counts=makeGroups(locations,([row])=>nameKey(row.properties.nom_complet));
  return locations.map(([row,relay])=>{
@@ -236,6 +237,9 @@ if(output==='--review'){
  review({paris:paris(),lyon:lyon(),nantes:nantes()},input,process.argv[5],now);
  process.exitCode=0;
  return;
+}
+if(metrics.nantes.tariffYear!==parisYear || !metrics.nantes.producerPeriodSource){
+ throw Error('Grille Naolib non confirmée pour l’année en cours à Paris. Conserver le lot précédent.');
 }
 const staging=fs.mkdtempSync(path.join(path.dirname(output),'.parklibre-build-'));
 try{

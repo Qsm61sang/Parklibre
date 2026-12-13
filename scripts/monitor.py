@@ -23,6 +23,8 @@ if result.returncode:
 # Stop before consuming an export when reuse conditions have changed.
 for key,(url,expected) in json.loads((ROOT/'scripts/licenses.json').read_text()).items():
     raw=decode((args.inputs/(key+'.meta')).read_bytes()) if args.inputs else get(url)
+    if key=='nantes':
+        national=raw
     license_name,modified=metadata(key,raw)
     if license_name!=expected:
         sys.exit(f'{key}: licence modifiée, publication bloquée')
@@ -33,10 +35,16 @@ for key,(url,expected) in json.loads((ROOT/'scripts/licenses.json').read_text())
         print(f'::warning::{key}: source ancienne ({modified[:10]})')
 with TemporaryDirectory() as temp:
     root=Path(temp)
-    result=subprocess.run([sys.executable,'scripts/collect.py',temp,'--official-only',*inputs])
+    cached=root/'nantes.meta'
+    cached.write_bytes(national)
+    result=subprocess.run([sys.executable,'scripts/collect.py',temp,'--official-only','--national-meta',str(cached),*inputs])
     if result.returncode:
         errors.append('collecte officielle indisponible, lot conservé')
     else:
+        year=json.loads((root/'metrics.json').read_text())['nantes']['tariffYear']
+        published=json.loads((ROOT/'data/manifest.json').read_text())['sources']['nantes']['tariffYear']
+        if year!=published or year<date.today().year:
+            print(f'::warning::Naolib : grille collectée {year}, lot publié {published}, contrôle requis')
         ids={'nodes':set(),'ways':set()}
         for ledger in (ROOT/'data').glob('*-conflicts.json'):
             for key in json.loads(ledger.read_text()):

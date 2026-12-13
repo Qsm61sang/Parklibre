@@ -7,10 +7,26 @@ import tempfile
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from period import tariff_year
 from territories import CONFIG, LEGACY, ROOT, normalize
 
 
 class Inventories(unittest.TestCase):
+    def test_tariff_period(self):
+        national={'license':'lov2','description':'année en vigueur (2026)'}
+        source={'license':'Licence Ouverte-LO','description':national['description']}
+        def check(**changes):
+            return tariff_year(national,{'metas':{'default':dict(source,**changes)}})
+        self.assertEqual(check(),2026)
+        for text in ('','année en vigueur (2027)','année en vigueur (2026) année en vigueur (2027)'):
+            with self.assertRaises(ValueError):
+                check(description=text)
+        with self.assertRaises(ValueError):
+            check(license='unknown')
+        national['archived']=True
+        with self.assertRaises(ValueError):
+            check()
+
     def test_isolated_failure(self):
         with tempfile.TemporaryDirectory() as tmp:
             out=Path(tmp)/'candidate'

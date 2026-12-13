@@ -113,3 +113,29 @@ Le retrait après 365 jours est une précaution interne. Un catalogue modifié �
 identiques conserve la date initiale. Un changement de grille est signalé par identifiant.
 Contrôle reproductible par durée dans le champ reference du rapport de
 `node scripts/verify-data.js data 2026-12-13T00:00:00Z --json` (absent si zéro).
+
+## Recontrôle des échéances du 13 décembre 2026 à partir de a95c249
+
+Les exports de voirie et d’ouvrages de Paris, de Lyon Parc Auto et la grille Naolib
+ont été téléchargés à nouveau. Les autres entrées du contrôle sont des copies locales.
+Les 427 échéances hors conflit ont toutes une correspondance sans changement de profil
+ni de limite de fraîcheur. Aucune réactivation. Paris compte 398 déclarations de
+gratuité en voirie et 28 ouvrages payants expirés. Lyon conserve le cas de Gerland.
+
+Les 46 limites parisiennes et les 43 échéances nantaises à 30 jours restent inchangées.
+Deux de ces 89 fiches sont également en conflit. Le [catalogue de Nantes Métropole](https://data.nantesmetropole.fr/explore/dataset/244400404_parkings-publics-parcs-relais-nantes-metropole-tarification-horaire/)
+et [data.gouv.fr](https://www.data.gouv.fr/datasets/tarifs-horaires-des-parkings-publics-et-parkings-relais-naolib-de-nantes-metropole)
+indiquent 2026. Pour rejouer la collecte avec --inputs, enregistrer les métadonnées
+JSON du producteur dans nantes-local.meta et celles de data.gouv.fr dans nantes-meta.json
+(nantes.meta pour monitor.py). Un désaccord bloque la collecte. La construction du lot
+exige le millésime courant en heure de Paris. La revue reste possible avant la bascule.
+
+Les empreintes SHA-256 de conflict-profiles.json regroupent les identifiants par
+profil officiel selon scripts/review.js. Elles couvrent 808 fiches de Paris, 23 de Lyon
+et une de Nantes. Les 40 déclarations OSM sont contrôlées séparément. Les empreintes
+servent de référence de changement à partir de ce contrôle. Elles ne valident aucun prix.
+Les mettre à jour uniquement après examen du rapport review.json. La comparaison
+des échéances avec le lot signale aussi l’avenue d’Italie à Paris (identifiant ancien
+475402D20081015130634), déjà documentée comme payante dans le CSV. Le conflit reste ouvert.
+Un essai hors publication retirant le montant de deux heures à Haluchère 1 a produit
+une seule alerte de changement supplémentaire, sans levée de conflit.

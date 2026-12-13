@@ -5,6 +5,15 @@ const policy=require('../data-policy.js');
 const manifest=require('../data/manifest.json');
 const read=path=>JSON.parse(fs.readFileSync(path));
 const profile=row=>JSON.stringify([row.fee||'',row.prices||{},row.officialQuotes||[],row.rates||'',row.feeConditions||'']);
+// Conflicts in public tiles have intentionally been stripped of all prices.
+const baseline=new Map();
+for(const [hash,ids] of Object.entries(require('../audit/conflict-profiles.json'))){
+ for(const id of ids){
+  if(baseline.has(id)) throw Error('Référence en double '+id);
+  baseline.set(id,hash);
+ }
+}
+const fingerprint=row=>require('node:crypto').createHash('sha256').update(profile(row)).digest('hex');
 const opposite=(a,b)=>a.fee && b.fee && a.fee!==b.fee;
 module.exports=function review(fresh,dir,reference,now){
  const asOf=reference ? Date.parse(reference) : now;
@@ -52,12 +61,17 @@ module.exports=function review(fresh,dir,reference,now){
    const peers=current && conflict ? near.filter(b=>b.id!==old.id && opposite(current,b) &&
     policy.candidates(current,b)) : [];
    const extra=saemes.get(old.id);
+   const digest=conflict && current && official.has(old.id) ? fingerprint(current) : null;
+   const drift=digest && baseline.has(old.id) ? (
+    baseline.get(old.id)!==digest || (old.tariffExpiry||'')!==(current.tariffExpiry||'')
+   ) : null;
    const item={city,id:old.id,name:old.name,source:old.sourceUrl,
     status:conflict?'conflict':state==='expired'?'expired':soon?'soon':change?'changed':'missing',
     expiry:old.tariffExpiry||'',soon,checked:!!current,sourceDate:current?.updated||'',
-    statusPublished:current?.fee||'',pairs:peers.map(p=>p.id),change:conflict?null:change,
+    statusPublished:current?.fee||'',pairs:peers.map(p=>p.id),change:conflict?drift:change,
+    ...(digest && {fingerprint:digest}),
     newExpiry:current?.tariffExpiry||'',saemes:extra ? (extra.type_usagers==='tous'?'public sans date tarifaire':'accès à vérifier'):'',
-    decision:conflict?'maintenir le conflit':!current?'source manquante':change?'grille à contrôler':
+    decision:conflict?(drift?'grille ou échéance différente, maintenir le conflit':'maintenir le conflit'):!current?'source manquante':change?'grille à contrôler':
      state==='expired'?'ne pas réactiver':'surveiller sans prolonger'};
    report.push(item);
   }
