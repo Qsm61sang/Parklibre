@@ -98,3 +98,25 @@ cmp controle/conflits.csv audit/conflits-v08.csv
 ```
 
 1 389 fiches surveillées, registre de 872 conflits identique. Les quatre alertes parisiennes persistent. Aucune modification du lot public ni des notes.
+
+## Horaires de Nantes et Lyon après 10672b9
+
+Le 13 décembre 2026, consultation des exports et métadonnées sous Licence Ouverte 2.0 des [parkings publics](https://www.data.gouv.fr/datasets/parkings-publics-naolib-de-la-ville-de-nantes), [parcs relais](https://www.data.gouv.fr/datasets/parkings-relais-naolib-de-nantes-metropole) et [parkings de la métropole de Lyon](https://www.data.gouv.fr/datasets/parkings-de-la-metropole-de-lyon).
+
+| Fiches avec indication horaire | Avant | Après | Interprétation |
+|---|---:|---:|---|
+| Nantes | 26 | 73 | 39 relais et 7 parkings ouverts 24 h/24 et 7 j/7 selon le descriptif, plus Bellamy avec fin non précisée |
+| Lyon | 118 | 937 | 819 mentions déjà présentes dans le champ de fermeture, jours inconnus |
+| France | 340 | 1 206 | 47 nouvelles indications, 819 requalifications |
+
+À Nantes, comparaison exacte de l’identifiant, du nom et des coordonnées. Les seules différences sur les 47 fiches du lot sont les horaires. Les conditions réservées aux abonnés ou soumises à contrôle ne sont pas généralisées. À Lyon, les 819 identifiants portent encore la mention « Ouvert 24h/24h » dans le champ fermeture du nouvel export. Le rapport distingue ces cas dans daysUnknown. Aucun de ces 819 cas ne qualifie une ouverture 7 j/7.
+
+À Haluchère 1, la fiche Naolib naolib-relay:4101 décrit un accès conditionnel. La déclaration de gratuité OSM way 508000546 ne suffit pas à établir les droits de chaque usager. Les deux fiches restent distinctes et en conflit. Registre régénéré identique, 872 conflits. Le reste du contrôle utilise les copies du lot précédent. Notes inchangées.
+
+Empreintes SHA-256 des trois exports GeoJSON lus pour ce contrôle, dans l’ordre parkings publics, relais, Lyon.
+
+```
+e07b4d0e1d9c5fcb1a307b51fa6cc88a6b8a2e41b38982ec987800fccf7dd33e  nantes-parking.json
+0073c4f84012c8cae4c9ac40a8291eb6ae13cf17dee11d9e8f28fde26eeab2ac  nantes-relay.json
+c317da97a0411a24035415cfc3cbc164e9c65ffb0d6830f2d088f1d0a0c837fc  lyon.json
+```

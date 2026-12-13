@@ -248,3 +248,23 @@ test('détection de modification, ajout et retrait des horaires officiels',()=>{
   {closingInformation:{before:'Nuit',after:'Marché'}});
  assert.equal(scheduleChange(open,null),null);
 });
+
+test('Lyon distingue les jours non précisés des fermetures',()=>{
+ const legacy={id:'lyon:gid:42',hours:'Ouvert 24h/24h'};
+ const current={id:legacy.id,closingInformation:legacy.hours};
+ const result=policy.schedule(legacy);
+ assert.equal(result.hours,'24 h/24 · jours non précisés');
+ assert.equal(result.closingInformation,undefined);
+ assert.deepEqual(policy.schedule(current),result);
+ assert.deepEqual(policy.schedule(result),result);
+ assert.equal(policy.schedule({...legacy,hours:'Fermé pour travaux'}).hours,undefined);
+});
+
+test('Naolib ne déduit ni ouverture générale ni gratuité des accès contrôlés',()=>{
+ const {nantesHours}=require('../scripts/schedules');
+ const freeAccess={presentation:"Parc-relais accessible 24h/24 et 7j/7 sans contrôle d'accès.",conditions_d_acces:'Libre'};
+ assert.equal(nantesHours(freeAccess,true),'24/7');
+ assert.equal(nantesHours({...freeAccess,conditions_d_acces:'Carte Libertan'},true),undefined);
+ assert.equal(nantesHours({...freeAccess,presentation:freeAccess.presentation+' Sauf dimanche.'},true),undefined);
+ assert.equal(nantesHours({presentation:'Parking Accessible 24h/24 et 7j/7 pour les abonnés'},false),undefined);
+});

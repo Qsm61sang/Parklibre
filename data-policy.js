@@ -30,7 +30,14 @@ const PARKLIBRE_DATA = (() => {
  };
  // Older Lyon tiles and saved favorites stored the closure field as opening hours.
  function schedule(item){
-  if(!item.id?.startsWith('lyon:gid:') || !item.hours || item.closingInformation!=null) return item;
+  if(!item.id?.startsWith('lyon:gid:')) return item;
+  const partial='24 h/24 · jours non précisés';
+  if(item.hours===partial) return item;
+  if((item.closingInformation ?? item.hours)==='Ouvert 24h/24h'){
+   const {closingInformation,...rest}=item;
+   return {...rest,hours:partial};
+  }
+  if(!item.hours || item.closingInformation!=null) return item;
   const {hours,...rest}=item;
   return {...rest,closingInformation:hours};
  }

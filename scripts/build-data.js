@@ -184,6 +184,7 @@ function nantes(){
   });
   const paid=published.some(([,value])=>value>0);
   return {id:(relay?'naolib-relay:':'naolib:')+p.idobj,kind:'parking',name:p.nom_complet,coords:coords(row),
+   hours:require('./schedules').nantesHours(p,relay),
    source:'Nantes Métropole / Naolib',sourceUrl:t ? sourceUrl.nantesRates : relay ? sourceUrl.relay : sourceUrl.nantes,
    fee:!controlled && paid ? 'paid' : '',paidEvidence:paid,
    tariffState:controlled ? 'conditional' : undefined,feeConditions:controlled ? conditions || 'Modalités d’accès à vérifier.' : '',
