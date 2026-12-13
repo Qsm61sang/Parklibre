@@ -75,3 +75,5 @@ Angers et Rouen conservent leurs fichiers et attributions distincts. Les montant
 [Jours fériés en France](https://www.data.gouv.fr/datasets/jours-feries-en-france), Licence Ouverte 2.0. [Calendrier métropolitain](https://calendrier.api.gouv.fr/jours-feries/metropole.json), extrait le 13 décembre 2026 pour 2026–2027.
 
 [Département des Côtes d'Armor](https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor) · Aires de covoiturage · Licence Ouverte 2.0 · extraction du 13 décembre 2026.
+
+Nice · [Base nationale des lieux de stationnement](https://www.data.gouv.fr/datasets/base-nationale-des-lieux-de-stationnement), Point d’accès national transport.data.gouv.fr, ODbL 1.0. Sélection de six noms, identifiants et positions de la ressource du 17 septembre 2025, extraite le 13 décembre 2026.

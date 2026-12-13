@@ -18,7 +18,7 @@ PARIS = 'https://opendata.paris.fr' + API
 NANTES = 'https://data.nantesmetropole.fr' + API + '244400404_'
 LYON = 'https://data.grandlyon.com/geoserver/'
 EXPORT = '/exports/geojson'
-STREET_QUERY = ('?select=id,id_old,regpri,regpar,typevoie,nomvoie,geo_point_2d,mtlast_edit_date_field,datereleve'
+STREET_QUERY = ('?select=id,id_old,parite,n_sq_tv,c_voie_vp,numvoie,locsta,regpri,regpar,typevoie,nomvoie,geo_point_2d,mtlast_edit_date_field,datereleve'
                 '&where=regpri%20IN%20(%22PAYANT%20MIXTE%22,%22PAYANT%20ROTATIF%22,%22GRATUIT%22)')
 
 

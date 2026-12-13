@@ -12,6 +12,26 @@ from territories import CONFIG, LEGACY, ROOT, normalize
 
 
 class Inventories(unittest.TestCase):
+    def test_paris_sides(self):
+        from paris_sides import relation
+        a=dict(c_voie_vp='1010',n_sq_tv='250',parite='Pair')
+        for change,label in [({},'même côté'),({'parite':'Impair'},'côtés opposés'),
+                             ({'parite':'Inconnu'},'parité inconnue'),
+                             ({'n_sq_tv':'300'},'tronçons différents'),
+                             ({'c_voie_vp':'1111'},'voies différentes')]:
+            self.assertEqual(relation(a,{**a,**change}),label)
+        self.assertEqual(relation(a,None),'source absente')
+
+    def test_nice(self):
+        rows=json.loads((ROOT/'data/regions/nice.json').read_text())['rows']
+        self.assertEqual(len(rows),6)
+        for row in rows:
+            self.assertEqual(row['insee'],'06088')
+            self.assertFalse({'capacity','fee','hours','prices','accessibleSpaces'} & row.keys())
+        csv=b'id;nom;type_usagers;insee;Xlong;Ylat\n06088-P-001;CORVESY;abonnes;06088;7.27;43.69'
+        with self.assertRaisesRegex(ValueError,'accès'):
+            normalize('nice',csv)
+
     def test_deadlines(self):
         from period import deadlines
         row=dict(city='paris',id='A',expiry='2026-12-31T23:00:00Z',soon=True,

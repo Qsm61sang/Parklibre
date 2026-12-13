@@ -116,3 +116,15 @@ for(const [city,stats] of Object.entries(report.cities)){
  }
 }
 if(process.argv.includes('--json')) console.log(JSON.stringify(report,null,2));
+
+// Local snapshot only. No network request or publication during CI.
+if(process.env.GITHUB_STEP_SUMMARY){
+ const lines=['## Échéances ParkLibre à 90 jours',
+  'Projection sans renouvellement au '+report.asOf+'. Les prix à 1 h sont comptés par fiche.',
+  '', '| Date à Paris | Territoire | Échéances | Conflits inclus | Prix classables à 1 h | Sous conditions à 1 h |',
+  '|---|---|---:|---:|---:|---:|'];
+ const entries=Object.entries(report.cities).flatMap(([city,stats])=>
+  Object.entries(stats.forecast).map(([day,g])=>[day,city,g.total,g.conflicts,g.rankedHour,g.conditionalHour]));
+ for(const fields of entries.sort()) lines.push('| '+fields.join(' | ')+' |');
+ fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,lines.join('\n')+'\n');
+}

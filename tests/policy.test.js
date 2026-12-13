@@ -318,3 +318,15 @@ test('Naolib de nuit exige le bon site et une durée publiée entièrement dans 
   assert.equal(quote({...item,...patch}),null);
  assert.equal(quote(item,'20:00','2026-12-15',180),null);
 });
+
+test('Prévision à 90 jours sans double comptage des offres conditionnelles',()=>{
+ const quality=require('../scripts/quality');
+ const sample=days=>({...official,fee:'paid',prices:{60:1},tariffExpiry:new Date(now+days*86400000).toISOString()});
+ const stats=quality([sample(0),sample(31),sample(91),{...sample(90),id:'b',tariffState:'conflict'},
+  {...sample(31),id:'c',prices:{},officialQuotes:[{minutes:60},{minutes:60}]}],now);
+ assert.equal(stats.within90Days,3);
+ assert.equal(stats.within30Days,0);
+ assert.deepEqual(Object.values(stats.forecast),[
+  {total:2,rankedHour:1,conditionalHour:1,conflicts:0},
+  {total:1,rankedHour:0,conditionalHour:0,conflicts:1}]);
+});

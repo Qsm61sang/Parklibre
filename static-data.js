@@ -153,6 +153,7 @@ async function loadStaticArea(city,center,includeStreets,signal){
 // Official supplements coexist with Overpass. Never treat a missing export as an empty list.
 const reservedStreetSources=new Set(['caen','brieuc','loiret','tours','cannes','bayonne']);
 const supplements=[
+ {"city":"nice","label":"BNLS · transport.data.gouv.fr","box":[43.66,7.18,43.77,7.34]},
  {"city":"armor","label":"Département des Côtes d'Armor","box":[48.0,-3.7,48.95,-1.85]},
  {"city":"garonne","label":"Conseil départemental de la Haute-Garonne","box":[42.74,0.54,43.9,1.96]},
  {"city":"herault","label":"Département de l'Hérault","box":[43.26,3.07,43.97,4.18]},

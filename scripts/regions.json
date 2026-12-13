@@ -368,5 +368,18 @@
     "meta": "https://www.data.gouv.fr/api/1/datasets/5672b20088ee38329faf0bf4/",
     "license": "lov2",
     "link": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor"
+  },
+  "nice": {
+    "label": "BNLS · transport.data.gouv.fr",
+    "box": [
+      43.66,
+      7.18,
+      43.77,
+      7.34
+    ],
+    "url": "https://static.data.gouv.fr/resources/base-nationale-des-lieux-de-stationnement/20240109-111856/base-nationale-des-lieux-de-stationnement-outil-de-consolidation-bnls-v2.csv",
+    "meta": "https://www.data.gouv.fr/api/1/datasets/5ea1add4a5a7dac3af82310a/",
+    "license": "odc-odbl",
+    "link": "https://www.data.gouv.fr/datasets/base-nationale-des-lieux-de-stationnement"
   }
 }

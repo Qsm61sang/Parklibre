@@ -50,7 +50,9 @@ def get(url):
 
 
 def features(city, data):
-    if city=='armor':
+    if city=='nice':
+        yield from csv.DictReader(io.StringIO(data.decode('utf-8-sig')),delimiter=';')
+    elif city=='armor':
         yield from csv.DictReader(io.StringIO(data.decode('utf-8').lstrip('\ufeff')))
     elif city=='bayonne':
         for f in json.loads(data)['features']:
@@ -123,7 +125,19 @@ def normalize(city, data, resource_date=None):
         cap, pmr = p.get('nb_places'), p.get('nb_pmr')
         key, name, kind = p.get('id'), p.get('nom'), 'parking'
         label = 'Parking'
-        if city=='armor':
+        if city=='nice':
+            # Six public addresses checked against Parkings d'Azur. No fees or capacities.
+            names={'06088-P-001':'CORVESY','06088-P-002':'PALAIS MASSENA',
+                   '06088-P-003':'VALOMBROSE','06088-P-004':'PROMENADE DES ARTS',
+                   '06088-P-005':'MARSHALL','06088-P-006':'PALMEIRA'}
+            if key not in names:
+                continue
+            if p['insee']!='06088' or p['type_usagers']!='tous' or name!=names[key]:
+                raise ValueError('identité ou accès niçois modifié')
+            point=dict(lat=p['Ylat'],lon=p['Xlong'])
+            name='Nice · '+name
+            cap=pmr=None
+        elif city=='armor':
             if p['STATUT'].lower() not in ('départementale','communale','intercommunale','communale départementale'):
                 continue
             geo=json.loads(p['geometry'])
@@ -262,6 +276,8 @@ def normalize(city, data, resource_date=None):
             raise ValueError(f'identité {key} {name}')
         row = dict(id=f'{city}:{key}', name=name.strip(), kind=kind, type=label,
                    coords=[lat,lon], source=cfg['label'], sourceUrl=cfg['link'])
+        if city=='nice':
+            row.update(insee=p['insee'])
         if city=='armor':
             row.update(insee=p['CODINSEE'],updated=resource_date)
         if city=='annecy' and (p['insee']!='74010' or not integer(cap)):
@@ -334,13 +350,13 @@ def main():
             if age>365:
                 print(city,'métadonnées anciennes',modified[:10],file=sys.stderr)
             resource_date=modified if city in ("angers","rouen") else None
-            if city in ('armor','herault','garonne','aude','loircher','antibes','mont','brieuc','annecy','soissons','loiret','tours','cannes','bayonne','rochelle'):
+            if city in ('nice','armor','herault','garonne','aude','loircher','antibes','mont','brieuc','annecy','soissons','loiret','tours','cannes','bayonne','rochelle'):
                 resources=json.loads(meta)['resources']
                 match=next((r for r in resources if r['url']==cfg['url']),None)
                 if not match:
                     raise ValueError('ressource remplacée, revue requise')
                 resource_date=match['last_modified']
-                if city in ('armor','annecy','soissons','loiret','tours','cannes','bayonne','rochelle') and date.fromisoformat(resource_date[:10])>date.today():
+                if city in ('nice','armor','annecy','soissons','loiret','tours','cannes','bayonne','rochelle') and date.fromisoformat(resource_date[:10])>date.today():
                     raise ValueError('ressource future')
                 if city=='antibes' and resource_date[:10]!='2026-07-30':
                     raise ValueError('nouvelle édition, vérifier attribution et conditions')
@@ -363,6 +379,8 @@ def main():
                     (args.out/filename).unlink()
                 else:
                     result=dict(url=cfg['url'],sha256=hashlib.sha256(binary).hexdigest(),rows=normalize(city,binary,resource_date))
+                if city=='nice' and (len(result['rows'])!=6 or old and result['rows']!=old['rows']):
+                    raise ValueError('nouvelle vérification des sites niçois requise')
                 if city=='rochelle':
                     rates=decode((args.inputs/'rochelle-rates.raw').read_bytes()) if args.inputs else get(grid['url'])
                     result['gridSha256']=attach_rates(result['rows'],binary,rates,resource_date)

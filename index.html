@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-+EETcgjvr1pPnSRbAODRM/yuxVUCjNsvKcHRa6/8djtZRaLytbcBdUhmHrhxo0kq'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-dVUCwrPwPzUOvtGk3xsto5V2rSBPHf3xCQuEA/Z9tkvJ5TDmKURecqNvi2zeFZmn'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-sgxJE+tXE9tA0cZex0V54d/k6HVKFcvLA54i6/f/LC4Y/4mAcmixE/GZAI4cRRJp'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-dVUCwrPwPzUOvtGk3xsto5V2rSBPHf3xCQuEA/Z9tkvJ5TDmKURecqNvi2zeFZmn'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -315,7 +315,7 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
 <script src="./vendor/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr"></script>
 <script src="./parking-model.js" integrity="sha384-dEPF5RXqbJ9O7PJlV1WzzaPvc5GYLPb9vQ3SWU8T4bBEByPIszW/iOmyKH98Aaxk"></script>
 <script src="./data-policy.js" integrity="sha384-QpzA2izYPYXUDYECZbUOVy0SiEB3BYgrk47KpFvypRQDEd4zywVJJOS8mcqKrbLL"></script>
-<script src="./static-data.js" integrity="sha384-DYU98Q7uIPf37PIRXcg+s8ZC1Yomz/YqMajeJWc9atAlAV71Gtxq/CTRnquDvW00"></script>
+<script src="./static-data.js" integrity="sha384-LiVVKGwdWBylpeCeBXcDS2VU05/hZe1z7EAAEVdCgpQdTR9ahNmnsrz0QpQ2h/eR"></script>
 <script src="./offline-map.js" integrity="sha384-Kw2khL0lMzqwu7OICTbzNRCg9D6nX3v1xpB6sAFMLSBxuJg5YrqABFRdmXVKeAnl"></script>
 <script>
 
@@ -598,6 +598,13 @@ function parkingDetails(item){
   provenance.append(' · ',grid);
  }
  if(antibes) provenance.append(', disponible sur data.gouv.fr, mise à jour du 30/07/2026.');
+ if(item.id.startsWith('nice:')){
+  const operator=link.cloneNode();
+  operator.href='https://parkingsdazur.fr/parking/nice/';
+  operator.textContent='Parkings d’Azur';
+  provenance.append(' · ',operator);
+  note.textContent='Position issue de la base nationale de 2025. Vérifie l’entrée et les conditions auprès de l’exploitant.';
+ }
  if(/^(armor|aude|loircher|herault|garonne):/.test(item.id)) note.textContent='Aire destinée au covoiturage. Vérifie les conditions d’accès et la signalisation avant de stationner.';
  if(item.pmrOnly) note.textContent='Stationnement réservé aux titulaires du droit de stationnement PMR. Vérifie la signalisation.';
  const updated = Date.parse(item.updated);

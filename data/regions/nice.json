@@ -1,0 +1,86 @@
+{
+ "url": "https://static.data.gouv.fr/resources/base-nationale-des-lieux-de-stationnement/20240109-111856/base-nationale-des-lieux-de-stationnement-outil-de-consolidation-bnls-v2.csv",
+ "sha256": "22db1b8c737c8494705d38baff4791a4d6d18e63d97ed9ac7433a5f96d058865",
+ "rows": [
+  {
+   "id": "nice:06088-P-001",
+   "name": "Nice · CORVESY",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.696645,
+    7.272111
+   ],
+   "source": "BNLS · transport.data.gouv.fr",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/base-nationale-des-lieux-de-stationnement",
+   "insee": "06088"
+  },
+  {
+   "id": "nice:06088-P-002",
+   "name": "Nice · PALAIS MASSENA",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.695434,
+    7.259372
+   ],
+   "source": "BNLS · transport.data.gouv.fr",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/base-nationale-des-lieux-de-stationnement",
+   "insee": "06088"
+  },
+  {
+   "id": "nice:06088-P-003",
+   "name": "Nice · VALOMBROSE",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.725364,
+    7.279781
+   ],
+   "source": "BNLS · transport.data.gouv.fr",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/base-nationale-des-lieux-de-stationnement",
+   "insee": "06088"
+  },
+  {
+   "id": "nice:06088-P-004",
+   "name": "Nice · PROMENADE DES ARTS",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.701282,
+    7.278488
+   ],
+   "source": "BNLS · transport.data.gouv.fr",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/base-nationale-des-lieux-de-stationnement",
+   "insee": "06088"
+  },
+  {
+   "id": "nice:06088-P-005",
+   "name": "Nice · MARSHALL",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.703043,
+    7.275795
+   ],
+   "source": "BNLS · transport.data.gouv.fr",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/base-nationale-des-lieux-de-stationnement",
+   "insee": "06088"
+  },
+  {
+   "id": "nice:06088-P-006",
+   "name": "Nice · PALMEIRA",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.698482,
+    7.254877
+   ],
+   "source": "BNLS · transport.data.gouv.fr",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/base-nationale-des-lieux-de-stationnement",
+   "insee": "06088"
+  }
+ ],
+ "modified": "2025-09-17T13:44:28.619000+00:00",
+ "license": "odc-odbl"
+}

@@ -1,0 +1,809 @@
+id,voie,troncon,parite,voisins,priorite,comparaisons
+paris-street:15222,8592,1750618361,Impair,1,tronçons différents,paris-street:ancien:896904D200509052714 = tronçons différents
+paris-street:15446,8055,750615611,Pair,1,même côté,paris-street:27706 = même côté
+paris-street:16466,1699,1750616779,Impair,1,tronçons différents,paris-street:45381 = tronçons différents
+paris-street:17480,5328,750604711,Pair,1,tronçons différents,paris-street:ancien:540107G20111130094708 = tronçons différents
+paris-street:18615,9347,750606062,Pair,2,même côté,paris-street:ancien:936215D20070425144452 = même côté | paris-street:ancien:936215G20070425153728 = tronçons différents
+paris-street:19097,6826,750615771,Pair,1,voies différentes,paris-street:ancien:341501D200509051891 = voies différentes
+paris-street:19162,5127,1750615792,Impair,1,tronçons différents,paris-street:ancien:520901D20140203155103 = tronçons différents
+paris-street:20583,4912,1750598697,Impair,1,voies différentes,paris-street:42159 = voies différentes
+paris-street:2072,3404,1750610387,Impair,1,tronçons différents,paris-street:ancien:337906D20140124120253 = tronçons différents
+paris-street:21672,7208,750599743,Pair,1,voies différentes,paris-street:ancien:074909D20111214103251 = voies différentes
+paris-street:21688,7208,1750599811,Impair,1,même côté,paris-street:ancien:725815G200509053072 = même côté
+paris-street:22459,4673,750601958,Pair,2,même côté,paris-street:9441 = même côté | paris-street:ancien:474801G200509051285 = tronçons différents
+paris-street:22701,4987,750597959,Pair,2,même côté,paris-street:ancien:512206D200509051578 = même côté | paris-street:ancien:512206G20080826130443 = tronçons différents
+paris-street:2290,3542,750602108,Pair,1,tronçons différents,paris-street:ancien:351819G200509050844 = tronçons différents
+paris-street:24118,8062,1750598924,Impair,2,voies différentes,paris-street:43267 = voies différentes | paris-street:ancien:805501G20140721164606 = voies différentes
+paris-street:24267,5945,1750599278,Impair,1,voies différentes,paris-street:ancien:763403D20140320150806 = voies différentes
+paris-street:24437,8541,750610480,Inconnu,1,voies différentes,paris-street:ancien:337906D20111118165322 = voies différentes
+paris-street:24821,2491,750596731,Pair,1,même côté,paris-street:ancien:249413D2006060790637 = même côté
+paris-street:24843,2491,750596705,Pair,1,même côté,paris-street:ancien:249414D20140307104109 = même côté
+paris-street:25315,4088,750605864,Pair,2,même côté,paris-street:38386 = tronçons différents | paris-street:ancien:414103D200509052034 = même côté
+paris-street:25828,0010,750614943,Pair,3,même côté,paris-street:44381 = tronçons différents | paris-street:ancien:001208D200509050062 = même côté | paris-street:ancien:001208G20081031132824 = tronçons différents
+paris-street:25829,0010,1750614943,Impair,1,tronçons différents,paris-street:ancien:001208D200509050064 = tronçons différents
+paris-street:25830,9942,750602058,Pair,1,même côté,paris-street:ancien:995701D200509055333 = même côté
+paris-street:26299,3404,750610387,Pair,2,même côté,paris-street:44769 = tronçons différents | paris-street:ancien:337906D20140124120343 = même côté
+paris-street:26340,4673,1750601958,Impair,1,tronçons différents,paris-street:9441 = tronçons différents
+paris-street:26408,2834,750612669,Pair,1,tronçons différents,paris-street:ancien:281608G200509051318 = tronçons différents
+paris-street:26451,3826,1750607921,Impair,1,voies différentes,paris-street:ancien:663101D20111202102210 = voies différentes
+paris-street:26464,9886,1750615822,Impair,1,même côté,paris-street:ancien:991905G200509055028 = même côté
+paris-street:26475,5831,1750603598,Impair,1,voies différentes,paris-street:ancien:203101D200509050467 = voies différentes
+paris-street:26476,5923,750604296,Pair,1,même côté,paris-street:ancien:599705D20111213093500 = même côté
+paris-street:26806,3692,750594113,Inconnu,2,tronçons différents,paris-street:26811 = tronçons différents | paris-street:26812 = tronçons différents
+paris-street:26807,3692,750594113,Inconnu,2,tronçons différents,paris-street:26811 = tronçons différents | paris-street:26812 = tronçons différents
+paris-street:26808,3692,750594113,Inconnu,1,tronçons différents,paris-street:26811 = tronçons différents
+paris-street:26811,3692,1750594113,Inconnu,3,tronçons différents,paris-street:26806 = tronçons différents | paris-street:26807 = tronçons différents | paris-street:26808 = tronçons différents
+paris-street:26812,3692,1750594113,Inconnu,3,tronçons différents,paris-street:26806 = tronçons différents | paris-street:26807 = tronçons différents | paris-street:26813 = tronçons différents
+paris-street:26813,3692,1750596276,Inconnu,1,tronçons différents,paris-street:26812 = tronçons différents
+paris-street:26815,7435,1750596699,Impair,1,même côté,paris-street:26816 = même côté
+paris-street:26816,7435,1750596699,Impair,6,même côté,paris-street:26815 = même côté | paris-street:26817 = tronçons différents | paris-street:26818 = tronçons différents | paris-street:26819 = tronçons différents | paris-street:26820 = tronçons différents | paris-street:26821 = tronçons différents
+paris-street:26817,7435,750596699,Pair,1,tronçons différents,paris-street:26816 = tronçons différents
+paris-street:26818,7435,750596699,Pair,1,tronçons différents,paris-street:26816 = tronçons différents
+paris-street:26819,7435,750596699,Pair,1,tronçons différents,paris-street:26816 = tronçons différents
+paris-street:26820,7435,750596699,Pair,1,tronçons différents,paris-street:26816 = tronçons différents
+paris-street:26821,7435,750596699,Pair,1,tronçons différents,paris-street:26816 = tronçons différents
+paris-street:26920,9761,750604517,Pair,2,même côté,paris-street:ancien:976113D200509055243 = même côté | paris-street:ancien:976113G200509055239 = tronçons différents
+paris-street:26939,4451,750599194,Pair,1,tronçons différents,paris-street:ancien:450204G20091117180139 = tronçons différents
+paris-street:27112,1727,750596932,Pair,1,tronçons différents,paris-street:ancien:172312G200509050487 = tronçons différents
+paris-street:27258,4231,1750602048,Impair,3,même côté,paris-street:ancien:427102G200509052104 = même côté | paris-street:ancien:427102G200509052105 = même côté | paris-street:ancien:842602G200509054582 = voies différentes
+paris-street:27261,4231,1750602048,Impair,2,même côté,paris-street:ancien:427102G200509052101 = même côté | paris-street:ancien:427102G200509052102 = même côté
+paris-street:27264,4231,1750601939,Impair,1,même côté,paris-street:ancien:427103G20131119113742 = même côté
+paris-street:2728,4068,1750605203,Impair,2,tronçons différents,paris-street:ancien:411001D20131203142738 = tronçons différents | paris-street:ancien:411001D20131203142826 = tronçons différents
+paris-street:27296,7378,1750603698,Impair,1,tronçons différents,paris-street:ancien:742003D200509052304 = tronçons différents
+paris-street:27310,0829,1750602650,Impair,1,tronçons différents,paris-street:ancien:083302D200509050185 = tronçons différents
+paris-street:27341,2814,1750611485,Impair,1,même côté,paris-street:ancien:279222G200509051285 = même côté
+paris-street:27706,8055,750615611,Pair,7,même côté,paris-street:15446 = même côté | paris-street:27707 = même côté | paris-street:ancien:804528D200509052324 = même côté | paris-street:ancien:804528D200509052325 = même côté | paris-street:ancien:804528D200509052326 = même côté | paris-street:ancien:804528D200509052328 = même côté | paris-street:ancien:804528D200509052330 = même côté
+paris-street:27707,8055,750615611,Pair,1,même côté,paris-street:27706 = même côté
+paris-street:27854,2850,1750610003,Impair,2,même côté,paris-street:ancien:283002D20140113172257 = tronçons différents | paris-street:ancien:283002G200509051431 = même côté
+paris-street:27872,1658,1750613932,Impair,1,tronçons différents,paris-street:ancien:166307D20060322143522 = tronçons différents
+paris-street:30657,8905,750612530,Pair,1,tronçons différents,paris-street:43926 = tronçons différents
+paris-street:30674,8905,1750612497,Impair,1,tronçons différents,paris-street:43926 = tronçons différents
+paris-street:31791,5719,1750611293,Impair,3,même côté,paris-street:ancien:577802D200509051423 = tronçons différents | paris-street:ancien:577802D20111130133238 = tronçons différents | paris-street:ancien:577802G200509051421 = même côté
+paris-street:32034,6557,750613253,Pair,2,même côté,paris-street:ancien:281605G20111123120639 = voies différentes | paris-street:ancien:661601D200509052154 = même côté
+paris-street:35074,5165,1750601840,Impair,1,même côté,paris-street:39936 = même côté
+paris-street:35604,8582,1750599472,Impair,1,même côté,paris-street:ancien:895101G200509052899 = même côté
+paris-street:35608,3828,750594736,Pair,1,tronçons différents,paris-street:ancien:381402G200509050908 = tronçons différents
+paris-street:35749,5680,750620675,Pair,1,même côté,paris-street:54080 = même côté
+paris-street:36457,8332,1750597175,Impair,2,même côté,paris-street:ancien:836503D200509052760 = tronçons différents | paris-street:ancien:836503G200509052759 = même côté
+paris-street:36789,2491,750596705,Pair,2,même côté,paris-street:39412 = même côté | paris-street:ancien:249414D20140228145842 = même côté
+paris-street:37120,1167,750597059,Pair,1,tronçons différents,paris-street:ancien:116104G200509050507 = tronçons différents
+paris-street:37646,3247,1750620313,Impair,1,même côté,paris-street:37647 = même côté
+paris-street:37647,3247,1750620313,Impair,3,même côté,paris-street:37646 = même côté | paris-street:37648 = même côté | paris-street:37681 = tronçons différents
+paris-street:37648,3247,1750620313,Impair,1,même côté,paris-street:37647 = même côté
+paris-street:37681,3247,750620313,Pair,1,tronçons différents,paris-street:37647 = tronçons différents
+paris-street:37719,3692,1750596225,Impair,1,même côté,paris-street:44738 = même côté
+paris-street:37740,9819,750599809,Pair,1,tronçons différents,paris-street:58129 = tronçons différents
+paris-street:37914,8482,750598134,Pair,1,tronçons différents,paris-street:ancien:884710G200509053850 = tronçons différents
+paris-street:38386,4088,750605914,Impair,1,tronçons différents,paris-street:25315 = tronçons différents
+paris-street:39055,3581,1750594854,Impair,1,tronçons différents,paris-street:ancien:356202D200509050818 = tronçons différents
+paris-street:39056,3581,1750594854,Impair,2,même côté,paris-street:ancien:356202D200509050820 = tronçons différents | paris-street:ancien:356202G20100126132414 = même côté
+paris-street:39302,7538,750598827,Inconnu,1,tronçons différents,paris-street:ancien:758002G20140317152242 = tronçons différents
+paris-street:39412,2491,750596705,Pair,1,même côté,paris-street:36789 = même côté
+paris-street:39496,0829,1750601758,Impair,1,même côté,paris-street:ancien:083321G20081023175700 = même côté
+paris-street:39527,2233,1750611933,Impair,1,voies différentes,paris-street:ancien:013301G20080801121425 = voies différentes
+paris-street:39533,0149,1750611901,Inconnu,1,tronçons différents,paris-street:49794 = tronçons différents
+paris-street:39540,6779,750614071,Pair,1,même côté,paris-street:42884 = même côté
+paris-street:39708,9675,750596622,Pair,1,tronçons différents,paris-street:ancien:962806G200509053112 = tronçons différents
+paris-street:39936,5165,1750601840,Impair,1,même côté,paris-street:35074 = même côté
+paris-street:40780,4352,750599232,Pair,1,tronçons différents,paris-street:46511 = tronçons différents
+paris-street:40797,5127,1750615792,Impair,1,voies différentes,paris-street:ancien:159501D20100127131225 = voies différentes
+paris-street:41005,6578,1750613361,Impair,1,même côté,paris-street:ancien:663904G200509053684 = même côté
+paris-street:41032,9978,1750594332,Impair,1,même côté,paris-street:ancien:998202G20130627155039 = même côté
+paris-street:41093,4390,750615782,Pair,3,même côté,paris-street:ancien:443701D200509051737 = même côté | paris-street:ancien:443701D200509051738 = même côté | paris-street:ancien:443701D20060315174120 = même côté
+paris-street:41998,0651,1750610122,Impair,2,même côté,paris-street:ancien:066402D200509050127 = tronçons différents | paris-street:ancien:066402G200509050126 = même côté
+paris-street:42159,2712,1750598793,Impair,2,situations multiples,paris-street:20583 = voies différentes | paris-street:ancien:270001D20100114094136 = tronçons différents
+paris-street:42276,3542,1750603055,Impair,2,situations multiples,osm:way:1319278147 = autre référentiel | paris-street:ancien:351810D200509050803 = tronçons différents
+paris-street:42277,3542,1750603055,Impair,1,autre référentiel,osm:way:1319278147 = autre référentiel
+paris-street:42384,3541,750602072,Pair,1,tronçons différents,paris-street:57409 = tronçons différents
+paris-street:42482,4479,750614310,Pair,1,tronçons différents,paris-street:ancien:453502G200509050646 = tronçons différents
+paris-street:42529,7378,1750603894,Impair,1,même côté,paris-street:ancien:742002G200509052295 = même côté
+paris-street:42884,6779,750614071,Pair,3,même côté,paris-street:39540 = même côté | paris-street:ancien:683813G200509050817 = tronçons différents | paris-street:ancien:683813G200509050819 = tronçons différents
+paris-street:42953,3001,1750597436,Impair,1,tronçons différents,paris-street:ancien:297403D200509051008 = tronçons différents
+paris-street:43023,8247,1750595085,Impair,4,même côté,paris-street:ancien:493502D200509051020 = voies différentes | paris-street:ancien:493502D200509051021 = voies différentes | paris-street:ancien:826803D200509051609 = tronçons différents | paris-street:ancien:826803G200509051608 = même côté
+paris-street:43213,4899,1750598639,Impair,1,même côté,paris-street:ancien:501002G200509051509 = même côté
+paris-street:43267,3059,1750598925,Impair,1,voies différentes,paris-street:24118 = voies différentes
+paris-street:43505,0291,750598863,Pair,1,voies différentes,paris-street:ancien:725811G200509053052 = voies différentes
+paris-street:43508,6158,1750600203,Impair,1,tronçons différents,paris-street:ancien:624201D200509052776 = tronçons différents
+paris-street:43907,8922,1750606377,Impair,1,tronçons différents,paris-street:45722 = tronçons différents
+paris-street:43926,8905,750612497,Pair,2,tronçons différents,paris-street:30657 = tronçons différents | paris-street:30674 = tronçons différents
+paris-street:44270,4276,750608784,Pair,2,situations multiples,paris-street:ancien:082505D2006112192655 = voies différentes | paris-street:ancien:431407G200509050867 = tronçons différents
+paris-street:44381,0010,1750614943,Impair,2,tronçons différents,paris-street:25828 = tronçons différents | paris-street:ancien:001208D200509050064 = tronçons différents
+paris-street:44476,0698,750609356,Pair,1,même côté,paris-street:44477 = même côté
+paris-street:44477,0698,750609356,Pair,2,même côté,paris-street:44476 = même côté | paris-street:ancien:071501G200509050086 = tronçons différents
+paris-street:44536,6498,1750616670,Impair,2,même côté,paris-street:ancien:655512D20060608154013 = tronçons différents | paris-street:ancien:655512G20100119091032 = même côté
+paris-street:44555,2046,1750603611,Impair,1,même côté,paris-street:ancien:204901G20080925095447 = même côté
+paris-street:44725,3145,750609790,Pair,2,tronçons différents,paris-street:ancien:311301G200509051602 = tronçons différents | paris-street:ancien:311301G200509051604 = tronçons différents
+paris-street:44738,3692,1750596225,Impair,1,même côté,paris-street:37719 = même côté
+paris-street:44764,3375,750615018,Pair,2,même côté,paris-street:ancien:334501D20100114171030 = même côté | paris-street:ancien:334501G20140318142427 = tronçons différents
+paris-street:44769,3404,1750610387,Impair,1,tronçons différents,paris-street:26299 = tronçons différents
+paris-street:44778,3542,750603828,Pair,1,autre référentiel,osm:way:1319278156 = autre référentiel
+paris-street:44793,2936,750596877,Pair,1,même côté,paris-street:ancien:291703G20130719112027 = même côté
+paris-street:44852,3932,1750605183,Impair,1,tronçons différents,paris-street:ancien:392701D20131209162425 = tronçons différents
+paris-street:44913,4231,750601939,Pair,2,même côté,paris-street:ancien:427103D20130515171850 = même côté | paris-street:ancien:427103D20130515171951 = même côté
+paris-street:44915,4231,750601939,Pair,1,même côté,paris-street:ancien:427103D20130515171951 = même côté
+paris-street:44918,4266,750602665,Pair,4,même côté,paris-street:ancien:430401D200509051159 = même côté | paris-street:ancien:430401D200509051161 = même côté | paris-street:ancien:430401G200509051158 = tronçons différents | paris-street:ancien:430401G200509051160 = tronçons différents
+paris-street:44933,6563,1750594243,Impair,2,même côté,paris-street:ancien:662201D200509051678 = tronçons différents | paris-street:ancien:662201G20091116145748 = même côté
+paris-street:45067,4695,750618128,Pair,1,même côté,paris-street:50606 = même côté
+paris-street:45093,4758,750613340,Pair,2,tronçons différents,paris-street:ancien:484308G200509052754 = tronçons différents | paris-street:ancien:484308G200509052756 = tronçons différents
+paris-street:45122,4987,750598152,Pair,2,tronçons différents,paris-street:ancien:512203D200509051572 = tronçons différents | paris-street:ancien:512203G200509051571 = tronçons différents
+paris-street:45128,5311,1750604756,Impair,3,même côté,paris-street:ancien:538801D200509051479 = tronçons différents | paris-street:ancien:538801D200509051480 = tronçons différents | paris-street:ancien:538801G200509051477 = même côté
+paris-street:45130,5311,1750604756,Impair,1,tronçons différents,paris-street:ancien:538801D200509051479 = tronçons différents
+paris-street:45212,5528,750617466,Pair,1,tronçons différents,paris-street:ancien:559701G200509052127 = tronçons différents
+paris-street:45380,5615,750616678,Pair,1,même côté,paris-street:ancien:567701D20100119090816 = même côté
+paris-street:45381,1699,750616779,Pair,1,tronçons différents,paris-street:16466 = tronçons différents
+paris-street:45491,1999,750603683,Pair,1,tronçons différents,paris-street:ancien:201007G200509050456 = tronçons différents
+paris-street:45502,7538,750598827,Inconnu,1,tronçons différents,paris-street:ancien:758002G20080910132423 = tronçons différents
+paris-street:45695,9724,750598987,Pair,3,même côté,paris-street:ancien:044401D20111208121052 = voies différentes | paris-street:ancien:970003D20111208121243 = même côté | paris-street:ancien:970003G20091209113923 = tronçons différents
+paris-street:45722,8922,750606377,Pair,1,tronçons différents,paris-street:43907 = tronçons différents
+paris-street:46043,9816,1750601356,Inconnu,1,tronçons différents,paris-street:ancien:983806G2007061285507 = tronçons différents
+paris-street:46068,9942,1750602058,Impair,1,tronçons différents,paris-street:ancien:995701D200509055333 = tronçons différents
+paris-street:46074,0281,1750601550,Impair,3,même côté,paris-street:ancien:027901G200509050140 = même côté | paris-street:ancien:027901G200509050141 = même côté | paris-street:ancien:027901G200509050153 = voies différentes
+paris-street:46115,5528,750617466,Pair,1,tronçons différents,paris-street:ancien:559701G20100118134819 = tronçons différents
+paris-street:46247,2072,750597974,Pair,1,même côté,paris-street:ancien:206301D20130918101404 = même côté
+paris-street:46302,9154,750602129,Pair,1,tronçons différents,paris-street:46338 = tronçons différents
+paris-street:46338,9154,750602569,Pair,2,tronçons différents,paris-street:46302 = tronçons différents | paris-street:ancien:918803G200509052586 = tronçons différents
+paris-street:46511,4352,1750599232,Impair,1,tronçons différents,paris-street:40780 = tronçons différents
+paris-street:47275,5535,750602849,Pair,1,tronçons différents,paris-street:ancien:560302G200509052957 = tronçons différents
+paris-street:47289,5461,750603480,Pair,2,même côté,paris-street:ancien:552602D200509052921 = même côté | paris-street:ancien:552602D200509052923 = même côté
+paris-street:4729,3252,1750609002,Impair,4,situations multiples,osm:way:688713631 = autre référentiel | osm:way:688713632 = autre référentiel | paris-street:ancien:321704D200509050703 = tronçons différents | paris-street:ancien:321704D200509050704 = tronçons différents
+paris-street:49023,8922,1750604589,Impair,1,même côté,paris-street:ancien:869915G20140224144826 = même côté
+paris-street:49306,4562,1750601296,Impair,3,même côté,paris-street:ancien:464501D200509051223 = tronçons différents | paris-street:ancien:464501G200509051230 = même côté | paris-street:ancien:464501G200509051231 = même côté
+paris-street:49580,2238,750614878,Pair,1,même côté,paris-street:ancien:223602D200509050579 = même côté
+paris-street:49581,2238,750614878,Pair,1,même côté,paris-street:ancien:223602D200509050579 = même côté
+paris-street:49587,0614,1750597674,Impair,1,tronçons différents,paris-street:ancien:062801D20111201120357 = tronçons différents
+paris-street:49772,6634,750618436,Pair,2,même côté,paris-street:ancien:669304D200509052342 = même côté | paris-street:ancien:669304D20111103145809 = même côté
+paris-street:49785,4759,750605313,Pair,2,même côté,paris-street:ancien:484502D200509051029 = même côté | paris-street:ancien:484502D200509051031 = même côté
+paris-street:49794,0149,750611901,Pair,1,tronçons différents,paris-street:39533 = tronçons différents
+paris-street:49860,9803,750610115,Pair,3,même côté,paris-street:ancien:982001D200509052250 = même côté | paris-street:ancien:982001D200509052252 = même côté | paris-street:ancien:982001G200509052259 = tronçons différents
+paris-street:49955,3272,1750605761,Impair,1,même côté,paris-street:ancien:323701G200509050670 = même côté
+paris-street:50606,4695,750618128,Pair,1,même côté,paris-street:45067 = même côté
+paris-street:51977,4075,750600107,Pair,2,tronçons différents,paris-street:ancien:411901G200509051682 = tronçons différents | paris-street:ancien:411901G200509051684 = tronçons différents
+paris-street:52276,0517,750616931,Pair,1,même côté,paris-street:52277 = même côté
+paris-street:52277,0517,750616931,Pair,3,même côté,paris-street:52276 = même côté | paris-street:ancien:054107G200509050155 = tronçons différents | paris-street:ancien:054107G200509050157 = tronçons différents
+paris-street:52281,6075,1750611533,Impair,1,tronçons différents,paris-street:ancien:616001D20081014185212 = tronçons différents
+paris-street:52381,6578,1750612324,Impair,1,même côté,paris-street:ancien:663901G20111128164657 = même côté
+paris-street:52506,5705,750599366,Pair,1,même côté,paris-street:ancien:576410D20080922104327 = même côté
+paris-street:54080,5680,750620675,Pair,1,même côté,paris-street:35749 = même côté
+paris-street:55120,2118,750598090,Pair,1,voies différentes,paris-street:ancien:518803D200509051594 = voies différentes
+paris-street:55314,7248,750594388,Inconnu,1,tronçons différents,paris-street:55316 = tronçons différents
+paris-street:55316,7248,1750594382,Inconnu,1,tronçons différents,paris-street:55314 = tronçons différents
+paris-street:55422,1654,1750601639,Impair,1,tronçons différents,paris-street:ancien:165701D200509050422 = tronçons différents
+paris-street:57020,7458,750602182,Pair,1,tronçons différents,paris-street:ancien:750409G20111209140222 = tronçons différents
+paris-street:57337,8439,750602083,Pair,1,tronçons différents,paris-street:57340 = tronçons différents
+paris-street:57339,8439,750602083,Pair,1,tronçons différents,paris-street:57340 = tronçons différents
+paris-street:57340,8439,1750602083,Impair,2,tronçons différents,paris-street:57337 = tronçons différents | paris-street:57339 = tronçons différents
+paris-street:57409,3541,1750602072,Impair,1,tronçons différents,paris-street:42384 = tronçons différents
+paris-street:57738,3935,750594335,Pair,1,voies différentes,paris-street:ancien:074912D20130625112858 = voies différentes
+paris-street:58129,9819,1750599809,Impair,2,tronçons différents,paris-street:37740 = tronçons différents | paris-street:ancien:984104D200509054306 = tronçons différents
+paris-street:58237,2890,750595193,Pair,1,tronçons différents,paris-street:ancien:286802G20091126150722 = tronçons différents
+paris-street:58750,Z001,1750604859,Impair,1,même côté,paris-street:58751 = même côté
+paris-street:58751,Z001,1750604859,Impair,1,même côté,paris-street:58750 = même côté
+paris-street:58803,8342,750611076,Pair,1,voies différentes,paris-street:ancien:809801G200509051025 = voies différentes
+paris-street:7415,9177,750601096,Pair,1,tronçons différents,paris-street:ancien:920702G200509051682 = tronçons différents
+paris-street:8470,6183,750605432,Pair,2,tronçons différents,paris-street:ancien:626706D200509051367 = tronçons différents | paris-street:ancien:626717G20081001171152 = tronçons différents
+paris-street:9437,4673,750601958,Pair,1,même côté,paris-street:9441 = même côté
+paris-street:9441,4673,750601958,Pair,3,même côté,paris-street:22459 = même côté | paris-street:26340 = tronçons différents | paris-street:9437 = même côté
+paris-street:ancien:001202D200509050018,0010,750613983,Pair,1,tronçons différents,paris-street:ancien:001202G200509050017 = tronçons différents
+paris-street:ancien:001202G200509050017,0010,1750613983,Impair,2,situations multiples,paris-street:ancien:001202D200509050018 = tronçons différents | paris-street:ancien:245911G200509051219 = voies différentes
+paris-street:ancien:001207D200509050060,0010,750614730,Pair,1,voies différentes,paris-street:ancien:381603D200509052197 = voies différentes
+paris-street:ancien:001208D200509050062,0010,750614943,Pair,2,même côté,paris-street:25828 = même côté | paris-street:ancien:001208D200509050064 = même côté
+paris-street:ancien:001208D200509050064,0010,750614943,Pair,4,même côté,paris-street:25829 = tronçons différents | paris-street:44381 = tronçons différents | paris-street:ancien:001208D200509050062 = même côté | paris-street:ancien:001208G20081031132824 = tronçons différents
+paris-street:ancien:001208G20081031132824,0010,1750614943,Impair,2,tronçons différents,paris-street:25828 = tronçons différents | paris-street:ancien:001208D200509050064 = tronçons différents
+paris-street:ancien:002001G20091209133707,0019,1750599355,Impair,1,voies différentes,paris-street:ancien:467602G20080909164751 = voies différentes
+paris-street:ancien:002006D20080909170337,0019,750598824,Pair,1,tronçons différents,paris-street:ancien:002007G20080909171038 = tronçons différents
+paris-street:ancien:002007G20080909171038,0019,1750598810,Impair,1,tronçons différents,paris-street:ancien:002006D20080909170337 = tronçons différents
+paris-street:ancien:013301D200509050009,0149,750611901,Pair,1,tronçons différents,paris-street:ancien:013301G20100923122551 = tronçons différents
+paris-street:ancien:013301G20080801121425,7698,750611934,Inconnu,1,voies différentes,paris-street:39527 = voies différentes
+paris-street:ancien:013301G20100923122551,0149,1750611901,Inconnu,1,tronçons différents,paris-street:ancien:013301D200509050009 = tronçons différents
+paris-street:ancien:013703D200509050073,0160,1750608335,Pair,1,voies différentes,paris-street:ancien:307002G20100106104334 = voies différentes
+paris-street:ancien:027901G200509050140,0281,1750601550,Impair,2,même côté,paris-street:46074 = même côté | paris-street:ancien:027901G200509050142 = même côté
+paris-street:ancien:027901G200509050141,0281,1750601550,Impair,3,même côté,paris-street:46074 = même côté | paris-street:ancien:027901G200509050142 = même côté | paris-street:ancien:027901G200509050143 = même côté
+paris-street:ancien:027901G200509050142,0281,1750601550,Impair,2,même côté,paris-street:ancien:027901G200509050140 = même côté | paris-street:ancien:027901G200509050141 = même côté
+paris-street:ancien:027901G200509050143,0281,1750601550,Impair,1,même côté,paris-street:ancien:027901G200509050141 = même côté
+paris-street:ancien:027901G200509050153,5868,750601463,Inconnu,1,voies différentes,paris-street:46074 = voies différentes
+paris-street:ancien:028501D200509050216,0287,750604716,Pair,1,tronçons différents,paris-street:ancien:028501G20131216112154 = tronçons différents
+paris-street:ancien:028501G200509050209,0287,1750604716,Impair,1,même côté,paris-street:ancien:028501G200509050211 = même côté
+paris-street:ancien:028501G200509050211,0287,1750604716,Impair,1,même côté,paris-street:ancien:028501G200509050209 = même côté
+paris-street:ancien:028501G20131216112154,0287,1750604716,Impair,1,tronçons différents,paris-street:ancien:028501D200509050216 = tronçons différents
+paris-street:ancien:032102G200509050075,0309,1750598746,Impair,1,même côté,paris-street:ancien:032102G200509050076 = même côté
+paris-street:ancien:032102G200509050076,0309,1750598746,Impair,1,même côté,paris-street:ancien:032102G200509050075 = même côté
+paris-street:ancien:041502D20140220150436,0393,750597736,Pair,1,tronçons différents,paris-street:ancien:041502G20140220150100 = tronçons différents
+paris-street:ancien:041502G20140220150100,0393,1750597736,Impair,1,tronçons différents,paris-street:ancien:041502D20140220150436 = tronçons différents
+paris-street:ancien:044401D20111208121052,0415,750598903,Pair,1,voies différentes,paris-street:45695 = voies différentes
+paris-street:ancien:048101D200509050166,0446,750601217,Pair,1,même côté,paris-street:ancien:048101D200509050167 = même côté
+paris-street:ancien:048101D200509050167,0446,750601217,Pair,1,même côté,paris-street:ancien:048101D200509050166 = même côté
+paris-street:ancien:054107G200509050155,0517,1750616931,Impair,1,tronçons différents,paris-street:52277 = tronçons différents
+paris-street:ancien:054107G200509050157,0517,1750616931,Impair,1,tronçons différents,paris-street:52277 = tronçons différents
+paris-street:ancien:061802G20081016111526,0603,1750610151,Impair,2,voies différentes,paris-street:ancien:201701D200509050481 = voies différentes | paris-street:ancien:201701D20100121133314 = voies différentes
+paris-street:ancien:062801D20111201120357,0614,750597674,Pair,2,tronçons différents,paris-street:49587 = tronçons différents | paris-street:ancien:062801G20091207122014 = tronçons différents
+paris-street:ancien:062801G20091207122014,0614,1750597674,Impair,1,tronçons différents,paris-street:ancien:062801D20111201120357 = tronçons différents
+paris-street:ancien:066402D200509050127,0651,750610122,Pair,1,tronçons différents,paris-street:41998 = tronçons différents
+paris-street:ancien:066402G200509050126,0651,1750610122,Impair,1,même côté,paris-street:41998 = même côté
+paris-street:ancien:067402D200509050466,0661,750614300,Pair,1,tronçons différents,paris-street:ancien:067402G200509050462 = tronçons différents
+paris-street:ancien:067402G200509050462,0661,1750614300,Impair,1,tronçons différents,paris-street:ancien:067402D200509050466 = tronçons différents
+paris-street:ancien:070305G200509050184,0687,1750603535,Impair,1,voies différentes,paris-street:ancien:344601D200509050774 = voies différentes
+paris-street:ancien:071501G200509050086,0698,1750609356,Impair,1,tronçons différents,paris-street:44477 = tronçons différents
+paris-street:ancien:074909D20111214103251,0735,750599744,Pair,1,voies différentes,paris-street:21672 = voies différentes
+paris-street:ancien:074912D20130625112858,0735,750594349,Pair,1,voies différentes,paris-street:57738 = voies différentes
+paris-street:ancien:081502D200509050163,0811,750608865,Pair,3,même côté,paris-street:ancien:081502D200509050165 = même côté | paris-street:ancien:081502G20140120135902 = tronçons différents | paris-street:ancien:081502G20140120140010 = tronçons différents
+paris-street:ancien:081502D200509050165,0811,750608865,Pair,1,même côté,paris-street:ancien:081502D200509050163 = même côté
+paris-street:ancien:081502G20140120135902,0811,1750608865,Impair,1,tronçons différents,paris-street:ancien:081502D200509050163 = tronçons différents
+paris-street:ancien:081502G20140120140010,0811,1750608865,Impair,2,situations multiples,paris-street:ancien:081502D200509050163 = tronçons différents | paris-street:ancien:321704D20091124150845 = voies différentes
+paris-street:ancien:082505D2006112192655,0820,1750608499,Impair,1,voies différentes,paris-street:44270 = voies différentes
+paris-street:ancien:083302D200509050185,0829,750602650,Pair,1,tronçons différents,paris-street:27310 = tronçons différents
+paris-street:ancien:083321G20081023175700,0829,1750601758,Impair,1,même côté,paris-street:39496 = même côté
+paris-street:ancien:083324D20081013163540,0829,750601681,Pair,1,tronçons différents,paris-street:ancien:083324G200509050316 = tronçons différents
+paris-street:ancien:083324D20110831112603,0829,750601681,Pair,3,tronçons différents,paris-street:ancien:083324G200509050315 = tronçons différents | paris-street:ancien:083324G200509050317 = tronçons différents | paris-street:ancien:083324G20081013163422 = tronçons différents
+paris-street:ancien:083324G200509050315,0829,1750601681,Impair,1,tronçons différents,paris-street:ancien:083324D20110831112603 = tronçons différents
+paris-street:ancien:083324G200509050316,0829,1750601681,Impair,1,tronçons différents,paris-street:ancien:083324D20081013163540 = tronçons différents
+paris-street:ancien:083324G200509050317,0829,1750601681,Impair,1,tronçons différents,paris-street:ancien:083324D20110831112603 = tronçons différents
+paris-street:ancien:083324G20081013163422,0829,1750601681,Impair,1,tronçons différents,paris-street:ancien:083324D20110831112603 = tronçons différents
+paris-street:ancien:083326D20140324131836,0829,750601380,Pair,1,tronçons différents,paris-street:ancien:083326G200509050323 = tronçons différents
+paris-street:ancien:083326G200509050323,0829,1750601380,Impair,1,tronçons différents,paris-street:ancien:083326D20140324131836 = tronçons différents
+paris-street:ancien:090201D200509050262,0906,750600125,Pair,1,voies différentes,paris-street:ancien:090201G200509050266 = voies différentes
+paris-street:ancien:090201G200509050265,0906,1750600125,Impair,1,voies différentes,paris-street:ancien:090201G200509050266 = voies différentes
+paris-street:ancien:090201G200509050266,4931,750600167,Pair,5,situations multiples,paris-street:ancien:090201D200509050262 = voies différentes | paris-street:ancien:090201G200509050265 = voies différentes | paris-street:ancien:090202D200509050267 = tronçons différents | paris-street:ancien:228904D200509050590 = voies différentes | paris-street:ancien:228904G20131114141319 = voies différentes
+paris-street:ancien:090202D200509050267,4931,1750600167,Impair,1,tronçons différents,paris-street:ancien:090201G200509050266 = tronçons différents
+paris-street:ancien:093001G200509050448,0933,1750597369,Impair,1,même côté,paris-street:ancien:093001G20080808164126 = même côté
+paris-street:ancien:093001G20080808164126,0933,1750597369,Impair,2,même côté,paris-street:ancien:093001G200509050448 = même côté | paris-street:ancien:093001G20130902161944 = même côté
+paris-street:ancien:093001G20130902161944,0933,1750597369,Impair,1,même côté,paris-street:ancien:093001G20080808164126 = même côté
+paris-street:ancien:108501D20081014122834,1091,750601742,Pair,1,même côté,paris-street:ancien:108501D20081014122846 = même côté
+paris-street:ancien:108501D20081014122846,1091,750601742,Pair,5,même côté,paris-street:ancien:108501D20081014122834 = même côté | paris-street:ancien:108501G20081014122648 = tronçons différents | paris-street:ancien:108501G20081014122700 = tronçons différents | paris-street:ancien:108501G20081014122719 = tronçons différents | paris-street:ancien:108501G20081014122801 = tronçons différents
+paris-street:ancien:108501D20081014122901,1091,750601742,Pair,3,tronçons différents,paris-street:ancien:108501G20081014122719 = tronçons différents | paris-street:ancien:108501G20081014122801 = tronçons différents | paris-street:ancien:108501G20081014122955 = tronçons différents
+paris-street:ancien:108501G20081014122648,1091,1750601743,Impair,1,tronçons différents,paris-street:ancien:108501D20081014122846 = tronçons différents
+paris-street:ancien:108501G20081014122700,1091,1750601743,Impair,1,tronçons différents,paris-street:ancien:108501D20081014122846 = tronçons différents
+paris-street:ancien:108501G20081014122719,1091,1750601743,Impair,2,tronçons différents,paris-street:ancien:108501D20081014122846 = tronçons différents | paris-street:ancien:108501D20081014122901 = tronçons différents
+paris-street:ancien:108501G20081014122801,1091,1750601743,Impair,2,tronçons différents,paris-street:ancien:108501D20081014122846 = tronçons différents | paris-street:ancien:108501D20081014122901 = tronçons différents
+paris-street:ancien:108501G20081014122955,1091,1750601743,Impair,1,tronçons différents,paris-street:ancien:108501D20081014122901 = tronçons différents
+paris-street:ancien:116104G200509050507,1167,1750597059,Impair,1,tronçons différents,paris-street:37120 = tronçons différents
+paris-street:ancien:126403D20100120125806,1269,750610575,Pair,1,voies différentes,paris-street:ancien:825301D20100120125859 = voies différentes
+paris-street:ancien:127803G20060208152531,1287,1750611719,Inconnu,1,parité inconnue,paris-street:ancien:127803G20060208153824 = parité inconnue
+paris-street:ancien:127803G20060208153824,1287,1750611719,Inconnu,1,parité inconnue,paris-street:ancien:127803G20060208152531 = parité inconnue
+paris-street:ancien:129801D20100122132023,1299,750605236,Pair,1,tronçons différents,paris-street:ancien:129801G20131206144314 = tronçons différents
+paris-street:ancien:129801G20131206144314,1299,1750605236,Impair,1,tronçons différents,paris-street:ancien:129801D20100122132023 = tronçons différents
+paris-street:ancien:147502D20111118110512,1467,750617224,Pair,1,voies différentes,paris-street:ancien:195702G200509050982 = voies différentes
+paris-street:ancien:147502G20100118155721,1467,1750617224,Impair,2,voies différentes,paris-street:ancien:195702G200509050982 = voies différentes | paris-street:ancien:195703D20150818162228 = voies différentes
+paris-street:ancien:150004D200509050324,1495,750604628,Pair,1,même côté,paris-street:ancien:150004D200509050326 = même côté
+paris-street:ancien:150004D200509050325,1495,750604628,Pair,1,même côté,paris-street:ancien:150004D200509050326 = même côté
+paris-street:ancien:150004D200509050326,1495,750604628,Pair,2,même côté,paris-street:ancien:150004D200509050324 = même côté | paris-street:ancien:150004D200509050325 = même côté
+paris-street:ancien:154508D200509050144,1535,750612377,Pair,1,tronçons différents,paris-street:ancien:154508G200509050145 = tronçons différents
+paris-street:ancien:154508G200509050145,1535,1750612377,Impair,2,même côté,paris-street:ancien:154508D200509050144 = tronçons différents | paris-street:ancien:154508G200509050146 = même côté
+paris-street:ancien:154508G200509050146,1535,1750612377,Impair,1,même côté,paris-street:ancien:154508G200509050145 = même côté
+paris-street:ancien:155005D200509050683,1540,750599845,Pair,1,tronçons différents,paris-street:ancien:155005G200509050686 = tronçons différents
+paris-street:ancien:155005D200509050687,1540,750599845,Pair,2,tronçons différents,paris-street:ancien:155005G200509050686 = tronçons différents | paris-street:ancien:155005G200509050690 = tronçons différents
+paris-street:ancien:155005D200509050689,1540,750599845,Pair,1,tronçons différents,paris-street:ancien:155005G200509050690 = tronçons différents
+paris-street:ancien:155005G200509050684,1540,1750599845,Impair,1,même côté,paris-street:ancien:155005G200509050686 = même côté
+paris-street:ancien:155005G200509050686,1540,1750599845,Impair,3,même côté,paris-street:ancien:155005D200509050683 = tronçons différents | paris-street:ancien:155005D200509050687 = tronçons différents | paris-street:ancien:155005G200509050684 = même côté
+paris-street:ancien:155005G200509050690,1540,1750599845,Impair,2,tronçons différents,paris-street:ancien:155005D200509050687 = tronçons différents | paris-street:ancien:155005D200509050689 = tronçons différents
+paris-street:ancien:159501D20100127131225,1588,750616000,Pair,1,voies différentes,paris-street:40797 = voies différentes
+paris-street:ancien:160702D20111118145445,1599,750598485,Pair,1,tronçons différents,paris-street:ancien:160702G200509050831 = tronçons différents
+paris-street:ancien:160702G200509050831,1599,1750598651,Impair,1,tronçons différents,paris-street:ancien:160702D20111118145445 = tronçons différents
+paris-street:ancien:165701D200509050422,1654,750601639,Pair,1,tronçons différents,paris-street:55422 = tronçons différents
+paris-street:ancien:165902D20060801141513,1655,750611913,Pair,1,tronçons différents,paris-street:ancien:165902G20081014154444 = tronçons différents
+paris-street:ancien:165902D20111117114142,1655,750611913,Pair,1,tronçons différents,paris-street:ancien:165902G200509050905 = tronçons différents
+paris-street:ancien:165902G200509050905,1655,1750611913,Impair,1,tronçons différents,paris-street:ancien:165902D20111117114142 = tronçons différents
+paris-street:ancien:165902G20081014154444,1655,1750611913,Impair,1,tronçons différents,paris-street:ancien:165902D20060801141513 = tronçons différents
+paris-street:ancien:166307D20060322143522,1658,750613932,Pair,1,tronçons différents,paris-street:27872 = tronçons différents
+paris-street:ancien:172312G200509050487,1727,1750596915,Impair,1,tronçons différents,paris-street:27112 = tronçons différents
+paris-street:ancien:183004D20111122104743,1839,750598318,Pair,1,tronçons différents,paris-street:ancien:183004G20100104115245 = tronçons différents
+paris-street:ancien:183004G20100104115245,1839,1750598318,Impair,1,tronçons différents,paris-street:ancien:183004D20111122104743 = tronçons différents
+paris-street:ancien:195702D20111118110330,1947,750617225,Pair,2,tronçons différents,paris-street:ancien:195702G200509050982 = tronçons différents | paris-street:ancien:195703D20150818162228 = tronçons différents
+paris-street:ancien:195702G200509050982,1947,1750617225,Impair,4,situations multiples,paris-street:ancien:147502D20111118110512 = voies différentes | paris-street:ancien:147502G20100118155721 = voies différentes | paris-street:ancien:195702D20111118110330 = tronçons différents | paris-street:ancien:195703G200509050984 = tronçons différents
+paris-street:ancien:195703D20150818161647,1947,750617366,Pair,2,tronçons différents,paris-street:ancien:195703G200509050984 = tronçons différents | paris-street:ancien:195703G200509050986 = tronçons différents
+paris-street:ancien:195703D20150818162228,1947,750617366,Pair,3,situations multiples,paris-street:ancien:147502G20100118155721 = voies différentes | paris-street:ancien:195702D20111118110330 = tronçons différents | paris-street:ancien:195703G200509050984 = tronçons différents
+paris-street:ancien:195703G200509050984,1947,1750617366,Impair,3,tronçons différents,paris-street:ancien:195702G200509050982 = tronçons différents | paris-street:ancien:195703D20150818161647 = tronçons différents | paris-street:ancien:195703D20150818162228 = tronçons différents
+paris-street:ancien:195703G200509050986,1947,1750617366,Impair,1,tronçons différents,paris-street:ancien:195703D20150818161647 = tronçons différents
+paris-street:ancien:201007G200509050456,1999,1750603683,Impair,1,tronçons différents,paris-street:45491 = tronçons différents
+paris-street:ancien:201701D200509050481,2007,750610083,Pair,1,voies différentes,paris-street:ancien:061802G20081016111526 = voies différentes
+paris-street:ancien:201701D20100121133314,2007,1750610083,Impair,1,voies différentes,paris-street:ancien:061802G20081016111526 = voies différentes
+paris-street:ancien:203101D200509050467,2018,750603466,Pair,1,voies différentes,paris-street:26475 = voies différentes
+paris-street:ancien:204901G20080925095447,2046,1750603611,Impair,1,même côté,paris-street:44555 = même côté
+paris-street:ancien:205501D200509050699,2055,750612095,Pair,1,tronçons différents,paris-street:ancien:205502G200509050700 = tronçons différents
+paris-street:ancien:205501G200509050698,2055,1750612095,Impair,1,tronçons différents,paris-street:ancien:205502G200509050700 = tronçons différents
+paris-street:ancien:205502G200509050700,2055,1750611596,Impair,5,situations multiples,osm:way:1233494173 = autre référentiel | osm:way:1233494174 = autre référentiel | osm:way:1233494175 = autre référentiel | paris-street:ancien:205501D200509050699 = tronçons différents | paris-street:ancien:205501G200509050698 = tronçons différents
+paris-street:ancien:206301D20130918101404,2072,750597974,Pair,1,même côté,paris-street:46247 = même côté
+paris-street:ancien:223602D200509050579,2238,750614878,Pair,2,même côté,paris-street:49580 = même côté | paris-street:49581 = même côté
+paris-street:ancien:228904D200509050590,2289,750600199,Pair,1,voies différentes,paris-street:ancien:090201G200509050266 = voies différentes
+paris-street:ancien:228904G20131114141319,2289,1750600199,Impair,1,voies différentes,paris-street:ancien:090201G200509050266 = voies différentes
+paris-street:ancien:230010D200509051112,2301,750613770,Pair,2,tronçons différents,paris-street:ancien:230010G200509051113 = tronçons différents | paris-street:ancien:230010G200509051114 = tronçons différents
+paris-street:ancien:230010G200509051113,2301,1750613770,Impair,1,tronçons différents,paris-street:ancien:230010D200509051112 = tronçons différents
+paris-street:ancien:230010G200509051114,2301,1750613770,Impair,1,tronçons différents,paris-street:ancien:230010D200509051112 = tronçons différents
+paris-street:ancien:233602D200509050813,2333,750614972,Pair,1,même côté,paris-street:ancien:233602D20081024150504 = même côté
+paris-street:ancien:233602D20081024150504,2333,750614972,Pair,1,même côté,paris-street:ancien:233602D200509050813 = même côté
+paris-street:ancien:234701D200509051009,2344,750606869,Pair,1,voies différentes,paris-street:ancien:936208D20081028111809 = voies différentes
+paris-street:ancien:234701G20131224100946,2344,1750606869,Impair,1,voies différentes,paris-street:ancien:936208D20081028111809 = voies différentes
+paris-street:ancien:234702D20100128123130,2344,750595052,Pair,1,voies différentes,paris-street:ancien:936208D20081028111809 = voies différentes
+paris-street:ancien:238602D20130521114432,2376,750600052,Pair,4,même côté,paris-street:ancien:238602D20130521133820 = même côté | paris-street:ancien:238602G200509050627 = tronçons différents | paris-street:ancien:238602G200509050628 = tronçons différents | paris-street:ancien:238602G200509050630 = tronçons différents
+paris-street:ancien:238602D20130521133820,2376,750600052,Pair,1,même côté,paris-street:ancien:238602D20130521114432 = même côté
+paris-street:ancien:238602G200509050627,2376,1750600052,Impair,1,tronçons différents,paris-street:ancien:238602D20130521114432 = tronçons différents
+paris-street:ancien:238602G200509050628,2376,1750600052,Impair,1,tronçons différents,paris-street:ancien:238602D20130521114432 = tronçons différents
+paris-street:ancien:238602G200509050630,2376,1750600052,Impair,1,tronçons différents,paris-street:ancien:238602D20130521114432 = tronçons différents
+paris-street:ancien:238705D20070228144649,2377,750602095,Pair,1,tronçons différents,paris-street:ancien:238705G20070302122335 = tronçons différents
+paris-street:ancien:238705G20070302122335,2377,1750602095,Impair,1,tronçons différents,paris-street:ancien:238705D20070228144649 = tronçons différents
+paris-street:ancien:238714D20070220133523,2377,750600419,Pair,1,voies différentes,paris-street:ancien:624201D200509052776 = voies différentes
+paris-street:ancien:241801D200509050747,2409,750597602,Pair,1,voies différentes,paris-street:ancien:338303D20111201150633 = voies différentes
+paris-street:ancien:245911G200509051219,2452,1750613403,Impair,1,voies différentes,paris-street:ancien:001202G200509050017 = voies différentes
+paris-street:ancien:249413D2006060790637,2491,750596731,Pair,2,même côté,paris-street:24821 = même côté | paris-street:ancien:249413G20140307105511 = tronçons différents
+paris-street:ancien:249413G20140307105511,2491,1750596731,Impair,1,tronçons différents,paris-street:ancien:249413D2006060790637 = tronçons différents
+paris-street:ancien:249414D20140228145842,2491,750596705,Pair,2,même côté,paris-street:36789 = même côté | paris-street:ancien:249414D20140307104109 = même côté
+paris-street:ancien:249414D20140307104109,2491,750596705,Pair,2,même côté,paris-street:24843 = même côté | paris-street:ancien:249414D20140228145842 = même côté
+paris-street:ancien:254501D200509050553,2537,750611728,Pair,1,tronçons différents,paris-street:ancien:254501G200509050550 = tronçons différents
+paris-street:ancien:254501D200509050554,2537,750611728,Pair,1,tronçons différents,paris-street:ancien:254501G200509050550 = tronçons différents
+paris-street:ancien:254501G200509050550,2537,1750611728,Impair,2,tronçons différents,paris-street:ancien:254501D200509050553 = tronçons différents | paris-street:ancien:254501D200509050554 = tronçons différents
+paris-street:ancien:255404D200509051347,2546,750616098,Pair,1,tronçons différents,paris-street:ancien:255404G200509051343 = tronçons différents
+paris-street:ancien:255404G200509051343,2546,1750615825,Impair,1,tronçons différents,paris-street:ancien:255404D200509051347 = tronçons différents
+paris-street:ancien:270001D20100114094136,2712,750598793,Pair,1,tronçons différents,paris-street:42159 = tronçons différents
+paris-street:ancien:279222G200509051284,2814,1750611485,Impair,1,même côté,paris-street:ancien:279222G200509051285 = même côté
+paris-street:ancien:279222G200509051285,2814,1750611485,Impair,3,même côté,osm:way:1234070637 = autre référentiel | paris-street:27341 = même côté | paris-street:ancien:279222G200509051284 = même côté
+paris-street:ancien:281605G20111123120639,2834,750613252,Pair,1,voies différentes,paris-street:32034 = voies différentes
+paris-street:ancien:281608G200509051318,2834,1750612669,Impair,1,tronçons différents,paris-street:26408 = tronçons différents
+paris-street:ancien:283002D20081027150519,2850,750610003,Pair,3,même côté,paris-street:ancien:283002D20140113172257 = même côté | paris-street:ancien:283002G200509051431 = tronçons différents | paris-street:ancien:320101D200509051672 = voies différentes
+paris-street:ancien:283002D20140113172257,2850,750610003,Pair,2,même côté,paris-street:27854 = tronçons différents | paris-street:ancien:283002D20081027150519 = même côté
+paris-street:ancien:283002G200509051431,2850,1750610003,Impair,2,même côté,paris-street:27854 = même côté | paris-street:ancien:283002D20081027150519 = tronçons différents
+paris-street:ancien:283201D200509051140,2852,750609696,Pair,1,tronçons différents,paris-street:ancien:283202G200509051141 = tronçons différents
+paris-street:ancien:283202G200509051141,2852,1750609383,Impair,1,tronçons différents,paris-street:ancien:283201D200509051140 = tronçons différents
+paris-street:ancien:286802G20091126150722,2890,1750595193,Impair,1,tronçons différents,paris-street:58237 = tronçons différents
+paris-street:ancien:291703G20130719112027,2936,750596877,Pair,1,même côté,paris-street:44793 = même côté
+paris-street:ancien:297402D200509050993,3001,750597565,Pair,1,tronçons différents,paris-street:ancien:297402G20080909142428 = tronçons différents
+paris-street:ancien:297402D200509050995,3001,750597565,Pair,1,tronçons différents,paris-street:ancien:297402G20080909142428 = tronçons différents
+paris-street:ancien:297402G20080909142428,3001,1750597565,Impair,3,même côté,paris-street:ancien:297402D200509050993 = tronçons différents | paris-street:ancien:297402D200509050995 = tronçons différents | paris-street:ancien:297402G20080909142517 = même côté
+paris-street:ancien:297402G20080909142517,3001,1750597565,Impair,1,même côté,paris-street:ancien:297402G20080909142428 = même côté
+paris-street:ancien:297403D200509051008,3001,750597436,Pair,1,tronçons différents,paris-street:42953 = tronçons différents
+paris-street:ancien:300502D200509051532,3034,750610246,Pair,1,tronçons différents,paris-street:ancien:300502G20060309113836 = tronçons différents
+paris-street:ancien:300502G20060309113836,3034,1750610246,Inconnu,1,tronçons différents,paris-street:ancien:300502D200509051532 = tronçons différents
+paris-street:ancien:300505D200509051537,3034,750610543,Pair,1,tronçons différents,paris-street:ancien:300505G20060309111251 = tronçons différents
+paris-street:ancien:300505G20060309111251,3034,1750610543,Inconnu,1,tronçons différents,paris-street:ancien:300505D200509051537 = tronçons différents
+paris-street:ancien:304501D20060303142336,3077,750611532,Pair,1,voies différentes,paris-street:ancien:616001G20060303142720 = voies différentes
+paris-street:ancien:307002G20100106104334,3100,1750608336,Impair,1,voies différentes,paris-street:ancien:013703D200509050073 = voies différentes
+paris-street:ancien:311301D200509051605,3145,750609790,Pair,2,tronçons différents,paris-street:ancien:311301G200509051602 = tronçons différents | paris-street:ancien:311301G200509051604 = tronçons différents
+paris-street:ancien:311301G200509051602,3145,1750609790,Impair,2,tronçons différents,paris-street:44725 = tronçons différents | paris-street:ancien:311301D200509051605 = tronçons différents
+paris-street:ancien:311301G200509051604,3145,1750609790,Impair,2,tronçons différents,paris-street:44725 = tronçons différents | paris-street:ancien:311301D200509051605 = tronçons différents
+paris-street:ancien:320101D200509051672,3233,750610052,Inconnu,1,voies différentes,paris-street:ancien:283002D20081027150519 = voies différentes
+paris-street:ancien:321704D200509050701,3252,750609002,Pair,2,même côté,osm:way:688713631 = autre référentiel | paris-street:ancien:321704D200509050703 = même côté
+paris-street:ancien:321704D200509050703,3252,750609002,Pair,2,même côté,paris-street:4729 = tronçons différents | paris-street:ancien:321704D200509050701 = même côté
+paris-street:ancien:321704D200509050704,3252,750609002,Pair,1,tronçons différents,paris-street:4729 = tronçons différents
+paris-street:ancien:321704D20091124150845,3252,750609002,Pair,1,voies différentes,paris-street:ancien:081502G20140120140010 = voies différentes
+paris-street:ancien:322701D20111124150926,3262,750613561,Pair,1,même côté,paris-street:ancien:322701D20111124151039 = même côté
+paris-street:ancien:322701D20111124151039,3262,750613561,Pair,1,même côté,paris-street:ancien:322701D20111124150926 = même côté
+paris-street:ancien:323701G200509050670,3272,1750605761,Impair,1,même côté,paris-street:49955 = même côté
+paris-street:ancien:325902D20111125154655,3290,1750593750,Inconnu,1,tronçons différents,paris-street:ancien:325902D20131213102311 = tronçons différents
+paris-street:ancien:325902D20131213102311,3290,750593751,Inconnu,1,tronçons différents,paris-street:ancien:325902D20111125154655 = tronçons différents
+paris-street:ancien:330501D20070328145429,3330,750597057,Pair,3,même côté,paris-street:ancien:330501D20111021123006 = même côté | paris-street:ancien:330501G20130828153627 = tronçons différents | paris-street:ancien:330502G20070328150613 = tronçons différents
+paris-street:ancien:330501D20111021123006,3330,750597057,Pair,1,même côté,paris-street:ancien:330501D20070328145429 = même côté
+paris-street:ancien:330501G20130828153627,3330,1750597057,Impair,1,tronçons différents,paris-street:ancien:330501D20070328145429 = tronçons différents
+paris-street:ancien:330502G20070328150613,3330,1750596950,Impair,1,tronçons différents,paris-street:ancien:330501D20070328145429 = tronçons différents
+paris-street:ancien:334501D20100114171030,3375,750615018,Pair,1,même côté,paris-street:44764 = même côté
+paris-street:ancien:334501G20140318142427,3375,1750615018,Impair,1,tronçons différents,paris-street:44764 = tronçons différents
+paris-street:ancien:336101D200509051073,3390,750596660,Pair,2,tronçons différents,paris-street:ancien:336101G200509051074 = tronçons différents | paris-street:ancien:336101G200509051076 = tronçons différents
+paris-street:ancien:336101G200509051074,3390,1750596660,Impair,1,tronçons différents,paris-street:ancien:336101D200509051073 = tronçons différents
+paris-street:ancien:336101G200509051076,3390,1750596660,Impair,1,tronçons différents,paris-street:ancien:336101D200509051073 = tronçons différents
+paris-street:ancien:337906D20111118165253,3404,750610387,Pair,1,même côté,paris-street:ancien:337906D20111118165322 = même côté
+paris-street:ancien:337906D20111118165322,3404,750610387,Pair,3,même côté,paris-street:24437 = voies différentes | paris-street:ancien:337906D20111118165253 = même côté | paris-street:ancien:337906G20140124120027 = tronçons différents
+paris-street:ancien:337906D20140124120253,3404,750610387,Pair,1,tronçons différents,paris-street:2072 = tronçons différents
+paris-street:ancien:337906D20140124120343,3404,750610387,Pair,1,même côté,paris-street:26299 = même côté
+paris-street:ancien:337906G20140124120027,3404,1750610387,Impair,1,tronçons différents,paris-street:ancien:337906D20111118165322 = tronçons différents
+paris-street:ancien:338303D20111201150633,3409,750597603,Pair,4,situations multiples,paris-street:ancien:241801D200509050747 = voies différentes | paris-street:ancien:338303G20080808111439 = tronçons différents | paris-street:ancien:338303G20111201150543 = tronçons différents | paris-street:ancien:338304D200509051083 = tronçons différents
+paris-street:ancien:338303G20080808111439,3409,1750597603,Impair,1,tronçons différents,paris-street:ancien:338303D20111201150633 = tronçons différents
+paris-street:ancien:338303G20111201150543,3409,1750597603,Impair,1,tronçons différents,paris-street:ancien:338303D20111201150633 = tronçons différents
+paris-street:ancien:338304D200509051083,3409,750597572,Pair,1,tronçons différents,paris-street:ancien:338303D20111201150633 = tronçons différents
+paris-street:ancien:339404D20091118123906,3421,750604070,Pair,1,tronçons différents,paris-street:ancien:339404G200509050783 = tronçons différents
+paris-street:ancien:339404G200509050783,3421,1750604070,Impair,2,même côté,paris-street:ancien:339404D20091118123906 = tronçons différents | paris-street:ancien:339404G200509050785 = même côté
+paris-street:ancien:339404G200509050785,3421,1750604070,Impair,1,même côté,paris-street:ancien:339404G200509050783 = même côté
+paris-street:ancien:341501D200509051891,3443,750615600,Pair,1,voies différentes,paris-street:19097 = voies différentes
+paris-street:ancien:344601D200509050774,3472,750603165,Pair,3,même côté,paris-street:ancien:070305G200509050184 = voies différentes | paris-street:ancien:344601D200509050776 = même côté | paris-street:ancien:344601G200509050771 = tronçons différents
+paris-street:ancien:344601D200509050776,3472,750603165,Pair,1,même côté,paris-street:ancien:344601D200509050774 = même côté
+paris-street:ancien:344601G200509050771,3472,1750603165,Impair,1,tronçons différents,paris-street:ancien:344601D200509050774 = tronçons différents
+paris-street:ancien:346503G200509051389,3488,1750614009,Impair,1,voies différentes,paris-street:ancien:350402G200509051560 = voies différentes
+paris-street:ancien:347704D20100105154322,3501,750607307,Pair,1,tronçons différents,paris-street:ancien:347704G200509050755 = tronçons différents
+paris-street:ancien:347704G200509050755,3501,1750607307,Impair,1,tronçons différents,paris-street:ancien:347704D20100105154322 = tronçons différents
+paris-street:ancien:350402G200509051560,3531,1750614267,Impair,1,voies différentes,paris-street:ancien:346503G200509051389 = voies différentes
+paris-street:ancien:351802D20080925101934,3542,750603886,Pair,1,autre référentiel,osm:way:1319278158 = autre référentiel
+paris-street:ancien:351810D200509050803,3542,750603007,Pair,1,tronçons différents,paris-street:42276 = tronçons différents
+paris-street:ancien:351817D200509050837,3542,750602349,Pair,1,tronçons différents,paris-street:ancien:351817G200509050835 = tronçons différents
+paris-street:ancien:351817D20091209172757,3542,750602349,Pair,1,tronçons différents,paris-street:ancien:351817G200509050835 = tronçons différents
+paris-street:ancien:351817G200509050835,3542,1750602349,Impair,2,tronçons différents,paris-street:ancien:351817D200509050837 = tronçons différents | paris-street:ancien:351817D20091209172757 = tronçons différents
+paris-street:ancien:351819G200509050844,3542,1750602108,Impair,1,tronçons différents,paris-street:2290 = tronçons différents
+paris-street:ancien:356202D200509050818,3581,750594854,Pair,1,tronçons différents,paris-street:39055 = tronçons différents
+paris-street:ancien:356202D200509050820,3581,750594854,Pair,1,tronçons différents,paris-street:39056 = tronçons différents
+paris-street:ancien:356202G20100126132414,3581,1750594854,Impair,1,même côté,paris-street:39056 = même côté
+paris-street:ancien:361501D200509051548,3627,750596445,Pair,1,voies différentes,paris-street:ancien:579602D200509052633 = voies différentes
+paris-street:ancien:363201G200509051175,3645,1750598745,Impair,1,même côté,paris-street:ancien:363201G20080912144928 = même côté
+paris-street:ancien:363201G20080912144928,3645,1750598745,Impair,1,même côté,paris-street:ancien:363201G200509051175 = même côté
+paris-street:ancien:365401D200509052100,3667,750616639,Pair,1,même côté,paris-street:ancien:365401D200509052101 = même côté
+paris-street:ancien:365401D200509052101,3667,750616639,Pair,1,même côté,paris-street:ancien:365401D200509052100 = même côté
+paris-street:ancien:367801D200509051634,3691,750610874,Pair,1,voies différentes,paris-street:ancien:662615D200509053650 = voies différentes
+paris-street:ancien:377702G200509051583,3791,1750596974,Impair,1,voies différentes,paris-street:ancien:527315G20080902131943 = voies différentes
+paris-street:ancien:377702G200509051584,3791,1750596974,Impair,2,voies différentes,paris-street:ancien:527313D20080902131807 = voies différentes | paris-street:ancien:527315G20080902131943 = voies différentes
+paris-street:ancien:377702G200509051585,3791,1750596974,Impair,2,voies différentes,paris-street:ancien:527313D20080902131807 = voies différentes | paris-street:ancien:527315G20080902131943 = voies différentes
+paris-street:ancien:379901G200509051720,3813,1750611170,Impair,1,voies différentes,paris-street:ancien:925304G200509054933 = voies différentes
+paris-street:ancien:381402D200509050907,3828,750594736,Pair,2,tronçons différents,paris-street:ancien:381402G200509050906 = tronçons différents | paris-street:ancien:381402G200509050908 = tronçons différents
+paris-street:ancien:381402G200509050906,3828,1750594736,Impair,1,tronçons différents,paris-street:ancien:381402D200509050907 = tronçons différents
+paris-street:ancien:381402G200509050908,3828,1750594736,Impair,2,tronçons différents,paris-street:35608 = tronçons différents | paris-street:ancien:381402D200509050907 = tronçons différents
+paris-street:ancien:381409D200509050945,3828,750603580,Pair,1,même côté,paris-street:ancien:381409D200509050947 = même côté
+paris-street:ancien:381409D200509050947,3828,750603580,Pair,3,même côté,paris-street:ancien:381409D200509050945 = même côté | paris-street:ancien:381409D200509050949 = même côté | paris-street:ancien:381409G200509050946 = tronçons différents
+paris-street:ancien:381409D200509050949,3828,750603580,Pair,1,même côté,paris-street:ancien:381409D200509050947 = même côté
+paris-street:ancien:381409G200509050946,3828,1750603580,Impair,1,tronçons différents,paris-street:ancien:381409D200509050947 = tronçons différents
+paris-street:ancien:381603D200509052197,3830,750614844,Pair,1,voies différentes,paris-street:ancien:001207D200509050060 = voies différentes
+paris-street:ancien:382602D200509052208,3837,750616292,Pair,2,situations multiples,paris-street:ancien:382602G20100127124310 = tronçons différents | paris-street:ancien:836301D200509054147 = voies différentes
+paris-street:ancien:382602G20100127124310,3837,1750616292,Impair,1,tronçons différents,paris-street:ancien:382602D200509052208 = tronçons différents
+paris-street:ancien:392701D200509051847,3932,750605183,Pair,1,tronçons différents,paris-street:ancien:392701G200509051845 = tronçons différents
+paris-street:ancien:392701D20131209162425,3932,750605183,Pair,1,tronçons différents,paris-street:44852 = tronçons différents
+paris-street:ancien:392701G200509051845,3932,1750605183,Impair,2,situations multiples,paris-street:ancien:392701D200509051847 = tronçons différents | paris-street:ancien:422402G200509052098 = voies différentes
+paris-street:ancien:392702D200509051850,3932,750604917,Pair,1,tronçons différents,paris-street:ancien:392702G200509051848 = tronçons différents
+paris-street:ancien:392702G200509051848,3932,1750604917,Inconnu,1,tronçons différents,paris-street:ancien:392702D200509051850 = tronçons différents
+paris-street:ancien:399601G200509051855,3995,1750607865,Impair,1,voies différentes,paris-street:ancien:708702D200509053864 = voies différentes
+paris-street:ancien:411001D200509051089,4068,750605203,Pair,1,même côté,paris-street:ancien:411001D20131203142826 = même côté
+paris-street:ancien:411001D20131203142738,4068,750605203,Pair,1,tronçons différents,paris-street:2728 = tronçons différents
+paris-street:ancien:411001D20131203142826,4068,750605203,Pair,3,même côté,paris-street:2728 = tronçons différents | paris-street:ancien:411001D200509051089 = même côté | paris-street:ancien:411001G20131203143059 = tronçons différents
+paris-street:ancien:411001G20131203143059,4068,1750605203,Impair,1,tronçons différents,paris-street:ancien:411001D20131203142826 = tronçons différents
+paris-street:ancien:411003D2006052395803,4068,750604521,Pair,1,tronçons différents,paris-street:ancien:411003G200509051105 = tronçons différents
+paris-street:ancien:411003G200509051105,4068,1750604521,Impair,4,même côté,paris-street:ancien:411003D2006052395803 = tronçons différents | paris-street:ancien:411003G200509051107 = même côté | paris-street:ancien:411003G200509051109 = même côté | paris-street:ancien:411003G200509051110 = même côté
+paris-street:ancien:411003G200509051107,4068,1750604521,Impair,1,même côté,paris-street:ancien:411003G200509051105 = même côté
+paris-street:ancien:411003G200509051109,4068,1750604521,Impair,1,même côté,paris-street:ancien:411003G200509051105 = même côté
+paris-street:ancien:411003G200509051110,4068,1750604521,Impair,1,même côté,paris-street:ancien:411003G200509051105 = même côté
+paris-street:ancien:411901D20130502152515,4075,750600107,Pair,2,tronçons différents,paris-street:ancien:411901G200509051680 = tronçons différents | paris-street:ancien:411901G200509051682 = tronçons différents
+paris-street:ancien:411901G200509051680,4075,1750600107,Impair,1,tronçons différents,paris-street:ancien:411901D20130502152515 = tronçons différents
+paris-street:ancien:411901G200509051682,4075,1750600107,Impair,2,tronçons différents,paris-street:51977 = tronçons différents | paris-street:ancien:411901D20130502152515 = tronçons différents
+paris-street:ancien:411901G200509051684,4075,1750600107,Impair,1,tronçons différents,paris-street:51977 = tronçons différents
+paris-street:ancien:414103D200509052034,4088,750605864,Pair,1,même côté,paris-street:25315 = même côté
+paris-street:ancien:414701D200509052421,4092,750616014,Pair,2,même côté,paris-street:ancien:414701D200509052423 = même côté | paris-street:ancien:784508G20081021130542 = voies différentes
+paris-street:ancien:414701D200509052423,4092,750616014,Pair,1,même côté,paris-street:ancien:414701D200509052421 = même côté
+paris-street:ancien:421401D200509050948,4167,750608839,Pair,1,tronçons différents,paris-street:ancien:421401G200509050944 = tronçons différents
+paris-street:ancien:421401D2006122091245,4167,750608839,Pair,1,tronçons différents,paris-street:ancien:421401G200509050944 = tronçons différents
+paris-street:ancien:421401D2006122091509,4167,750608839,Pair,1,tronçons différents,paris-street:ancien:421401G200509050944 = tronçons différents
+paris-street:ancien:421401D20081020153226,4167,750608839,Pair,1,tronçons différents,paris-street:ancien:421401G200509050944 = tronçons différents
+paris-street:ancien:421401G200509050944,4167,1750608839,Impair,4,tronçons différents,paris-street:ancien:421401D200509050948 = tronçons différents | paris-street:ancien:421401D2006122091245 = tronçons différents | paris-street:ancien:421401D2006122091509 = tronçons différents | paris-street:ancien:421401D20081020153226 = tronçons différents
+paris-street:ancien:422402G200509052098,4177,1750604916,Impair,1,voies différentes,paris-street:ancien:392701G200509051845 = voies différentes
+paris-street:ancien:427102G200509052101,4231,1750602048,Impair,1,même côté,paris-street:27261 = même côté
+paris-street:ancien:427102G200509052102,4231,1750602048,Impair,1,même côté,paris-street:27261 = même côté
+paris-street:ancien:427102G200509052104,4231,1750602048,Impair,1,même côté,paris-street:27258 = même côté
+paris-street:ancien:427102G200509052105,4231,1750602048,Impair,1,même côté,paris-street:27258 = même côté
+paris-street:ancien:427103D20130515171850,4231,750601939,Pair,2,même côté,paris-street:44913 = même côté | paris-street:ancien:427103D20130515172022 = même côté
+paris-street:ancien:427103D20130515171951,4231,750601939,Pair,4,même côté,paris-street:44913 = même côté | paris-street:44915 = même côté | paris-street:ancien:427103D20130515172022 = même côté | paris-street:ancien:427103D20140226154146 = même côté
+paris-street:ancien:427103D20130515172022,4231,750601939,Pair,2,même côté,paris-street:ancien:427103D20130515171850 = même côté | paris-street:ancien:427103D20130515171951 = même côté
+paris-street:ancien:427103D20140226154146,4231,750601939,Pair,1,même côté,paris-street:ancien:427103D20130515171951 = même côté
+paris-street:ancien:427103G20131119113742,4231,1750601939,Impair,2,même côté,paris-street:27264 = même côté | paris-street:ancien:842602G200509054582 = voies différentes
+paris-street:ancien:430401D200509051155,4266,750602665,Pair,1,même côté,paris-street:ancien:430401D200509051157 = même côté
+paris-street:ancien:430401D200509051157,4266,750602665,Pair,4,même côté,paris-street:ancien:430401D200509051155 = même côté | paris-street:ancien:430401D200509051159 = même côté | paris-street:ancien:430401G200509051154 = tronçons différents | paris-street:ancien:430401G20100118141850 = tronçons différents
+paris-street:ancien:430401D200509051159,4266,750602665,Pair,3,même côté,paris-street:44918 = même côté | paris-street:ancien:430401D200509051157 = même côté | paris-street:ancien:430401G20131204171717 = tronçons différents
+paris-street:ancien:430401D200509051161,4266,750602665,Pair,1,même côté,paris-street:44918 = même côté
+paris-street:ancien:430401G200509051154,4266,1750602665,Impair,1,tronçons différents,paris-street:ancien:430401D200509051157 = tronçons différents
+paris-street:ancien:430401G200509051158,4266,1750602665,Impair,2,même côté,paris-street:44918 = tronçons différents | paris-street:ancien:430401G20131204171717 = même côté
+paris-street:ancien:430401G200509051160,4266,1750602665,Impair,1,tronçons différents,paris-street:44918 = tronçons différents
+paris-street:ancien:430401G20100118141850,4266,1750602665,Impair,1,tronçons différents,paris-street:ancien:430401D200509051157 = tronçons différents
+paris-street:ancien:430401G20131204171717,4266,1750602665,Impair,2,même côté,paris-street:ancien:430401D200509051159 = tronçons différents | paris-street:ancien:430401G200509051158 = même côté
+paris-street:ancien:431407G200509050867,4276,1750608784,Impair,1,tronçons différents,paris-street:44270 = tronçons différents
+paris-street:ancien:431416D200509050897,4276,750607967,Pair,1,tronçons différents,paris-street:ancien:431416G20070418134413 = tronçons différents
+paris-street:ancien:431416G20070418134413,4276,1750607967,Inconnu,1,tronçons différents,paris-street:ancien:431416D200509050897 = tronçons différents
+paris-street:ancien:443701D200509051737,4390,750615782,Pair,1,même côté,paris-street:41093 = même côté
+paris-street:ancien:443701D200509051738,4390,750615782,Pair,1,même côté,paris-street:41093 = même côté
+paris-street:ancien:443701D20060315174120,4390,750615782,Pair,1,même côté,paris-street:41093 = même côté
+paris-street:ancien:450204G20091117180139,4451,1750599194,Impair,2,tronçons différents,paris-street:26939 = tronçons différents | paris-street:ancien:450205D20091117180038 = tronçons différents
+paris-street:ancien:450205D20091117180038,4451,750599194,Pair,1,tronçons différents,paris-street:ancien:450204G20091117180139 = tronçons différents
+paris-street:ancien:453502G200509050646,4479,1750614310,Impair,2,même côté,paris-street:42482 = tronçons différents | paris-street:ancien:453502G20081016163402 = même côté
+paris-street:ancien:453502G20081016163402,4479,1750614310,Impair,1,même côté,paris-street:ancien:453502G200509050646 = même côté
+paris-street:ancien:464501D200509051223,4562,750601296,Pair,1,tronçons différents,paris-street:49306 = tronçons différents
+paris-street:ancien:464501G200509051230,4562,1750601296,Impair,1,même côté,paris-street:49306 = même côté
+paris-street:ancien:464501G200509051231,4562,1750601296,Impair,1,même côté,paris-street:49306 = même côté
+paris-street:ancien:467602G20080909164751,4589,1750599395,Impair,1,voies différentes,paris-street:ancien:002001G20091209133707 = voies différentes
+paris-street:ancien:472601D200509050944,4639,750608605,Pair,1,même côté,paris-street:ancien:472601D20070411135308 = même côté
+paris-street:ancien:472601D20070411135308,4639,750608605,Pair,1,même côté,paris-street:ancien:472601D200509050944 = même côté
+paris-street:ancien:474801D200509051286,4673,750601958,Pair,1,tronçons différents,paris-street:ancien:474801G200509051285 = tronçons différents
+paris-street:ancien:474801G200509051285,4673,1750601958,Impair,2,tronçons différents,paris-street:22459 = tronçons différents | paris-street:ancien:474801D200509051286 = tronçons différents
+paris-street:ancien:475402D20081015130634,4682,750617576,Pair,0,sans voisin retrouvé,
+paris-street:ancien:475402G20081015130559,4682,1750617576,Impair,0,sans voisin retrouvé,
+paris-street:ancien:475402G20081015130703,4682,1750617576,Impair,0,sans voisin retrouvé,
+paris-street:ancien:479602D20080811111623,4719,750596757,Pair,1,tronçons différents,paris-street:ancien:479602G20130522170155 = tronçons différents
+paris-street:ancien:479602G20130522170155,4719,1750596757,Inconnu,1,tronçons différents,paris-street:ancien:479602D20080811111623 = tronçons différents
+paris-street:ancien:481001D200509052022,4726,750600057,Pair,1,tronçons différents,paris-street:ancien:481001G200509052017 = tronçons différents
+paris-street:ancien:481001D200509052023,4726,750600057,Pair,3,même côté,paris-street:ancien:481001D20070219120539 = même côté | paris-street:ancien:481001G200509052017 = tronçons différents | paris-street:ancien:481001G200509052019 = tronçons différents
+paris-street:ancien:481001D20070219120539,4726,750600057,Pair,1,même côté,paris-street:ancien:481001D200509052023 = même côté
+paris-street:ancien:481001G200509052017,4726,1750600057,Impair,2,tronçons différents,paris-street:ancien:481001D200509052022 = tronçons différents | paris-street:ancien:481001D200509052023 = tronçons différents
+paris-street:ancien:481001G200509052019,4726,1750600057,Impair,1,tronçons différents,paris-street:ancien:481001D200509052023 = tronçons différents
+paris-street:ancien:484305D20081028104022,4758,750612754,Pair,2,situations multiples,paris-street:ancien:484305G200509052720 = tronçons différents | paris-street:ancien:523001D200509052937 = voies différentes
+paris-street:ancien:484305G200509052720,4758,1750612754,Impair,1,tronçons différents,paris-street:ancien:484305D20081028104022 = tronçons différents
+paris-street:ancien:484308G200509052754,4758,1750613340,Impair,1,tronçons différents,paris-street:45093 = tronçons différents
+paris-street:ancien:484308G200509052756,4758,1750613340,Impair,1,tronçons différents,paris-street:45093 = tronçons différents
+paris-street:ancien:484502D200509051029,4759,750605313,Pair,1,même côté,paris-street:49785 = même côté
+paris-street:ancien:484502D200509051031,4759,750605313,Pair,1,même côté,paris-street:49785 = même côté
+paris-street:ancien:488103D20060602155839,4792,750594046,Pair,1,tronçons différents,paris-street:ancien:488104D20070531151210 = tronçons différents
+paris-street:ancien:488104D20070531151210,4792,750594044,Pair,2,même côté,paris-street:ancien:488103D20060602155839 = tronçons différents | paris-street:ancien:488104D20070531151321 = même côté
+paris-street:ancien:488104D20070531151321,4792,750594044,Pair,1,même côté,paris-street:ancien:488104D20070531151210 = même côté
+paris-street:ancien:493501G200509051017,4834,1750595086,Impair,1,voies différentes,paris-street:ancien:826803D20060616150215 = voies différentes
+paris-street:ancien:493502D200509051020,4834,750595088,Pair,2,voies différentes,paris-street:43023 = voies différentes | paris-street:ancien:826803D20060616150215 = voies différentes
+paris-street:ancien:493502D200509051021,4834,750595088,Pair,1,voies différentes,paris-street:43023 = voies différentes
+paris-street:ancien:501002G200509051509,4899,1750598639,Impair,1,même côté,paris-street:43213 = même côté
+paris-street:ancien:505901D20070525105638,4939,750598160,Pair,1,tronçons différents,paris-street:ancien:505901D20070525111431 = tronçons différents
+paris-street:ancien:505901D20070525111431,4939,750598088,Pair,1,tronçons différents,paris-street:ancien:505901D20070525105638 = tronçons différents
+paris-street:ancien:508101G200509051109,4953,1750604664,Impair,1,même côté,paris-street:ancien:508101G20080929144705 = même côté
+paris-street:ancien:508101G20080929144705,4953,1750604664,Impair,1,même côté,paris-street:ancien:508101G200509051109 = même côté
+paris-street:ancien:511211D20100121112316,4978,750602653,Pair,1,même côté,paris-street:ancien:511211D20140307135313 = même côté
+paris-street:ancien:511211D20140307135313,4978,750602653,Pair,2,même côté,paris-street:ancien:511211D20100121112316 = même côté | paris-street:ancien:511211G20140307135525 = tronçons différents
+paris-street:ancien:511211G20140307135525,4978,1750602653,Impair,1,tronçons différents,paris-street:ancien:511211D20140307135313 = tronçons différents
+paris-street:ancien:512203D200509051572,4987,750598067,Pair,1,tronçons différents,paris-street:45122 = tronçons différents
+paris-street:ancien:512203G200509051571,4987,1750598097,Impair,1,tronçons différents,paris-street:45122 = tronçons différents
+paris-street:ancien:512206D200509051578,4987,750597959,Pair,1,même côté,paris-street:22701 = même côté
+paris-street:ancien:512206G20080826130443,4987,1750597959,Impair,1,tronçons différents,paris-street:22701 = tronçons différents
+paris-street:ancien:518803D200509051594,5103,750594015,Pair,2,situations multiples,paris-street:55120 = voies différentes | paris-street:ancien:518803G200509051595 = tronçons différents
+paris-street:ancien:518803G200509051595,5103,1750594015,Impair,1,tronçons différents,paris-street:ancien:518803D200509051594 = tronçons différents
+paris-street:ancien:519402G200509051383,5110,1750602064,Impair,1,même côté,paris-street:ancien:519402G200509051384 = même côté
+paris-street:ancien:519402G200509051384,5110,1750602064,Impair,1,même côté,paris-street:ancien:519402G200509051383 = même côté
+paris-street:ancien:520901D20140203155103,5127,750615792,Pair,2,tronçons différents,paris-street:19162 = tronçons différents | paris-street:ancien:520901G200509052916 = tronçons différents
+paris-street:ancien:520901G200509052916,5127,1750615792,Impair,1,tronçons différents,paris-street:ancien:520901D20140203155103 = tronçons différents
+paris-street:ancien:523001D200509052937,5148,750612867,Pair,1,voies différentes,paris-street:ancien:484305D20081028104022 = voies différentes
+paris-street:ancien:527313D20080902131807,5194,750596909,Pair,2,voies différentes,paris-street:ancien:377702G200509051584 = voies différentes | paris-street:ancien:377702G200509051585 = voies différentes
+paris-street:ancien:527315G20080902131943,5194,1750596894,Impair,3,voies différentes,paris-street:ancien:377702G200509051583 = voies différentes | paris-street:ancien:377702G200509051584 = voies différentes | paris-street:ancien:377702G200509051585 = voies différentes
+paris-street:ancien:536001D200509050720,5285,750612922,Pair,1,même côté,paris-street:ancien:536001D200509050721 = même côté
+paris-street:ancien:536001D200509050721,5285,750612922,Pair,1,même côté,paris-street:ancien:536001D200509050720 = même côté
+paris-street:ancien:538801D200509051479,5311,750604756,Pair,2,tronçons différents,paris-street:45128 = tronçons différents | paris-street:45130 = tronçons différents
+paris-street:ancien:538801D200509051480,5311,750604756,Pair,1,tronçons différents,paris-street:45128 = tronçons différents
+paris-street:ancien:538801G200509051477,5311,1750604756,Impair,1,même côté,paris-street:45128 = même côté
+paris-street:ancien:539701D200509052754,5322,750602464,Pair,1,tronçons différents,paris-street:ancien:539701G200509052753 = tronçons différents
+paris-street:ancien:539701D200509052756,5322,750602464,Pair,2,tronçons différents,paris-street:ancien:539701G200509052753 = tronçons différents | paris-street:ancien:539701G200509052755 = tronçons différents
+paris-street:ancien:539701G200509052751,5322,1750602464,Impair,1,même côté,paris-street:ancien:539701G200509052753 = même côté
+paris-street:ancien:539701G200509052753,5322,1750602464,Impair,3,même côté,paris-street:ancien:539701D200509052754 = tronçons différents | paris-street:ancien:539701D200509052756 = tronçons différents | paris-street:ancien:539701G200509052751 = même côté
+paris-street:ancien:539701G200509052755,5322,1750602464,Impair,1,tronçons différents,paris-street:ancien:539701D200509052756 = tronçons différents
+paris-street:ancien:540107G20111130094708,5328,1750604711,Impair,1,tronçons différents,paris-street:17480 = tronçons différents
+paris-street:ancien:547313D200509052416,5411,750598141,Pair,2,tronçons différents,paris-street:ancien:547313G200509052415 = tronçons différents | paris-street:ancien:547313G200509052417 = tronçons différents
+paris-street:ancien:547313G200509052415,5411,1750598141,Impair,2,situations multiples,paris-street:ancien:547313D200509052416 = tronçons différents | paris-street:ancien:550307D20130918152153 = voies différentes
+paris-street:ancien:547313G200509052417,5411,1750598141,Impair,1,tronçons différents,paris-street:ancien:547313D200509052416 = tronçons différents
+paris-street:ancien:547319G20130820135731,5411,1750599463,Impair,2,voies différentes,paris-street:ancien:554001G20100111100841 = voies différentes | paris-street:ancien:933003D200509054059 = voies différentes
+paris-street:ancien:550307D20130918152153,5439,750598142,Pair,1,voies différentes,paris-street:ancien:547313G200509052415 = voies différentes
+paris-street:ancien:552602D200509052921,5461,750603480,Pair,2,même côté,paris-street:47289 = même côté | paris-street:ancien:552602G200509052924 = tronçons différents
+paris-street:ancien:552602D200509052923,5461,750603480,Pair,2,même côté,paris-street:47289 = même côté | paris-street:ancien:552602G200509052924 = tronçons différents
+paris-street:ancien:552602G200509052924,5461,1750603480,Impair,2,tronçons différents,paris-street:ancien:552602D200509052921 = tronçons différents | paris-street:ancien:552602D200509052923 = tronçons différents
+paris-street:ancien:553401D20070314153112,5469,750604936,Pair,1,tronçons différents,paris-street:ancien:553401G200509052927 = tronçons différents
+paris-street:ancien:553401G200509052927,5469,1750604936,Impair,1,tronçons différents,paris-street:ancien:553401D20070314153112 = tronçons différents
+paris-street:ancien:554001G20100111100841,5475,1750599404,Impair,1,voies différentes,paris-street:ancien:547319G20130820135731 = voies différentes
+paris-street:ancien:559502D200509051789,5523,750598998,Pair,1,tronçons différents,paris-street:ancien:559502G200509051790 = tronçons différents
+paris-street:ancien:559502D20080910112416,5523,750598998,Pair,1,tronçons différents,paris-street:ancien:559502G200509051790 = tronçons différents
+paris-street:ancien:559502G200509051790,5523,1750598998,Impair,2,tronçons différents,paris-street:ancien:559502D200509051789 = tronçons différents | paris-street:ancien:559502D20080910112416 = tronçons différents
+paris-street:ancien:559503D200509051796,5523,750598910,Pair,1,tronçons différents,paris-street:ancien:559504G20080910111555 = tronçons différents
+paris-street:ancien:559503G20080910112003,5523,1750598910,Impair,1,même côté,paris-street:ancien:559504G20080910111555 = même côté
+paris-street:ancien:559504D200509051799,5523,750598835,Pair,3,tronçons différents,paris-street:ancien:559504G20080910111235 = tronçons différents | paris-street:ancien:559504G20080910111351 = tronçons différents | paris-street:ancien:559504G20080910111555 = tronçons différents
+paris-street:ancien:559504G20080910111235,5523,1750598835,Impair,1,tronçons différents,paris-street:ancien:559504D200509051799 = tronçons différents
+paris-street:ancien:559504G20080910111351,5523,1750598835,Impair,1,tronçons différents,paris-street:ancien:559504D200509051799 = tronçons différents
+paris-street:ancien:559504G20080910111555,5523,1750598910,Impair,3,même côté,paris-street:ancien:559503D200509051796 = tronçons différents | paris-street:ancien:559503G20080910112003 = même côté | paris-street:ancien:559504D200509051799 = tronçons différents
+paris-street:ancien:559701G200509052127,5528,1750617466,Impair,1,tronçons différents,paris-street:45212 = tronçons différents
+paris-street:ancien:559701G20100118134819,5528,1750617466,Impair,1,tronçons différents,paris-street:46115 = tronçons différents
+paris-street:ancien:560302G200509052957,5535,1750602849,Impair,2,même côté,paris-street:47275 = tronçons différents | paris-street:ancien:560302G200509052959 = même côté
+paris-street:ancien:560302G200509052959,5535,1750602849,Impair,1,même côté,paris-street:ancien:560302G200509052957 = même côté
+paris-street:ancien:567701D20100119090816,5615,750616678,Pair,1,même côté,paris-street:45380 = même côté
+paris-street:ancien:570807G200509051571,5648,1750600986,Impair,1,même côté,paris-street:ancien:570807G200509051572 = même côté
+paris-street:ancien:570807G200509051572,5648,1750600986,Impair,1,même côté,paris-street:ancien:570807G200509051571 = même côté
+paris-street:ancien:571801D200509051878,5658,750599195,Pair,2,situations multiples,paris-street:ancien:571801G200509051877 = tronçons différents | paris-street:ancien:695502G200509052373 = voies différentes
+paris-street:ancien:571801G200509051877,5658,1750599195,Impair,1,tronçons différents,paris-street:ancien:571801D200509051878 = tronçons différents
+paris-street:ancien:576410D20080922104327,5705,750599366,Pair,1,même côté,paris-street:52506 = même côté
+paris-street:ancien:577802D200509051423,5719,750611293,Pair,1,tronçons différents,paris-street:31791 = tronçons différents
+paris-street:ancien:577802D20111130133238,5719,750611293,Pair,1,tronçons différents,paris-street:31791 = tronçons différents
+paris-street:ancien:577802G200509051421,5719,1750611293,Impair,1,même côté,paris-street:31791 = même côté
+paris-street:ancien:579601D200509052627,5737,750596531,Pair,2,même côté,paris-street:ancien:579601D200509052629 = même côté | paris-street:ancien:579601G200509052626 = tronçons différents
+paris-street:ancien:579601D200509052629,5737,750596531,Pair,1,même côté,paris-street:ancien:579601D200509052627 = même côté
+paris-street:ancien:579601G200509052626,5737,1750596531,Impair,1,tronçons différents,paris-street:ancien:579601D200509052627 = tronçons différents
+paris-street:ancien:579602D200509052633,5737,750596395,Inconnu,1,voies différentes,paris-street:ancien:361501D200509051548 = voies différentes
+paris-street:ancien:583202D20100122125037,5770,750604944,Pair,1,tronçons différents,paris-street:ancien:583202G200509053137 = tronçons différents
+paris-street:ancien:583202G200509053137,5770,1750604944,Impair,2,même côté,paris-street:ancien:583202D20100122125037 = tronçons différents | paris-street:ancien:583202G20100122124955 = même côté
+paris-street:ancien:583202G20100122124955,5770,1750604944,Impair,1,même côté,paris-street:ancien:583202G200509053137 = même côté
+paris-street:ancien:587803D200509052643,5805,750601272,Pair,1,même côté,paris-street:ancien:587803D200509052645 = même côté
+paris-street:ancien:587803D200509052645,5805,750601272,Pair,1,même côté,paris-street:ancien:587803D200509052643 = même côté
+paris-street:ancien:599303D200509051771,5919,750604265,Pair,1,tronçons différents,paris-street:ancien:599303G200509051770 = tronçons différents
+paris-street:ancien:599303D200509051775,5919,750604265,Pair,1,tronçons différents,paris-street:ancien:599303G200509051770 = tronçons différents
+paris-street:ancien:599303G200509051770,5919,1750604265,Impair,2,tronçons différents,paris-street:ancien:599303D200509051771 = tronçons différents | paris-street:ancien:599303D200509051775 = tronçons différents
+paris-street:ancien:599517D20140225150348,5921,750597456,Pair,1,tronçons différents,paris-street:ancien:599517G20111209125330 = tronçons différents
+paris-street:ancien:599517G20111209125330,5921,1750597456,Impair,1,tronçons différents,paris-street:ancien:599517D20140225150348 = tronçons différents
+paris-street:ancien:599705D200509051831,5923,750604296,Pair,1,même côté,paris-street:ancien:599705D20111213093500 = même côté
+paris-street:ancien:599705D20111213093500,5923,750604296,Pair,2,même côté,paris-street:26476 = même côté | paris-street:ancien:599705D200509051831 = même côté
+paris-street:ancien:609201D200509051342,6012,750608535,Pair,1,tronçons différents,paris-street:ancien:609201G200509051341 = tronçons différents
+paris-street:ancien:609201D200509051343,6012,750608535,Pair,1,tronçons différents,paris-street:ancien:609201G200509051341 = tronçons différents
+paris-street:ancien:609201G200509051341,6012,1750608535,Impair,2,tronçons différents,paris-street:ancien:609201D200509051342 = tronçons différents | paris-street:ancien:609201D200509051343 = tronçons différents
+paris-street:ancien:616001D20081014185212,6075,750611533,Pair,2,tronçons différents,paris-street:52281 = tronçons différents | paris-street:ancien:616001G20060303142720 = tronçons différents
+paris-street:ancien:616001G20060303142720,6075,1750611533,Impair,2,situations multiples,paris-street:ancien:304501D20060303142336 = voies différentes | paris-street:ancien:616001D20081014185212 = tronçons différents
+paris-street:ancien:624201D200509052776,6158,750600203,Pair,3,même côté,paris-street:43508 = tronçons différents | paris-street:ancien:238714D20070220133523 = voies différentes | paris-street:ancien:624201D200509052778 = même côté
+paris-street:ancien:624201D200509052778,6158,750600203,Pair,1,même côté,paris-street:ancien:624201D200509052776 = même côté
+paris-street:ancien:626706D200509051367,6183,750605294,Inconnu,1,tronçons différents,paris-street:8470 = tronçons différents
+paris-street:ancien:626717G20081001171152,6183,1750605432,Pair,1,tronçons différents,paris-street:8470 = tronçons différents
+paris-street:ancien:627402D200509051379,6191,750608415,Pair,1,même côté,paris-street:ancien:627402D200509051380 = même côté
+paris-street:ancien:627402D200509051380,6191,750608415,Pair,4,même côté,paris-street:ancien:627402D200509051379 = même côté | paris-street:ancien:627402D200509051382 = même côté | paris-street:ancien:627402G200509051374 = tronçons différents | paris-street:ancien:627402G200509051376 = tronçons différents
+paris-street:ancien:627402D200509051382,6191,750608415,Pair,1,même côté,paris-street:ancien:627402D200509051380 = même côté
+paris-street:ancien:627402G200509051374,6191,1750608415,Impair,1,tronçons différents,paris-street:ancien:627402D200509051380 = tronçons différents
+paris-street:ancien:627402G200509051376,6191,1750608415,Impair,1,tronçons différents,paris-street:ancien:627402D200509051380 = tronçons différents
+paris-street:ancien:641101G20081027152908,6338,1750612539,Impair,1,tronçons différents,paris-street:ancien:641102G20081027152832 = tronçons différents
+paris-street:ancien:641102G20081027152832,6338,1750612528,Impair,1,tronçons différents,paris-street:ancien:641101G20081027152908 = tronçons différents
+paris-street:ancien:645002G200509052086,6376,1750605078,Impair,1,même côté,paris-street:ancien:645002G20060522154714 = même côté
+paris-street:ancien:645002G20060522154714,6376,1750605078,Impair,1,même côté,paris-street:ancien:645002G200509052086 = même côté
+paris-street:ancien:645003G200509052090,6376,1750594739,Impair,1,même côté,paris-street:ancien:645003G20060522153234 = même côté
+paris-street:ancien:645003G20060522153234,6376,1750594739,Impair,1,même côté,paris-street:ancien:645003G200509052090 = même côté
+paris-street:ancien:645006D20060522112305,6376,750604218,Pair,1,tronçons différents,paris-street:ancien:645006G200509052138 = tronçons différents
+paris-street:ancien:645006D20060522112445,6376,750604218,Pair,2,tronçons différents,paris-street:ancien:645006G200509052134 = tronçons différents | paris-street:ancien:645006G200509052138 = tronçons différents
+paris-street:ancien:645006D20060522112552,6376,750604218,Pair,1,tronçons différents,paris-street:ancien:645006G200509052134 = tronçons différents
+paris-street:ancien:645006D20060522112734,6376,750604218,Pair,1,tronçons différents,paris-street:ancien:645006G200509052128 = tronçons différents
+paris-street:ancien:645006G200509052128,6376,1750604218,Impair,1,tronçons différents,paris-street:ancien:645006D20060522112734 = tronçons différents
+paris-street:ancien:645006G200509052134,6376,1750604218,Impair,2,tronçons différents,paris-street:ancien:645006D20060522112445 = tronçons différents | paris-street:ancien:645006D20060522112552 = tronçons différents
+paris-street:ancien:645006G200509052138,6376,1750604218,Impair,2,tronçons différents,paris-street:ancien:645006D20060522112305 = tronçons différents | paris-street:ancien:645006D20060522112445 = tronçons différents
+paris-street:ancien:655504D20100127114119,6498,750616285,Pair,1,tronçons différents,paris-street:ancien:655504G200509053665 = tronçons différents
+paris-street:ancien:655504G200509053665,6498,1750616285,Impair,1,tronçons différents,paris-street:ancien:655504D20100127114119 = tronçons différents
+paris-street:ancien:655507D20081105085618,6498,750616491,Pair,2,même côté,paris-street:ancien:655507D20100119083304 = même côté | paris-street:ancien:655507G200509053675 = tronçons différents
+paris-street:ancien:655507D20100119083304,6498,750616491,Pair,2,même côté,paris-street:ancien:655507D20081105085618 = même côté | paris-street:ancien:655507G200509053677 = tronçons différents
+paris-street:ancien:655507G200509053675,6498,1750616491,Impair,2,même côté,paris-street:ancien:655507D20081105085618 = tronçons différents | paris-street:ancien:655507G200509053677 = même côté
+paris-street:ancien:655507G200509053677,6498,1750616491,Impair,2,même côté,paris-street:ancien:655507D20100119083304 = tronçons différents | paris-street:ancien:655507G200509053675 = même côté
+paris-street:ancien:655508D20081105085952,6498,750616509,Pair,1,voies différentes,paris-street:ancien:881503D200509054405 = voies différentes
+paris-street:ancien:655508G200509053682,6498,1750616509,Impair,1,même côté,paris-street:ancien:655508G20100119083708 = même côté
+paris-street:ancien:655508G20100119083708,6498,1750616509,Impair,1,même côté,paris-street:ancien:655508G200509053682 = même côté
+paris-street:ancien:655512D20060608154013,6498,750616670,Pair,2,tronçons différents,paris-street:44536 = tronçons différents | paris-street:ancien:655512G200509053692 = tronçons différents
+paris-street:ancien:655512G200509053692,6498,1750616670,Impair,2,même côté,paris-street:ancien:655512D20060608154013 = tronçons différents | paris-street:ancien:655512G20100119091032 = même côté
+paris-street:ancien:655512G20100119091032,6498,1750616670,Impair,2,même côté,paris-street:44536 = même côté | paris-street:ancien:655512G200509053692 = même côté
+paris-street:ancien:661601D200509052154,6557,750613253,Pair,1,même côté,paris-street:32034 = même côté
+paris-street:ancien:662201D200509051678,6563,750594243,Pair,1,tronçons différents,paris-street:44933 = tronçons différents
+paris-street:ancien:662201G20091116145748,6563,1750594243,Impair,1,même côté,paris-street:44933 = même côté
+paris-street:ancien:662205D2007082895950,6563,750594234,Pair,2,tronçons différents,paris-street:ancien:662206D20070828101604 = tronçons différents | paris-street:ancien:662206G20070828114044 = tronçons différents
+paris-street:ancien:662206D20070828101604,6563,750594232,Pair,1,tronçons différents,paris-street:ancien:662205D2007082895950 = tronçons différents
+paris-street:ancien:662206G20070828114044,6563,1750594232,Impair,1,tronçons différents,paris-street:ancien:662205D2007082895950 = tronçons différents
+paris-street:ancien:662615D200509053650,6566,750610873,Pair,1,voies différentes,paris-street:ancien:367801D200509051634 = voies différentes
+paris-street:ancien:663101D20111202102210,6571,750607922,Pair,1,voies différentes,paris-street:26451 = voies différentes
+paris-street:ancien:663901G20111128164657,6578,1750612324,Impair,1,même côté,paris-street:52381 = même côté
+paris-street:ancien:663904G200509053684,6578,1750613361,Impair,1,même côté,paris-street:41005 = même côté
+paris-street:ancien:669304D200509052342,6634,750618436,Pair,1,même côté,paris-street:49772 = même côté
+paris-street:ancien:669304D20111103145809,6634,750618436,Pair,1,même côté,paris-street:49772 = même côté
+paris-street:ancien:670001D200509051216,6640,750600359,Pair,1,même côté,paris-street:ancien:670001D200509051218 = même côté
+paris-street:ancien:670001D200509051218,6640,750600359,Pair,2,même côté,paris-street:ancien:670001D200509051216 = même côté | paris-street:ancien:670001D20061114190130 = même côté
+paris-street:ancien:670001D20061114190130,6640,750600359,Pair,1,même côté,paris-street:ancien:670001D200509051218 = même côté
+paris-street:ancien:676901G20061025144725,6709,1750598145,Impair,1,même côté,paris-street:ancien:676901G20061117155103 = même côté
+paris-street:ancien:676901G20061117155103,6709,1750598145,Impair,1,même côté,paris-street:ancien:676901G20061025144725 = même côté
+paris-street:ancien:683813G200509050817,6779,1750614071,Impair,1,tronçons différents,paris-street:42884 = tronçons différents
+paris-street:ancien:683813G200509050819,6779,1750614071,Impair,1,tronçons différents,paris-street:42884 = tronçons différents
+paris-street:ancien:695502G200509052373,6876,1750599281,Impair,1,voies différentes,paris-street:ancien:571801D200509051878 = voies différentes
+paris-street:ancien:697501D20091119154117,6892,750610731,Pair,1,tronçons différents,paris-street:ancien:697501G200509053802 = tronçons différents
+paris-street:ancien:697501G200509053802,6892,1750610731,Impair,1,tronçons différents,paris-street:ancien:697501D20091119154117 = tronçons différents
+paris-street:ancien:700008D20060426112241,6913,750597714,Pair,1,tronçons différents,paris-street:ancien:700008G20111117163439 = tronçons différents
+paris-street:ancien:700008G20111117163439,6913,1750597714,Impair,1,tronçons différents,paris-street:ancien:700008D20060426112241 = tronçons différents
+paris-street:ancien:708702D200509053864,7015,750607898,Pair,1,voies différentes,paris-street:ancien:399601G200509051855 = voies différentes
+paris-street:ancien:708705D200509053873,7015,750608081,Pair,1,même côté,paris-street:ancien:708705D200509053875 = même côté
+paris-street:ancien:708705D200509053875,7015,750608081,Pair,1,même côté,paris-street:ancien:708705D200509053873 = même côté
+paris-street:ancien:722201G20080930135621,7169,1750607461,Impair,1,tronçons différents,paris-street:ancien:722201G20141201152036 = tronçons différents
+paris-street:ancien:722201G20141201152036,7169,1750607378,Impair,1,tronçons différents,paris-street:ancien:722201G20080930135621 = tronçons différents
+paris-street:ancien:725811D200509053048,7208,750598838,Inconnu,1,tronçons différents,paris-street:ancien:725811G200509053052 = tronçons différents
+paris-street:ancien:725811G200509053052,7208,1750598838,Impair,2,situations multiples,paris-street:43505 = voies différentes | paris-street:ancien:725811D200509053048 = tronçons différents
+paris-street:ancien:725815G200509053072,7208,1750599811,Impair,1,même côté,paris-street:21688 = même côté
+paris-street:ancien:737101D200509053232,7332,750600114,Pair,1,tronçons différents,paris-street:ancien:737101G200509053231 = tronçons différents
+paris-street:ancien:737101G200509053229,7332,1750600114,Impair,1,même côté,paris-street:ancien:737101G200509053231 = même côté
+paris-street:ancien:737101G200509053231,7332,1750600114,Impair,3,même côté,paris-street:ancien:737101D200509053232 = tronçons différents | paris-street:ancien:737101G200509053229 = même côté | paris-street:ancien:737101G200509053233 = même côté
+paris-street:ancien:737101G200509053233,7332,1750600114,Impair,1,même côté,paris-street:ancien:737101G200509053231 = même côté
+paris-street:ancien:738008D200509051895,7341,750608732,Pair,1,même côté,paris-street:ancien:738008D200509051897 = même côté
+paris-street:ancien:738008D200509051897,7341,750608732,Pair,2,même côté,paris-street:ancien:738008D200509051895 = même côté | paris-street:ancien:738008D200509051899 = même côté
+paris-street:ancien:738008D200509051899,7341,750608732,Pair,1,même côté,paris-street:ancien:738008D200509051897 = même côté
+paris-street:ancien:740108D20081024113949,7362,750612124,Impair,1,tronçons différents,paris-street:ancien:740108G20100128172043 = tronçons différents
+paris-street:ancien:740108D20081024114034,7362,750612124,Impair,2,tronçons différents,paris-street:ancien:740108G20100128172043 = tronçons différents | paris-street:ancien:740108G20100128172107 = tronçons différents
+paris-street:ancien:740108D20111007110516,7362,750612124,Impair,1,tronçons différents,paris-street:ancien:740108G20100128172107 = tronçons différents
+paris-street:ancien:740108G20100128172043,7362,1750612124,Impair,2,tronçons différents,paris-street:ancien:740108D20081024113949 = tronçons différents | paris-street:ancien:740108D20081024114034 = tronçons différents
+paris-street:ancien:740108G20100128172107,7362,1750612124,Impair,4,tronçons différents,paris-street:ancien:740108D20081024114034 = tronçons différents | paris-street:ancien:740108D20111007110516 = tronçons différents | paris-street:ancien:740121D20111007112015 = tronçons différents | paris-street:ancien:740121G20081024114146 = tronçons différents
+paris-street:ancien:740121D20111007112015,7362,1750612071,Pair,1,tronçons différents,paris-street:ancien:740108G20100128172107 = tronçons différents
+paris-street:ancien:740121G20081024114146,7362,1750612071,Pair,1,tronçons différents,paris-street:ancien:740108G20100128172107 = tronçons différents
+paris-street:ancien:742002D20111216134928,7378,750603894,Pair,2,tronçons différents,paris-street:ancien:742002G200509052297 = tronçons différents | paris-street:ancien:742002G200509052299 = tronçons différents
+paris-street:ancien:742002D20111216134947,7378,750603894,Pair,1,tronçons différents,paris-street:ancien:742002G200509052299 = tronçons différents
+paris-street:ancien:742002D20111216135017,7378,750603894,Pair,2,tronçons différents,paris-street:ancien:742002G200509052297 = tronçons différents | paris-street:ancien:742002G200509052299 = tronçons différents
+paris-street:ancien:742002G200509052295,7378,1750603894,Impair,2,même côté,paris-street:42529 = même côté | paris-street:ancien:742002G200509052297 = même côté
+paris-street:ancien:742002G200509052297,7378,1750603894,Impair,3,même côté,paris-street:ancien:742002D20111216134928 = tronçons différents | paris-street:ancien:742002D20111216135017 = tronçons différents | paris-street:ancien:742002G200509052295 = même côté
+paris-street:ancien:742002G200509052299,7378,1750603894,Impair,3,tronçons différents,paris-street:ancien:742002D20111216134928 = tronçons différents | paris-street:ancien:742002D20111216134947 = tronçons différents | paris-street:ancien:742002D20111216135017 = tronçons différents
+paris-street:ancien:742003D200509052304,7378,750603698,Pair,1,tronçons différents,paris-street:27296 = tronçons différents
+paris-street:ancien:747501G20080814120732,7435,1750596699,Impair,1,même côté,paris-street:ancien:747501G20080814120814 = même côté
+paris-street:ancien:747501G20080814120757,7435,1750596699,Impair,1,même côté,paris-street:ancien:747501G20080814120814 = même côté
+paris-street:ancien:747501G20080814120814,7435,1750596699,Impair,2,même côté,paris-street:ancien:747501G20080814120732 = même côté | paris-street:ancien:747501G20080814120757 = même côté
+paris-street:ancien:747501G20111021105614,7435,1750596699,Impair,2,même côté,paris-street:ancien:747501G20111021143625 = même côté | paris-street:ancien:747501G20131001103117 = même côté
+paris-street:ancien:747501G20111021143625,7435,1750596699,Impair,1,même côté,paris-street:ancien:747501G20111021105614 = même côté
+paris-street:ancien:747501G20131001103117,7435,1750596699,Impair,1,même côté,paris-street:ancien:747501G20111021105614 = même côté
+paris-street:ancien:750409G20111209140222,7458,1750602182,Impair,1,tronçons différents,paris-street:57020 = tronçons différents
+paris-street:ancien:758002G20080910132423,7538,1750598827,Impair,1,tronçons différents,paris-street:45502 = tronçons différents
+paris-street:ancien:758002G20140317152242,7538,1750598827,Impair,1,tronçons différents,paris-street:39302 = tronçons différents
+paris-street:ancien:761205D200509052353,7571,750602981,Pair,1,même côté,paris-street:ancien:761205D200509052355 = même côté
+paris-street:ancien:761205D200509052355,7571,750602981,Pair,2,même côté,paris-street:ancien:761205D200509052353 = même côté | paris-street:ancien:761205D200509052356 = même côté
+paris-street:ancien:761205D200509052356,7571,750602981,Pair,1,même côté,paris-street:ancien:761205D200509052355 = même côté
+paris-street:ancien:761207D200509052364,7571,750602728,Pair,1,même côté,paris-street:ancien:761207D200509052365 = même côté
+paris-street:ancien:761207D200509052365,7571,750602728,Pair,1,même côté,paris-street:ancien:761207D200509052364 = même côté
+paris-street:ancien:763403D20140320150806,7608,750599356,Pair,1,voies différentes,paris-street:24267 = voies différentes
+paris-street:ancien:776602D200509053411,7738,750596882,Pair,1,même côté,paris-street:ancien:776603D200509053412 = même côté
+paris-street:ancien:776603D200509053412,7738,750596882,Pair,2,même côté,paris-street:ancien:776602D200509053411 = même côté | paris-street:ancien:776604D200509053413 = tronçons différents
+paris-street:ancien:776604D200509053413,7738,750596840,Pair,1,tronçons différents,paris-street:ancien:776603D200509053412 = tronçons différents
+paris-street:ancien:777401D20140115103620,7746,750611185,Pair,1,tronçons différents,paris-street:ancien:777401G20140115103455 = tronçons différents
+paris-street:ancien:777401G20140115103455,7746,1750611185,Impair,1,tronçons différents,paris-street:ancien:777401D20140115103620 = tronçons différents
+paris-street:ancien:784508G20081021130542,7819,1750615368,Impair,1,voies différentes,paris-street:ancien:414701D200509052421 = voies différentes
+paris-street:ancien:784804G20140205142725,7820,1750607886,Impair,1,même côté,paris-street:ancien:784804G20140929151754 = même côté
+paris-street:ancien:784804G20140929151754,7820,1750607886,Impair,1,même côté,paris-street:ancien:784804G20140205142725 = même côté
+paris-street:ancien:785301D200509053436,7830,750600146,Pair,1,tronçons différents,paris-street:ancien:785301G200509053433 = tronçons différents
+paris-street:ancien:785301G200509053433,7830,1750600146,Impair,1,tronçons différents,paris-street:ancien:785301D200509053436 = tronçons différents
+paris-street:ancien:789905D200509052097,7890,750605139,Pair,1,même côté,paris-street:ancien:789905D200509052098 = même côté
+paris-street:ancien:789905D200509052098,7890,750605139,Pair,1,même côté,paris-street:ancien:789905D200509052097 = même côté
+paris-street:ancien:790424D200509052211,7897,1750604545,Impair,1,même côté,paris-street:ancien:790424G200509052210 = même côté
+paris-street:ancien:790424D20140213110032,7897,750604545,Pair,2,tronçons différents,paris-street:ancien:790424G200509052210 = tronçons différents | paris-street:ancien:790424G200509052212 = tronçons différents
+paris-street:ancien:790424G200509052210,7897,1750604545,Impair,2,même côté,paris-street:ancien:790424D200509052211 = même côté | paris-street:ancien:790424D20140213110032 = tronçons différents
+paris-street:ancien:790424G200509052212,7897,1750604545,Impair,1,tronçons différents,paris-street:ancien:790424D20140213110032 = tronçons différents
+paris-street:ancien:790436D200509052268,7897,750602265,Pair,2,tronçons différents,paris-street:ancien:790436G200509052267 = tronçons différents | paris-street:ancien:790436G200509052269 = tronçons différents
+paris-street:ancien:790436G200509052267,7897,1750602265,Impair,1,tronçons différents,paris-street:ancien:790436D200509052268 = tronçons différents
+paris-street:ancien:790436G200509052269,7897,1750602265,Impair,1,tronçons différents,paris-street:ancien:790436D200509052268 = tronçons différents
+paris-street:ancien:804528D200509052324,8055,750615611,Pair,1,même côté,paris-street:27706 = même côté
+paris-street:ancien:804528D200509052325,8055,750615611,Pair,1,même côté,paris-street:27706 = même côté
+paris-street:ancien:804528D200509052326,8055,750615611,Pair,1,même côté,paris-street:27706 = même côté
+paris-street:ancien:804528D200509052328,8055,750615611,Pair,1,même côté,paris-street:27706 = même côté
+paris-street:ancien:804528D200509052330,8055,750615611,Pair,1,même côté,paris-street:27706 = même côté
+paris-street:ancien:805501G20140721164606,0019,750598975,Inconnu,1,voies différentes,paris-street:24118 = voies différentes
+paris-street:ancien:809801G200509051025,8094,1750610866,Impair,1,voies différentes,paris-street:58803 = voies différentes
+paris-street:ancien:817406D200509052619,8158,750614268,Pair,1,même côté,paris-street:ancien:817406D20061011170414 = même côté
+paris-street:ancien:817406D200509052621,8158,750614268,Pair,2,même côté,paris-street:ancien:817406D200509052624 = même côté | paris-street:ancien:817406D20061011170414 = même côté
+paris-street:ancien:817406D200509052622,8158,750614268,Pair,2,même côté,paris-street:ancien:817406D200509052624 = même côté | paris-street:ancien:817406D20061011170414 = même côté
+paris-street:ancien:817406D200509052624,8158,750614268,Pair,3,même côté,paris-street:ancien:817406D200509052621 = même côté | paris-street:ancien:817406D200509052622 = même côté | paris-street:ancien:817406D200509052626 = tronçons différents
+paris-street:ancien:817406D200509052626,8158,750614265,Pair,1,tronçons différents,paris-street:ancien:817406D200509052624 = tronçons différents
+paris-street:ancien:817406D20061011170414,8158,750614268,Pair,3,même côté,paris-street:ancien:817406D200509052619 = même côté | paris-street:ancien:817406D200509052621 = même côté | paris-street:ancien:817406D200509052622 = même côté
+paris-street:ancien:820824D200509052189,8197,750607265,Pair,1,même côté,paris-street:ancien:820824D200509052190 = même côté
+paris-street:ancien:820824D200509052190,8197,750607265,Pair,1,même côté,paris-street:ancien:820824D200509052189 = même côté
+paris-street:ancien:825301D20100120125859,8235,750610726,Pair,1,voies différentes,paris-street:ancien:126403D20100120125806 = voies différentes
+paris-street:ancien:825302D200509054091,8235,750611010,Pair,1,voies différentes,paris-street:ancien:923001D200509054536 = voies différentes
+paris-street:ancien:825302G200509054090,8235,1750611010,Impair,1,voies différentes,paris-street:ancien:923001D200509054536 = voies différentes
+paris-street:ancien:826803D200509051609,8247,750595085,Pair,1,tronçons différents,paris-street:43023 = tronçons différents
+paris-street:ancien:826803D20060616150215,8247,750595085,Pair,2,voies différentes,paris-street:ancien:493501G200509051017 = voies différentes | paris-street:ancien:493502D200509051020 = voies différentes
+paris-street:ancien:826803G200509051608,8247,1750595085,Impair,1,même côté,paris-street:43023 = même côté
+paris-street:ancien:833207G200509052581,8305,1750618777,Impair,1,autre référentiel,osm:street:4040527:right = autre référentiel
+paris-street:ancien:836301D200509054147,8331,750616210,Pair,1,voies différentes,paris-street:ancien:382602D200509052208 = voies différentes
+paris-street:ancien:836503D200509052760,8332,750597175,Pair,1,tronçons différents,paris-street:36457 = tronçons différents
+paris-street:ancien:836503G200509052759,8332,1750597175,Impair,1,même côté,paris-street:36457 = même côté
+paris-street:ancien:842602G200509054582,8383,1750602145,Impair,2,voies différentes,paris-street:27258 = voies différentes | paris-street:ancien:427103G20131119113742 = voies différentes
+paris-street:ancien:860601D200509053641,8832,750600577,Pair,1,même côté,paris-street:ancien:860601D20091116172656 = même côté
+paris-street:ancien:860601D20091116172656,8832,750600577,Pair,2,même côté,paris-street:ancien:860601D200509053641 = même côté | paris-street:ancien:860602D20130513172326 = tronçons différents
+paris-street:ancien:860602D20130513172326,8832,750600628,Pair,1,tronçons différents,paris-street:ancien:860601D20091116172656 = tronçons différents
+paris-street:ancien:868202G20081024111750,8905,1750612453,Impair,1,même côté,paris-street:ancien:868202G20100129113830 = même côté
+paris-street:ancien:868202G20100129113830,8905,1750612453,Impair,1,même côté,paris-street:ancien:868202G20081024111750 = même côté
+paris-street:ancien:869914G200509052477,8922,1750604953,Impair,1,même côté,paris-street:ancien:869914G200509052478 = même côté
+paris-street:ancien:869914G200509052478,8922,1750604953,Impair,1,même côté,paris-street:ancien:869914G200509052477 = même côté
+paris-street:ancien:869915G20140224144826,8922,1750604589,Impair,1,même côté,paris-street:49023 = même côté
+paris-street:ancien:872501G200509050634,8949,1750603942,Impair,1,même côté,paris-street:ancien:872501G20111216111117 = même côté
+paris-street:ancien:872501G20111216111117,8949,1750603942,Impair,1,même côté,paris-street:ancien:872501G200509050634 = même côté
+paris-street:ancien:881503D200509054405,8456,750616490,Pair,1,voies différentes,paris-street:ancien:655508D20081105085952 = voies différentes
+paris-street:ancien:884710G200509053850,8482,1750598134,Impair,1,tronçons différents,paris-street:37914 = tronçons différents
+paris-street:ancien:886301D200509051739,8493,750609001,Pair,2,tronçons différents,paris-street:ancien:886301G200509051738 = tronçons différents | paris-street:ancien:886301G200509051740 = tronçons différents
+paris-street:ancien:886301G200509051738,8493,1750609001,Impair,1,tronçons différents,paris-street:ancien:886301D200509051739 = tronçons différents
+paris-street:ancien:886301G200509051740,8493,1750609001,Impair,1,tronçons différents,paris-street:ancien:886301D200509051739 = tronçons différents
+paris-street:ancien:895101G200509052899,8582,1750599472,Impair,1,même côté,paris-street:35604 = même côté
+paris-street:ancien:896904D200509052714,8592,750618361,Pair,1,tronçons différents,paris-street:15222 = tronçons différents
+paris-street:ancien:897401D200509051869,8599,750607614,Pair,1,tronçons différents,paris-street:ancien:897401G20131218100758 = tronçons différents
+paris-street:ancien:897401G20131218100758,8599,1750607614,Impair,1,tronçons différents,paris-street:ancien:897401D200509051869 = tronçons différents
+paris-street:ancien:918802D20081027103120,9154,750602569,Pair,1,même côté,paris-street:ancien:918802D20100114103152 = même côté
+paris-street:ancien:918802D20100114103152,9154,750602569,Pair,1,même côté,paris-street:ancien:918802D20081027103120 = même côté
+paris-street:ancien:918803G200509052586,9154,1750602129,Impair,1,tronçons différents,paris-street:46338 = tronçons différents
+paris-street:ancien:920702D200509051679,9177,750601096,Pair,1,tronçons différents,paris-street:ancien:920702G200509051682 = tronçons différents
+paris-street:ancien:920702G200509051680,9177,1750601096,Impair,1,même côté,paris-street:ancien:920702G200509051682 = même côté
+paris-street:ancien:920702G200509051682,9177,1750601096,Impair,4,même côté,paris-street:7415 = tronçons différents | paris-street:ancien:920702D200509051679 = tronçons différents | paris-street:ancien:920702G200509051680 = même côté | paris-street:ancien:920702G200509051684 = même côté
+paris-street:ancien:920702G200509051684,9177,1750601096,Impair,1,même côté,paris-street:ancien:920702G200509051682 = même côté
+paris-street:ancien:923001D200509054536,9205,750610727,Pair,2,voies différentes,paris-street:ancien:825302D200509054091 = voies différentes | paris-street:ancien:825302G200509054090 = voies différentes
+paris-street:ancien:925304G200509054933,9231,1750611316,Impair,1,voies différentes,paris-street:ancien:379901G200509051720 = voies différentes
+paris-street:ancien:933003D200509054059,9311,750599464,Pair,1,voies différentes,paris-street:ancien:547319G20130820135731 = voies différentes
+paris-street:ancien:936208D20081028111755,9347,750606870,Pair,1,même côté,paris-street:ancien:936208D20081028111809 = même côté
+paris-street:ancien:936208D20081028111809,9347,750606870,Pair,5,même côté,paris-street:ancien:234701D200509051009 = voies différentes | paris-street:ancien:234701G20131224100946 = voies différentes | paris-street:ancien:234702D20100128123130 = voies différentes | paris-street:ancien:936208D20081028111755 = même côté | paris-street:ancien:936208G200509054982 = tronçons différents
+paris-street:ancien:936208G200509054982,9347,1750606870,Impair,1,tronçons différents,paris-street:ancien:936208D20081028111809 = tronçons différents
+paris-street:ancien:936215D20070425144452,9347,750606062,Pair,1,même côté,paris-street:18615 = même côté
+paris-street:ancien:936215G20070425153728,9347,1750606062,Impair,1,tronçons différents,paris-street:18615 = tronçons différents
+paris-street:ancien:939301D200509051953,9389,750609415,Inconnu,1,tronçons différents,paris-street:ancien:939301G200509051956 = tronçons différents
+paris-street:ancien:939301G200509051954,9389,1750609415,Impair,2,même côté,paris-street:ancien:939301G200509051956 = même côté | paris-street:ancien:939301G200509051959 = même côté
+paris-street:ancien:939301G200509051956,9389,1750609415,Impair,4,même côté,paris-street:ancien:939301D200509051953 = tronçons différents | paris-street:ancien:939301G200509051954 = même côté | paris-street:ancien:939301G200509051958 = même côté | paris-street:ancien:939301G20140124150543 = même côté
+paris-street:ancien:939301G200509051958,9389,1750609415,Impair,2,même côté,paris-street:ancien:939301G200509051956 = même côté | paris-street:ancien:939301G200509051959 = même côté
+paris-street:ancien:939301G200509051959,9389,1750609415,Impair,2,même côté,paris-street:ancien:939301G200509051954 = même côté | paris-street:ancien:939301G200509051958 = même côté
+paris-street:ancien:939301G20140124150543,9389,1750609415,Impair,1,même côté,paris-street:ancien:939301G200509051956 = même côté
+paris-street:ancien:948705D200509054210,9477,750598352,Pair,1,même côté,paris-street:ancien:948705D200509054213 = même côté
+paris-street:ancien:948705D200509054213,9477,750598352,Pair,1,même côté,paris-street:ancien:948705D200509054210 = même côté
+paris-street:ancien:962806G200509053112,9675,1750596622,Impair,1,tronçons différents,paris-street:39708 = tronçons différents
+paris-street:ancien:970003D20111208121243,9724,750598987,Pair,1,même côté,paris-street:45695 = même côté
+paris-street:ancien:970003G20091209113923,9724,1750598987,Impair,1,tronçons différents,paris-street:45695 = tronçons différents
+paris-street:ancien:976113D200509055243,9761,750604517,Pair,1,même côté,paris-street:26920 = même côté
+paris-street:ancien:976113G200509055239,9761,1750604517,Impair,1,tronçons différents,paris-street:26920 = tronçons différents
+paris-street:ancien:976115D200509055251,9761,750604779,Pair,1,tronçons différents,paris-street:ancien:976115G200509055252 = tronçons différents
+paris-street:ancien:976115D200509055253,9761,750604779,Pair,1,tronçons différents,paris-street:ancien:976115G200509055252 = tronçons différents
+paris-street:ancien:976115G200509055252,9761,1750604779,Impair,2,tronçons différents,paris-street:ancien:976115D200509055251 = tronçons différents | paris-street:ancien:976115D200509055253 = tronçons différents
+paris-street:ancien:982001D200509052250,9803,750610115,Pair,1,même côté,paris-street:49860 = même côté
+paris-street:ancien:982001D200509052252,9803,750610115,Pair,1,même côté,paris-street:49860 = même côté
+paris-street:ancien:982001G200509052259,9803,1750610115,Impair,1,tronçons différents,paris-street:49860 = tronçons différents
+paris-street:ancien:983806G2007061285507,9816,1750601455,Impair,1,tronçons différents,paris-street:46043 = tronçons différents
+paris-street:ancien:984104D200509054306,9819,750599809,Pair,1,tronçons différents,paris-street:58129 = tronçons différents
+paris-street:ancien:991905G200509055028,9886,1750615822,Impair,1,même côté,paris-street:26464 = même côté
+paris-street:ancien:992405G20140319110119,9893,1750612140,Impair,1,même côté,paris-street:ancien:992405G20140319110230 = même côté
+paris-street:ancien:992405G20140319110230,9893,1750612140,Impair,1,même côté,paris-street:ancien:992405G20140319110119 = même côté
+paris-street:ancien:994201G20080918145628,9917,1750602813,Impair,1,même côté,paris-street:ancien:994201G20100118125047 = même côté
+paris-street:ancien:994201G20100118125047,9917,1750602813,Impair,1,même côté,paris-street:ancien:994201G20080918145628 = même côté
+paris-street:ancien:995701D200509055333,9942,750602058,Pair,2,même côté,paris-street:25830 = même côté | paris-street:46068 = tronçons différents
+paris-street:ancien:998202G20130627155039,9978,1750594332,Impair,1,même côté,paris-street:41032 = même côté
