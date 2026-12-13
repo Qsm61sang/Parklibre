@@ -7,7 +7,8 @@ export function normalize(r, now = Date.now()) {
  const valid = Number.isInteger(n) && Number.isInteger(capacity) && n >= 0 && capacity > 0 && n <= capacity;
  let status = 'unknown';
  if (fresh) {
-  if (r.grp_statut === 1) status = 'closed';
+  if (r.grp_statut === 0 && r.places_disponibles === 'Pas de comptage') status = 'uncounted';
+  else if (r.grp_statut === 1) status = 'closed';
   else if (r.grp_statut === 2) status = 'restricted';
   else if (r.grp_statut === 5 && valid) status = n <= Math.max(0, r.grp_complet || 0) ? 'full' : 'available';
  }
