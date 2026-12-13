@@ -196,14 +196,14 @@ async function main(){
    const ids=await page.evaluate(detail=>localInventories([43.55,7.04],detail).map(r=>r.city).sort(),detailed);
    assert.deepEqual(ids,detailed ? ['antibes','cannes'] : ['antibes']);
   }
-  for(const [city,center] of [['loiret',[47.93382,1.92907]],['tours',[47.393,0.73027]],
+  for(const [city,center] of [['aude',[43.236707,2.103279]],['loircher',[47.52409,1.25032]],['loiret',[47.93382,1.92907]],['tours',[47.393,0.73027]],
    ['bayonne',[43.49245,-1.46401]],['cannes',[43.54987,6.97922]],['annecy',[45.90226,6.12998]],
    ['soissons',[49.38,3.32472]],['orleans',[47.902,1.906]],['antibes',[43.5893,7.1227]],['mont',[48.6115,-1.5077]],['brieuc',[48.5146,-2.7475]]]){
    await page.evaluate(center=>map.setView(center,16,{animate:false}),center);
    await page.waitForFunction(city=>[...parkings,...streets].some(item=>item.id.startsWith(city+':')),city);
    assert(await page.evaluate(city=>{
     const rows=[...parkings,...streets].filter(item=>item.id.startsWith(city+':'));
-    if(['annecy','orleans','soissons'].includes(city)) return rows.every(item=>
+    if(['annecy','orleans','soissons','aude','loircher'].includes(city)) return rows.every(item=>
      !item.fee && !item.referenceRates && comparablePrice(item,120)===null);
     if(['loiret','tours','bayonne','cannes','brieuc'].includes(city)){
      const filter=byId('pmr-filter');

@@ -1,0 +1,873 @@
+city,id,checked,statusPublished,sourceDate,expiry,nearestPeer,distanceMetres,pairs,outsideLedger,reviewAction
+lyon,lyon:gid:1097,True,free,,,,,,,reconstituer la contradiction initiale
+lyon,lyon:gid:1098,True,free,,,osm:way:8010334,12.8,osm:way:8010334,,vérifier accès et identité du parking
+lyon,lyon:gid:5768,True,free,,,lyon:gid:5772,127.8,lyon:gid:5772,,vérifier accès et identité du parking
+lyon,lyon:gid:5772,True,paid,,,lyon:gid:5768,127.8,lyon:gid:5768,,vérifier accès et identité du parking
+lyon,lyon:gid:6113,True,free,,,osm:way:89597006,19,osm:way:89597006,,vérifier accès et identité du parking
+lyon,lyon:gid:6897,True,free,,,osm:way:50416088,33.4,osm:way:50416088,,vérifier accès et identité du parking
+lyon,lyon:gid:6915,True,free,,,osm:way:51268369,15.1,osm:way:51268369,,vérifier accès et identité du parking
+lyon,lyon:gid:7144,True,free,,,osm:node:1710532856,5.8,osm:node:1710532851|osm:node:1710532856,,distinguer les emplacements voisins
+lyon,lyon:gid:8027,True,free,,,osm:way:27528407,27.5,osm:way:27528407,,vérifier accès et identité du parking
+lyon,lyon:gid:8055,True,free,,,,,,,reconstituer la contradiction initiale
+lyon,lyon:gid:8057,True,free,,,osm:way:207099547,17.4,osm:way:207099547,,vérifier accès et identité du parking
+lyon,lyon:gid:8059,True,free,,,osm:way:685283358,28.5,osm:way:685283358,,vérifier accès et identité du parking
+lyon,lyon:gid:8074,True,free,,,,,,,reconstituer la contradiction initiale
+lyon,lyon:gid:8075,True,free,,,,,,,reconstituer la contradiction initiale
+lyon,lyon:gid:8125,True,free,,,osm:way:484901655,16.7,osm:way:484901655,,vérifier accès et identité du parking
+lyon,lyon:gid:8132,True,free,,,osm:way:828258050,19.9,osm:way:828258050,,vérifier accès et identité du parking
+lyon,lyon:gid:8134,True,free,,,osm:way:1004713920,27.8,osm:way:1004713920,,vérifier accès et identité du parking
+lyon,lyon:gid:8135,True,free,,,osm:way:1019401004,20.2,osm:way:1019401004,,vérifier accès et identité du parking
+lyon,lyon:gid:8203,True,free,,,osm:way:29437723,39.1,osm:way:29437723,,vérifier accès et identité du parking
+lyon,lyon:gid:8352,True,free,,,,,,,reconstituer la contradiction initiale
+lyon,lyon:gid:984,True,free,,,,,,,reconstituer la contradiction initiale
+lyon,lyon:gid:985,True,free,,,,,,,reconstituer la contradiction initiale
+lyon,lyon:gid:988,True,free,,,,,,,reconstituer la contradiction initiale
+nantes,naolib-relay:4101,True,,,2027-01-01T00:00:00+01:00,,,,,reconstituer la contradiction initiale
+lyon,osm:node:1710532851,True,paid,2024-03-29T17:40:24Z,,lyon:gid:7144,8.4,lyon:gid:7144,,vérifier accès et identité du parking
+lyon,osm:node:1710532856,True,paid,2024-04-02T15:35:14Z,,lyon:gid:7144,5.8,lyon:gid:7144,,vérifier accès et identité du parking
+paris,osm:node:3474659231,True,free,2024-11-26T14:39:12Z,,paris:75112-P-101,10.4,paris:75112-P-101,paris:75112-P-101,vérifier le voisin hors registre
+paris,osm:street:4039408:left,True,free,2026-09-24T15:24:25Z,,paris-street:13399,2,paris-street:13399|paris-street:ancien:418201D20140314153923|paris-street:ancien:418201G20140314152947|paris-street:ancien:418201G20140314153810,paris-street:13399|paris-street:ancien:418201D20140314153923|paris-street:ancien:418201G20140314152947|paris-street:ancien:418201G20140314153810,vérifier le voisin hors registre
+paris,osm:street:4040527:right,True,paid,2024-12-10T13:00:25Z,,paris-street:ancien:833207G200509052581,5,paris-street:ancien:833207G200509052581,,vérifier tronçon et côté de rue
+lyon,osm:way:1004713920,True,paid,2021-11-29T15:54:31Z,,lyon:gid:8134,27.8,lyon:gid:8134,,vérifier accès et identité du parking
+lyon,osm:way:1019401004,True,paid,2026-03-30T12:31:18Z,,lyon:gid:8135,20.2,lyon:gid:8135,,vérifier accès et identité du parking
+paris,osm:way:1104769504,True,free,2022-10-17T18:07:41Z,,paris-street:26202,7,paris-street:26202,paris-street:26202,vérifier le voisin hors registre
+paris,osm:way:1233494173,True,paid,2023-12-23T10:51:58Z,,paris-street:ancien:205502G200509050700,4.2,paris-street:ancien:205502G200509050700,,vérifier tronçon et côté de rue
+paris,osm:way:1233494174,True,paid,2023-12-23T10:51:58Z,,paris-street:ancien:205502G200509050700,7,paris-street:ancien:205502G200509050700,,vérifier tronçon et côté de rue
+paris,osm:way:1233494175,True,paid,2023-12-23T10:51:58Z,,paris-street:ancien:205502G200509050700,14.2,paris-street:ancien:205502G200509050700,,vérifier tronçon et côté de rue
+paris,osm:way:1234070637,True,paid,2024-01-28T11:32:52Z,,paris-street:ancien:279222G200509051285,18.4,paris-street:ancien:279222G200509051285,,vérifier tronçon et côté de rue
+paris,osm:way:1319278147,True,paid,2024-09-29T16:15:43Z,,paris-street:42276,7.8,paris-street:42276|paris-street:42277,,distinguer les emplacements voisins
+paris,osm:way:1319278156,True,paid,2024-09-29T16:15:43Z,,paris-street:44778,4.6,paris-street:44778,,vérifier tronçon et côté de rue
+paris,osm:way:1319278158,True,paid,2024-09-29T16:15:43Z,,paris-street:ancien:351802D20080925101934,7.3,paris-street:ancien:351802D20080925101934,,vérifier tronçon et côté de rue
+paris,osm:way:1363131105,True,free,2025-03-04T15:46:33Z,,paris-street:ancien:964301G20100113144350,8.2,paris-street:ancien:964301D200509052710|paris-street:ancien:964301G20100113144350,paris-street:ancien:964301D200509052710|paris-street:ancien:964301G20100113144350,vérifier le voisin hors registre
+lyon,osm:way:207099547,True,paid,2020-09-13T14:17:21Z,,lyon:gid:8057,17.4,lyon:gid:8057,,vérifier accès et identité du parking
+lyon,osm:way:216062058,True,paid,2021-10-25T16:50:21Z,,,,,,reconstituer la contradiction initiale
+lyon,osm:way:236331979,True,paid,2024-09-16T00:43:15Z,,,,,,reconstituer la contradiction initiale
+lyon,osm:way:27528407,True,paid,2022-07-06T21:38:36Z,,lyon:gid:8027,27.5,lyon:gid:8027,,vérifier accès et identité du parking
+lyon,osm:way:29179481,True,paid,2026-06-30T10:23:57Z,,,,,,reconstituer la contradiction initiale
+lyon,osm:way:29437723,True,paid,2020-06-20T09:57:23Z,,lyon:gid:8203,39.1,lyon:gid:8203,,vérifier accès et identité du parking
+lyon,osm:way:31651132,True,free,2022-05-30T15:15:41Z,,lyon:gid:1076,25.7,lyon:gid:1076,lyon:gid:1076,vérifier le voisin hors registre
+lyon,osm:way:484901651,True,paid,2026-08-07T16:18:04Z,,,,,,reconstituer la contradiction initiale
+lyon,osm:way:484901655,True,paid,2023-09-05T11:07:43Z,,lyon:gid:8125,16.7,lyon:gid:8125,,vérifier accès et identité du parking
+lyon,osm:way:50416088,True,paid,2019-06-17T20:41:45Z,,lyon:gid:6897,33.4,lyon:gid:6897,,vérifier accès et identité du parking
+lyon,osm:way:50651951,True,paid,2022-10-02T13:49:24Z,,,,,,reconstituer la contradiction initiale
+nantes,osm:way:508000546,True,free,2026-02-11T12:51:52Z,,,,,,reconstituer la contradiction initiale
+lyon,osm:way:51268369,True,paid,2022-09-24T09:20:07Z,,lyon:gid:6915,15.1,lyon:gid:6915,,vérifier accès et identité du parking
+lyon,osm:way:51570009,True,free,2023-06-25T10:47:03Z,,lyon:gid:998,14.2,lyon:gid:998,lyon:gid:998,vérifier le voisin hors registre
+lyon,osm:way:685283358,True,paid,2024-06-04T08:25:29Z,,lyon:gid:8059,28.5,lyon:gid:8059,,vérifier accès et identité du parking
+paris,osm:way:688713631,True,paid,2022-02-19T14:01:52Z,,paris-street:4729,7.6,paris-street:4729|paris-street:ancien:321704D200509050701,,distinguer les emplacements voisins
+paris,osm:way:688713632,True,paid,2022-02-19T14:04:28Z,,paris-street:4729,4,paris-street:4729,,vérifier tronçon et côté de rue
+lyon,osm:way:8010332,True,paid,2024-03-09T18:56:30Z,,,,,,reconstituer la contradiction initiale
+lyon,osm:way:8010334,True,paid,2024-03-09T18:56:30Z,,lyon:gid:1098,12.8,lyon:gid:1098,,vérifier accès et identité du parking
+lyon,osm:way:828258050,True,paid,2021-09-19T07:36:08Z,,lyon:gid:8132,19.9,lyon:gid:8132,,vérifier accès et identité du parking
+lyon,osm:way:850540090,True,free,2025-10-04T10:17:53Z,,,,,,reconstituer la contradiction initiale
+lyon,osm:way:86250897,True,free,2024-03-09T18:56:30Z,,lyon:gid:8387,24.8,lyon:gid:8387,lyon:gid:8387,vérifier le voisin hors registre
+lyon,osm:way:89597006,True,paid,2018-04-23T10:02:02Z,,lyon:gid:6113,19,lyon:gid:6113,,vérifier accès et identité du parking
+paris,osm:way:918290889,True,free,2021-05-18T17:00:23Z,,paris-street:ancien:Z63305D20100128132904,0.8,paris-street:ancien:Z63305D20100128132904|paris-street:ancien:Z63305G20100128132926,paris-street:ancien:Z63305D20100128132904|paris-street:ancien:Z63305G20100128132926,vérifier le voisin hors registre
+paris,paris-street:15222,True,free,2022-08-10,2023-02-06T00:00:00.000Z,paris-street:ancien:896904D200509052714,12.7,paris-street:ancien:896904D200509052714,,vérifier tronçon et côté de rue
+paris,paris-street:15446,True,paid,2020-08-19,,paris-street:27706,19.2,paris-street:27706,,vérifier tronçon et côté de rue
+paris,paris-street:16466,True,paid,2022-06-09,,paris-street:45381,11.7,paris-street:45381,,vérifier tronçon et côté de rue
+paris,paris-street:17480,True,free,2024-04-18,2024-10-15T00:00:00.000Z,paris-street:ancien:540107G20111130094708,24.2,paris-street:ancien:540107G20111130094708,,vérifier tronçon et côté de rue
+paris,paris-street:18615,True,free,2021-12-13,2022-06-11T00:00:00.000Z,paris-street:ancien:936215G20070425153728,6.4,paris-street:ancien:936215D20070425144452|paris-street:ancien:936215G20070425153728,,distinguer les emplacements voisins
+paris,paris-street:19097,True,free,2019-01-04,2019-07-03T00:00:00.000Z,paris-street:ancien:341501D200509051891,17.3,paris-street:ancien:341501D200509051891,,vérifier tronçon et côté de rue
+paris,paris-street:19162,True,paid,2019-01-04,,paris-street:ancien:520901D20140203155103,8.6,paris-street:ancien:520901D20140203155103,,vérifier tronçon et côté de rue
+paris,paris-street:20583,True,paid,2021-11-03,,paris-street:42159,21.8,paris-street:42159,,vérifier tronçon et côté de rue
+paris,paris-street:2072,True,paid,2022-08-23,,paris-street:ancien:337906D20140124120253,16.6,paris-street:ancien:337906D20140124120253,,vérifier tronçon et côté de rue
+paris,paris-street:21672,True,free,2026-07-31,2027-01-27T00:00:00.000Z,paris-street:ancien:074909D20111214103251,15.7,paris-street:ancien:074909D20111214103251,,vérifier tronçon et côté de rue
+paris,paris-street:21688,True,paid,2022-07-12,,paris-street:ancien:725815G200509053072,24.2,paris-street:ancien:725815G200509053072,,vérifier tronçon et côté de rue
+paris,paris-street:22459,True,paid,2024-04-18,,paris-street:ancien:474801G200509051285,8.7,paris-street:9441|paris-street:ancien:474801G200509051285,,distinguer les emplacements voisins
+paris,paris-street:22701,True,free,2022-05-18,2022-11-14T00:00:00.000Z,paris-street:ancien:512206G20080826130443,5.7,paris-street:ancien:512206D200509051578|paris-street:ancien:512206G20080826130443,,distinguer les emplacements voisins
+paris,paris-street:2290,True,free,2026-12-07,2027-06-05T00:00:00.000Z,paris-street:ancien:351819G200509050844,14.9,paris-street:ancien:351819G200509050844,,vérifier tronçon et côté de rue
+paris,paris-street:24118,True,paid,2024-04-18,,paris-street:43267,12.9,paris-street:43267|paris-street:ancien:805501G20140721164606,,distinguer les emplacements voisins
+paris,paris-street:24267,True,free,2021-06-01,2021-11-28T00:00:00.000Z,paris-street:ancien:763403D20140320150806,15.5,paris-street:ancien:763403D20140320150806,,vérifier tronçon et côté de rue
+paris,paris-street:24437,True,paid,2023-05-03,,paris-street:ancien:337906D20111118165322,22.2,paris-street:ancien:337906D20111118165322,,vérifier tronçon et côté de rue
+paris,paris-street:24821,True,paid,2019-01-04,,paris-street:ancien:249413D2006060790637,19,paris-street:ancien:249413D2006060790637,,vérifier tronçon et côté de rue
+paris,paris-street:24843,True,paid,2021-05-21,,paris-street:ancien:249414D20140307104109,21.9,paris-street:ancien:249414D20140307104109,,vérifier tronçon et côté de rue
+paris,paris-street:25315,True,free,2019-01-04,2019-07-03T00:00:00.000Z,paris-street:38386,15.6,paris-street:38386|paris-street:ancien:414103D200509052034,,distinguer les emplacements voisins
+paris,paris-street:25828,True,free,2019-01-04,2019-07-03T00:00:00.000Z,paris-street:ancien:001208D200509050062,8.6,paris-street:44381|paris-street:ancien:001208D200509050062|paris-street:ancien:001208G20081031132824,,distinguer les emplacements voisins
+paris,paris-street:25829,True,paid,2022-03-08,,paris-street:ancien:001208D200509050064,23.7,paris-street:ancien:001208D200509050064,,vérifier tronçon et côté de rue
+paris,paris-street:25830,True,free,2022-08-17,2023-02-13T00:00:00.000Z,paris-street:ancien:995701D200509055333,14.4,paris-street:ancien:995701D200509055333,,vérifier tronçon et côté de rue
+paris,paris-street:26299,True,free,2020-08-21,2021-02-17T00:00:00.000Z,paris-street:44769,16.8,paris-street:44769|paris-street:ancien:337906D20140124120343,,distinguer les emplacements voisins
+paris,paris-street:26340,True,paid,2022-10-04,,paris-street:9441,18.7,paris-street:9441,,vérifier tronçon et côté de rue
+paris,paris-street:26408,True,paid,2019-04-30,,paris-street:ancien:281608G200509051318,18.8,paris-street:ancien:281608G200509051318,,vérifier tronçon et côté de rue
+paris,paris-street:26451,True,free,2024-06-17,2024-12-14T00:00:00.000Z,paris-street:ancien:663101D20111202102210,20.4,paris-street:ancien:663101D20111202102210,,vérifier tronçon et côté de rue
+paris,paris-street:26464,True,free,2019-05-22,2019-11-18T00:00:00.000Z,paris-street:ancien:991905G200509055028,11,paris-street:ancien:991905G200509055028,,vérifier tronçon et côté de rue
+paris,paris-street:26475,True,paid,2022-08-03,,paris-street:ancien:203101D200509050467,24.1,paris-street:ancien:203101D200509050467,,vérifier tronçon et côté de rue
+paris,paris-street:26476,True,paid,2019-05-22,,paris-street:ancien:599705D20111213093500,11.3,paris-street:ancien:599705D20111213093500,,vérifier tronçon et côté de rue
+paris,paris-street:26806,True,free,2022-04-13,2022-10-10T00:00:00.000Z,paris-street:26812,9.4,paris-street:26811|paris-street:26812,,distinguer les emplacements voisins
+paris,paris-street:26807,True,free,2022-04-13,2022-10-10T00:00:00.000Z,paris-street:26811,9.2,paris-street:26811|paris-street:26812,,distinguer les emplacements voisins
+paris,paris-street:26808,True,free,2022-04-13,2022-10-10T00:00:00.000Z,paris-street:26811,14.4,paris-street:26811,,vérifier tronçon et côté de rue
+paris,paris-street:26811,True,paid,2022-10-11,,paris-street:26807,9.2,paris-street:26806|paris-street:26807|paris-street:26808,,distinguer les emplacements voisins
+paris,paris-street:26812,True,paid,2022-10-11,,paris-street:26806,9.4,paris-street:26806|paris-street:26807|paris-street:26813,,distinguer les emplacements voisins
+paris,paris-street:26813,True,free,2022-04-13,2022-10-10T00:00:00.000Z,paris-street:26812,13.9,paris-street:26812,,vérifier tronçon et côté de rue
+paris,paris-street:26815,True,paid,2021-06-29,,paris-street:26816,7.1,paris-street:26816,,vérifier tronçon et côté de rue
+paris,paris-street:26816,True,free,2021-06-29,2021-12-26T00:00:00.000Z,paris-street:26818,6.8,paris-street:26815|paris-street:26817|paris-street:26818|paris-street:26819|paris-street:26820|paris-street:26821,,distinguer les emplacements voisins
+paris,paris-street:26817,True,paid,2019-06-25,,paris-street:26816,9.7,paris-street:26816,,vérifier tronçon et côté de rue
+paris,paris-street:26818,True,paid,2021-06-30,,paris-street:26816,6.8,paris-street:26816,,vérifier tronçon et côté de rue
+paris,paris-street:26819,True,paid,2019-06-25,,paris-street:26816,10,paris-street:26816,,vérifier tronçon et côté de rue
+paris,paris-street:26820,True,paid,2019-06-25,,paris-street:26816,16.1,paris-street:26816,,vérifier tronçon et côté de rue
+paris,paris-street:26821,True,paid,2019-06-25,,paris-street:26816,22.8,paris-street:26816,,vérifier tronçon et côté de rue
+paris,paris-street:26920,True,free,2022-02-28,2022-08-27T00:00:00.000Z,paris-street:ancien:976113G200509055239,13.1,paris-street:ancien:976113D200509055243|paris-street:ancien:976113G200509055239,,distinguer les emplacements voisins
+paris,paris-street:26939,True,paid,2019-07-08,,paris-street:ancien:450204G20091117180139,6,paris-street:ancien:450204G20091117180139,,vérifier tronçon et côté de rue
+paris,paris-street:27112,True,free,2020-08-31,2021-02-27T00:00:00.000Z,paris-street:ancien:172312G200509050487,16,paris-street:ancien:172312G200509050487,,vérifier tronçon et côté de rue
+paris,paris-street:27258,True,free,2022-05-03,2022-10-30T00:00:00.000Z,paris-street:ancien:427102G200509052104,16.4,paris-street:ancien:427102G200509052104|paris-street:ancien:427102G200509052105|paris-street:ancien:842602G200509054582,,distinguer les emplacements voisins
+paris,paris-street:27261,True,free,2019-08-29,2020-02-25T00:00:00.000Z,paris-street:ancien:427102G200509052102,13.9,paris-street:ancien:427102G200509052101|paris-street:ancien:427102G200509052102,,distinguer les emplacements voisins
+paris,paris-street:27264,True,paid,2019-08-29,,paris-street:ancien:427103G20131119113742,24,paris-street:ancien:427103G20131119113742,,vérifier tronçon et côté de rue
+paris,paris-street:2728,True,free,2022-05-16,2022-11-12T00:00:00.000Z,paris-street:ancien:411001D20131203142738,22.1,paris-street:ancien:411001D20131203142738|paris-street:ancien:411001D20131203142826,,distinguer les emplacements voisins
+paris,paris-street:27296,True,free,2022-06-21,2022-12-18T00:00:00.000Z,paris-street:ancien:742003D200509052304,20.5,paris-street:ancien:742003D200509052304,,vérifier tronçon et côté de rue
+paris,paris-street:27310,True,paid,2025-12-24,,paris-street:ancien:083302D200509050185,18.6,paris-street:ancien:083302D200509050185,,vérifier tronçon et côté de rue
+paris,paris-street:27341,True,paid,2022-08-22,,paris-street:ancien:279222G200509051285,9.1,paris-street:ancien:279222G200509051285,,vérifier tronçon et côté de rue
+paris,paris-street:27706,True,free,2019-11-04,2020-05-02T00:00:00.000Z,paris-street:ancien:804528D200509052324,6,paris-street:15446|paris-street:27707|paris-street:ancien:804528D200509052324|paris-street:ancien:804528D200509052325|paris-street:ancien:804528D200509052326|paris-street:ancien:804528D200509052328|paris-street:ancien:804528D200509052330,,distinguer les emplacements voisins
+paris,paris-street:27707,True,paid,2020-08-19,,paris-street:27706,6.5,paris-street:27706,,vérifier tronçon et côté de rue
+paris,paris-street:27854,True,free,2022-04-06,2022-10-03T00:00:00.000Z,paris-street:ancien:283002G200509051431,5.8,paris-street:ancien:283002D20140113172257|paris-street:ancien:283002G200509051431,,distinguer les emplacements voisins
+paris,paris-street:27872,True,free,2022-03-25,2022-09-21T00:00:00.000Z,paris-street:ancien:166307D20060322143522,24.9,paris-street:ancien:166307D20060322143522,,vérifier tronçon et côté de rue
+paris,paris-street:30657,True,paid,2022-01-24,,paris-street:43926,22,paris-street:43926,,vérifier tronçon et côté de rue
+paris,paris-street:30674,True,paid,2022-01-24,,paris-street:43926,23.9,paris-street:43926,,vérifier tronçon et côté de rue
+paris,paris-street:31791,True,free,2021-06-03,2021-11-30T00:00:00.000Z,paris-street:ancien:577802D20111130133238,15.8,paris-street:ancien:577802D200509051423|paris-street:ancien:577802D20111130133238|paris-street:ancien:577802G200509051421,,distinguer les emplacements voisins
+paris,paris-street:32034,True,free,2022-06-10,2022-12-07T00:00:00.000Z,paris-street:ancien:661601D200509052154,8.8,paris-street:ancien:281605G20111123120639|paris-street:ancien:661601D200509052154,,distinguer les emplacements voisins
+paris,paris-street:35074,True,paid,2022-04-06,,paris-street:39936,7.3,paris-street:39936,,vérifier tronçon et côté de rue
+paris,paris-street:35604,True,free,2021-12-20,2022-06-18T00:00:00.000Z,paris-street:ancien:895101G200509052899,5.4,paris-street:ancien:895101G200509052899,,vérifier tronçon et côté de rue
+paris,paris-street:35608,True,paid,2022-08-24,,paris-street:ancien:381402G200509050908,11.4,paris-street:ancien:381402G200509050908,,vérifier tronçon et côté de rue
+paris,paris-street:35749,True,paid,2025-05-16,,paris-street:54080,19.8,paris-street:54080,,vérifier tronçon et côté de rue
+paris,paris-street:36457,True,free,2024-12-10,2025-06-08T00:00:00.000Z,paris-street:ancien:836503D200509052760,9,paris-street:ancien:836503D200509052760|paris-street:ancien:836503G200509052759,,distinguer les emplacements voisins
+paris,paris-street:36789,True,free,2021-05-21,2021-11-17T00:00:00.000Z,paris-street:39412,4.7,paris-street:39412|paris-street:ancien:249414D20140228145842,,distinguer les emplacements voisins
+paris,paris-street:37120,True,paid,2020-09-01,,paris-street:ancien:116104G200509050507,7,paris-street:ancien:116104G200509050507,,vérifier tronçon et côté de rue
+paris,paris-street:37646,True,paid,2023-09-07,,paris-street:37647,7.3,paris-street:37647,,vérifier tronçon et côté de rue
+paris,paris-street:37647,True,free,2023-09-07,2024-03-05T00:00:00.000Z,paris-street:37646,7.3,paris-street:37646|paris-street:37648|paris-street:37681,,distinguer les emplacements voisins
+paris,paris-street:37648,True,paid,2023-09-07,,paris-street:37647,7.4,paris-street:37647,,vérifier tronçon et côté de rue
+paris,paris-street:37681,True,paid,2023-09-07,,paris-street:37647,7.5,paris-street:37647,,vérifier tronçon et côté de rue
+paris,paris-street:37719,True,paid,2022-04-08,,paris-street:44738,16.9,paris-street:44738,,vérifier tronçon et côté de rue
+paris,paris-street:37740,True,paid,2026-03-25,,paris-street:58129,15.8,paris-street:58129,,vérifier tronçon et côté de rue
+paris,paris-street:37914,True,paid,2021-07-07,,paris-street:ancien:884710G200509053850,15.1,paris-street:ancien:884710G200509053850,,vérifier tronçon et côté de rue
+paris,paris-street:38386,True,paid,2025-09-17,,paris-street:25315,15.6,paris-street:25315,,vérifier tronçon et côté de rue
+paris,paris-street:39055,True,free,2021-04-08,2021-10-05T00:00:00.000Z,paris-street:ancien:356202D200509050818,22.6,paris-street:ancien:356202D200509050818,,vérifier tronçon et côté de rue
+paris,paris-street:39056,True,free,2021-04-08,2021-10-05T00:00:00.000Z,paris-street:ancien:356202G20100126132414,18.8,paris-street:ancien:356202D200509050820|paris-street:ancien:356202G20100126132414,,distinguer les emplacements voisins
+paris,paris-street:39302,True,free,2022-06-22,2022-12-19T00:00:00.000Z,paris-street:ancien:758002G20140317152242,6,paris-street:ancien:758002G20140317152242,,vérifier tronçon et côté de rue
+paris,paris-street:39412,True,paid,2021-05-21,,paris-street:36789,4.7,paris-street:36789,,vérifier tronçon et côté de rue
+paris,paris-street:39496,True,free,2021-06-01,2021-11-28T00:00:00.000Z,paris-street:ancien:083321G20081023175700,10.5,paris-street:ancien:083321G20081023175700,,vérifier tronçon et côté de rue
+paris,paris-street:39527,True,free,2021-06-02,2021-11-29T00:00:00.000Z,paris-street:ancien:013301G20080801121425,23.8,paris-street:ancien:013301G20080801121425,,vérifier tronçon et côté de rue
+paris,paris-street:39533,True,paid,2023-06-20,,paris-street:49794,15,paris-street:49794,,vérifier tronçon et côté de rue
+paris,paris-street:39540,True,paid,2021-11-15,,paris-street:42884,17.3,paris-street:42884,,vérifier tronçon et côté de rue
+paris,paris-street:39708,True,free,2021-06-23,2021-12-20T00:00:00.000Z,paris-street:ancien:962806G200509053112,5.5,paris-street:ancien:962806G200509053112,,vérifier tronçon et côté de rue
+paris,paris-street:39936,True,free,2021-07-13,2022-01-09T00:00:00.000Z,paris-street:35074,7.3,paris-street:35074,,vérifier tronçon et côté de rue
+paris,paris-street:40780,True,free,2022-11-03,2023-05-02T00:00:00.000Z,paris-street:46511,5.6,paris-street:46511,,vérifier tronçon et côté de rue
+paris,paris-street:40797,True,free,2021-09-23,2022-03-22T00:00:00.000Z,paris-street:ancien:159501D20100127131225,23.5,paris-street:ancien:159501D20100127131225,,vérifier tronçon et côté de rue
+paris,paris-street:41005,True,free,2024-10-30,2025-04-28T00:00:00.000Z,paris-street:ancien:663904G200509053684,18.2,paris-street:ancien:663904G200509053684,,vérifier tronçon et côté de rue
+paris,paris-street:41032,True,free,2021-10-05,2022-04-03T00:00:00.000Z,paris-street:ancien:998202G20130627155039,24.5,paris-street:ancien:998202G20130627155039,,vérifier tronçon et côté de rue
+paris,paris-street:41093,True,free,2021-10-11,2022-04-09T00:00:00.000Z,paris-street:ancien:443701D200509051737,7.1,paris-street:ancien:443701D200509051737|paris-street:ancien:443701D200509051738|paris-street:ancien:443701D20060315174120,,distinguer les emplacements voisins
+paris,paris-street:41998,True,free,2023-07-04,2023-12-31T00:00:00.000Z,paris-street:ancien:066402G200509050126,12.8,paris-street:ancien:066402D200509050127|paris-street:ancien:066402G200509050126,,distinguer les emplacements voisins
+paris,paris-street:42159,True,free,2021-11-03,2022-05-02T00:00:00.000Z,paris-street:ancien:270001D20100114094136,7.6,paris-street:20583|paris-street:ancien:270001D20100114094136,,distinguer les emplacements voisins
+paris,paris-street:42276,True,free,2021-11-05,2022-05-04T00:00:00.000Z,osm:way:1319278147,7.8,osm:way:1319278147|paris-street:ancien:351810D200509050803,,distinguer les emplacements voisins
+paris,paris-street:42277,True,free,2021-11-05,2022-05-04T00:00:00.000Z,osm:way:1319278147,12.9,osm:way:1319278147,,vérifier tronçon et côté de rue
+paris,paris-street:42384,True,free,2026-02-18,2026-08-17T00:00:00.000Z,paris-street:57409,8.7,paris-street:57409,,vérifier tronçon et côté de rue
+paris,paris-street:42482,True,paid,2022-02-08,,paris-street:ancien:453502G200509050646,16.7,paris-street:ancien:453502G200509050646,,vérifier tronçon et côté de rue
+paris,paris-street:42529,True,paid,2022-06-21,,paris-street:ancien:742002G200509052295,8.8,paris-street:ancien:742002G200509052295,,vérifier tronçon et côté de rue
+paris,paris-street:42884,True,free,2021-11-15,2022-05-14T00:00:00.000Z,paris-street:ancien:683813G200509050817,7.2,paris-street:39540|paris-street:ancien:683813G200509050817|paris-street:ancien:683813G200509050819,,distinguer les emplacements voisins
+paris,paris-street:42953,True,free,2023-07-12,2024-01-08T00:00:00.000Z,paris-street:ancien:297403D200509051008,24.4,paris-street:ancien:297403D200509051008,,vérifier tronçon et côté de rue
+paris,paris-street:43023,True,free,2022-08-04,2023-01-31T00:00:00.000Z,paris-street:ancien:493502D200509051020,21.1,paris-street:ancien:493502D200509051020|paris-street:ancien:493502D200509051021|paris-street:ancien:826803D200509051609|paris-street:ancien:826803G200509051608,,distinguer les emplacements voisins
+paris,paris-street:43213,True,paid,2024-04-18,,paris-street:ancien:501002G200509051509,22.4,paris-street:ancien:501002G200509051509,,vérifier tronçon et côté de rue
+paris,paris-street:43267,True,free,2022-07-13,2023-01-09T00:00:00.000Z,paris-street:24118,12.9,paris-street:24118,,vérifier tronçon et côté de rue
+paris,paris-street:43505,True,paid,2022-10-20,,paris-street:ancien:725811G200509053052,24.6,paris-street:ancien:725811G200509053052,,vérifier tronçon et côté de rue
+paris,paris-street:43508,True,paid,2022-08-30,,paris-street:ancien:624201D200509052776,15.9,paris-street:ancien:624201D200509052776,,vérifier tronçon et côté de rue
+paris,paris-street:43907,True,paid,2025-10-13,,paris-street:45722,6.2,paris-street:45722,,vérifier tronçon et côté de rue
+paris,paris-street:43926,True,free,2022-01-24,2022-07-23T00:00:00.000Z,paris-street:30657,22,paris-street:30657|paris-street:30674,,distinguer les emplacements voisins
+paris,paris-street:44270,True,free,2022-02-24,2022-08-23T00:00:00.000Z,paris-street:ancien:431407G200509050867,8.5,paris-street:ancien:082505D2006112192655|paris-street:ancien:431407G200509050867,,distinguer les emplacements voisins
+paris,paris-street:44381,True,paid,2022-03-08,,paris-street:25828,9.9,paris-street:25828|paris-street:ancien:001208D200509050064,,distinguer les emplacements voisins
+paris,paris-street:44476,True,paid,2024-04-18,,paris-street:44477,8.7,paris-street:44477,,vérifier tronçon et côté de rue
+paris,paris-street:44477,True,free,2022-03-18,2022-09-14T00:00:00.000Z,paris-street:44476,8.7,paris-street:44476|paris-street:ancien:071501G200509050086,,distinguer les emplacements voisins
+paris,paris-street:44536,True,free,2022-03-25,2022-09-21T00:00:00.000Z,paris-street:ancien:655512D20060608154013,17.9,paris-street:ancien:655512D20060608154013|paris-street:ancien:655512G20100119091032,,distinguer les emplacements voisins
+paris,paris-street:44555,True,free,2022-03-29,2022-09-25T00:00:00.000Z,paris-street:ancien:204901G20080925095447,12.8,paris-street:ancien:204901G20080925095447,,vérifier tronçon et côté de rue
+paris,paris-street:44725,True,free,2022-04-08,2022-10-05T00:00:00.000Z,paris-street:ancien:311301G200509051604,8.8,paris-street:ancien:311301G200509051602|paris-street:ancien:311301G200509051604,,distinguer les emplacements voisins
+paris,paris-street:44738,True,free,2022-04-08,2022-10-05T00:00:00.000Z,paris-street:37719,16.9,paris-street:37719,,vérifier tronçon et côté de rue
+paris,paris-street:44764,True,free,2022-04-11,2022-10-08T00:00:00.000Z,paris-street:ancien:334501D20100114171030,15,paris-street:ancien:334501D20100114171030|paris-street:ancien:334501G20140318142427,,distinguer les emplacements voisins
+paris,paris-street:44769,True,paid,2022-08-23,,paris-street:26299,16.8,paris-street:26299,,vérifier tronçon et côté de rue
+paris,paris-street:44778,True,free,2022-05-13,2022-11-09T00:00:00.000Z,osm:way:1319278156,4.6,osm:way:1319278156,,vérifier tronçon et côté de rue
+paris,paris-street:44793,True,free,2022-04-14,2022-10-11T00:00:00.000Z,paris-street:ancien:291703G20130719112027,16.8,paris-street:ancien:291703G20130719112027,,vérifier tronçon et côté de rue
+paris,paris-street:44852,True,free,2022-04-28,2022-10-25T00:00:00.000Z,paris-street:ancien:392701D20131209162425,10.3,paris-street:ancien:392701D20131209162425,,vérifier tronçon et côté de rue
+paris,paris-street:44913,True,paid,2022-05-03,,paris-street:ancien:427103D20130515171850,8.4,paris-street:ancien:427103D20130515171850|paris-street:ancien:427103D20130515171951,,distinguer les emplacements voisins
+paris,paris-street:44915,True,paid,2022-08-24,,paris-street:ancien:427103D20130515171951,20.6,paris-street:ancien:427103D20130515171951,,vérifier tronçon et côté de rue
+paris,paris-street:44918,True,free,2024-04-18,2024-10-15T00:00:00.000Z,paris-street:ancien:430401G200509051158,12,paris-street:ancien:430401D200509051159|paris-street:ancien:430401D200509051161|paris-street:ancien:430401G200509051158|paris-street:ancien:430401G200509051160,,distinguer les emplacements voisins
+paris,paris-street:44933,True,free,2026-07-09,2027-01-05T00:00:00.000Z,paris-street:ancien:662201G20091116145748,6.4,paris-street:ancien:662201D200509051678|paris-street:ancien:662201G20091116145748,,distinguer les emplacements voisins
+paris,paris-street:45067,True,paid,2023-12-20,,paris-street:50606,17.9,paris-street:50606,,vérifier tronçon et côté de rue
+paris,paris-street:45093,True,free,2022-05-17,2022-11-13T00:00:00.000Z,paris-street:ancien:484308G200509052756,7.7,paris-street:ancien:484308G200509052754|paris-street:ancien:484308G200509052756,,distinguer les emplacements voisins
+paris,paris-street:45122,True,paid,2022-05-18,,paris-street:ancien:512203G200509051571,13.3,paris-street:ancien:512203D200509051572|paris-street:ancien:512203G200509051571,,distinguer les emplacements voisins
+paris,paris-street:45128,True,free,2022-05-19,2022-11-15T00:00:00.000Z,paris-street:ancien:538801D200509051480,9.4,paris-street:ancien:538801D200509051479|paris-street:ancien:538801D200509051480|paris-street:ancien:538801G200509051477,,distinguer les emplacements voisins
+paris,paris-street:45130,True,free,2022-05-19,2022-11-15T00:00:00.000Z,paris-street:ancien:538801D200509051479,11.3,paris-street:ancien:538801D200509051479,,vérifier tronçon et côté de rue
+paris,paris-street:45212,True,free,2022-05-25,2022-11-21T00:00:00.000Z,paris-street:ancien:559701G200509052127,7.9,paris-street:ancien:559701G200509052127,,vérifier tronçon et côté de rue
+paris,paris-street:45380,True,free,2022-07-15,2023-01-11T00:00:00.000Z,paris-street:ancien:567701D20100119090816,8.1,paris-street:ancien:567701D20100119090816,,vérifier tronçon et côté de rue
+paris,paris-street:45381,True,free,2022-07-15,2023-01-11T00:00:00.000Z,paris-street:16466,11.7,paris-street:16466,,vérifier tronçon et côté de rue
+paris,paris-street:45491,True,free,2022-06-21,2022-12-18T00:00:00.000Z,paris-street:ancien:201007G200509050456,6.3,paris-street:ancien:201007G200509050456,,vérifier tronçon et côté de rue
+paris,paris-street:45502,True,free,2022-06-22,2022-12-19T00:00:00.000Z,paris-street:ancien:758002G20080910132423,18.2,paris-street:ancien:758002G20080910132423,,vérifier tronçon et côté de rue
+paris,paris-street:45695,True,free,2022-07-13,2023-01-09T00:00:00.000Z,paris-street:ancien:970003G20091209113923,8.6,paris-street:ancien:044401D20111208121052|paris-street:ancien:970003D20111208121243|paris-street:ancien:970003G20091209113923,,distinguer les emplacements voisins
+paris,paris-street:45722,True,free,2022-07-15,2023-01-11T00:00:00.000Z,paris-street:43907,6.2,paris-street:43907,,vérifier tronçon et côté de rue
+paris,paris-street:46043,True,free,2022-08-11,2023-02-07T00:00:00.000Z,paris-street:ancien:983806G2007061285507,18,paris-street:ancien:983806G2007061285507,,vérifier tronçon et côté de rue
+paris,paris-street:46068,True,free,2022-08-17,2023-02-13T00:00:00.000Z,paris-street:ancien:995701D200509055333,14.3,paris-street:ancien:995701D200509055333,,vérifier tronçon et côté de rue
+paris,paris-street:46074,True,paid,2025-09-18,,paris-street:ancien:027901G200509050141,14.7,paris-street:ancien:027901G200509050140|paris-street:ancien:027901G200509050141|paris-street:ancien:027901G200509050153,,distinguer les emplacements voisins
+paris,paris-street:46115,True,free,2022-08-30,2023-02-26T00:00:00.000Z,paris-street:ancien:559701G20100118134819,6.2,paris-street:ancien:559701G20100118134819,,vérifier tronçon et côté de rue
+paris,paris-street:46247,True,free,2022-10-05,2023-04-03T00:00:00.000Z,paris-street:ancien:206301D20130918101404,14,paris-street:ancien:206301D20130918101404,,vérifier tronçon et côté de rue
+paris,paris-street:46302,True,paid,2022-10-19,,paris-street:46338,23.3,paris-street:46338,,vérifier tronçon et côté de rue
+paris,paris-street:46338,True,free,2023-06-27,2023-12-24T00:00:00.000Z,paris-street:ancien:918803G200509052586,19.1,paris-street:46302|paris-street:ancien:918803G200509052586,,distinguer les emplacements voisins
+paris,paris-street:46511,True,paid,2022-11-03,,paris-street:40780,5.6,paris-street:40780,,vérifier tronçon et côté de rue
+paris,paris-street:47275,True,paid,2023-08-10,,paris-street:ancien:560302G200509052957,10,paris-street:ancien:560302G200509052957,,vérifier tronçon et côté de rue
+paris,paris-street:47289,True,paid,2023-06-21,,paris-street:ancien:552602D200509052921,5.6,paris-street:ancien:552602D200509052921|paris-street:ancien:552602D200509052923,,distinguer les emplacements voisins
+paris,paris-street:4729,True,free,2022-04-08,2022-10-05T00:00:00.000Z,osm:way:688713632,4,osm:way:688713631|osm:way:688713632|paris-street:ancien:321704D200509050703|paris-street:ancien:321704D200509050704,,distinguer les emplacements voisins
+paris,paris-street:49023,True,free,2023-03-13,2023-09-09T00:00:00.000Z,paris-street:ancien:869915G20140224144826,18.1,paris-street:ancien:869915G20140224144826,,vérifier tronçon et côté de rue
+paris,paris-street:49306,True,free,2023-04-14,2023-10-11T00:00:00.000Z,paris-street:ancien:464501G200509051230,9.7,paris-street:ancien:464501D200509051223|paris-street:ancien:464501G200509051230|paris-street:ancien:464501G200509051231,,distinguer les emplacements voisins
+paris,paris-street:49580,True,free,2023-05-16,2023-11-12T00:00:00.000Z,paris-street:ancien:223602D200509050579,9.2,paris-street:ancien:223602D200509050579,,vérifier tronçon et côté de rue
+paris,paris-street:49581,True,free,2023-05-16,2023-11-12T00:00:00.000Z,paris-street:ancien:223602D200509050579,10.8,paris-street:ancien:223602D200509050579,,vérifier tronçon et côté de rue
+paris,paris-street:49587,True,free,2023-05-17,2023-11-13T00:00:00.000Z,paris-street:ancien:062801D20111201120357,11.2,paris-street:ancien:062801D20111201120357,,vérifier tronçon et côté de rue
+paris,paris-street:49772,True,free,2023-06-15,2023-12-12T00:00:00.000Z,paris-street:ancien:669304D20111103145809,10,paris-street:ancien:669304D200509052342|paris-street:ancien:669304D20111103145809,,distinguer les emplacements voisins
+paris,paris-street:49785,True,free,2023-06-19,2023-12-16T00:00:00.000Z,paris-street:ancien:484502D200509051029,9,paris-street:ancien:484502D200509051029|paris-street:ancien:484502D200509051031,,distinguer les emplacements voisins
+paris,paris-street:49794,True,free,2023-06-20,2023-12-17T00:00:00.000Z,paris-street:39533,15,paris-street:39533,,vérifier tronçon et côté de rue
+paris,paris-street:49860,True,free,2023-07-03,2023-12-30T00:00:00.000Z,paris-street:ancien:982001D200509052250,14.9,paris-street:ancien:982001D200509052250|paris-street:ancien:982001D200509052252|paris-street:ancien:982001G200509052259,,distinguer les emplacements voisins
+paris,paris-street:49955,True,free,2023-08-02,2024-01-29T00:00:00.000Z,paris-street:ancien:323701G200509050670,9.1,paris-street:ancien:323701G200509050670,,vérifier tronçon et côté de rue
+paris,paris-street:50606,True,free,2023-12-20,2024-06-17T00:00:00.000Z,paris-street:45067,17.9,paris-street:45067,,vérifier tronçon et côté de rue
+paris,paris-street:51977,True,free,2024-07-30,2025-01-26T00:00:00.000Z,paris-street:ancien:411901G200509051682,9.3,paris-street:ancien:411901G200509051682|paris-street:ancien:411901G200509051684,,distinguer les emplacements voisins
+paris,paris-street:52276,True,paid,2024-10-09,,paris-street:52277,20.5,paris-street:52277,,vérifier tronçon et côté de rue
+paris,paris-street:52277,True,free,2024-10-09,2025-04-07T00:00:00.000Z,paris-street:ancien:054107G200509050155,13.3,paris-street:52276|paris-street:ancien:054107G200509050155|paris-street:ancien:054107G200509050157,,distinguer les emplacements voisins
+paris,paris-street:52281,True,free,2024-10-09,2025-04-07T00:00:00.000Z,paris-street:ancien:616001D20081014185212,10.7,paris-street:ancien:616001D20081014185212,,vérifier tronçon et côté de rue
+paris,paris-street:52381,True,free,2024-10-30,2025-04-28T00:00:00.000Z,paris-street:ancien:663901G20111128164657,23.4,paris-street:ancien:663901G20111128164657,,vérifier tronçon et côté de rue
+paris,paris-street:52506,True,free,2024-11-27,2025-05-26T00:00:00.000Z,paris-street:ancien:576410D20080922104327,5,paris-street:ancien:576410D20080922104327,,vérifier tronçon et côté de rue
+paris,paris-street:54080,True,free,2025-05-16,2025-11-12T00:00:00.000Z,paris-street:35749,19.8,paris-street:35749,,vérifier tronçon et côté de rue
+paris,paris-street:55120,True,paid,2025-08-08,,paris-street:ancien:518803D200509051594,21.5,paris-street:ancien:518803D200509051594,,vérifier tronçon et côté de rue
+paris,paris-street:55314,True,free,2025-09-16,2026-03-15T00:00:00.000Z,paris-street:55316,23.7,paris-street:55316,,vérifier tronçon et côté de rue
+paris,paris-street:55316,True,paid,2025-09-16,,paris-street:55314,23.7,paris-street:55314,,vérifier tronçon et côté de rue
+paris,paris-street:55422,True,free,2025-09-29,2026-03-28T00:00:00.000Z,paris-street:ancien:165701D200509050422,13.3,paris-street:ancien:165701D200509050422,,vérifier tronçon et côté de rue
+paris,paris-street:57020,True,free,2026-01-15,2026-07-14T00:00:00.000Z,paris-street:ancien:750409G20111209140222,5.8,paris-street:ancien:750409G20111209140222,,vérifier tronçon et côté de rue
+paris,paris-street:57337,True,free,2026-02-09,2026-08-08T00:00:00.000Z,paris-street:57340,9.4,paris-street:57340,,vérifier tronçon et côté de rue
+paris,paris-street:57339,True,free,2026-02-09,2026-08-08T00:00:00.000Z,paris-street:57340,6.1,paris-street:57340,,vérifier tronçon et côté de rue
+paris,paris-street:57340,True,paid,2026-02-09,,paris-street:57339,6.1,paris-street:57337|paris-street:57339,,distinguer les emplacements voisins
+paris,paris-street:57409,True,paid,2026-02-18,,paris-street:42384,8.7,paris-street:42384,,vérifier tronçon et côté de rue
+paris,paris-street:57738,True,free,2026-02-26,2026-08-25T00:00:00.000Z,paris-street:ancien:074912D20130625112858,22.5,paris-street:ancien:074912D20130625112858,,vérifier tronçon et côté de rue
+paris,paris-street:58129,True,free,2026-03-25,2026-09-21T00:00:00.000Z,paris-street:ancien:984104D200509054306,15.4,paris-street:37740|paris-street:ancien:984104D200509054306,,distinguer les emplacements voisins
+paris,paris-street:58237,True,paid,2026-04-01,,paris-street:ancien:286802G20091126150722,22.9,paris-street:ancien:286802G20091126150722,,vérifier tronçon et côté de rue
+paris,paris-street:58750,True,paid,2026-04-30,,paris-street:58751,14.2,paris-street:58751,,vérifier tronçon et côté de rue
+paris,paris-street:58751,True,free,2026-04-30,2026-10-27T00:00:00.000Z,paris-street:58750,14.2,paris-street:58750,,vérifier tronçon et côté de rue
+paris,paris-street:58803,True,free,2026-05-13,2026-11-09T00:00:00.000Z,paris-street:ancien:809801G200509051025,24.7,paris-street:ancien:809801G200509051025,,vérifier tronçon et côté de rue
+paris,paris-street:7415,True,paid,2020-08-26,,paris-street:ancien:920702G200509051682,17.3,paris-street:ancien:920702G200509051682,,vérifier tronçon et côté de rue
+paris,paris-street:8470,True,free,2019-01-04,2019-07-03T00:00:00.000Z,paris-street:ancien:626717G20081001171152,14.4,paris-street:ancien:626706D200509051367|paris-street:ancien:626717G20081001171152,,distinguer les emplacements voisins
+paris,paris-street:9437,True,paid,2024-04-18,,paris-street:9441,16.6,paris-street:9441,,vérifier tronçon et côté de rue
+paris,paris-street:9441,True,free,2024-04-18,2024-10-15T00:00:00.000Z,paris-street:22459,15.1,paris-street:22459|paris-street:26340|paris-street:9437,,distinguer les emplacements voisins
+paris,paris-street:ancien:001202D200509050018,True,paid,2024-04-18,,paris-street:ancien:001202G200509050017,23.2,paris-street:ancien:001202G200509050017,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:001202G200509050017,True,free,2021-12-16,2022-06-14T00:00:00.000Z,paris-street:ancien:245911G200509051219,18,paris-street:ancien:001202D200509050018|paris-street:ancien:245911G200509051219,,distinguer les emplacements voisins
+paris,paris-street:ancien:001207D200509050060,True,free,2024-09-26,2025-03-25T00:00:00.000Z,paris-street:ancien:381603D200509052197,23.4,paris-street:ancien:381603D200509052197,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:001208D200509050062,True,paid,2022-11-17,,paris-street:25828,8.6,paris-street:25828|paris-street:ancien:001208D200509050064,,distinguer les emplacements voisins
+paris,paris-street:ancien:001208D200509050064,True,free,2022-11-17,2023-05-16T00:00:00.000Z,paris-street:ancien:001208G20081031132824,8.8,paris-street:25829|paris-street:44381|paris-street:ancien:001208D200509050062|paris-street:ancien:001208G20081031132824,,distinguer les emplacements voisins
+paris,paris-street:ancien:001208G20081031132824,True,paid,2022-07-12,,paris-street:ancien:001208D200509050064,8.8,paris-street:25828|paris-street:ancien:001208D200509050064,,distinguer les emplacements voisins
+paris,paris-street:ancien:002001G20091209133707,True,free,2024-04-18,2024-10-15T00:00:00.000Z,paris-street:ancien:467602G20080909164751,16.1,paris-street:ancien:467602G20080909164751,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:002006D20080909170337,True,free,2021-11-08,2022-05-07T00:00:00.000Z,paris-street:ancien:002007G20080909171038,24.3,paris-street:ancien:002007G20080909171038,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:002007G20080909171038,True,paid,2022-06-20,,paris-street:ancien:002006D20080909170337,24.3,paris-street:ancien:002006D20080909170337,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:013301D200509050009,True,free,2023-06-20,2023-12-17T00:00:00.000Z,paris-street:ancien:013301G20100923122551,7.6,paris-street:ancien:013301G20100923122551,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:013301G20080801121425,True,paid,2021-06-02,,paris-street:39527,23.8,paris-street:39527,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:013301G20100923122551,True,paid,2023-06-20,,paris-street:ancien:013301D200509050009,7.6,paris-street:ancien:013301D200509050009,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:013703D200509050073,True,free,2019-01-04,2019-07-03T00:00:00.000Z,paris-street:ancien:307002G20100106104334,21,paris-street:ancien:307002G20100106104334,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:027901G200509050140,True,free,2025-09-18,2026-03-17T00:00:00.000Z,paris-street:46074,22.2,paris-street:46074|paris-street:ancien:027901G200509050142,,distinguer les emplacements voisins
+paris,paris-street:ancien:027901G200509050141,True,free,2025-09-18,2026-03-17T00:00:00.000Z,paris-street:46074,14.7,paris-street:46074|paris-street:ancien:027901G200509050142|paris-street:ancien:027901G200509050143,,distinguer les emplacements voisins
+paris,paris-street:ancien:027901G200509050142,True,paid,2025-09-18,,paris-street:ancien:027901G200509050141,16,paris-street:ancien:027901G200509050140|paris-street:ancien:027901G200509050141,,distinguer les emplacements voisins
+paris,paris-street:ancien:027901G200509050143,True,paid,2025-09-18,,paris-street:ancien:027901G200509050141,23.9,paris-street:ancien:027901G200509050141,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:027901G200509050153,True,free,2025-09-18,2026-03-17T00:00:00.000Z,paris-street:46074,23.2,paris-street:46074,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:028501D200509050216,True,paid,2022-08-17,,paris-street:ancien:028501G20131216112154,18.2,paris-street:ancien:028501G20131216112154,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:028501G200509050209,True,paid,2022-08-17,,paris-street:ancien:028501G200509050211,20.5,paris-street:ancien:028501G200509050211,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:028501G200509050211,True,free,2022-03-16,2022-09-12T00:00:00.000Z,paris-street:ancien:028501G200509050209,20.5,paris-street:ancien:028501G200509050209,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:028501G20131216112154,True,free,2026-02-23,2026-08-22T00:00:00.000Z,paris-street:ancien:028501D200509050216,18.2,paris-street:ancien:028501D200509050216,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:032102G200509050075,True,paid,2021-09-16,,paris-street:ancien:032102G200509050076,18.7,paris-street:ancien:032102G200509050076,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:032102G200509050076,True,free,2025-12-11,2026-06-09T00:00:00.000Z,paris-street:ancien:032102G200509050075,18.7,paris-street:ancien:032102G200509050075,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:041502D20140220150436,True,paid,2023-05-16,,paris-street:ancien:041502G20140220150100,13.9,paris-street:ancien:041502G20140220150100,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:041502G20140220150100,True,free,2023-05-16,2023-11-12T00:00:00.000Z,paris-street:ancien:041502D20140220150436,13.9,paris-street:ancien:041502D20140220150436,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:044401D20111208121052,True,paid,2024-05-13,,paris-street:45695,20.1,paris-street:45695,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:048101D200509050166,True,free,2022-03-17,2022-09-13T00:00:00.000Z,paris-street:ancien:048101D200509050167,14.4,paris-street:ancien:048101D200509050167,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:048101D200509050167,True,paid,2019-07-25,,paris-street:ancien:048101D200509050166,14.4,paris-street:ancien:048101D200509050166,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:054107G200509050155,True,paid,2020-07-27,,paris-street:52277,13.3,paris-street:52277,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:054107G200509050157,True,paid,2023-01-04,,paris-street:52277,13.7,paris-street:52277,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:061802G20081016111526,True,free,2022-03-18,2022-09-14T00:00:00.000Z,paris-street:ancien:201701D200509050481,18,paris-street:ancien:201701D200509050481|paris-street:ancien:201701D20100121133314,,distinguer les emplacements voisins
+paris,paris-street:ancien:062801D20111201120357,True,paid,2023-05-17,,paris-street:49587,11.2,paris-street:49587|paris-street:ancien:062801G20091207122014,,distinguer les emplacements voisins
+paris,paris-street:ancien:062801G20091207122014,True,free,2022-12-01,2023-05-30T00:00:00.000Z,paris-street:ancien:062801D20111201120357,15.5,paris-street:ancien:062801D20111201120357,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:066402D200509050127,True,paid,2019-01-04,,paris-street:41998,12.8,paris-street:41998,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:066402G200509050126,True,paid,2022-03-18,,paris-street:41998,12.8,paris-street:41998,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:067402D200509050466,True,paid,2021-10-21,,paris-street:ancien:067402G200509050462,10.9,paris-street:ancien:067402G200509050462,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:067402G200509050462,True,free,2023-02-16,2023-08-15T00:00:00.000Z,paris-street:ancien:067402D200509050466,10.9,paris-street:ancien:067402D200509050466,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:070305G200509050184,True,paid,2019-05-22,,paris-street:ancien:344601D200509050774,23,paris-street:ancien:344601D200509050774,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:071501G200509050086,True,paid,2022-01-06,,paris-street:44477,20.5,paris-street:44477,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:074909D20111214103251,True,paid,2025-03-07,,paris-street:21672,15.7,paris-street:21672,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:074912D20130625112858,True,paid,2025-03-07,,paris-street:57738,22.5,paris-street:57738,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:081502D200509050163,True,free,2022-07-26,2023-01-22T00:00:00.000Z,paris-street:ancien:081502G20140120140010,7.7,paris-street:ancien:081502D200509050165|paris-street:ancien:081502G20140120135902|paris-street:ancien:081502G20140120140010,,distinguer les emplacements voisins
+paris,paris-street:ancien:081502D200509050165,True,paid,2022-07-26,,paris-street:ancien:081502D200509050163,18.7,paris-street:ancien:081502D200509050163,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:081502G20140120135902,True,paid,2022-07-26,,paris-street:ancien:081502D200509050163,16.4,paris-street:ancien:081502D200509050163,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:081502G20140120140010,True,paid,2022-07-26,,paris-street:ancien:081502D200509050163,7.7,paris-street:ancien:081502D200509050163|paris-street:ancien:321704D20091124150845,,distinguer les emplacements voisins
+paris,paris-street:ancien:082505D2006112192655,True,paid,2022-02-25,,paris-street:44270,21.3,paris-street:44270,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:083302D200509050185,True,free,2023-06-26,2023-12-23T00:00:00.000Z,paris-street:27310,18.6,paris-street:27310,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:083321G20081023175700,True,paid,2019-01-04,,paris-street:39496,10.5,paris-street:39496,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:083324D20081013163540,True,free,2022-03-21,2022-09-17T00:00:00.000Z,paris-street:ancien:083324G200509050316,22.6,paris-street:ancien:083324G200509050316,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:083324D20110831112603,True,free,2022-03-21,2022-09-17T00:00:00.000Z,paris-street:ancien:083324G20081013163422,12.7,paris-street:ancien:083324G200509050315|paris-street:ancien:083324G200509050317|paris-street:ancien:083324G20081013163422,,distinguer les emplacements voisins
+paris,paris-street:ancien:083324G200509050315,True,paid,2019-01-04,,paris-street:ancien:083324D20110831112603,15.6,paris-street:ancien:083324D20110831112603,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:083324G200509050316,True,paid,2019-01-04,,paris-street:ancien:083324D20081013163540,22.6,paris-street:ancien:083324D20081013163540,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:083324G200509050317,True,paid,2019-01-04,,paris-street:ancien:083324D20110831112603,20.7,paris-street:ancien:083324D20110831112603,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:083324G20081013163422,True,paid,2019-01-04,,paris-street:ancien:083324D20110831112603,12.7,paris-street:ancien:083324D20110831112603,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:083326D20140324131836,True,free,2022-07-22,2023-01-18T00:00:00.000Z,paris-street:ancien:083326G200509050323,22.3,paris-street:ancien:083326G200509050323,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:083326G200509050323,True,paid,2021-11-05,,paris-street:ancien:083326D20140324131836,22.3,paris-street:ancien:083326D20140324131836,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:090201D200509050262,True,paid,2021-10-05,,paris-street:ancien:090201G200509050266,22,paris-street:ancien:090201G200509050266,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:090201G200509050265,True,paid,2019-01-04,,paris-street:ancien:090201G200509050266,23,paris-street:ancien:090201G200509050266,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:090201G200509050266,True,free,2022-05-18,2022-11-14T00:00:00.000Z,paris-street:ancien:090202D200509050267,8.6,paris-street:ancien:090201D200509050262|paris-street:ancien:090201G200509050265|paris-street:ancien:090202D200509050267|paris-street:ancien:228904D200509050590|paris-street:ancien:228904G20131114141319,,distinguer les emplacements voisins
+paris,paris-street:ancien:090202D200509050267,True,paid,2020-08-27,,paris-street:ancien:090201G200509050266,8.6,paris-street:ancien:090201G200509050266,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:093001G200509050448,True,paid,2022-03-22,,paris-street:ancien:093001G20080808164126,23.5,paris-street:ancien:093001G20080808164126,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:093001G20080808164126,True,free,2024-04-18,2024-10-15T00:00:00.000Z,paris-street:ancien:093001G20130902161944,18.4,paris-street:ancien:093001G200509050448|paris-street:ancien:093001G20130902161944,,distinguer les emplacements voisins
+paris,paris-street:ancien:093001G20130902161944,True,paid,2020-09-02,,paris-street:ancien:093001G20080808164126,18.4,paris-street:ancien:093001G20080808164126,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:108501D20081014122834,True,free,2022-03-23,2022-09-19T00:00:00.000Z,paris-street:ancien:108501D20081014122846,21.1,paris-street:ancien:108501D20081014122846,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:108501D20081014122846,True,paid,2022-10-18,,paris-street:ancien:108501G20081014122719,17,paris-street:ancien:108501D20081014122834|paris-street:ancien:108501G20081014122648|paris-street:ancien:108501G20081014122700|paris-street:ancien:108501G20081014122719|paris-street:ancien:108501G20081014122801,,distinguer les emplacements voisins
+paris,paris-street:ancien:108501D20081014122901,True,paid,2022-10-18,,paris-street:ancien:108501G20081014122801,20.9,paris-street:ancien:108501G20081014122719|paris-street:ancien:108501G20081014122801|paris-street:ancien:108501G20081014122955,,distinguer les emplacements voisins
+paris,paris-street:ancien:108501G20081014122648,True,free,2022-03-23,2022-09-19T00:00:00.000Z,paris-street:ancien:108501D20081014122846,24.5,paris-street:ancien:108501D20081014122846,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:108501G20081014122700,True,free,2022-03-23,2022-09-19T00:00:00.000Z,paris-street:ancien:108501D20081014122846,18.3,paris-street:ancien:108501D20081014122846,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:108501G20081014122719,True,free,2022-03-23,2022-09-19T00:00:00.000Z,paris-street:ancien:108501D20081014122846,17,paris-street:ancien:108501D20081014122846|paris-street:ancien:108501D20081014122901,,distinguer les emplacements voisins
+paris,paris-street:ancien:108501G20081014122801,True,free,2022-03-23,2022-09-19T00:00:00.000Z,paris-street:ancien:108501D20081014122901,20.9,paris-street:ancien:108501D20081014122846|paris-street:ancien:108501D20081014122901,,distinguer les emplacements voisins
+paris,paris-street:ancien:108501G20081014122955,True,free,2022-03-23,2022-09-19T00:00:00.000Z,paris-street:ancien:108501D20081014122901,24.9,paris-street:ancien:108501D20081014122901,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:116104G200509050507,True,free,2023-06-30,2023-12-27T00:00:00.000Z,paris-street:37120,7,paris-street:37120,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:126403D20100120125806,True,free,2022-10-27,2023-04-25T00:00:00.000Z,paris-street:ancien:825301D20100120125859,24.7,paris-street:ancien:825301D20100120125859,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:127803G20060208152531,True,free,2022-01-17,2022-07-16T00:00:00.000Z,paris-street:ancien:127803G20060208153824,13.2,paris-street:ancien:127803G20060208153824,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:127803G20060208153824,True,paid,2022-01-17,,paris-street:ancien:127803G20060208152531,13.2,paris-street:ancien:127803G20060208152531,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:129801D20100122132023,True,paid,2020-08-19,,paris-street:ancien:129801G20131206144314,22.7,paris-street:ancien:129801G20131206144314,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:129801G20131206144314,True,free,2022-03-28,2022-09-24T00:00:00.000Z,paris-street:ancien:129801D20100122132023,22.7,paris-street:ancien:129801D20100122132023,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:147502D20111118110512,True,paid,2021-11-23,,paris-street:ancien:195702G200509050982,16.3,paris-street:ancien:195702G200509050982,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:147502G20100118155721,True,paid,2020-08-18,,paris-street:ancien:195702G200509050982,16,paris-street:ancien:195702G200509050982|paris-street:ancien:195703D20150818162228,,distinguer les emplacements voisins
+paris,paris-street:ancien:150004D200509050324,True,paid,2022-08-18,,paris-street:ancien:150004D200509050326,23.3,paris-street:ancien:150004D200509050326,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:150004D200509050325,True,paid,2022-08-18,,paris-street:ancien:150004D200509050326,11.8,paris-street:ancien:150004D200509050326,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:150004D200509050326,True,free,2022-03-25,2022-09-21T00:00:00.000Z,paris-street:ancien:150004D200509050325,11.8,paris-street:ancien:150004D200509050324|paris-street:ancien:150004D200509050325,,distinguer les emplacements voisins
+paris,paris-street:ancien:154508D200509050144,True,paid,2019-01-04,,paris-street:ancien:154508G200509050145,24.6,paris-street:ancien:154508G200509050145,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:154508G200509050145,True,free,2023-02-09,2023-08-08T00:00:00.000Z,paris-street:ancien:154508G200509050146,14.8,paris-street:ancien:154508D200509050144|paris-street:ancien:154508G200509050146,,distinguer les emplacements voisins
+paris,paris-street:ancien:154508G200509050146,True,paid,2019-01-04,,paris-street:ancien:154508G200509050145,14.8,paris-street:ancien:154508G200509050145,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:155005D200509050683,True,paid,2024-04-18,,paris-street:ancien:155005G200509050686,15.4,paris-street:ancien:155005G200509050686,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:155005D200509050687,True,paid,2019-01-04,,paris-street:ancien:155005G200509050690,10.5,paris-street:ancien:155005G200509050686|paris-street:ancien:155005G200509050690,,distinguer les emplacements voisins
+paris,paris-street:ancien:155005D200509050689,True,paid,2020-09-03,,paris-street:ancien:155005G200509050690,17.5,paris-street:ancien:155005G200509050690,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:155005G200509050684,True,paid,2020-09-03,,paris-street:ancien:155005G200509050686,13.6,paris-street:ancien:155005G200509050686,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:155005G200509050686,True,free,2022-03-25,2022-09-21T00:00:00.000Z,paris-street:ancien:155005D200509050687,13.1,paris-street:ancien:155005D200509050683|paris-street:ancien:155005D200509050687|paris-street:ancien:155005G200509050684,,distinguer les emplacements voisins
+paris,paris-street:ancien:155005G200509050690,True,free,2022-03-25,2022-09-21T00:00:00.000Z,paris-street:ancien:155005D200509050687,10.5,paris-street:ancien:155005D200509050687|paris-street:ancien:155005D200509050689,,distinguer les emplacements voisins
+paris,paris-street:ancien:159501D20100127131225,True,paid,2019-01-04,,paris-street:40797,23.5,paris-street:40797,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:160702D20111118145445,True,paid,2022-11-03,,paris-street:ancien:160702G200509050831,9.3,paris-street:ancien:160702G200509050831,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:160702G200509050831,True,free,2022-11-03,2023-05-02T00:00:00.000Z,paris-street:ancien:160702D20111118145445,9.3,paris-street:ancien:160702D20111118145445,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:165701D200509050422,True,paid,2026-01-15,,paris-street:55422,13.3,paris-street:55422,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:165902D20060801141513,True,paid,2019-01-04,,paris-street:ancien:165902G20081014154444,9.1,paris-street:ancien:165902G20081014154444,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:165902D20111117114142,True,free,2022-03-25,2022-09-21T00:00:00.000Z,paris-street:ancien:165902G200509050905,19.7,paris-street:ancien:165902G200509050905,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:165902G200509050905,True,paid,2022-08-11,,paris-street:ancien:165902D20111117114142,19.7,paris-street:ancien:165902D20111117114142,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:165902G20081014154444,True,free,2022-03-25,2022-09-21T00:00:00.000Z,paris-street:ancien:165902D20060801141513,9.1,paris-street:ancien:165902D20060801141513,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:166307D20060322143522,True,paid,2019-12-16,,paris-street:27872,24.9,paris-street:27872,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:172312G200509050487,True,paid,2025-04-08,,paris-street:27112,16,paris-street:27112,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:183004D20111122104743,True,paid,2022-08-10,,paris-street:ancien:183004G20100104115245,8.4,paris-street:ancien:183004G20100104115245,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:183004G20100104115245,True,free,2022-11-07,2023-05-06T00:00:00.000Z,paris-street:ancien:183004D20111122104743,8.4,paris-street:ancien:183004D20111122104743,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:195702D20111118110330,True,paid,2023-07-05,,paris-street:ancien:195702G200509050982,8.2,paris-street:ancien:195702G200509050982|paris-street:ancien:195703D20150818162228,,distinguer les emplacements voisins
+paris,paris-street:ancien:195702G200509050982,True,free,2023-07-05,2024-01-01T00:00:00.000Z,paris-street:ancien:195702D20111118110330,8.2,paris-street:ancien:147502D20111118110512|paris-street:ancien:147502G20100118155721|paris-street:ancien:195702D20111118110330|paris-street:ancien:195703G200509050984,,distinguer les emplacements voisins
+paris,paris-street:ancien:195703D20150818161647,True,free,2023-07-05,2024-01-01T00:00:00.000Z,paris-street:ancien:195703G200509050984,12.4,paris-street:ancien:195703G200509050984|paris-street:ancien:195703G200509050986,,distinguer les emplacements voisins
+paris,paris-street:ancien:195703D20150818162228,True,free,2023-07-05,2024-01-01T00:00:00.000Z,paris-street:ancien:195703G200509050984,7.6,paris-street:ancien:147502G20100118155721|paris-street:ancien:195702D20111118110330|paris-street:ancien:195703G200509050984,,distinguer les emplacements voisins
+paris,paris-street:ancien:195703G200509050984,True,paid,2023-07-06,,paris-street:ancien:195703D20150818162228,7.6,paris-street:ancien:195702G200509050982|paris-street:ancien:195703D20150818161647|paris-street:ancien:195703D20150818162228,,distinguer les emplacements voisins
+paris,paris-street:ancien:195703G200509050986,True,paid,2023-07-06,,paris-street:ancien:195703D20150818161647,16.6,paris-street:ancien:195703D20150818161647,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:201007G200509050456,True,paid,2022-06-21,,paris-street:45491,6.3,paris-street:45491,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:201701D200509050481,True,paid,2022-11-02,,paris-street:ancien:061802G20081016111526,18,paris-street:ancien:061802G20081016111526,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:201701D20100121133314,True,paid,2022-04-08,,paris-street:ancien:061802G20081016111526,23.9,paris-street:ancien:061802G20081016111526,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:203101D200509050467,True,free,2022-12-07,2023-06-05T00:00:00.000Z,paris-street:26475,24.1,paris-street:26475,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:204901G20080925095447,True,paid,2019-01-04,,paris-street:44555,12.8,paris-street:44555,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:205501D200509050699,True,paid,2020-08-12,,paris-street:ancien:205502G200509050700,6.7,paris-street:ancien:205502G200509050700,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:205501G200509050698,True,paid,2019-01-04,,paris-street:ancien:205502G200509050700,14.5,paris-street:ancien:205502G200509050700,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:205502G200509050700,True,free,2022-03-29,2022-09-25T00:00:00.000Z,osm:way:1233494173,4.2,osm:way:1233494173|osm:way:1233494174|osm:way:1233494175|paris-street:ancien:205501D200509050699|paris-street:ancien:205501G200509050698,,distinguer les emplacements voisins
+paris,paris-street:ancien:206301D20130918101404,True,paid,2020-09-03,,paris-street:46247,14,paris-street:46247,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:223602D200509050579,True,paid,2019-01-04,,paris-street:49580,9.2,paris-street:49580|paris-street:49581,,distinguer les emplacements voisins
+paris,paris-street:ancien:228904D200509050590,True,paid,2022-04-26,,paris-street:ancien:090201G200509050266,11.5,paris-street:ancien:090201G200509050266,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:228904G20131114141319,True,paid,2020-08-27,,paris-street:ancien:090201G200509050266,24.6,paris-street:ancien:090201G200509050266,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:230010D200509051112,True,free,2021-04-01,2021-09-28T00:00:00.000Z,paris-street:ancien:230010G200509051114,12.9,paris-street:ancien:230010G200509051113|paris-street:ancien:230010G200509051114,,distinguer les emplacements voisins
+paris,paris-street:ancien:230010G200509051113,True,paid,2023-06-28,,paris-street:ancien:230010D200509051112,15.7,paris-street:ancien:230010D200509051112,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:230010G200509051114,True,paid,2019-01-04,,paris-street:ancien:230010D200509051112,12.9,paris-street:ancien:230010D200509051112,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:233602D200509050813,True,paid,2021-05-14,,paris-street:ancien:233602D20081024150504,21.4,paris-street:ancien:233602D20081024150504,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:233602D20081024150504,True,free,2021-05-14,2021-11-10T00:00:00.000Z,paris-street:ancien:233602D200509050813,21.4,paris-street:ancien:233602D200509050813,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:234701D200509051009,True,paid,2020-08-21,,paris-street:ancien:936208D20081028111809,14,paris-street:ancien:936208D20081028111809,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:234701G20131224100946,True,paid,2019-01-04,,paris-street:ancien:936208D20081028111809,17.9,paris-street:ancien:936208D20081028111809,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:234702D20100128123130,True,paid,2019-01-04,,paris-street:ancien:936208D20081028111809,17.4,paris-street:ancien:936208D20081028111809,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:238602D20130521114432,True,free,2021-04-26,2021-10-23T00:00:00.000Z,paris-street:ancien:238602D20130521133820,8.6,paris-street:ancien:238602D20130521133820|paris-street:ancien:238602G200509050627|paris-street:ancien:238602G200509050628|paris-street:ancien:238602G200509050630,,distinguer les emplacements voisins
+paris,paris-street:ancien:238602D20130521133820,True,paid,2020-09-03,,paris-street:ancien:238602D20130521114432,8.6,paris-street:ancien:238602D20130521114432,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:238602G200509050627,True,paid,2020-08-27,,paris-street:ancien:238602D20130521114432,15.7,paris-street:ancien:238602D20130521114432,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:238602G200509050628,True,paid,2019-01-04,,paris-street:ancien:238602D20130521114432,23.8,paris-street:ancien:238602D20130521114432,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:238602G200509050630,True,paid,2019-01-04,,paris-street:ancien:238602D20130521114432,21.9,paris-street:ancien:238602D20130521114432,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:238705D20070228144649,True,free,2022-03-31,2022-09-27T00:00:00.000Z,paris-street:ancien:238705G20070302122335,12.3,paris-street:ancien:238705G20070302122335,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:238705G20070302122335,True,paid,2022-08-22,,paris-street:ancien:238705D20070228144649,12.3,paris-street:ancien:238705D20070228144649,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:238714D20070220133523,True,paid,2022-03-31,,paris-street:ancien:624201D200509052776,21,paris-street:ancien:624201D200509052776,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:241801D200509050747,True,paid,2024-11-21,,paris-street:ancien:338303D20111201150633,24.1,paris-street:ancien:338303D20111201150633,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:245911G200509051219,True,paid,2023-12-20,,paris-street:ancien:001202G200509050017,18,paris-street:ancien:001202G200509050017,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:249413D2006060790637,True,free,2022-10-06,2023-04-04T00:00:00.000Z,paris-street:24821,19,paris-street:24821|paris-street:ancien:249413G20140307105511,,distinguer les emplacements voisins
+paris,paris-street:ancien:249413G20140307105511,True,paid,2022-10-06,,paris-street:ancien:249413D2006060790637,22.8,paris-street:ancien:249413D2006060790637,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:249414D20140228145842,True,paid,2021-05-21,,paris-street:36789,17,paris-street:36789|paris-street:ancien:249414D20140307104109,,distinguer les emplacements voisins
+paris,paris-street:ancien:249414D20140307104109,True,free,2021-05-21,2021-11-17T00:00:00.000Z,paris-street:24843,21.9,paris-street:24843|paris-street:ancien:249414D20140228145842,,distinguer les emplacements voisins
+paris,paris-street:ancien:254501D200509050553,True,free,2022-04-01,2022-09-28T00:00:00.000Z,paris-street:ancien:254501G200509050550,8.7,paris-street:ancien:254501G200509050550,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:254501D200509050554,True,free,2022-04-01,2022-09-28T00:00:00.000Z,paris-street:ancien:254501G200509050550,23.2,paris-street:ancien:254501G200509050550,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:254501G200509050550,True,paid,2022-04-01,,paris-street:ancien:254501D200509050553,8.7,paris-street:ancien:254501D200509050553|paris-street:ancien:254501D200509050554,,distinguer les emplacements voisins
+paris,paris-street:ancien:255404D200509051347,True,paid,2019-01-04,,paris-street:ancien:255404G200509051343,24.1,paris-street:ancien:255404G200509051343,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:255404G200509051343,True,free,2023-01-31,2023-07-30T00:00:00.000Z,paris-street:ancien:255404D200509051347,24.1,paris-street:ancien:255404D200509051347,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:270001D20100114094136,True,paid,2021-11-03,,paris-street:42159,7.6,paris-street:42159,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:279222G200509051284,True,paid,2024-04-18,,paris-street:ancien:279222G200509051285,15.8,paris-street:ancien:279222G200509051285,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:279222G200509051285,True,free,2022-04-06,2022-10-03T00:00:00.000Z,paris-street:27341,9.1,osm:way:1234070637|paris-street:27341|paris-street:ancien:279222G200509051284,,distinguer les emplacements voisins
+paris,paris-street:ancien:281605G20111123120639,True,paid,2019-01-04,,paris-street:32034,22.7,paris-street:32034,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:281608G200509051318,True,free,2022-12-01,2023-05-30T00:00:00.000Z,paris-street:26408,18.8,paris-street:26408,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:283002D20081027150519,True,free,2019-12-03,2020-05-31T00:00:00.000Z,paris-street:ancien:283002G200509051431,8.7,paris-street:ancien:283002D20140113172257|paris-street:ancien:283002G200509051431|paris-street:ancien:320101D200509051672,,distinguer les emplacements voisins
+paris,paris-street:ancien:283002D20140113172257,True,paid,2019-12-03,,paris-street:27854,12,paris-street:27854|paris-street:ancien:283002D20081027150519,,distinguer les emplacements voisins
+paris,paris-street:ancien:283002G200509051431,True,paid,2019-12-03,,paris-street:27854,5.8,paris-street:27854|paris-street:ancien:283002D20081027150519,,distinguer les emplacements voisins
+paris,paris-street:ancien:283201D200509051140,True,free,2022-04-06,2022-10-03T00:00:00.000Z,paris-street:ancien:283202G200509051141,20.5,paris-street:ancien:283202G200509051141,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:283202G200509051141,True,paid,2022-04-06,,paris-street:ancien:283201D200509051140,20.5,paris-street:ancien:283201D200509051140,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:286802G20091126150722,True,free,2022-04-06,2022-10-03T00:00:00.000Z,paris-street:58237,22.9,paris-street:58237,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:291703G20130719112027,True,paid,2019-01-04,,paris-street:44793,16.8,paris-street:44793,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:297402D200509050993,True,paid,2022-04-07,,paris-street:ancien:297402G20080909142428,11.3,paris-street:ancien:297402G20080909142428,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:297402D200509050995,True,paid,2022-08-22,,paris-street:ancien:297402G20080909142428,21.7,paris-street:ancien:297402G20080909142428,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:297402G20080909142428,True,free,2022-07-13,2023-01-09T00:00:00.000Z,paris-street:ancien:297402D200509050993,11.3,paris-street:ancien:297402D200509050993|paris-street:ancien:297402D200509050995|paris-street:ancien:297402G20080909142517,,distinguer les emplacements voisins
+paris,paris-street:ancien:297402G20080909142517,True,paid,2022-07-13,,paris-street:ancien:297402G20080909142428,16.9,paris-street:ancien:297402G20080909142428,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:297403D200509051008,True,paid,2022-04-07,,paris-street:42953,24.4,paris-street:42953,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:300502D200509051532,True,free,2022-04-07,2022-10-04T00:00:00.000Z,paris-street:ancien:300502G20060309113836,7,paris-street:ancien:300502G20060309113836,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:300502G20060309113836,True,paid,2019-01-04,,paris-street:ancien:300502D200509051532,7,paris-street:ancien:300502D200509051532,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:300505D200509051537,True,free,2022-04-07,2022-10-04T00:00:00.000Z,paris-street:ancien:300505G20060309111251,10.9,paris-street:ancien:300505G20060309111251,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:300505G20060309111251,True,paid,2023-10-11,,paris-street:ancien:300505D200509051537,10.9,paris-street:ancien:300505D200509051537,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:304501D20060303142336,True,paid,2023-12-11,,paris-street:ancien:616001G20060303142720,24.6,paris-street:ancien:616001G20060303142720,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:307002G20100106104334,True,paid,2019-01-04,,paris-street:ancien:013703D200509050073,21,paris-street:ancien:013703D200509050073,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:311301D200509051605,True,free,2022-04-08,2022-10-05T00:00:00.000Z,paris-street:ancien:311301G200509051602,9,paris-street:ancien:311301G200509051602|paris-street:ancien:311301G200509051604,,distinguer les emplacements voisins
+paris,paris-street:ancien:311301G200509051602,True,paid,2022-08-04,,paris-street:ancien:311301D200509051605,9,paris-street:44725|paris-street:ancien:311301D200509051605,,distinguer les emplacements voisins
+paris,paris-street:ancien:311301G200509051604,True,paid,2019-01-04,,paris-street:44725,8.8,paris-street:44725|paris-street:ancien:311301D200509051605,,distinguer les emplacements voisins
+paris,paris-street:ancien:320101D200509051672,True,paid,2020-08-21,,paris-street:ancien:283002D20081027150519,24.8,paris-street:ancien:283002D20081027150519,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:321704D200509050701,True,free,2022-04-08,2022-10-05T00:00:00.000Z,paris-street:ancien:321704D200509050703,17.4,osm:way:688713631|paris-street:ancien:321704D200509050703,,distinguer les emplacements voisins
+paris,paris-street:ancien:321704D200509050703,True,paid,2020-08-25,,paris-street:4729,12.6,paris-street:4729|paris-street:ancien:321704D200509050701,,distinguer les emplacements voisins
+paris,paris-street:ancien:321704D200509050704,True,paid,2022-04-08,,paris-street:4729,7,paris-street:4729,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:321704D20091124150845,True,free,2022-07-26,2023-01-22T00:00:00.000Z,paris-street:ancien:081502G20140120140010,23.4,paris-street:ancien:081502G20140120140010,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:322701D20111124150926,True,free,2025-10-31,2026-04-29T00:00:00.000Z,paris-street:ancien:322701D20111124151039,22.1,paris-street:ancien:322701D20111124151039,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:322701D20111124151039,True,paid,2026-05-11,,paris-street:ancien:322701D20111124150926,22.1,paris-street:ancien:322701D20111124150926,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:323701G200509050670,True,paid,2023-08-02,,paris-street:49955,9.1,paris-street:49955,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:325902D20111125154655,True,free,2022-04-11,2022-10-08T00:00:00.000Z,paris-street:ancien:325902D20131213102311,13,paris-street:ancien:325902D20131213102311,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:325902D20131213102311,True,paid,2022-08-23,,paris-street:ancien:325902D20111125154655,13,paris-street:ancien:325902D20111125154655,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:330501D20070328145429,True,free,2022-07-20,2023-01-16T00:00:00.000Z,paris-street:ancien:330501G20130828153627,19.2,paris-street:ancien:330501D20111021123006|paris-street:ancien:330501G20130828153627|paris-street:ancien:330502G20070328150613,,distinguer les emplacements voisins
+paris,paris-street:ancien:330501D20111021123006,True,paid,2023-01-25,,paris-street:ancien:330501D20070328145429,23.1,paris-street:ancien:330501D20070328145429,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:330501G20130828153627,True,paid,2023-01-25,,paris-street:ancien:330501D20070328145429,19.2,paris-street:ancien:330501D20070328145429,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:330502G20070328150613,True,paid,2022-06-30,,paris-street:ancien:330501D20070328145429,23.5,paris-street:ancien:330501D20070328145429,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:334501D20100114171030,True,paid,2022-04-11,,paris-street:44764,15,paris-street:44764,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:334501G20140318142427,True,paid,2022-08-23,,paris-street:44764,20.4,paris-street:44764,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:336101D200509051073,True,paid,2022-08-23,,paris-street:ancien:336101G200509051076,10,paris-street:ancien:336101G200509051074|paris-street:ancien:336101G200509051076,,distinguer les emplacements voisins
+paris,paris-street:ancien:336101G200509051074,True,free,2022-04-11,2022-10-08T00:00:00.000Z,paris-street:ancien:336101D200509051073,14.9,paris-street:ancien:336101D200509051073,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:336101G200509051076,True,free,2024-04-18,2024-10-15T00:00:00.000Z,paris-street:ancien:336101D200509051073,10,paris-street:ancien:336101D200509051073,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:337906D20111118165253,True,paid,2022-08-23,,paris-street:ancien:337906D20111118165322,16.8,paris-street:ancien:337906D20111118165322,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:337906D20111118165322,True,free,2022-04-01,2022-09-28T00:00:00.000Z,paris-street:ancien:337906D20111118165253,16.8,paris-street:24437|paris-street:ancien:337906D20111118165253|paris-street:ancien:337906G20140124120027,,distinguer les emplacements voisins
+paris,paris-street:ancien:337906D20140124120253,True,free,2022-04-11,2022-10-08T00:00:00.000Z,paris-street:2072,16.6,paris-street:2072,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:337906D20140124120343,True,paid,2022-08-23,,paris-street:26299,23,paris-street:26299,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:337906G20140124120027,True,paid,2024-01-05,,paris-street:ancien:337906D20111118165322,22.9,paris-street:ancien:337906D20111118165322,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:338303D20111201150633,True,free,2024-11-21,2025-05-20T00:00:00.000Z,paris-street:ancien:338303G20080808111439,9,paris-street:ancien:241801D200509050747|paris-street:ancien:338303G20080808111439|paris-street:ancien:338303G20111201150543|paris-street:ancien:338304D200509051083,,distinguer les emplacements voisins
+paris,paris-street:ancien:338303G20080808111439,True,paid,2020-09-02,,paris-street:ancien:338303D20111201150633,9,paris-street:ancien:338303D20111201150633,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:338303G20111201150543,True,paid,2022-08-23,,paris-street:ancien:338303D20111201150633,17.9,paris-street:ancien:338303D20111201150633,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:338304D200509051083,True,paid,2022-04-11,,paris-street:ancien:338303D20111201150633,24.3,paris-street:ancien:338303D20111201150633,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:339404D20091118123906,True,paid,2022-04-12,,paris-street:ancien:339404G200509050783,10.1,paris-street:ancien:339404G200509050783,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:339404G200509050783,True,free,2022-04-12,2022-10-09T00:00:00.000Z,paris-street:ancien:339404D20091118123906,10.1,paris-street:ancien:339404D20091118123906|paris-street:ancien:339404G200509050785,,distinguer les emplacements voisins
+paris,paris-street:ancien:339404G200509050785,True,paid,2022-04-12,,paris-street:ancien:339404G200509050783,13.7,paris-street:ancien:339404G200509050783,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:341501D200509051891,True,paid,2020-08-25,,paris-street:19097,17.3,paris-street:19097,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:344601D200509050774,True,free,2022-12-07,2023-06-05T00:00:00.000Z,paris-street:ancien:344601G200509050771,20.3,paris-street:ancien:070305G200509050184|paris-street:ancien:344601D200509050776|paris-street:ancien:344601G200509050771,,distinguer les emplacements voisins
+paris,paris-street:ancien:344601D200509050776,True,paid,2023-05-31,,paris-street:ancien:344601D200509050774,21.5,paris-street:ancien:344601D200509050774,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:344601G200509050771,True,paid,2023-05-31,,paris-street:ancien:344601D200509050774,20.3,paris-street:ancien:344601D200509050774,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:346503G200509051389,True,free,2021-11-03,2022-05-02T00:00:00.000Z,paris-street:ancien:350402G200509051560,21.3,paris-street:ancien:350402G200509051560,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:347704D20100105154322,True,paid,2023-08-16,,paris-street:ancien:347704G200509050755,15.6,paris-street:ancien:347704G200509050755,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:347704G200509050755,True,free,2022-04-12,2022-10-09T00:00:00.000Z,paris-street:ancien:347704D20100105154322,15.6,paris-street:ancien:347704D20100105154322,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:350402G200509051560,True,paid,2019-07-03,,paris-street:ancien:346503G200509051389,21.3,paris-street:ancien:346503G200509051389,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:351802D20080925101934,True,free,2022-04-12,2022-10-09T00:00:00.000Z,osm:way:1319278158,7.3,osm:way:1319278158,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:351810D200509050803,True,paid,2022-04-27,,paris-street:42276,16.7,paris-street:42276,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:351817D200509050837,True,paid,2019-01-04,,paris-street:ancien:351817G200509050835,16,paris-street:ancien:351817G200509050835,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:351817D20091209172757,True,paid,2025-05-20,,paris-street:ancien:351817G200509050835,18.9,paris-street:ancien:351817G200509050835,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:351817G200509050835,True,free,2023-07-10,2024-01-06T00:00:00.000Z,paris-street:ancien:351817D200509050837,16,paris-street:ancien:351817D200509050837|paris-street:ancien:351817D20091209172757,,distinguer les emplacements voisins
+paris,paris-street:ancien:351819G200509050844,True,paid,2026-12-07,,paris-street:2290,14.9,paris-street:2290,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:356202D200509050818,True,paid,2021-04-08,,paris-street:39055,22.6,paris-street:39055,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:356202D200509050820,True,paid,2021-04-08,,paris-street:39056,23.6,paris-street:39056,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:356202G20100126132414,True,paid,2021-04-08,,paris-street:39056,18.8,paris-street:39056,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:361501D200509051548,True,paid,2020-09-02,,paris-street:ancien:579602D200509052633,19.7,paris-street:ancien:579602D200509052633,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:363201G200509051175,True,free,2022-04-12,2022-10-09T00:00:00.000Z,paris-street:ancien:363201G20080912144928,20.2,paris-street:ancien:363201G20080912144928,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:363201G20080912144928,True,paid,2022-08-23,,paris-street:ancien:363201G200509051175,20.2,paris-street:ancien:363201G200509051175,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:365401D200509052100,True,paid,2024-07-31,,paris-street:ancien:365401D200509052101,24.1,paris-street:ancien:365401D200509052101,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:365401D200509052101,True,free,2022-04-13,2022-10-10T00:00:00.000Z,paris-street:ancien:365401D200509052100,24.1,paris-street:ancien:365401D200509052100,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:367801D200509051634,True,free,2021-03-22,2021-09-18T00:00:00.000Z,paris-street:ancien:662615D200509053650,19.6,paris-street:ancien:662615D200509053650,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:377702G200509051583,True,free,2022-07-20,2023-01-16T00:00:00.000Z,paris-street:ancien:527315G20080902131943,21.8,paris-street:ancien:527315G20080902131943,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:377702G200509051584,True,free,2022-07-20,2023-01-16T00:00:00.000Z,paris-street:ancien:527315G20080902131943,18,paris-street:ancien:527313D20080902131807|paris-street:ancien:527315G20080902131943,,distinguer les emplacements voisins
+paris,paris-street:ancien:377702G200509051585,True,free,2022-07-20,2023-01-16T00:00:00.000Z,paris-street:ancien:527315G20080902131943,16.8,paris-street:ancien:527313D20080902131807|paris-street:ancien:527315G20080902131943,,distinguer les emplacements voisins
+paris,paris-street:ancien:379901G200509051720,True,free,2022-07-25,2023-01-21T00:00:00.000Z,paris-street:ancien:925304G200509054933,21.1,paris-street:ancien:925304G200509054933,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:381402D200509050907,True,paid,2022-08-24,,paris-street:ancien:381402G200509050906,10.4,paris-street:ancien:381402G200509050906|paris-street:ancien:381402G200509050908,,distinguer les emplacements voisins
+paris,paris-street:ancien:381402G200509050906,True,free,2022-08-24,2023-02-20T00:00:00.000Z,paris-street:ancien:381402D200509050907,10.4,paris-street:ancien:381402D200509050907,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:381402G200509050908,True,free,2022-08-24,2023-02-20T00:00:00.000Z,paris-street:35608,11.4,paris-street:35608|paris-street:ancien:381402D200509050907,,distinguer les emplacements voisins
+paris,paris-street:ancien:381409D200509050945,True,paid,2022-04-21,,paris-street:ancien:381409D200509050947,13,paris-street:ancien:381409D200509050947,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:381409D200509050947,True,free,2022-04-21,2022-10-18T00:00:00.000Z,paris-street:ancien:381409G200509050946,8.2,paris-street:ancien:381409D200509050945|paris-street:ancien:381409D200509050949|paris-street:ancien:381409G200509050946,,distinguer les emplacements voisins
+paris,paris-street:ancien:381409D200509050949,True,paid,2019-01-04,,paris-street:ancien:381409D200509050947,20.9,paris-street:ancien:381409D200509050947,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:381409G200509050946,True,paid,2022-04-21,,paris-street:ancien:381409D200509050947,8.2,paris-street:ancien:381409D200509050947,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:381603D200509052197,True,paid,2024-09-26,,paris-street:ancien:001207D200509050060,23.4,paris-street:ancien:001207D200509050060,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:382602D200509052208,True,free,2022-04-22,2022-10-19T00:00:00.000Z,paris-street:ancien:382602G20100127124310,19.1,paris-street:ancien:382602G20100127124310|paris-street:ancien:836301D200509054147,,distinguer les emplacements voisins
+paris,paris-street:ancien:382602G20100127124310,True,paid,2022-04-22,,paris-street:ancien:382602D200509052208,19.1,paris-street:ancien:382602D200509052208,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:392701D200509051847,True,free,2022-04-28,2022-10-25T00:00:00.000Z,paris-street:ancien:392701G200509051845,8.2,paris-street:ancien:392701G200509051845,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:392701D20131209162425,True,paid,2022-07-27,,paris-street:44852,10.3,paris-street:44852,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:392701G200509051845,True,paid,2022-04-28,,paris-street:ancien:392701D200509051847,8.2,paris-street:ancien:392701D200509051847|paris-street:ancien:422402G200509052098,,distinguer les emplacements voisins
+paris,paris-street:ancien:392702D200509051850,True,free,2022-08-24,2023-02-20T00:00:00.000Z,paris-street:ancien:392702G200509051848,5.5,paris-street:ancien:392702G200509051848,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:392702G200509051848,True,paid,2022-08-24,,paris-street:ancien:392702D200509051850,5.5,paris-street:ancien:392702D200509051850,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:399601G200509051855,True,paid,2019-01-04,,paris-street:ancien:708702D200509053864,23.3,paris-street:ancien:708702D200509053864,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:411001D200509051089,True,free,2022-05-19,2022-11-15T00:00:00.000Z,paris-street:ancien:411001D20131203142826,6.6,paris-street:ancien:411001D20131203142826,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:411001D20131203142738,True,paid,2020-08-27,,paris-street:2728,22.1,paris-street:2728,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:411001D20131203142826,True,paid,2020-08-27,,paris-street:ancien:411001D200509051089,6.6,paris-street:2728|paris-street:ancien:411001D200509051089|paris-street:ancien:411001G20131203143059,,distinguer les emplacements voisins
+paris,paris-street:ancien:411001G20131203143059,True,free,2022-04-29,2022-10-26T00:00:00.000Z,paris-street:ancien:411001D20131203142826,13.5,paris-street:ancien:411001D20131203142826,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:411003D2006052395803,True,paid,2022-05-16,,paris-street:ancien:411003G200509051105,24.2,paris-street:ancien:411003G200509051105,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:411003G200509051105,True,free,2022-04-29,2022-10-26T00:00:00.000Z,paris-street:ancien:411003G200509051107,14.8,paris-street:ancien:411003D2006052395803|paris-street:ancien:411003G200509051107|paris-street:ancien:411003G200509051109|paris-street:ancien:411003G200509051110,,distinguer les emplacements voisins
+paris,paris-street:ancien:411003G200509051107,True,paid,2022-04-29,,paris-street:ancien:411003G200509051105,14.8,paris-street:ancien:411003G200509051105,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:411003G200509051109,True,paid,2019-01-04,,paris-street:ancien:411003G200509051105,15.7,paris-street:ancien:411003G200509051105,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:411003G200509051110,True,paid,2019-01-04,,paris-street:ancien:411003G200509051105,19,paris-street:ancien:411003G200509051105,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:411901D20130502152515,True,free,2024-07-30,2025-01-26T00:00:00.000Z,paris-street:ancien:411901G200509051682,7.8,paris-street:ancien:411901G200509051680|paris-street:ancien:411901G200509051682,,distinguer les emplacements voisins
+paris,paris-street:ancien:411901G200509051680,True,paid,2024-07-30,,paris-street:ancien:411901D20130502152515,21.6,paris-street:ancien:411901D20130502152515,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:411901G200509051682,True,paid,2024-07-30,,paris-street:ancien:411901D20130502152515,7.8,paris-street:51977|paris-street:ancien:411901D20130502152515,,distinguer les emplacements voisins
+paris,paris-street:ancien:411901G200509051684,True,paid,2024-07-30,,paris-street:51977,21.8,paris-street:51977,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:414103D200509052034,True,paid,2019-01-04,,paris-street:25315,18.8,paris-street:25315,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:414701D200509052421,True,free,2022-04-29,2022-10-26T00:00:00.000Z,paris-street:ancien:414701D200509052423,21.8,paris-street:ancien:414701D200509052423|paris-street:ancien:784508G20081021130542,,distinguer les emplacements voisins
+paris,paris-street:ancien:414701D200509052423,True,paid,2022-04-29,,paris-street:ancien:414701D200509052421,21.8,paris-street:ancien:414701D200509052421,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:421401D200509050948,True,paid,2019-01-04,,paris-street:ancien:421401G200509050944,14.5,paris-street:ancien:421401G200509050944,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:421401D2006122091245,True,paid,2019-01-04,,paris-street:ancien:421401G200509050944,5.4,paris-street:ancien:421401G200509050944,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:421401D2006122091509,True,paid,2020-08-14,,paris-street:ancien:421401G200509050944,24.7,paris-street:ancien:421401G200509050944,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:421401D20081020153226,True,paid,2019-01-04,,paris-street:ancien:421401G200509050944,24.3,paris-street:ancien:421401G200509050944,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:421401G200509050944,True,free,2022-05-03,2022-10-30T00:00:00.000Z,paris-street:ancien:421401D2006122091245,5.4,paris-street:ancien:421401D200509050948|paris-street:ancien:421401D2006122091245|paris-street:ancien:421401D2006122091509|paris-street:ancien:421401D20081020153226,,distinguer les emplacements voisins
+paris,paris-street:ancien:422402G200509052098,True,free,2022-04-28,2022-10-25T00:00:00.000Z,paris-street:ancien:392701G200509051845,23.8,paris-street:ancien:392701G200509051845,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:427102G200509052101,True,paid,2019-08-29,,paris-street:27261,22.5,paris-street:27261,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:427102G200509052102,True,paid,2019-08-29,,paris-street:27261,13.9,paris-street:27261,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:427102G200509052104,True,paid,2022-07-27,,paris-street:27258,16.4,paris-street:27258,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:427102G200509052105,True,paid,2022-08-24,,paris-street:27258,22.7,paris-street:27258,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:427103D20130515171850,True,free,2022-05-03,2022-10-30T00:00:00.000Z,paris-street:44913,8.4,paris-street:44913|paris-street:ancien:427103D20130515172022,,distinguer les emplacements voisins
+paris,paris-street:ancien:427103D20130515171951,True,free,2022-05-03,2022-10-30T00:00:00.000Z,paris-street:ancien:427103D20130515172022,9.9,paris-street:44913|paris-street:44915|paris-street:ancien:427103D20130515172022|paris-street:ancien:427103D20140226154146,,distinguer les emplacements voisins
+paris,paris-street:ancien:427103D20130515172022,True,paid,2020-09-03,,paris-street:ancien:427103D20130515171951,9.9,paris-street:ancien:427103D20130515171850|paris-street:ancien:427103D20130515171951,,distinguer les emplacements voisins
+paris,paris-street:ancien:427103D20140226154146,True,paid,2020-09-03,,paris-street:ancien:427103D20130515171951,17.9,paris-street:ancien:427103D20130515171951,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:427103G20131119113742,True,free,2022-05-03,2022-10-30T00:00:00.000Z,paris-street:ancien:842602G200509054582,24,paris-street:27264|paris-street:ancien:842602G200509054582,,distinguer les emplacements voisins
+paris,paris-street:ancien:430401D200509051155,True,paid,2022-08-24,,paris-street:ancien:430401D200509051157,14.7,paris-street:ancien:430401D200509051157,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:430401D200509051157,True,free,2022-05-04,2022-10-31T00:00:00.000Z,paris-street:ancien:430401G20100118141850,7,paris-street:ancien:430401D200509051155|paris-street:ancien:430401D200509051159|paris-street:ancien:430401G200509051154|paris-street:ancien:430401G20100118141850,,distinguer les emplacements voisins
+paris,paris-street:ancien:430401D200509051159,True,paid,2022-05-04,,paris-street:ancien:430401G20131204171717,9.7,paris-street:44918|paris-street:ancien:430401D200509051157|paris-street:ancien:430401G20131204171717,,distinguer les emplacements voisins
+paris,paris-street:ancien:430401D200509051161,True,paid,2024-04-18,,paris-street:44918,18.1,paris-street:44918,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:430401G200509051154,True,paid,2022-05-04,,paris-street:ancien:430401D200509051157,25,paris-street:ancien:430401D200509051157,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:430401G200509051158,True,paid,2019-01-04,,paris-street:44918,12,paris-street:44918|paris-street:ancien:430401G20131204171717,,distinguer les emplacements voisins
+paris,paris-street:ancien:430401G200509051160,True,paid,2019-01-04,,paris-street:44918,20.9,paris-street:44918,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:430401G20100118141850,True,paid,2021-10-22,,paris-street:ancien:430401D200509051157,7,paris-street:ancien:430401D200509051157,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:430401G20131204171717,True,free,2024-04-18,2024-10-15T00:00:00.000Z,paris-street:ancien:430401D200509051159,9.7,paris-street:ancien:430401D200509051159|paris-street:ancien:430401G200509051158,,distinguer les emplacements voisins
+paris,paris-street:ancien:431407G200509050867,True,paid,2022-02-24,,paris-street:44270,8.5,paris-street:44270,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:431416D200509050897,True,paid,2023-02-15,,paris-street:ancien:431416G20070418134413,5.9,paris-street:ancien:431416G20070418134413,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:431416G20070418134413,True,free,2022-01-19,2022-07-18T00:00:00.000Z,paris-street:ancien:431416D200509050897,5.9,paris-street:ancien:431416D200509050897,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:443701D200509051737,True,paid,2020-08-14,,paris-street:41093,7.1,paris-street:41093,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:443701D200509051738,True,paid,2020-08-14,,paris-street:41093,19.8,paris-street:41093,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:443701D20060315174120,True,paid,2021-10-11,,paris-street:41093,12.3,paris-street:41093,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:450204G20091117180139,True,free,2022-05-11,2022-11-07T00:00:00.000Z,paris-street:26939,6,paris-street:26939|paris-street:ancien:450205D20091117180038,,distinguer les emplacements voisins
+paris,paris-street:ancien:450205D20091117180038,True,paid,2022-05-11,,paris-street:ancien:450204G20091117180139,21.5,paris-street:ancien:450204G20091117180139,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:453502G200509050646,True,free,2022-12-28,2023-06-26T00:00:00.000Z,paris-street:ancien:453502G20081016163402,16.6,paris-street:42482|paris-street:ancien:453502G20081016163402,,distinguer les emplacements voisins
+paris,paris-street:ancien:453502G20081016163402,True,paid,2020-08-06,,paris-street:ancien:453502G200509050646,16.6,paris-street:ancien:453502G200509050646,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:464501D200509051223,True,paid,2020-08-27,,paris-street:49306,17.2,paris-street:49306,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:464501G200509051230,True,paid,2023-08-08,,paris-street:49306,9.7,paris-street:49306,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:464501G200509051231,True,paid,2019-01-04,,paris-street:49306,24.1,paris-street:49306,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:467602G20080909164751,True,paid,2019-01-04,,paris-street:ancien:002001G20091209133707,16.1,paris-street:ancien:002001G20091209133707,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:472601D200509050944,True,paid,2019-01-04,,paris-street:ancien:472601D20070411135308,5.4,paris-street:ancien:472601D20070411135308,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:472601D20070411135308,True,free,2021-07-15,2022-01-11T00:00:00.000Z,paris-street:ancien:472601D200509050944,5.4,paris-street:ancien:472601D200509050944,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:474801D200509051286,True,paid,2022-08-24,,paris-street:ancien:474801G200509051285,24.2,paris-street:ancien:474801G200509051285,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:474801G200509051285,True,free,2024-04-18,2024-10-15T00:00:00.000Z,paris-street:22459,8.7,paris-street:22459|paris-street:ancien:474801D200509051286,,distinguer les emplacements voisins
+paris,paris-street:ancien:475402D20081015130634,True,paid,2026-12-10,2023-05-08T00:00:00.000Z,,,,,contrôler le changement de régime ou de date
+paris,paris-street:ancien:475402G20081015130559,True,paid,2020-07-29,,,,,,reconstituer la contradiction initiale
+paris,paris-street:ancien:475402G20081015130703,True,paid,2020-07-29,,,,,,reconstituer la contradiction initiale
+paris,paris-street:ancien:479602D20080811111623,True,free,2021-07-12,2022-01-08T00:00:00.000Z,paris-street:ancien:479602G20130522170155,9.6,paris-street:ancien:479602G20130522170155,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:479602G20130522170155,True,paid,2023-06-15,,paris-street:ancien:479602D20080811111623,9.6,paris-street:ancien:479602D20080811111623,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:481001D200509052022,True,free,2022-05-16,2022-11-12T00:00:00.000Z,paris-street:ancien:481001G200509052017,9.1,paris-street:ancien:481001G200509052017,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:481001D200509052023,True,free,2022-05-16,2022-11-12T00:00:00.000Z,paris-street:ancien:481001G200509052019,18.1,paris-street:ancien:481001D20070219120539|paris-street:ancien:481001G200509052017|paris-street:ancien:481001G200509052019,,distinguer les emplacements voisins
+paris,paris-street:ancien:481001D20070219120539,True,paid,2022-08-24,,paris-street:ancien:481001D200509052023,23.3,paris-street:ancien:481001D200509052023,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:481001G200509052017,True,paid,2022-08-24,,paris-street:ancien:481001D200509052022,9.1,paris-street:ancien:481001D200509052022|paris-street:ancien:481001D200509052023,,distinguer les emplacements voisins
+paris,paris-street:ancien:481001G200509052019,True,paid,2022-08-24,,paris-street:ancien:481001D200509052023,18.1,paris-street:ancien:481001D200509052023,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:484305D20081028104022,True,free,2024-10-15,2025-04-13T00:00:00.000Z,paris-street:ancien:484305G200509052720,17,paris-street:ancien:484305G200509052720|paris-street:ancien:523001D200509052937,,distinguer les emplacements voisins
+paris,paris-street:ancien:484305G200509052720,True,paid,2024-04-18,,paris-street:ancien:484305D20081028104022,17,paris-street:ancien:484305D20081028104022,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:484308G200509052754,True,paid,2019-01-04,,paris-street:45093,24.1,paris-street:45093,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:484308G200509052756,True,paid,2019-01-04,,paris-street:45093,7.7,paris-street:45093,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:484502D200509051029,True,paid,2023-06-19,,paris-street:49785,9,paris-street:49785,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:484502D200509051031,True,paid,2022-11-09,,paris-street:49785,17.7,paris-street:49785,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:488103D20060602155839,True,free,2022-07-13,2023-01-09T00:00:00.000Z,paris-street:ancien:488104D20070531151210,13.4,paris-street:ancien:488104D20070531151210,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:488104D20070531151210,True,paid,2019-01-04,,paris-street:ancien:488104D20070531151321,7,paris-street:ancien:488103D20060602155839|paris-street:ancien:488104D20070531151321,,distinguer les emplacements voisins
+paris,paris-street:ancien:488104D20070531151321,True,free,2023-06-29,2023-12-26T00:00:00.000Z,paris-street:ancien:488104D20070531151210,7,paris-street:ancien:488104D20070531151210,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:493501G200509051017,True,paid,2019-01-04,,paris-street:ancien:826803D20060616150215,15.6,paris-street:ancien:826803D20060616150215,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:493502D200509051020,True,paid,2019-01-04,,paris-street:ancien:826803D20060616150215,17.1,paris-street:43023|paris-street:ancien:826803D20060616150215,,distinguer les emplacements voisins
+paris,paris-street:ancien:493502D200509051021,True,paid,2019-01-04,,paris-street:43023,24.9,paris-street:43023,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:501002G200509051509,True,free,2022-07-13,2023-01-09T00:00:00.000Z,paris-street:43213,22.4,paris-street:43213,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:505901D20070525105638,True,free,2021-07-05,2022-01-01T00:00:00.000Z,paris-street:ancien:505901D20070525111431,22.9,paris-street:ancien:505901D20070525111431,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:505901D20070525111431,True,paid,2019-01-04,,paris-street:ancien:505901D20070525105638,22.9,paris-street:ancien:505901D20070525105638,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:508101G200509051109,True,paid,2020-08-14,,paris-street:ancien:508101G20080929144705,19.7,paris-street:ancien:508101G20080929144705,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:508101G20080929144705,True,free,2022-07-20,2023-01-16T00:00:00.000Z,paris-street:ancien:508101G200509051109,19.7,paris-street:ancien:508101G200509051109,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:511211D20100121112316,True,paid,2020-08-14,,paris-street:ancien:511211D20140307135313,20.4,paris-street:ancien:511211D20140307135313,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:511211D20140307135313,True,free,2024-04-18,2024-10-15T00:00:00.000Z,paris-street:ancien:511211G20140307135525,14.2,paris-street:ancien:511211D20100121112316|paris-street:ancien:511211G20140307135525,,distinguer les emplacements voisins
+paris,paris-street:ancien:511211G20140307135525,True,paid,2020-08-14,,paris-street:ancien:511211D20140307135313,14.2,paris-street:ancien:511211D20140307135313,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:512203D200509051572,True,free,2022-05-18,2022-11-14T00:00:00.000Z,paris-street:45122,22.5,paris-street:45122,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:512203G200509051571,True,free,2024-04-18,2024-10-15T00:00:00.000Z,paris-street:45122,13.3,paris-street:45122,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:512206D200509051578,True,paid,2022-05-18,,paris-street:22701,15.8,paris-street:22701,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:512206G20080826130443,True,paid,2022-08-29,,paris-street:22701,5.7,paris-street:22701,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:518803D200509051594,True,free,2024-02-12,2024-08-10T00:00:00.000Z,paris-street:55120,21.5,paris-street:55120|paris-street:ancien:518803G200509051595,,distinguer les emplacements voisins
+paris,paris-street:ancien:518803G200509051595,True,paid,2022-08-29,,paris-street:ancien:518803D200509051594,23.2,paris-street:ancien:518803D200509051594,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:519402G200509051383,True,free,2024-04-18,2024-10-15T00:00:00.000Z,paris-street:ancien:519402G200509051384,15.2,paris-street:ancien:519402G200509051384,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:519402G200509051384,True,paid,2019-01-04,,paris-street:ancien:519402G200509051383,15.2,paris-street:ancien:519402G200509051383,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:520901D20140203155103,True,free,2021-09-23,2022-03-22T00:00:00.000Z,paris-street:19162,8.6,paris-street:19162|paris-street:ancien:520901G200509052916,,distinguer les emplacements voisins
+paris,paris-street:ancien:520901G200509052916,True,paid,2022-05-20,,paris-street:ancien:520901D20140203155103,20.4,paris-street:ancien:520901D20140203155103,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:523001D200509052937,True,paid,2019-01-04,,paris-street:ancien:484305D20081028104022,17.5,paris-street:ancien:484305D20081028104022,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:527313D20080902131807,True,paid,2022-08-29,,paris-street:ancien:377702G200509051585,17.3,paris-street:ancien:377702G200509051584|paris-street:ancien:377702G200509051585,,distinguer les emplacements voisins
+paris,paris-street:ancien:527315G20080902131943,True,paid,2019-01-04,,paris-street:ancien:377702G200509051585,16.8,paris-street:ancien:377702G200509051583|paris-street:ancien:377702G200509051584|paris-street:ancien:377702G200509051585,,distinguer les emplacements voisins
+paris,paris-street:ancien:536001D200509050720,True,paid,2022-07-27,,paris-street:ancien:536001D200509050721,24.6,paris-street:ancien:536001D200509050721,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:536001D200509050721,True,free,2022-05-20,2022-11-16T00:00:00.000Z,paris-street:ancien:536001D200509050720,24.6,paris-street:ancien:536001D200509050720,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:538801D200509051479,True,paid,2022-10-05,,paris-street:45130,11.3,paris-street:45128|paris-street:45130,,distinguer les emplacements voisins
+paris,paris-street:ancien:538801D200509051480,True,paid,2022-08-29,,paris-street:45128,9.4,paris-street:45128,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:538801G200509051477,True,paid,2026-09-01,,paris-street:45128,23.2,paris-street:45128,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:539701D200509052754,True,free,2022-05-20,2022-11-16T00:00:00.000Z,paris-street:ancien:539701G200509052753,11.1,paris-street:ancien:539701G200509052753,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:539701D200509052756,True,free,2022-05-20,2022-11-16T00:00:00.000Z,paris-street:ancien:539701G200509052755,9.7,paris-street:ancien:539701G200509052753|paris-street:ancien:539701G200509052755,,distinguer les emplacements voisins
+paris,paris-street:ancien:539701G200509052751,True,free,2022-05-20,2022-11-16T00:00:00.000Z,paris-street:ancien:539701G200509052753,13,paris-street:ancien:539701G200509052753,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:539701G200509052753,True,paid,2022-08-29,,paris-street:ancien:539701D200509052754,11.1,paris-street:ancien:539701D200509052754|paris-street:ancien:539701D200509052756|paris-street:ancien:539701G200509052751,,distinguer les emplacements voisins
+paris,paris-street:ancien:539701G200509052755,True,paid,2021-12-27,,paris-street:ancien:539701D200509052756,9.7,paris-street:ancien:539701D200509052756,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:540107G20111130094708,True,paid,2024-04-18,,paris-street:17480,24.2,paris-street:17480,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:547313D200509052416,True,paid,2024-04-18,,paris-street:ancien:547313G200509052415,6.9,paris-street:ancien:547313G200509052415|paris-street:ancien:547313G200509052417,,distinguer les emplacements voisins
+paris,paris-street:ancien:547313G200509052415,True,free,2022-07-15,2023-01-11T00:00:00.000Z,paris-street:ancien:547313D200509052416,6.9,paris-street:ancien:547313D200509052416|paris-street:ancien:550307D20130918152153,,distinguer les emplacements voisins
+paris,paris-street:ancien:547313G200509052417,True,free,2022-07-15,2023-01-11T00:00:00.000Z,paris-street:ancien:547313D200509052416,12.3,paris-street:ancien:547313D200509052416,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:547319G20130820135731,True,free,2022-05-24,2022-11-20T00:00:00.000Z,paris-street:ancien:554001G20100111100841,10.8,paris-street:ancien:554001G20100111100841|paris-street:ancien:933003D200509054059,,distinguer les emplacements voisins
+paris,paris-street:ancien:550307D20130918152153,True,paid,2019-01-04,,paris-street:ancien:547313G200509052415,22.4,paris-street:ancien:547313G200509052415,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:552602D200509052921,True,free,2022-12-29,2023-06-27T00:00:00.000Z,paris-street:47289,5.6,paris-street:47289|paris-street:ancien:552602G200509052924,,distinguer les emplacements voisins
+paris,paris-street:ancien:552602D200509052923,True,free,2024-04-18,2024-10-15T00:00:00.000Z,paris-street:ancien:552602G200509052924,6.5,paris-street:47289|paris-street:ancien:552602G200509052924,,distinguer les emplacements voisins
+paris,paris-street:ancien:552602G200509052924,True,paid,2019-01-04,,paris-street:ancien:552602D200509052923,6.5,paris-street:ancien:552602D200509052921|paris-street:ancien:552602D200509052923,,distinguer les emplacements voisins
+paris,paris-street:ancien:553401D20070314153112,True,paid,2026-01-09,,paris-street:ancien:553401G200509052927,9.6,paris-street:ancien:553401G200509052927,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:553401G200509052927,True,free,2022-04-28,2022-10-25T00:00:00.000Z,paris-street:ancien:553401D20070314153112,9.6,paris-street:ancien:553401D20070314153112,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:554001G20100111100841,True,paid,2019-01-04,,paris-street:ancien:547319G20130820135731,10.8,paris-street:ancien:547319G20130820135731,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:559502D200509051789,True,free,2024-04-18,2024-10-15T00:00:00.000Z,paris-street:ancien:559502G200509051790,15,paris-street:ancien:559502G200509051790,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:559502D20080910112416,True,free,2021-11-08,2022-05-07T00:00:00.000Z,paris-street:ancien:559502G200509051790,6.8,paris-street:ancien:559502G200509051790,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:559502G200509051790,True,paid,2024-04-18,,paris-street:ancien:559502D20080910112416,6.8,paris-street:ancien:559502D200509051789|paris-street:ancien:559502D20080910112416,,distinguer les emplacements voisins
+paris,paris-street:ancien:559503D200509051796,True,paid,2024-04-18,,paris-street:ancien:559504G20080910111555,15.1,paris-street:ancien:559504G20080910111555,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:559503G20080910112003,True,paid,2022-07-13,,paris-street:ancien:559504G20080910111555,24.1,paris-street:ancien:559504G20080910111555,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:559504D200509051799,True,paid,2021-11-08,,paris-street:ancien:559504G20080910111351,6.1,paris-street:ancien:559504G20080910111235|paris-street:ancien:559504G20080910111351|paris-street:ancien:559504G20080910111555,,distinguer les emplacements voisins
+paris,paris-street:ancien:559504G20080910111235,True,free,2024-04-18,2024-10-15T00:00:00.000Z,paris-street:ancien:559504D200509051799,11.5,paris-street:ancien:559504D200509051799,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:559504G20080910111351,True,free,2024-04-18,2024-10-15T00:00:00.000Z,paris-street:ancien:559504D200509051799,6.1,paris-street:ancien:559504D200509051799,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:559504G20080910111555,True,free,2021-11-08,2022-05-07T00:00:00.000Z,paris-street:ancien:559503D200509051796,15.1,paris-street:ancien:559503D200509051796|paris-street:ancien:559503G20080910112003|paris-street:ancien:559504D200509051799,,distinguer les emplacements voisins
+paris,paris-street:ancien:559701G200509052127,True,paid,2022-05-25,,paris-street:45212,7.9,paris-street:45212,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:559701G20100118134819,True,paid,2022-05-25,,paris-street:46115,6.2,paris-street:46115,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:560302G200509052957,True,free,2023-08-10,2024-02-06T00:00:00.000Z,paris-street:47275,10,paris-street:47275|paris-street:ancien:560302G200509052959,,distinguer les emplacements voisins
+paris,paris-street:ancien:560302G200509052959,True,paid,2023-08-10,,paris-street:ancien:560302G200509052957,16.9,paris-street:ancien:560302G200509052957,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:567701D20100119090816,True,paid,2019-01-04,,paris-street:45380,8.1,paris-street:45380,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:570807G200509051571,True,paid,2022-08-30,,paris-street:ancien:570807G200509051572,18,paris-street:ancien:570807G200509051572,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:570807G200509051572,True,free,2022-05-30,2022-11-26T00:00:00.000Z,paris-street:ancien:570807G200509051571,18,paris-street:ancien:570807G200509051571,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:571801D200509051878,True,free,2022-05-30,2022-11-26T00:00:00.000Z,paris-street:ancien:571801G200509051877,22.6,paris-street:ancien:571801G200509051877|paris-street:ancien:695502G200509052373,,distinguer les emplacements voisins
+paris,paris-street:ancien:571801G200509051877,True,paid,2025-12-12,,paris-street:ancien:571801D200509051878,22.6,paris-street:ancien:571801D200509051878,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:576410D20080922104327,True,paid,2024-11-27,,paris-street:52506,5,paris-street:52506,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:577802D200509051423,True,paid,2022-06-16,,paris-street:31791,20.1,paris-street:31791,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:577802D20111130133238,True,paid,2021-06-02,,paris-street:31791,15.8,paris-street:31791,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:577802G200509051421,True,paid,2021-06-02,,paris-street:31791,19.4,paris-street:31791,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:579601D200509052627,True,free,2022-05-31,2022-11-27T00:00:00.000Z,paris-street:ancien:579601G200509052626,7.7,paris-street:ancien:579601D200509052629|paris-street:ancien:579601G200509052626,,distinguer les emplacements voisins
+paris,paris-street:ancien:579601D200509052629,True,paid,2019-01-04,,paris-street:ancien:579601D200509052627,8.6,paris-street:ancien:579601D200509052627,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:579601G200509052626,True,paid,2019-01-04,,paris-street:ancien:579601D200509052627,7.7,paris-street:ancien:579601D200509052627,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:579602D200509052633,True,free,2021-06-29,2021-12-26T00:00:00.000Z,paris-street:ancien:361501D200509051548,19.7,paris-street:ancien:361501D200509051548,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:583202D20100122125037,True,free,2022-05-31,2022-11-27T00:00:00.000Z,paris-street:ancien:583202G200509053137,18,paris-street:ancien:583202G200509053137,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:583202G200509053137,True,paid,2019-01-04,,paris-street:ancien:583202G20100122124955,16.6,paris-street:ancien:583202D20100122125037|paris-street:ancien:583202G20100122124955,,distinguer les emplacements voisins
+paris,paris-street:ancien:583202G20100122124955,True,free,2022-05-31,2022-11-27T00:00:00.000Z,paris-street:ancien:583202G200509053137,16.6,paris-street:ancien:583202G200509053137,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:587803D200509052643,True,free,2022-05-31,2022-11-27T00:00:00.000Z,paris-street:ancien:587803D200509052645,5.5,paris-street:ancien:587803D200509052645,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:587803D200509052645,True,paid,2019-01-04,,paris-street:ancien:587803D200509052643,5.5,paris-street:ancien:587803D200509052643,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:599303D200509051771,True,paid,2019-01-04,,paris-street:ancien:599303G200509051770,10.1,paris-street:ancien:599303G200509051770,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:599303D200509051775,True,paid,2019-01-04,,paris-street:ancien:599303G200509051770,19.4,paris-street:ancien:599303G200509051770,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:599303G200509051770,True,free,2022-11-09,2023-05-08T00:00:00.000Z,paris-street:ancien:599303D200509051771,10.1,paris-street:ancien:599303D200509051771|paris-street:ancien:599303D200509051775,,distinguer les emplacements voisins
+paris,paris-street:ancien:599517D20140225150348,True,free,2022-06-01,2022-11-28T00:00:00.000Z,paris-street:ancien:599517G20111209125330,22.2,paris-street:ancien:599517G20111209125330,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:599517G20111209125330,True,paid,2019-01-04,,paris-street:ancien:599517D20140225150348,22.2,paris-street:ancien:599517D20140225150348,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:599705D200509051831,True,paid,2019-05-22,,paris-street:ancien:599705D20111213093500,12.2,paris-street:ancien:599705D20111213093500,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:599705D20111213093500,True,free,2019-05-22,2019-11-18T00:00:00.000Z,paris-street:26476,11.3,paris-street:26476|paris-street:ancien:599705D200509051831,,distinguer les emplacements voisins
+paris,paris-street:ancien:609201D200509051342,True,paid,2022-08-23,,paris-street:ancien:609201G200509051341,12.5,paris-street:ancien:609201G200509051341,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:609201D200509051343,True,paid,2022-07-26,,paris-street:ancien:609201G200509051341,13.5,paris-street:ancien:609201G200509051341,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:609201G200509051341,True,free,2022-07-26,2023-01-22T00:00:00.000Z,paris-street:ancien:609201D200509051342,12.5,paris-street:ancien:609201D200509051342|paris-street:ancien:609201D200509051343,,distinguer les emplacements voisins
+paris,paris-street:ancien:616001D20081014185212,True,paid,2022-03-31,,paris-street:52281,10.7,paris-street:52281|paris-street:ancien:616001G20060303142720,,distinguer les emplacements voisins
+paris,paris-street:ancien:616001G20060303142720,True,free,2022-06-02,2022-11-29T00:00:00.000Z,paris-street:ancien:616001D20081014185212,23.4,paris-street:ancien:304501D20060303142336|paris-street:ancien:616001D20081014185212,,distinguer les emplacements voisins
+paris,paris-street:ancien:624201D200509052776,True,free,2022-06-02,2022-11-29T00:00:00.000Z,paris-street:43508,15.9,paris-street:43508|paris-street:ancien:238714D20070220133523|paris-street:ancien:624201D200509052778,,distinguer les emplacements voisins
+paris,paris-street:ancien:624201D200509052778,True,paid,2022-06-02,,paris-street:ancien:624201D200509052776,24.2,paris-street:ancien:624201D200509052776,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:626706D200509051367,True,paid,2022-11-30,,paris-street:8470,23.5,paris-street:8470,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:626717G20081001171152,True,paid,2019-02-11,,paris-street:8470,14.4,paris-street:8470,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:627402D200509051379,True,paid,2019-01-04,,paris-street:ancien:627402D200509051380,9.3,paris-street:ancien:627402D200509051380,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:627402D200509051380,True,free,2022-06-02,2022-11-29T00:00:00.000Z,paris-street:ancien:627402D200509051379,9.3,paris-street:ancien:627402D200509051379|paris-street:ancien:627402D200509051382|paris-street:ancien:627402G200509051374|paris-street:ancien:627402G200509051376,,distinguer les emplacements voisins
+paris,paris-street:ancien:627402D200509051382,True,paid,2019-01-04,,paris-street:ancien:627402D200509051380,18,paris-street:ancien:627402D200509051380,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:627402G200509051374,True,paid,2022-06-02,,paris-street:ancien:627402D200509051380,21,paris-street:ancien:627402D200509051380,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:627402G200509051376,True,paid,2019-01-04,,paris-street:ancien:627402D200509051380,13.2,paris-street:ancien:627402D200509051380,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:641101G20081027152908,True,free,2021-10-26,2022-04-24T00:00:00.000Z,paris-street:ancien:641102G20081027152832,21,paris-street:ancien:641102G20081027152832,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:641102G20081027152832,True,paid,2021-10-26,,paris-street:ancien:641101G20081027152908,21,paris-street:ancien:641101G20081027152908,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:645002G200509052086,True,paid,2020-08-27,,paris-street:ancien:645002G20060522154714,7.3,paris-street:ancien:645002G20060522154714,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:645002G20060522154714,True,free,2019-01-04,2019-07-03T00:00:00.000Z,paris-street:ancien:645002G200509052086,7.3,paris-street:ancien:645002G200509052086,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:645003G200509052090,True,paid,2022-05-19,,paris-street:ancien:645003G20060522153234,16,paris-street:ancien:645003G20060522153234,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:645003G20060522153234,True,free,2022-05-19,2022-11-15T00:00:00.000Z,paris-street:ancien:645003G200509052090,16,paris-street:ancien:645003G200509052090,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:645006D20060522112305,True,free,2022-06-02,2022-11-29T00:00:00.000Z,paris-street:ancien:645006G200509052138,23.1,paris-street:ancien:645006G200509052138,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:645006D20060522112445,True,free,2022-06-02,2022-11-29T00:00:00.000Z,paris-street:ancien:645006G200509052138,18.3,paris-street:ancien:645006G200509052134|paris-street:ancien:645006G200509052138,,distinguer les emplacements voisins
+paris,paris-street:ancien:645006D20060522112552,True,free,2022-06-02,2022-11-29T00:00:00.000Z,paris-street:ancien:645006G200509052134,20.6,paris-street:ancien:645006G200509052134,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:645006D20060522112734,True,free,2022-06-02,2022-11-29T00:00:00.000Z,paris-street:ancien:645006G200509052128,18.4,paris-street:ancien:645006G200509052128,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:645006G200509052128,True,paid,2020-08-28,,paris-street:ancien:645006D20060522112734,18.4,paris-street:ancien:645006D20060522112734,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:645006G200509052134,True,paid,2019-09-02,,paris-street:ancien:645006D20060522112552,20.6,paris-street:ancien:645006D20060522112445|paris-street:ancien:645006D20060522112552,,distinguer les emplacements voisins
+paris,paris-street:ancien:645006G200509052138,True,paid,2019-09-02,,paris-street:ancien:645006D20060522112445,18.3,paris-street:ancien:645006D20060522112305|paris-street:ancien:645006D20060522112445,,distinguer les emplacements voisins
+paris,paris-street:ancien:655504D20100127114119,True,free,2020-08-24,2021-02-20T00:00:00.000Z,paris-street:ancien:655504G200509053665,9.6,paris-street:ancien:655504G200509053665,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:655504G200509053665,True,paid,2019-01-04,,paris-street:ancien:655504D20100127114119,9.6,paris-street:ancien:655504D20100127114119,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:655507D20081105085618,True,paid,2024-04-18,,paris-street:ancien:655507G200509053675,14.9,paris-street:ancien:655507D20100119083304|paris-street:ancien:655507G200509053675,,distinguer les emplacements voisins
+paris,paris-street:ancien:655507D20100119083304,True,free,2022-07-13,2023-01-09T00:00:00.000Z,paris-street:ancien:655507G200509053677,13.8,paris-street:ancien:655507D20081105085618|paris-street:ancien:655507G200509053677,,distinguer les emplacements voisins
+paris,paris-street:ancien:655507G200509053675,True,free,2022-06-09,2022-12-06T00:00:00.000Z,paris-street:ancien:655507D20081105085618,14.9,paris-street:ancien:655507D20081105085618|paris-street:ancien:655507G200509053677,,distinguer les emplacements voisins
+paris,paris-street:ancien:655507G200509053677,True,paid,2022-06-09,,paris-street:ancien:655507D20100119083304,13.8,paris-street:ancien:655507D20100119083304|paris-street:ancien:655507G200509053675,,distinguer les emplacements voisins
+paris,paris-street:ancien:655508D20081105085952,True,free,2022-06-09,2022-12-06T00:00:00.000Z,paris-street:ancien:881503D200509054405,22.9,paris-street:ancien:881503D200509054405,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:655508G200509053682,True,free,2022-07-13,2023-01-09T00:00:00.000Z,paris-street:ancien:655508G20100119083708,14.8,paris-street:ancien:655508G20100119083708,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:655508G20100119083708,True,paid,2019-01-04,,paris-street:ancien:655508G200509053682,14.8,paris-street:ancien:655508G200509053682,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:655512D20060608154013,True,paid,2022-08-30,,paris-street:44536,17.9,paris-street:44536|paris-street:ancien:655512G200509053692,,distinguer les emplacements voisins
+paris,paris-street:ancien:655512G200509053692,True,free,2022-03-25,2022-09-21T00:00:00.000Z,paris-street:ancien:655512G20100119091032,21.5,paris-street:ancien:655512D20060608154013|paris-street:ancien:655512G20100119091032,,distinguer les emplacements voisins
+paris,paris-street:ancien:655512G20100119091032,True,paid,2022-03-25,,paris-street:44536,19.1,paris-street:44536|paris-street:ancien:655512G200509053692,,distinguer les emplacements voisins
+paris,paris-street:ancien:661601D200509052154,True,paid,2019-01-04,,paris-street:32034,8.8,paris-street:32034,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:662201D200509051678,True,paid,2026-07-09,,paris-street:44933,10.2,paris-street:44933,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:662201G20091116145748,True,paid,2026-07-09,,paris-street:44933,6.4,paris-street:44933,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:662205D2007082895950,True,paid,2022-05-06,,paris-street:ancien:662206D20070828101604,12.3,paris-street:ancien:662206D20070828101604|paris-street:ancien:662206G20070828114044,,distinguer les emplacements voisins
+paris,paris-street:ancien:662206D20070828101604,True,free,2022-05-06,2022-11-02T00:00:00.000Z,paris-street:ancien:662205D2007082895950,12.3,paris-street:ancien:662205D2007082895950,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:662206G20070828114044,True,free,2022-05-05,2022-11-01T00:00:00.000Z,paris-street:ancien:662205D2007082895950,13.8,paris-street:ancien:662205D2007082895950,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:662615D200509053650,True,paid,2019-01-04,,paris-street:ancien:367801D200509051634,19.6,paris-street:ancien:367801D200509051634,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:663101D20111202102210,True,paid,2024-06-17,,paris-street:26451,20.4,paris-street:26451,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:663901G20111128164657,True,paid,2024-10-30,,paris-street:52381,23.4,paris-street:52381,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:663904G200509053684,True,paid,2024-06-14,,paris-street:41005,18.2,paris-street:41005,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:669304D200509052342,True,paid,2019-01-04,,paris-street:49772,21.5,paris-street:49772,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:669304D20111103145809,True,paid,2023-06-15,,paris-street:49772,10,paris-street:49772,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:670001D200509051216,True,paid,2024-04-18,,paris-street:ancien:670001D200509051218,19.5,paris-street:ancien:670001D200509051218,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:670001D200509051218,True,free,2024-04-18,2024-10-15T00:00:00.000Z,paris-street:ancien:670001D200509051216,19.5,paris-street:ancien:670001D200509051216|paris-street:ancien:670001D20061114190130,,distinguer les emplacements voisins
+paris,paris-street:ancien:670001D20061114190130,True,paid,2021-09-03,,paris-street:ancien:670001D200509051218,19.8,paris-street:ancien:670001D200509051218,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:676901G20061025144725,True,free,2022-06-13,2022-12-10T00:00:00.000Z,paris-street:ancien:676901G20061117155103,16.7,paris-street:ancien:676901G20061117155103,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:676901G20061117155103,True,paid,2022-08-03,,paris-street:ancien:676901G20061025144725,16.7,paris-street:ancien:676901G20061025144725,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:683813G200509050817,True,paid,2019-01-04,,paris-street:42884,7.2,paris-street:42884,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:683813G200509050819,True,paid,2019-01-04,,paris-street:42884,16.4,paris-street:42884,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:695502G200509052373,True,paid,2025-12-12,,paris-street:ancien:571801D200509051878,22.9,paris-street:ancien:571801D200509051878,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:697501D20091119154117,True,free,2021-06-15,2021-12-12T00:00:00.000Z,paris-street:ancien:697501G200509053802,7.6,paris-street:ancien:697501G200509053802,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:697501G200509053802,True,paid,2022-10-03,,paris-street:ancien:697501D20091119154117,7.6,paris-street:ancien:697501D20091119154117,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:700008D20060426112241,True,paid,2022-10-03,,paris-street:ancien:700008G20111117163439,12.7,paris-street:ancien:700008G20111117163439,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:700008G20111117163439,True,free,2022-06-14,2022-12-11T00:00:00.000Z,paris-street:ancien:700008D20060426112241,12.7,paris-street:ancien:700008D20060426112241,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:708702D200509053864,True,free,2022-06-15,2022-12-12T00:00:00.000Z,paris-street:ancien:399601G200509051855,23.3,paris-street:ancien:399601G200509051855,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:708705D200509053873,True,free,2022-06-15,2022-12-12T00:00:00.000Z,paris-street:ancien:708705D200509053875,16.5,paris-street:ancien:708705D200509053875,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:708705D200509053875,True,paid,2022-10-03,,paris-street:ancien:708705D200509053873,16.5,paris-street:ancien:708705D200509053873,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:722201G20080930135621,True,free,2024-06-20,2024-12-17T00:00:00.000Z,paris-street:ancien:722201G20141201152036,22.1,paris-street:ancien:722201G20141201152036,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:722201G20141201152036,True,paid,2024-06-20,,paris-street:ancien:722201G20080930135621,22.1,paris-street:ancien:722201G20080930135621,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:725811D200509053048,True,paid,2020-09-02,,paris-street:ancien:725811G200509053052,19.4,paris-street:ancien:725811G200509053052,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:725811G200509053052,True,free,2021-09-16,2022-03-15T00:00:00.000Z,paris-street:ancien:725811D200509053048,19.4,paris-street:43505|paris-street:ancien:725811D200509053048,,distinguer les emplacements voisins
+paris,paris-street:ancien:725815G200509053072,True,free,2021-12-02,2022-05-31T00:00:00.000Z,paris-street:21688,24.2,paris-street:21688,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:737101D200509053232,True,paid,2022-06-20,,paris-street:ancien:737101G200509053231,20.4,paris-street:ancien:737101G200509053231,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:737101G200509053229,True,paid,2019-01-04,,paris-street:ancien:737101G200509053231,16,paris-street:ancien:737101G200509053231,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:737101G200509053231,True,free,2022-06-20,2022-12-17T00:00:00.000Z,paris-street:ancien:737101G200509053233,15,paris-street:ancien:737101D200509053232|paris-street:ancien:737101G200509053229|paris-street:ancien:737101G200509053233,,distinguer les emplacements voisins
+paris,paris-street:ancien:737101G200509053233,True,paid,2022-06-20,,paris-street:ancien:737101G200509053231,15,paris-street:ancien:737101G200509053231,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:738008D200509051895,True,paid,2020-08-14,,paris-street:ancien:738008D200509051897,11.9,paris-street:ancien:738008D200509051897,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:738008D200509051897,True,free,2022-06-20,2022-12-17T00:00:00.000Z,paris-street:ancien:738008D200509051899,11.6,paris-street:ancien:738008D200509051895|paris-street:ancien:738008D200509051899,,distinguer les emplacements voisins
+paris,paris-street:ancien:738008D200509051899,True,paid,2022-06-20,,paris-street:ancien:738008D200509051897,11.6,paris-street:ancien:738008D200509051897,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:740108D20081024113949,True,paid,2019-09-17,,paris-street:ancien:740108G20100128172043,6.3,paris-street:ancien:740108G20100128172043,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:740108D20081024114034,True,paid,2019-09-17,,paris-street:ancien:740108G20100128172107,12.6,paris-street:ancien:740108G20100128172043|paris-street:ancien:740108G20100128172107,,distinguer les emplacements voisins
+paris,paris-street:ancien:740108D20111007110516,True,paid,2019-09-17,,paris-street:ancien:740108G20100128172107,7.1,paris-street:ancien:740108G20100128172107,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:740108G20100128172043,True,free,2019-09-17,2020-03-15T00:00:00.000Z,paris-street:ancien:740108D20081024113949,6.3,paris-street:ancien:740108D20081024113949|paris-street:ancien:740108D20081024114034,,distinguer les emplacements voisins
+paris,paris-street:ancien:740108G20100128172107,True,free,2022-06-20,2022-12-17T00:00:00.000Z,paris-street:ancien:740108D20111007110516,7.1,paris-street:ancien:740108D20081024114034|paris-street:ancien:740108D20111007110516|paris-street:ancien:740121D20111007112015|paris-street:ancien:740121G20081024114146,,distinguer les emplacements voisins
+paris,paris-street:ancien:740121D20111007112015,True,paid,2022-06-20,,paris-street:ancien:740108G20100128172107,22.3,paris-street:ancien:740108G20100128172107,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:740121G20081024114146,True,paid,2019-01-04,,paris-street:ancien:740108G20100128172107,18.2,paris-street:ancien:740108G20100128172107,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:742002D20111216134928,True,free,2022-06-21,2022-12-18T00:00:00.000Z,paris-street:ancien:742002G200509052297,10.9,paris-street:ancien:742002G200509052297|paris-street:ancien:742002G200509052299,,distinguer les emplacements voisins
+paris,paris-street:ancien:742002D20111216134947,True,free,2022-06-21,2022-12-18T00:00:00.000Z,paris-street:ancien:742002G200509052299,19.2,paris-street:ancien:742002G200509052299,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:742002D20111216135017,True,free,2022-06-21,2022-12-18T00:00:00.000Z,paris-street:ancien:742002G200509052299,10.5,paris-street:ancien:742002G200509052297|paris-street:ancien:742002G200509052299,,distinguer les emplacements voisins
+paris,paris-street:ancien:742002G200509052295,True,free,2024-04-18,2024-10-15T00:00:00.000Z,paris-street:42529,8.8,paris-street:42529|paris-street:ancien:742002G200509052297,,distinguer les emplacements voisins
+paris,paris-street:ancien:742002G200509052297,True,paid,2019-01-04,,paris-street:ancien:742002D20111216134928,10.9,paris-street:ancien:742002D20111216134928|paris-street:ancien:742002D20111216135017|paris-street:ancien:742002G200509052295,,distinguer les emplacements voisins
+paris,paris-street:ancien:742002G200509052299,True,paid,2022-07-20,,paris-street:ancien:742002D20111216135017,10.5,paris-street:ancien:742002D20111216134928|paris-street:ancien:742002D20111216134947|paris-street:ancien:742002D20111216135017,,distinguer les emplacements voisins
+paris,paris-street:ancien:742003D200509052304,True,paid,2024-04-18,,paris-street:27296,20.5,paris-street:27296,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:747501G20080814120732,True,free,2021-06-29,2021-12-26T00:00:00.000Z,paris-street:ancien:747501G20080814120814,17.4,paris-street:ancien:747501G20080814120814,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:747501G20080814120757,True,free,2021-06-29,2021-12-26T00:00:00.000Z,paris-street:ancien:747501G20080814120814,8.8,paris-street:ancien:747501G20080814120814,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:747501G20080814120814,True,paid,2022-10-18,,paris-street:ancien:747501G20080814120757,8.8,paris-street:ancien:747501G20080814120732|paris-street:ancien:747501G20080814120757,,distinguer les emplacements voisins
+paris,paris-street:ancien:747501G20111021105614,True,free,2021-06-29,2021-12-26T00:00:00.000Z,paris-street:ancien:747501G20111021143625,9.2,paris-street:ancien:747501G20111021143625|paris-street:ancien:747501G20131001103117,,distinguer les emplacements voisins
+paris,paris-street:ancien:747501G20111021143625,True,paid,2021-06-29,,paris-street:ancien:747501G20111021105614,9.2,paris-street:ancien:747501G20111021105614,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:747501G20131001103117,True,paid,2021-06-29,,paris-street:ancien:747501G20111021105614,18.1,paris-street:ancien:747501G20111021105614,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:750409G20111209140222,True,paid,2026-01-20,,paris-street:57020,5.8,paris-street:57020,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:758002G20080910132423,True,paid,2022-07-20,,paris-street:45502,18.2,paris-street:45502,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:758002G20140317152242,True,paid,2022-10-04,,paris-street:39302,6,paris-street:39302,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:761205D200509052353,True,paid,2024-04-18,,paris-street:ancien:761205D200509052355,17.6,paris-street:ancien:761205D200509052355,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:761205D200509052355,True,free,2024-04-18,2024-10-15T00:00:00.000Z,paris-street:ancien:761205D200509052356,13.1,paris-street:ancien:761205D200509052353|paris-street:ancien:761205D200509052356,,distinguer les emplacements voisins
+paris,paris-street:ancien:761205D200509052356,True,paid,2019-01-04,,paris-street:ancien:761205D200509052355,13.1,paris-street:ancien:761205D200509052355,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:761207D200509052364,True,paid,2024-04-18,,paris-street:ancien:761207D200509052365,16.7,paris-street:ancien:761207D200509052365,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:761207D200509052365,True,free,2022-06-22,2022-12-19T00:00:00.000Z,paris-street:ancien:761207D200509052364,16.7,paris-street:ancien:761207D200509052364,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:763403D20140320150806,True,paid,2020-09-01,,paris-street:24267,15.5,paris-street:24267,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:776602D200509053411,True,free,2021-11-29,2022-05-28T00:00:00.000Z,paris-street:ancien:776603D200509053412,20.1,paris-street:ancien:776603D200509053412,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:776603D200509053412,True,paid,2021-12-29,,paris-street:ancien:776602D200509053411,20.1,paris-street:ancien:776602D200509053411|paris-street:ancien:776604D200509053413,,distinguer les emplacements voisins
+paris,paris-street:ancien:776604D200509053413,True,free,2021-11-29,2022-05-28T00:00:00.000Z,paris-street:ancien:776603D200509053412,23.7,paris-street:ancien:776603D200509053412,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:777401D20140115103620,True,free,2022-06-23,2022-12-20T00:00:00.000Z,paris-street:ancien:777401G20140115103455,7.2,paris-street:ancien:777401G20140115103455,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:777401G20140115103455,True,paid,2019-01-04,,paris-street:ancien:777401D20140115103620,7.2,paris-street:ancien:777401D20140115103620,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:784508G20081021130542,True,paid,2019-01-04,,paris-street:ancien:414701D200509052421,23.4,paris-street:ancien:414701D200509052421,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:784804G20140205142725,True,free,2019-01-04,2019-07-03T00:00:00.000Z,paris-street:ancien:784804G20140929151754,21.3,paris-street:ancien:784804G20140929151754,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:784804G20140929151754,True,paid,2021-06-02,,paris-street:ancien:784804G20140205142725,21.3,paris-street:ancien:784804G20140205142725,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:785301D200509053436,True,free,2022-08-03,2023-01-30T00:00:00.000Z,paris-street:ancien:785301G200509053433,12.1,paris-street:ancien:785301G200509053433,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:785301G200509053433,True,paid,2019-01-04,,paris-street:ancien:785301D200509053436,12.1,paris-street:ancien:785301D200509053436,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:789905D200509052097,True,free,2022-08-03,2023-01-30T00:00:00.000Z,paris-street:ancien:789905D200509052098,18.9,paris-street:ancien:789905D200509052098,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:789905D200509052098,True,paid,2019-01-04,,paris-street:ancien:789905D200509052097,18.9,paris-street:ancien:789905D200509052097,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:790424D200509052211,True,paid,2024-04-18,,paris-street:ancien:790424G200509052210,16.8,paris-street:ancien:790424G200509052210,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:790424D20140213110032,True,paid,2020-08-13,,paris-street:ancien:790424G200509052212,10.4,paris-street:ancien:790424G200509052210|paris-street:ancien:790424G200509052212,,distinguer les emplacements voisins
+paris,paris-street:ancien:790424G200509052210,True,free,2022-08-03,2023-01-30T00:00:00.000Z,paris-street:ancien:790424D20140213110032,16,paris-street:ancien:790424D200509052211|paris-street:ancien:790424D20140213110032,,distinguer les emplacements voisins
+paris,paris-street:ancien:790424G200509052212,True,free,2021-05-03,2021-10-30T00:00:00.000Z,paris-street:ancien:790424D20140213110032,10.4,paris-street:ancien:790424D20140213110032,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:790436D200509052268,True,paid,2020-08-14,,paris-street:ancien:790436G200509052267,11.5,paris-street:ancien:790436G200509052267|paris-street:ancien:790436G200509052269,,distinguer les emplacements voisins
+paris,paris-street:ancien:790436G200509052267,True,free,2022-08-03,2023-01-30T00:00:00.000Z,paris-street:ancien:790436D200509052268,11.5,paris-street:ancien:790436D200509052268,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:790436G200509052269,True,free,2022-08-03,2023-01-30T00:00:00.000Z,paris-street:ancien:790436D200509052268,17.1,paris-street:ancien:790436D200509052268,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:804528D200509052324,True,paid,2019-01-04,,paris-street:27706,6,paris-street:27706,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:804528D200509052325,True,paid,2020-08-19,,paris-street:27706,8.6,paris-street:27706,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:804528D200509052326,True,paid,2019-01-04,,paris-street:27706,12.4,paris-street:27706,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:804528D200509052328,True,paid,2019-01-04,,paris-street:27706,18.1,paris-street:27706,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:804528D200509052330,True,paid,2019-01-04,,paris-street:27706,24.2,paris-street:27706,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:805501G20140721164606,True,free,2021-12-20,2022-06-18T00:00:00.000Z,paris-street:24118,23.5,paris-street:24118,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:809801G200509051025,True,paid,2022-02-11,,paris-street:58803,24.7,paris-street:58803,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:817406D200509052619,True,paid,2020-08-13,,paris-street:ancien:817406D20061011170414,21.9,paris-street:ancien:817406D20061011170414,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:817406D200509052621,True,paid,2019-01-04,,paris-street:ancien:817406D20061011170414,6.8,paris-street:ancien:817406D200509052624|paris-street:ancien:817406D20061011170414,,distinguer les emplacements voisins
+paris,paris-street:ancien:817406D200509052622,True,paid,2020-08-13,,paris-street:ancien:817406D20061011170414,6.9,paris-street:ancien:817406D200509052624|paris-street:ancien:817406D20061011170414,,distinguer les emplacements voisins
+paris,paris-street:ancien:817406D200509052624,True,free,2022-08-04,2023-01-31T00:00:00.000Z,paris-street:ancien:817406D200509052621,20.3,paris-street:ancien:817406D200509052621|paris-street:ancien:817406D200509052622|paris-street:ancien:817406D200509052626,,distinguer les emplacements voisins
+paris,paris-street:ancien:817406D200509052626,True,paid,2020-08-13,,paris-street:ancien:817406D200509052624,22.3,paris-street:ancien:817406D200509052624,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:817406D20061011170414,True,free,2022-08-04,2023-01-31T00:00:00.000Z,paris-street:ancien:817406D200509052621,6.8,paris-street:ancien:817406D200509052619|paris-street:ancien:817406D200509052621|paris-street:ancien:817406D200509052622,,distinguer les emplacements voisins
+paris,paris-street:ancien:820824D200509052189,True,free,2022-01-20,2022-07-19T00:00:00.000Z,paris-street:ancien:820824D200509052190,22.4,paris-street:ancien:820824D200509052190,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:820824D200509052190,True,paid,2019-01-04,,paris-street:ancien:820824D200509052189,22.4,paris-street:ancien:820824D200509052189,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:825301D20100120125859,True,paid,2020-08-18,,paris-street:ancien:126403D20100120125806,24.7,paris-street:ancien:126403D20100120125806,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:825302D200509054091,True,paid,2022-08-04,,paris-street:ancien:923001D200509054536,19.8,paris-street:ancien:923001D200509054536,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:825302G200509054090,True,paid,2020-08-18,,paris-street:ancien:923001D200509054536,23,paris-street:ancien:923001D200509054536,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:826803D200509051609,True,paid,2022-08-04,,paris-street:43023,24.3,paris-street:43023,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:826803D20060616150215,True,free,2022-08-04,2023-01-31T00:00:00.000Z,paris-street:ancien:493501G200509051017,15.6,paris-street:ancien:493501G200509051017|paris-street:ancien:493502D200509051020,,distinguer les emplacements voisins
+paris,paris-street:ancien:826803G200509051608,True,paid,2022-03-08,,paris-street:43023,22.3,paris-street:43023,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:833207G200509052581,True,free,2022-08-04,2023-01-31T00:00:00.000Z,osm:street:4040527:right,5,osm:street:4040527:right,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:836301D200509054147,True,paid,2019-01-04,,paris-street:ancien:382602D200509052208,20,paris-street:ancien:382602D200509052208,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:836503D200509052760,True,paid,2024-12-10,,paris-street:36457,9,paris-street:36457,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:836503G200509052759,True,paid,2024-12-10,,paris-street:36457,14.7,paris-street:36457,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:842602G200509054582,True,paid,2021-12-27,,paris-street:ancien:427103G20131119113742,24,paris-street:27258|paris-street:ancien:427103G20131119113742,,distinguer les emplacements voisins
+paris,paris-street:ancien:860601D200509053641,True,paid,2020-09-03,,paris-street:ancien:860601D20091116172656,22.2,paris-street:ancien:860601D20091116172656,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:860601D20091116172656,True,free,2022-08-04,2023-01-31T00:00:00.000Z,paris-street:ancien:860602D20130513172326,18.4,paris-street:ancien:860601D200509053641|paris-street:ancien:860602D20130513172326,,distinguer les emplacements voisins
+paris,paris-street:ancien:860602D20130513172326,True,paid,2022-01-11,,paris-street:ancien:860601D20091116172656,18.4,paris-street:ancien:860601D20091116172656,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:868202G20081024111750,True,free,2022-01-25,2022-07-24T00:00:00.000Z,paris-street:ancien:868202G20100129113830,19.2,paris-street:ancien:868202G20100129113830,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:868202G20100129113830,True,paid,2022-10-04,,paris-street:ancien:868202G20081024111750,19.2,paris-street:ancien:868202G20081024111750,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:869914G200509052477,True,paid,2019-01-04,,paris-street:ancien:869914G200509052478,10,paris-street:ancien:869914G200509052478,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:869914G200509052478,True,free,2023-03-13,2023-09-09T00:00:00.000Z,paris-street:ancien:869914G200509052477,10,paris-street:ancien:869914G200509052477,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:869915G20140224144826,True,paid,2023-03-13,,paris-street:49023,18.1,paris-street:49023,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:872501G200509050634,True,free,2023-06-08,2023-12-05T00:00:00.000Z,paris-street:ancien:872501G20111216111117,15.4,paris-street:ancien:872501G20111216111117,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:872501G20111216111117,True,paid,2023-06-08,,paris-street:ancien:872501G200509050634,15.4,paris-street:ancien:872501G200509050634,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:881503D200509054405,True,paid,2019-01-04,,paris-street:ancien:655508D20081105085952,22.9,paris-street:ancien:655508D20081105085952,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:884710G200509053850,True,free,2022-12-05,2023-06-03T00:00:00.000Z,paris-street:37914,15.1,paris-street:37914,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:886301D200509051739,True,free,2022-04-11,2022-10-08T00:00:00.000Z,paris-street:ancien:886301G200509051740,9,paris-street:ancien:886301G200509051738|paris-street:ancien:886301G200509051740,,distinguer les emplacements voisins
+paris,paris-street:ancien:886301G200509051738,True,paid,2025-07-29,,paris-street:ancien:886301D200509051739,14.5,paris-street:ancien:886301D200509051739,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:886301G200509051740,True,paid,2022-04-08,,paris-street:ancien:886301D200509051739,9,paris-street:ancien:886301D200509051739,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:895101G200509052899,True,paid,2021-12-20,,paris-street:35604,5.4,paris-street:35604,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:896904D200509052714,True,paid,2019-01-04,,paris-street:15222,12.7,paris-street:15222,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:897401D200509051869,True,paid,2022-08-10,,paris-street:ancien:897401G20131218100758,16.2,paris-street:ancien:897401G20131218100758,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:897401G20131218100758,True,free,2022-08-10,2023-02-06T00:00:00.000Z,paris-street:ancien:897401D200509051869,16.2,paris-street:ancien:897401D200509051869,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:918802D20081027103120,True,paid,2019-08-08,,paris-street:ancien:918802D20100114103152,11.9,paris-street:ancien:918802D20100114103152,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:918802D20100114103152,True,free,2019-08-08,2020-02-04T00:00:00.000Z,paris-street:ancien:918802D20081027103120,11.9,paris-street:ancien:918802D20081027103120,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:918803G200509052586,True,paid,2026-01-21,,paris-street:46338,19.1,paris-street:46338,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:920702D200509051679,True,paid,2019-01-04,,paris-street:ancien:920702G200509051682,5.2,paris-street:ancien:920702G200509051682,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:920702G200509051680,True,paid,2020-08-26,,paris-street:ancien:920702G200509051682,10.5,paris-street:ancien:920702G200509051682,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:920702G200509051682,True,free,2022-08-10,2023-02-06T00:00:00.000Z,paris-street:ancien:920702D200509051679,5.2,paris-street:7415|paris-street:ancien:920702D200509051679|paris-street:ancien:920702G200509051680|paris-street:ancien:920702G200509051684,,distinguer les emplacements voisins
+paris,paris-street:ancien:920702G200509051684,True,paid,2026-02-24,,paris-street:ancien:920702G200509051682,11.5,paris-street:ancien:920702G200509051682,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:923001D200509054536,True,free,2023-06-23,2023-12-20T00:00:00.000Z,paris-street:ancien:825302D200509054091,19.8,paris-street:ancien:825302D200509054091|paris-street:ancien:825302G200509054090,,distinguer les emplacements voisins
+paris,paris-street:ancien:925304G200509054933,True,paid,2019-01-04,,paris-street:ancien:379901G200509051720,21.1,paris-street:ancien:379901G200509051720,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:933003D200509054059,True,paid,2019-08-23,,paris-street:ancien:547319G20130820135731,23.7,paris-street:ancien:547319G20130820135731,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:936208D20081028111755,True,paid,2019-01-04,,paris-street:ancien:936208D20081028111809,21.3,paris-street:ancien:936208D20081028111809,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:936208D20081028111809,True,free,2022-08-10,2023-02-06T00:00:00.000Z,paris-street:ancien:936208G200509054982,6.1,paris-street:ancien:234701D200509051009|paris-street:ancien:234701G20131224100946|paris-street:ancien:234702D20100128123130|paris-street:ancien:936208D20081028111755|paris-street:ancien:936208G200509054982,,distinguer les emplacements voisins
+paris,paris-street:ancien:936208G200509054982,True,paid,2019-01-04,,paris-street:ancien:936208D20081028111809,6.1,paris-street:ancien:936208D20081028111809,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:936215D20070425144452,True,paid,2019-01-04,,paris-street:18615,18.9,paris-street:18615,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:936215G20070425153728,True,paid,2019-01-04,,paris-street:18615,6.4,paris-street:18615,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:939301D200509051953,True,paid,2022-03-17,,paris-street:ancien:939301G200509051956,20.4,paris-street:ancien:939301G200509051956,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:939301G200509051954,True,paid,2023-07-31,,paris-street:ancien:939301G200509051959,12.7,paris-street:ancien:939301G200509051956|paris-street:ancien:939301G200509051959,,distinguer les emplacements voisins
+paris,paris-street:ancien:939301G200509051956,True,free,2022-08-10,2023-02-06T00:00:00.000Z,paris-street:ancien:939301G200509051958,14.6,paris-street:ancien:939301D200509051953|paris-street:ancien:939301G200509051954|paris-street:ancien:939301G200509051958|paris-street:ancien:939301G20140124150543,,distinguer les emplacements voisins
+paris,paris-street:ancien:939301G200509051958,True,paid,2022-08-10,,paris-street:ancien:939301G200509051959,13.9,paris-street:ancien:939301G200509051956|paris-street:ancien:939301G200509051959,,distinguer les emplacements voisins
+paris,paris-street:ancien:939301G200509051959,True,free,2022-08-10,2023-02-06T00:00:00.000Z,paris-street:ancien:939301G200509051954,12.7,paris-street:ancien:939301G200509051954|paris-street:ancien:939301G200509051958,,distinguer les emplacements voisins
+paris,paris-street:ancien:939301G20140124150543,True,paid,2022-08-10,,paris-street:ancien:939301G200509051956,16.8,paris-street:ancien:939301G200509051956,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:948705D200509054210,True,free,2022-08-10,2023-02-06T00:00:00.000Z,paris-street:ancien:948705D200509054213,20.6,paris-street:ancien:948705D200509054213,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:948705D200509054213,True,paid,2020-09-03,,paris-street:ancien:948705D200509054210,20.6,paris-street:ancien:948705D200509054210,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:962806G200509053112,True,paid,2019-01-04,,paris-street:39708,5.5,paris-street:39708,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:970003D20111208121243,True,paid,2021-11-08,,paris-street:45695,16.6,paris-street:45695,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:970003G20091209113923,True,paid,2026-07-03,,paris-street:45695,8.6,paris-street:45695,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:976113D200509055243,True,paid,2020-08-18,,paris-street:26920,22.1,paris-street:26920,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:976113G200509055239,True,paid,2020-08-18,,paris-street:26920,13.1,paris-street:26920,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:976115D200509055251,True,paid,2019-07-04,,paris-street:ancien:976115G200509055252,13.8,paris-street:ancien:976115G200509055252,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:976115D200509055253,True,paid,2019-01-04,,paris-street:ancien:976115G200509055252,13.5,paris-street:ancien:976115G200509055252,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:976115G200509055252,True,free,2022-08-11,2023-02-07T00:00:00.000Z,paris-street:ancien:976115D200509055253,13.5,paris-street:ancien:976115D200509055251|paris-street:ancien:976115D200509055253,,distinguer les emplacements voisins
+paris,paris-street:ancien:982001D200509052250,True,paid,2019-01-04,,paris-street:49860,14.9,paris-street:49860,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:982001D200509052252,True,paid,2022-04-01,,paris-street:49860,22.5,paris-street:49860,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:982001G200509052259,True,paid,2019-01-04,,paris-street:49860,15.5,paris-street:49860,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:983806G2007061285507,True,paid,2019-01-04,,paris-street:46043,18,paris-street:46043,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:984104D200509054306,True,paid,2026-03-25,,paris-street:58129,15.4,paris-street:58129,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:991905G200509055028,True,paid,2019-05-22,,paris-street:26464,11,paris-street:26464,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:992405G20140319110119,True,paid,2019-01-04,,paris-street:ancien:992405G20140319110230,20.8,paris-street:ancien:992405G20140319110230,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:992405G20140319110230,True,free,2022-08-17,2023-02-13T00:00:00.000Z,paris-street:ancien:992405G20140319110119,20.8,paris-street:ancien:992405G20140319110119,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:994201G20080918145628,True,free,2024-04-18,2024-10-15T00:00:00.000Z,paris-street:ancien:994201G20100118125047,17.5,paris-street:ancien:994201G20100118125047,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:994201G20100118125047,True,paid,2021-06-11,,paris-street:ancien:994201G20080918145628,17.5,paris-street:ancien:994201G20080918145628,,vérifier tronçon et côté de rue
+paris,paris-street:ancien:995701D200509055333,True,paid,2020-08-19,,paris-street:46068,14.3,paris-street:25830|paris-street:46068,,distinguer les emplacements voisins
+paris,paris-street:ancien:998202G20130627155039,True,paid,2025-03-24,,paris-street:41032,24.5,paris-street:41032,,vérifier tronçon et côté de rue

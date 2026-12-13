@@ -63,3 +63,7 @@ Angers et Rouen conservent leurs fichiers et attributions distincts. Les montant
   Jointure sur identifiant et nom, exclusion des camping-cars, sélection de trois durées de jour.
 
 - [Orléans Métropole · places réservées PMR](https://www.data.gouv.fr/datasets/places-de-stationnement-pmr-orleans-metropole) · Licence Ouverte 2.0 · 12 décembre 2026.
+
+- [Département de l'Aude](https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-laude) · Aires de covoiturage · Licence Ouverte 2.0 · 2026-12-12.
+
+- [Direction Départementale des Territoires de Loir-et-Cher](https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher) · Aires de covoiturage · Licence Ouverte 2.0 · 2026-01-13.

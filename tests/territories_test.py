@@ -78,6 +78,18 @@ class Inventories(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,reason):
                 attach_rates(rows,b'',(header+grid).encode(),row['updated'])
 
+    def test_carpool_services(self):
+        for city in ('aude','loircher'):
+            rows=json.loads((ROOT/'data/regions'/(city+'.json')).read_text())['rows']
+            for row in rows:
+                self.assertIn('covoiturage',row['type'])
+                self.assertFalse({'prices','fee','hours','confirmedFree','referenceRates'} & row.keys())
+            if city=='aude':
+                source=[dict(id_local=rows[0]['id'],type='Aire de covoiturage',ouvert='true',
+                             statut='En projet',duree=None)]
+                with self.assertRaisesRegex(ValueError,'inventaire vide'):
+                    normalize(city,json.dumps(source).encode())
+
     def test_no_empty_overwrite(self):
         with self.assertRaises(ValueError):
             normalize('angers',b'[]')

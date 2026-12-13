@@ -82,7 +82,7 @@ def features(city, data):
                     yield dict(zip(names,values))
         finally:
             workbook.close()
-    elif city in ('montpellier','mont','brieuc','rochelle'):
+    elif city in ('montpellier','mont','brieuc','rochelle','loircher'):
         yield from csv.DictReader(io.StringIO(data.decode('utf-8-sig')))
     elif city == 'havre':
         from pyproj import Transformer
@@ -185,6 +185,20 @@ def normalize(city, data, resource_date=None):
                 raise ValueError('commune ou capacité non conforme')
             label=p['type_parking']
             key=hashlib.sha256((p['insee']+'|'+name).encode()).hexdigest()[:20]
+        elif city in ('aude','loircher'):
+            if p['type']!='Aire de covoiturage' or p['ouvert']!='true' or p['duree']:
+                continue
+            if city=='aude' and (p['statut']!='En service' or p['control_ac']!='false'):
+                continue
+            if city=='loircher' and p['comm']:
+                continue
+            if not p['insee'].startswith('11' if city=='aude' else '41') or date.fromisoformat(p['date_maj'])>date.today():
+                raise ValueError('commune ou date incohérente')
+            key=p['id_local']
+            label='Aire de covoiturage · accès à vérifier'
+            name='Covoiturage · '+p['com_lieu']+' · '+p['nom_lieu']
+            point=dict(lat=p.get('ylat',p.get('Ylat')),lon=p.get('xlong',p.get('Xlong')))
+            cap,pmr=p['nbre_pl'],p['nbre_pmr']
         elif city == 'marseille':
             if p['statut'] != 'Public':
                 continue
@@ -232,6 +246,11 @@ def normalize(city, data, resource_date=None):
             raise ValueError('commune ou capacité non conforme')
         if city in ('annecy','soissons','loiret','tours','cannes','bayonne','rochelle'):
             row['updated']=resource_date
+        if city in ('aude','loircher'):
+            row.update(updated=p['date_maj'],insee=p['insee'])
+            height=p.get('limite_h')
+            if height and re.fullmatch(r'[1-3]([.,][0-9]+)?',height):
+                row['maxHeight']=height.replace(',','.')+' m'
         if city=='orleans':
             row['insee']=p['insee']
         if integer(cap):
@@ -293,7 +312,7 @@ def main():
             if age>365:
                 print(city,'métadonnées anciennes',modified[:10],file=sys.stderr)
             resource_date=modified if city in ("angers","rouen") else None
-            if city in ('antibes','mont','brieuc','annecy','soissons','loiret','tours','cannes','bayonne','rochelle'):
+            if city in ('aude','loircher','antibes','mont','brieuc','annecy','soissons','loiret','tours','cannes','bayonne','rochelle'):
                 resources=json.loads(meta)['resources']
                 match=next((r for r in resources if r['url']==cfg['url']),None)
                 if not match:

@@ -56,7 +56,7 @@ module.exports=function review(fresh,dir,reference,now){
    const change=!!current && !conflict && (profile(old)!==profile(current) ||
     (old.tariffExpiry||'')!==(current.tariffExpiry||'') || current.excluded===true);
    if(!conflict && state!=='expired' && !soon && !change && (current || old.source==='OpenStreetMap')) continue;
-   const [y,x]=old.coords;
+   const [y,x]=current?.coords || old.coords;
    const near=policy.cells([y-.004,x-.007,y+.004,x+.007]).flatMap(key=>grid.get(key)||[]);
    const peers=current && conflict ? near.filter(b=>b.id!==old.id && opposite(current,b) &&
     policy.candidates(current,b)) : [];
@@ -75,12 +75,33 @@ module.exports=function review(fresh,dir,reference,now){
      state==='expired'?'ne pas réactiver':'surveiller sans prolonger'};
    report.push(item);
   }
+  const checkedOSM=new Map(touched.map(r=>[r.id,r]));
   for(const item of report.filter(r=>r.city===city && r.status==='conflict')){
    const obj=official.get(item.id);
    if(obj) for(const other of touched){
     if(opposite(other,obj) && policy.candidates(other,obj)) item.pairs.push(other.id);
    }
    item.pairs=[...new Set(item.pairs)].sort();
+   const origin=obj || checkedOSM.get(item.id);
+   const get=id=>official.get(id) || checkedOSM.get(id);
+   const candidates=item.pairs.map(get);
+   const separation=other=>{
+    const a=origin.geometry ? policy.nearest(other.coords,origin.geometry) : origin.coords;
+    const b=other.geometry ? policy.nearest(origin.coords,other.geometry) : other.coords;
+    return policy.distance(a,b);
+   };
+   candidates.sort((a,b)=>separation(a)-separation(b));
+   const first=candidates[0];
+   item.nearestPeer=first?.id || '';
+   item.distanceMetres=first ? Math.round(separation(first)*10)/10 : null;
+   item.outsideLedger=item.pairs.filter(id=>!rows.has(id) || rows.get(id).tariffState!=='conflict');
+   item.reviewAction=!origin ? 'retrouver la source' :
+    item.change ? 'contrôler le changement de régime ou de date' :
+    !first ? 'reconstituer la contradiction initiale' :
+    item.outsideLedger.length ? 'vérifier le voisin hors registre' :
+    candidates.length>1 ? 'distinguer les emplacements voisins' :
+    origin.kind==='street' ? 'vérifier tronçon et côté de rue' : 'vérifier accès et identité du parking';
+
   }
  }
  console.log(JSON.stringify(report.sort((a,b)=>a.id.localeCompare(b.id,'en')),null,1));

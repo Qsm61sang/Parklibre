@@ -1,0 +1,251 @@
+{
+ "url": "https://opendata.aude.fr/api/explore/v2.1/catalog/datasets/occitanie_aude_aires_covoit/exports/json",
+ "sha256": "2816d919914e6fc5b19fa73edb72d5ae84c4655cd61af10757a0c52f5d72a078",
+ "rows": [
+  {
+   "id": "aude:11049-C-001",
+   "name": "Covoiturage · BRAM · Aire de covoiturage de Bram",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.236707,
+    2.103279
+   ],
+   "source": "Département de l'Aude",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-laude",
+   "updated": "2023-08-09",
+   "insee": "11049",
+   "maxHeight": "2 m",
+   "capacity": 20,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "aude:11058-C-001",
+   "name": "Covoiturage · CAILHAU · Aire de covoiturage de Cailhau",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.13378,
+    2.11684
+   ],
+   "source": "Département de l'Aude",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-laude",
+   "updated": "2023-08-09",
+   "insee": "11058",
+   "capacity": 15,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "aude:11069-C-001",
+   "name": "Covoiturage · CARCASSONNE · Aire de covoiturage du Rond-Point  George Pompidou",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.22703,
+    2.33082
+   ],
+   "source": "Département de l'Aude",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-laude",
+   "updated": "2023-08-09",
+   "insee": "11069",
+   "capacity": 15,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "aude:11076-C-001",
+   "name": "Covoiturage · CASTELNAUDARY · Parking de covoiturage VINCI Autoroutes Castelnaudary",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.292797,
+    1.951646
+   ],
+   "source": "Département de l'Aude",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-laude",
+   "updated": "2023-08-09",
+   "insee": "11076",
+   "maxHeight": "2 m",
+   "capacity": 60,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "aude:11079-C-001",
+   "name": "Covoiturage · CAUDEBRONDE · Aire de covoiturage de Caudebronde",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.36722,
+    2.30058
+   ],
+   "source": "Département de l'Aude",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-laude",
+   "updated": "2023-08-09",
+   "insee": "11079",
+   "capacity": 12,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "aude:11170-C-001",
+   "name": "Covoiturage · GRUISSAN · Aire de covoiturage de Gruissan",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.1163716,
+    3.10891331
+   ],
+   "source": "Département de l'Aude",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-laude",
+   "updated": "2023-08-09",
+   "insee": "11170",
+   "maxHeight": "1.9 m",
+   "capacity": 4,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "aude:11203-C-002",
+   "name": "Covoiturage · LEZIGNAN-CORBIERES · Lézignan-Corbières",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.17208013,
+    2.73892539
+   ],
+   "source": "Département de l'Aude",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-laude",
+   "updated": "2026-10-22",
+   "insee": "11203",
+   "maxHeight": "2.1 m",
+   "capacity": 58,
+   "accessibleSpaces": 4,
+   "pmr": true
+  },
+  {
+   "id": "aude:11209-C-001",
+   "name": "Covoiturage · LUC-SUR-AUDE · Aire de covoiturage de Luc-Sur-Aude",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    42.95851,
+    2.26009
+   ],
+   "source": "Département de l'Aude",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-laude",
+   "updated": "2023-08-09",
+   "insee": "11209",
+   "capacity": 25,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "aude:11262-C-001",
+   "name": "Covoiturage · NARBONNE · Aire de covoiturage de Croix Sud - Narbonne",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.16498,
+    2.98888
+   ],
+   "source": "Département de l'Aude",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-laude",
+   "updated": "2023-08-09",
+   "insee": "11262",
+   "maxHeight": "1.8 m",
+   "capacity": 145,
+   "accessibleSpaces": 7,
+   "pmr": true
+  },
+  {
+   "id": "aude:11304-C-001",
+   "name": "Covoiturage · QUILLAN · Aire de covoiturage de Quillan",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    42.87391,
+    2.182631
+   ],
+   "source": "Département de l'Aude",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-laude",
+   "updated": "2023-08-09",
+   "insee": "11304",
+   "capacity": 20,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "aude:11315-C-001",
+   "name": "Covoiturage · RIEUX-MINERVOIS · Rieux-Minervois",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.28244082,
+    2.57732979
+   ],
+   "source": "Département de l'Aude",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-laude",
+   "updated": "2025-02-27",
+   "insee": "11315",
+   "capacity": 36,
+   "accessibleSpaces": 4,
+   "pmr": true
+  },
+  {
+   "id": "aude:11371-C-001",
+   "name": "Covoiturage · SALLES-SUR-L'HERS · Aire de covoiturage de Salles-Sur-L'Hers",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.29523,
+    1.78192
+   ],
+   "source": "Département de l'Aude",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-laude",
+   "updated": "2023-08-09",
+   "insee": "11371",
+   "capacity": 35,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "aude:11397-C-001",
+   "name": "Covoiturage · TRÈBES · Aire de covoiturage de Béragne -Trèbes",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.206335,
+    2.424113
+   ],
+   "source": "Département de l'Aude",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-laude",
+   "updated": "2023-08-09",
+   "insee": "11397",
+   "capacity": 45,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "aude:11429-C-001",
+   "name": "Covoiturage · VILLEMOUSTAUSSOU · Aire de covoiturage de Bezons - Villemoustaussou",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    43.24309,
+    2.38196
+   ],
+   "source": "Département de l'Aude",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-laude",
+   "updated": "2023-08-09",
+   "insee": "11429",
+   "capacity": 20,
+   "accessibleSpaces": 1,
+   "pmr": true
+  }
+ ],
+ "modified": "2026-12-12T02:07:37+00:00",
+ "license": "lov2"
+}

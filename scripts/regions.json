@@ -303,5 +303,31 @@
     "meta": "https://www.data.gouv.fr/api/1/datasets/places-de-stationnement-pmr-orleans-metropole/",
     "license": "lov2",
     "link": "https://www.data.gouv.fr/datasets/places-de-stationnement-pmr-orleans-metropole"
+  },
+  "aude": {
+    "label": "Département de l'Aude",
+    "box": [
+      42.8,
+      1.7,
+      43.45,
+      3.2
+    ],
+    "url": "https://opendata.aude.fr/api/explore/v2.1/catalog/datasets/occitanie_aude_aires_covoit/exports/json",
+    "meta": "https://www.data.gouv.fr/api/1/datasets/aires-de-covoiturage-dans-laude/",
+    "license": "lov2",
+    "link": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-dans-laude"
+  },
+  "loircher": {
+    "label": "Direction Départementale des Territoires de Loir-et-Cher",
+    "box": [
+      47.2,
+      0.82,
+      48.1,
+      2.1
+    ],
+    "url": "https://static.data.gouv.fr/resources/mobilite-aires-de-covoiturage-en-loir-et-cher-2/20260112-110425/n-aires-covoiturage-p-041.csv",
+    "meta": "https://www.data.gouv.fr/api/1/datasets/aires-de-covoiturage-en-loir-et-cher/",
+    "license": "lov2",
+    "link": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher"
   }
 }

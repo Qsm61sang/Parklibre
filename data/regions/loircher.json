@@ -1,0 +1,452 @@
+{
+ "url": "https://static.data.gouv.fr/resources/mobilite-aires-de-covoiturage-en-loir-et-cher-2/20260112-110425/n-aires-covoiturage-p-041.csv",
+ "sha256": "64aa3845f7ab558cb8bade99c1d521198ee6a1fd4091636454728cd78f2817e2",
+ "rows": [
+  {
+   "id": "loircher:1",
+   "name": "Covoiturage · VALLOIRE-SUR-CISSE · Aire de covoiturage Azalys",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.5240941,
+    1.25031523
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-05-12",
+   "insee": "41055",
+   "capacity": 7
+  },
+  {
+   "id": "loircher:10",
+   "name": "Covoiturage · MONTRICHARD-VAL-DE-CHER · Montrichard gare SNCF",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.343307,
+    1.17141047
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-04-29",
+   "insee": "41151",
+   "capacity": 28
+  },
+  {
+   "id": "loircher:12",
+   "name": "Covoiturage · CHAILLES · Aire de covoiturage Azalys",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.5338055,
+    1.30780555
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-05-13",
+   "insee": "41032",
+   "capacity": 40
+  },
+  {
+   "id": "loircher:13",
+   "name": "Covoiturage · COUR-CHEVERNY · Aire covoiturage Azalys",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.5076388,
+    1.45938888
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-05-14",
+   "insee": "41067",
+   "capacity": 15
+  },
+  {
+   "id": "loircher:14",
+   "name": "Covoiturage · SAINT-LUBIN-EN-VERGONNOIS · Aire de covoiturage Azalys",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.6126666,
+    1.23911111
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-05-12",
+   "insee": "41223",
+   "capacity": 19,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "loircher:15",
+   "name": "Covoiturage · CORMERAY · Aire de covoiturage Azalys",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.4926388,
+    1.40705555
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-05-12",
+   "insee": "41061",
+   "capacity": 40
+  },
+  {
+   "id": "loircher:16",
+   "name": "Covoiturage · VALENCISSE · Aire de covoiturage Azalys",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.5779722,
+    1.21486111
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-05-12",
+   "insee": "41142",
+   "capacity": 15,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "loircher:17",
+   "name": "Covoiturage · HERBAULT · Parking municipal",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.6051666,
+    1.13986111
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-05-07",
+   "insee": "41101",
+   "capacity": 12,
+   "accessibleSpaces": 4,
+   "pmr": true
+  },
+  {
+   "id": "loircher:19",
+   "name": "Covoiturage · NAVEIL · Aire de Rochambeau",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.7794836,
+    1.00730787
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-04-29",
+   "insee": "41158"
+  },
+  {
+   "id": "loircher:20",
+   "name": "Covoiturage · CHEVERNY · Aire de covoiturage Azalys",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.4972086,
+    1.4625457
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-05-12",
+   "insee": "41050",
+   "capacity": 40
+  },
+  {
+   "id": "loircher:22",
+   "name": "Covoiturage · CHEMERY · Parking rue des Galvaux",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.3447083,
+    1.47660917
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-04-29",
+   "insee": "41049",
+   "capacity": 10
+  },
+  {
+   "id": "loircher:24",
+   "name": "Covoiturage · LE CONTROIS-EN-SOLOGNE · Le Controis-en-Sologne",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.4316419,
+    1.43393315
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-04-29",
+   "insee": "41059",
+   "capacity": 20
+  },
+  {
+   "id": "loircher:26",
+   "name": "Covoiturage · CHATILLON-SUR-CHER · Aire de Châtillon-sur-Cher",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.2830656,
+    1.49213996
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-04-29",
+   "insee": "41043",
+   "capacity": 12
+  },
+  {
+   "id": "loircher:27",
+   "name": "Covoiturage · MEUSNES · Meusnes - Sapeurs pompiers",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.2477083,
+    1.49685892
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-04-29",
+   "insee": "41139",
+   "capacity": 30
+  },
+  {
+   "id": "loircher:28",
+   "name": "Covoiturage · AVERDON · Aire de covoiturage Malakoff",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.6795954,
+    1.32714375
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-04-29",
+   "insee": "41009"
+  },
+  {
+   "id": "loircher:29",
+   "name": "Covoiturage · MUIDES-SUR-LOIRE · Aire de covoiturage de Muides",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.6688201,
+    1.52544606
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-04-29",
+   "insee": "41155",
+   "capacity": 15
+  },
+  {
+   "id": "loircher:30",
+   "name": "Covoiturage · MONTOIRE-SUR-LE-LOIR · Aire de covoiturage de Montoire",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.7576477,
+    0.86975825
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-04-29",
+   "insee": "41149",
+   "capacity": 20
+  },
+  {
+   "id": "loircher:35",
+   "name": "Covoiturage · SELOMMES · Aire de covoiturage",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.7529999,
+    1.19847581
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-05-05",
+   "insee": "41243"
+  },
+  {
+   "id": "loircher:36",
+   "name": "Covoiturage · LA CHAPELLE-SAINT-MARTIN-EN-PLAINE · Aire de covoiturage",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.7180073,
+    1.41487555
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-05-05",
+   "insee": "41039"
+  },
+  {
+   "id": "loircher:4",
+   "name": "Covoiturage · SAINT-DENIS-SUR-LOIRE · GARE DE PEAGE DE BLOIS",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.6211085,
+    1.34683064
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-05-29",
+   "insee": "41206",
+   "capacity": 72,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "loircher:41",
+   "name": "Covoiturage · CHITENAY · Aire de covoiturage Azalys",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.5141267,
+    1.38085454
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-05-12",
+   "insee": "41052",
+   "capacity": 80,
+   "accessibleSpaces": 4,
+   "pmr": true
+  },
+  {
+   "id": "loircher:42",
+   "name": "Covoiturage · LA CHAPELLE-VENDOMOISE · Aire de covoiturage Azalys",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.6714774,
+    1.23952706
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-05-12",
+   "insee": "41040",
+   "capacity": 30
+  },
+  {
+   "id": "loircher:43",
+   "name": "Covoiturage · LA CHAPELLE-VENDOMOISE · Aire de covoiturage Azalys de La Chapelle-Vendômoise – Coteau de Sudon",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.6595136,
+    1.26408811
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-05-12",
+   "insee": "41040",
+   "capacity": 10
+  },
+  {
+   "id": "loircher:44",
+   "name": "Covoiturage · HUISSEAU-SUR-COSSON · parcelle vierge du privée de la commune",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.5943628,
+    1.44914427
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-05-22",
+   "insee": "41104",
+   "capacity": 10
+  },
+  {
+   "id": "loircher:45",
+   "name": "Covoiturage · SAINT-DENIS-SUR-LOIRE · Aire de covoiturage RD2152",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.624468,
+    1.37482345
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-05-19",
+   "insee": "41206"
+  },
+  {
+   "id": "loircher:47",
+   "name": "Covoiturage · ROMORANTIN-LANTHENAY · Aire de covoiturage",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.3277653,
+    1.76266404
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-05-26",
+   "insee": "41194",
+   "capacity": 18,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "loircher:48",
+   "name": "Covoiturage · MOREE · Aire de covoiturage",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.9076891,
+    1.23025729
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-05-26",
+   "insee": "41154",
+   "capacity": 45,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "loircher:8",
+   "name": "Covoiturage · SAMBIN · Aire de Sambin",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.4389369,
+    1.29635606
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-04-29",
+   "insee": "41233",
+   "capacity": 21
+  },
+  {
+   "id": "loircher:9",
+   "name": "Covoiturage · VINEUIL · Aire de covoiturage Azalys",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    47.5769221,
+    1.36566372
+   ],
+   "source": "Direction Départementale des Territoires de Loir-et-Cher",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-en-loir-et-cher",
+   "updated": "2025-05-12",
+   "insee": "41295",
+   "capacity": 12
+  }
+ ],
+ "modified": "2026-01-13T08:39:46.744000+00:00",
+ "license": "lov2"
+}

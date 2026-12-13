@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-MFDufmJn6bMZTvxLnM3Q5VEwtvIgVc2S1zyLQckxGdmakqeTNpDBPgbXf1Zj+Sxn'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-kjbge4MkiSaWmP7HkMZ5lqWEt8JWkuazKs5CVDSd3h66XkJeQ6uO1jM5IAo6ajuD'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-zEPzB6CuP+0f5F8YC3E2aQKcn/m4XXTYgYfVJbGTYB4rM4epq/eOXa3Qy22wyqTt'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-kjbge4MkiSaWmP7HkMZ5lqWEt8JWkuazKs5CVDSd3h66XkJeQ6uO1jM5IAo6ajuD'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -310,7 +310,7 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
 <script src="./vendor/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr"></script>
 <script src="./parking-model.js" integrity="sha384-/Z+7I7/GzlWyV2NxWZebALjbfxNM5yjNw+1Hue8leqXyzYMZSl2AFKyXi37Pp1KE"></script>
 <script src="./data-policy.js" integrity="sha384-GR2nvzfO2gUqQvmnMD3DRfKlsWN6LyVCPhzLt3+uUnHAiXg9D/1bXD7clQOv/qdq"></script>
-<script src="./static-data.js" integrity="sha384-sfTQ90IxdQ1Dd12d0FsV4J7t+QUlEhoKquxV8mo1h90Wa216wXzDvTT8Ku4IYNcH"></script>
+<script src="./static-data.js" integrity="sha384-IFIRqikRMxf9p4lfcCW5Or7dBpe1whO65yqY3ZcPmh/EvBcphH+owaoYR4RmLY+K"></script>
 <script src="./offline-map.js" integrity="sha384-Kw2khL0lMzqwu7OICTbzNRCg9D6nX3v1xpB6sAFMLSBxuJg5YrqABFRdmXVKeAnl"></script>
 <script>
 
@@ -578,6 +578,7 @@ function parkingDetails(item){
   provenance.append(' · ',grid);
  }
  if(antibes) provenance.append(', disponible sur data.gouv.fr, mise à jour du 30/07/2026.');
+ if(/^(aude|loircher):/.test(item.id)) note.textContent='Aire destinée au covoiturage. Vérifie les conditions d’accès et la signalisation avant de stationner.';
  if(item.pmrOnly) note.textContent='Stationnement réservé aux titulaires du droit de stationnement PMR. Vérifie la signalisation.';
  const updated = Date.parse(item.updated);
  if(!antibes && Number.isFinite(updated)) provenance.append(' · Mise à jour de la source le '+new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC'}).format(updated));
