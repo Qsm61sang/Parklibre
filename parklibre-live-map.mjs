@@ -31,13 +31,13 @@ export function attachLive(map,L){
     for(const p of result.value){
      const lat=p.location?.lat,lon=p.location?.lon;
      if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)continue;
-     const label=p.status==='available'?p.free+' places libres':({full:'Saturé',closed:'Fermé',restricted:'Accès restreint',unknown:'Disponibilité inconnue'})[p.status];
+     const label=p.status==='available'?p.free+' places libres':({full:'Saturé',closed:'Fermé',restricted:'Accès restreint',uncounted:'Pas de comptage disponible',unknown:'Disponibilité inconnue'})[p.status];
      const popup=document.createElement('div');
      const name=document.createElement('strong');name.textContent=p.name||'Parking';
      const detail=document.createElement('p');detail.textContent=label;
      const source=document.createElement('small');source.textContent='Nantes Métropole · ODbL · '+(p.updatedAt||'Horodatage inconnu');
      popup.append(name,detail,source);
-     L.circleMarker([lat,lon],{radius:10,color:({available:'#16803c',full:'#dc2626',closed:'#374151',restricted:'#b45309',unknown:'#777'})[p.status],fillOpacity:0.8}).bindPopup(popup).addTo(layer);
+     L.circleMarker([lat,lon],{radius:10,color:({available:'#16803c',full:'#dc2626',closed:'#374151',restricted:'#b45309',uncounted:'#777',unknown:'#777'})[p.status],fillOpacity:0.8}).bindPopup(popup).addTo(layer);
      count++;
     }
    }
