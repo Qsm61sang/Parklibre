@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-cyV2/QU1++UvmrwlGaNWZ+/2kHoNIXJE+1zwbUQ3F6VJIbmcVwBsI5VqxQOBqqmL'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-dVUCwrPwPzUOvtGk3xsto5V2rSBPHf3xCQuEA/Z9tkvJ5TDmKURecqNvi2zeFZmn'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-341SaPHSgSg2453nSINdiG1BgCPmg7k0hDCs2mBmPyBQl/LjXQBuOZYw3zMNSjWg'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-dVUCwrPwPzUOvtGk3xsto5V2rSBPHf3xCQuEA/Z9tkvJ5TDmKURecqNvi2zeFZmn'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1925,6 +1925,13 @@ byId('apply-filters').onclick=()=>{
  filterSheet.close();
  showView('map');
 };
+// Landscape editing can leave the first controls behind the sticky header.
+matchMedia('(orientation: portrait) and (min-height: 640px)').addEventListener('change',event=>{
+ const panel=byId('compare-panel');
+ if(event.matches && !panel.hidden && panel.querySelector('.compare-duration :focus')){
+  requestAnimationFrame(()=>{panel.scrollTop=0;});
+ }
+});
 byId('compare-button').addEventListener('click',()=>{
  showView('compare');
  byId('compare-panel').scrollTop=0;
