@@ -183,3 +183,23 @@ test('Paris calendar groups January deadlines and counts conflicts only once',()
  assert.deepEqual(stats.deadlines,{'2027-01-01':{total:2,conflicts:1}});
  assert(!policy.display(row,Date.parse(row.tariffExpiry)).prices);
 });
+
+test('LPA day arithmetic stays outside ranking and rejects ambiguous or expired rates',()=>{
+ const {daytimeEstimate,insideDayBand,comparablePrice}=require('../parking-model.js');
+ const tiles=Object.values(require('../data/manifest.json').cities.lyon.tiles);
+ const records=[...new Map(tiles.flatMap(hash=>require('../data/tiles/'+hash+'.json')).map(r=>[r.id,r])).values()];
+ const row=records.find(r=>r.id==='lpa:LPA0774');
+ const estimate=(r,time='10:00',minutes=60)=>daytimeEstimate(r,minutes,time,now);
+ assert.deepEqual(estimate(row),{count:4,unit:0.6,total:2.4});
+ assert.equal(comparablePrice(row,60),null);
+ assert(estimate(row,'19:00'));
+ for(const time of ['08:59','19:01','23:30','09:60','']) assert.equal(estimate(row,time),null);
+ for(const change of [{staleAt:1},{tariffState:'conflict'},{hours:''},{rateConditions:'?'},{officialQuotes:[...row.officialQuotes,...row.officialQuotes]}]){
+  assert.equal(estimate({...row,...change}),null);
+ }
+ assert.equal(estimate(row,'10:00',20),null);
+ assert.equal(daytimeEstimate(row,60,'10:00',Date.parse(row.tariffExpiry)),null);
+ assert(insideDayBand('18:00',120,8,20));
+ assert(!insideDayBand('18:01',120,8,20));
+ console.log('LPA · estimations de jour à 10 h pour une heure',records.filter(r=>estimate(r)).length);
+});

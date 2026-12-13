@@ -56,6 +56,29 @@ async function main(){
    });
    assert(stats.parkings>0);
    assert(stats.valid);
+   if(city!=='paris') assert(await page.evaluate(city=>{
+    const clock=Date.now;
+    try{
+     Date.now=()=>Date.parse('2026-12-13T10:00:00Z');
+     const arrival=byId('compare-arrival');
+     arrival.value='10:00';
+     arrival.dispatchEvent(new Event('input'));
+     const results=byId('comparison-results');
+     if(city==='nantes'){
+      const both=Array.from(results.querySelectorAll('button')).some(row=>
+       row.textContent.includes('Tarif de jour') && row.textContent.includes('Tarif de nuit'));
+      return both && results.textContent.includes('Naolib') && !results.querySelector('.quote');
+     }
+     const estimate=results.textContent.includes('4 ×') && !results.querySelector('.quote');
+     arrival.value='19:30';
+     renderComparison();
+     return estimate && !results.textContent.includes('Estimations de jour');
+    }finally{
+     Date.now=clock;
+     byId('compare-arrival').value='';
+     renderComparison();
+    }
+   },city),city);
    const total=[...transfers.values()].reduce((acc,b)=>({raw:acc.raw+b.raw,gzip:acc.gzip+b.gzip}),{raw:0,gzip:0});
    console.log(JSON.stringify({city,ms:Math.round(performance.now()-start),requests:transfers.size,...total,...stats}));
    await page.locator('#fee-confirmed').click();
@@ -472,12 +495,18 @@ async function main(){
   assert(await api.evaluate(()=>parkings.some(row=>row.id==='osm:node:9002')));
 
   assert(await api.evaluate(()=>{
+   if(rememberHistory.checked) return false;
+   rememberHistory.click();
+   if(localStorage.getItem(preferenceKey)!=='true') return false;
    rememberHistory.click();
    selectAddress({label:'Caen',coords:[49.1829,-0.3707]});
    return localStorage.getItem(preferenceKey)==='false' && !historyItems.length && !localStorage.getItem(storageKeys.history);
   }));
   await api.reload();
   assert.equal(await api.isChecked('#remember-history'),false);
+  await api.evaluate(()=>rememberHistory.click());
+  await api.reload();
+  assert.equal(await api.isChecked('#remember-history'),true);
   console.log('Navigation, GPS, tarifs, favoris, cellules partielles, cache hors connexion et reconnexion validés.');
  }finally{
   await browser?.close();

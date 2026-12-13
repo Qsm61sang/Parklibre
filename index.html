@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-zEPzB6CuP+0f5F8YC3E2aQKcn/m4XXTYgYfVJbGTYB4rM4epq/eOXa3Qy22wyqTt'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-kjbge4MkiSaWmP7HkMZ5lqWEt8JWkuazKs5CVDSd3h66XkJeQ6uO1jM5IAo6ajuD'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-Oh3q+nA2F/+rJ9vy18bfitPH5Yr4DhSgZi7dvFeZ4Sm7KgiTn6Py4B5BczcPC0rg'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-dVUCwrPwPzUOvtGk3xsto5V2rSBPHf3xCQuEA/Z9tkvJ5TDmKURecqNvi2zeFZmn'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -125,7 +125,7 @@ summary{cursor:pointer;min-height:44px;padding:10px;font-weight:700}
 .criteria label,.compare-duration{display:inline-flex;align-items:center;gap:6px;color:var(--text);font-size:.85rem}
 .criteria input[type=checkbox]{width:21px;height:21px;accent-color:var(--green)}
 .criteria input[type=number]{width:5.2rem}
-.criteria input[type=number],.compare-duration select{min-height:44px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:4px 7px}
+.criteria input[type=number],.compare-duration select,.compare-duration input{min-height:44px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:4px 7px}
 .criteria label:first-child{min-height:44px}
 .criteria button{margin-left:auto}
 .street-pin{border-radius:50%;font-size:12px}
@@ -161,7 +161,8 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
 #apply-filters{width:100%;margin-top:12px}
 #open-filters[data-active]{border-color:var(--green);color:var(--green)}
 .compare-duration{display:flex;justify-content:space-between;padding:8px 12px;background:var(--bg);border-radius:15px}
-.compare-duration select,.criteria input[type=number]{font-size:16px}
+.compare-duration select,.compare-duration input,.criteria input[type=number]{font-size:16px}
+.comparison-group button small{display:block;white-space:normal;overflow-wrap:anywhere}
 .comparison-group{gap:9px;grid-template-columns:minmax(0,1fr)}
 .comparison-group h3{margin-top:8px}
 .comparison-group button{padding:12px;line-height:1.35}
@@ -265,8 +266,8 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
  <section class="view-panel" id="settings-panel" aria-labelledby="settings-title" hidden>
   <div class="panel-heading"><h2 id="settings-title" tabindex="-1">Réglages</h2><button class="icon-button" data-map aria-label="Retour à la carte">×</button></div>
   <h3>Confidentialité</h3>
-  <p class="muted">L’adresse saisie est envoyée au service de géocodage. L’historique et les favoris sont enregistrés dans ce navigateur. La position GPS précise reste en mémoire pendant la session. Oublier le GPS conserve les secteurs consultés. Les fournisseurs de cartes et Overpass peuvent déduire la zone affichée. Le chargement de la carte utilise un secteur arrondi. Les données publiques de chaque secteur sont conservées dans ce navigateur jusqu’à 24 heures.</p>
-  <label><input id="remember-history" type="checkbox" checked> Enregistrer mes prochaines recherches</label>
+  <p class="muted">L’adresse saisie est envoyée au service de géocodage. Les favoris restent dans ce navigateur. L’historique est désactivé par défaut et peut être activé ici. La position GPS précise reste en mémoire pendant la session. Oublier le GPS conserve les secteurs consultés. Les fournisseurs de cartes et Overpass peuvent déduire la zone affichée. Le chargement de la carte utilise un secteur arrondi. Les données publiques de chaque secteur sont conservées dans ce navigateur jusqu’à 24 heures.</p>
+  <label><input id="remember-history" type="checkbox"> Enregistrer mes prochaines recherches</label>
   <div class="results"><button id="clear-history">Effacer l’historique</button><button id="forget-gps">Oublier ma position GPS</button></div>
   <p class="status-line" id="settingsStatus" role="status"></p>
   <h3>Plan hors connexion</h3>
@@ -287,6 +288,8 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
   <div class="panel-heading"><h2 id="compare-title" tabindex="-1">Comparateur de prix</h2><button class="icon-button" data-map aria-label="Retour à la carte">×</button></div>
   <label class="compare-duration">Durée <select id="compare-duration"></select></label>
   <label class="compare-duration">Trier par <select id="compare-sort"><option value="price">Prix croissant</option><option value="distance">Distance</option></select></label>
+  <label class="compare-duration">Arrivée locale <input type="time" id="compare-arrival" aria-describedby="arrival-help"></label>
+  <p id="arrival-help" class="muted">Facultatif · vérifie les plages de jour de Lyon et La Rochelle. Les jours fériés et les forfaits spéciaux restent à vérifier.</p>
   <p id="compare-origin" class="muted"></p>
   <p class="muted">Tarifs publiés pour la durée choisie. Le classement sépare les ouvertures confirmées 7 j/7 des horaires à vérifier.</p>
   <p id="compare-data-status" class="status-line" role="status"></p>
@@ -308,7 +311,7 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
 <dialog id="parking-sheet" aria-labelledby="sheet-title"><article class="sheet" id="sheet-content"></article></dialog>
 <script src="./vendor/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script>
 <script src="./vendor/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr"></script>
-<script src="./parking-model.js" integrity="sha384-/Z+7I7/GzlWyV2NxWZebALjbfxNM5yjNw+1Hue8leqXyzYMZSl2AFKyXi37Pp1KE"></script>
+<script src="./parking-model.js" integrity="sha384-ORTnv7J8gg+qr+R3Pof4/BoPoogjGqGMyDwoaOOmI9Lm1eRSkOXRmRxOGibz+i4C"></script>
 <script src="./data-policy.js" integrity="sha384-GR2nvzfO2gUqQvmnMD3DRfKlsWN6LyVCPhzLt3+uUnHAiXg9D/1bXD7clQOv/qdq"></script>
 <script src="./static-data.js" integrity="sha384-IFIRqikRMxf9p4lfcCW5Or7dBpe1whO65yqY3ZcPmh/EvBcphH+owaoYR4RmLY+K"></script>
 <script src="./offline-map.js" integrity="sha384-Kw2khL0lMzqwu7OICTbzNRCg9D6nX3v1xpB6sAFMLSBxuJg5YrqABFRdmXVKeAnl"></script>
@@ -455,7 +458,7 @@ let favorites = readLocal('favorites');
 let historyItems = readLocal('history');
 const rememberHistory=byId('remember-history');
 const preferenceKey='parklibre.rememberHistory';
-try{ rememberHistory.checked=localStorage.getItem(preferenceKey)!=='false'; }catch{}
+try{ rememberHistory.checked=localStorage.getItem(preferenceKey)==='true'; }catch{}
 rememberHistory.addEventListener('change',()=>{
  try{
   localStorage.setItem(preferenceKey,String(rememberHistory.checked));
@@ -463,8 +466,8 @@ rememberHistory.addEventListener('change',()=>{
  }catch{announce('settingsStatus','Préférence appliquée pour cette session uniquement.');}
 });
 window.addEventListener('storage',event=>{
- if(event.key===preferenceKey) rememberHistory.checked=event.newValue!=='false';
- if(event.key===storageKeys.history){
+ if(event.key===preferenceKey || event.key===null) rememberHistory.checked=event.newValue==='true';
+ if(event.key===storageKeys.history || event.key===null){
   historyItems=readLocal('history');
   renderHistory();
  }
@@ -528,7 +531,7 @@ function parkingDetails(item){
  distance.textContent = distanceLabel(item)+' · '+originLabel();
  const facts = document.createElement('dl');
  for(const [label,value] of [
-  ['Horaires',item.hours],
+  ['Horaires',readableHours(item.hours)],
   ...(item.closingInformation ? [['Fermeture (source)',item.closingInformation]] : []),
   ['Capacité totale',item.capacity],['Places PMR',item.accessibleSpaces],
   ...(item.maxStay ? [['Durée maximale renseignée',item.maxStay]] : []),
@@ -1226,7 +1229,7 @@ async function loadCurrentArea(force = false){
     rememberArea(sector,freshEntries(new Map([...previous,...current])));
     persistAreas(sector);
    }
-   publish();
+   if(sources.length>1) publish();
   }catch(error){
    if(!signal.aborted) failed.set(source.key,source.label+' ('+failureReason(error)+')');
   }
@@ -1708,6 +1711,13 @@ async function refreshFavorites(){
  }
 }
 
+function readableHours(value){
+ if(!value) return value;
+ const days={Mo:'lun.',Tu:'mar.',We:'mer.',Th:'jeu.',Fr:'ven.',Sa:'sam.',Su:'dim.',PH:'jours fériés'};
+ return value.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)\b/g,key=>days[key])
+  .replace(/\boff\b/g,'fermé');
+}
+
 function comparisonHours(value){
  const hours = normalized(value).replace(/\s+/g,'');
  if(/^(24\/7|24h?\/24h?[-,;·–]?(?:et)?7j(?:ours?)?\/7j?(?:ours?)?)$/.test(hours)) return 'confirmed';
@@ -1719,6 +1729,14 @@ function renderComparison(){
  const duration = Number(byId('compare-duration').value);
  const origin = gpsCoords || map.getCenter();
  const selected = [...parkings,...streets].filter(matchesFilters).map(visibleTariff);
+ const arrival=byId('compare-arrival').value;
+ const references=item=>item.referenceRates?.[duration] &&
+  (!arrival || !item.id.startsWith('rochelle:') || insideDayBand(arrival,duration,8,20));
+ const estimates=new Map();
+ if(arrival) for(const item of selected){
+  const estimate=daytimeEstimate(item,duration,arrival);
+  if(estimate) estimates.set(item,estimate);
+ }
  const nearestFirst=byId('compare-sort').value==='distance';
  byId('compare-origin').textContent=originLabel();
  const ranked = selected.flatMap(item=>{
@@ -1745,7 +1763,7 @@ function renderComparison(){
   }
   for(const {item,price,distance,hours} of group){
    const note = {'days-unknown':'24 h/24, jours non renseignés',schedule:'horaires à vérifier',unknown:'horaires non renseignés'}[hours];
-   const suffix = [note,item.possibleDuplicate ? 'doublon possible' : ''].filter(Boolean).join(' · ');
+   const suffix = [note,hours==='schedule' && readableHours(item.hours),item.possibleDuplicate ? 'doublon possible' : ''].filter(Boolean).join(' · ');
    const row=button('',()=>{
     showView('map',false);
     map.setView(item.coords,17);
@@ -1761,8 +1779,13 @@ function renderComparison(){
   }
   results.append(section);
  }
- const conditional=selected.flatMap(item=>(visibleTariff(item).officialQuotes || [])
-  .filter(quote=>quote.minutes===duration).map(quote=>({item,quote})));
+ const conditional=selected.flatMap(item=>{
+  const quotes=(item.officialQuotes || []).filter(q=>q.minutes===duration);
+  if(!quotes.length) return [];
+  const labels=quotes.map(q=>q.conditions+' · '+euros.format(q.price));
+  const distance=map.distance(origin,item.coords);
+  return [{item,distance,labels}];
+ }).sort((a,b)=>a.distance-b.distance);
  const summary=document.createElement('p');
  summary.className='muted';
  summary.id='comparison-summary';
@@ -1771,7 +1794,9 @@ function renderComparison(){
   const reason=comparablePrice(item,duration)!==null ? 'comparables' :
    item.officialQuotes?.some(q=>q.minutes===duration) ? 'sous conditions' :
    item.tariffState==='expired' ? 'expirées' : item.tariffState==='conflict' ? 'en conflit' :
-   item.referenceRates?.[duration] ? 'montants à vérifier' :
+   estimates.has(item) ? 'estimations de jour' :
+   references(item) ? 'montants à vérifier' :
+   item.referenceRates?.[duration] ? 'hors plage publiée' :
    item.confirmedFree && item.fee==='free' ? 'gratuités sans durée confirmée' :
    item.tariffState==='osmFree' ? 'gratuités OSM à vérifier' :
    'sans tarif comparable pour cette durée';
@@ -1781,7 +1806,11 @@ function renderComparison(){
   'Aucune fiche chargée pour ces filtres.';
  results.prepend(summary);
  for(const [title,describe] of [
-  ['Montants publiés à vérifier',item=>item.referenceRates?.[duration] &&
+  ['Estimations de jour à vérifier',item=>{
+   const e=estimates.get(item);
+   return e && euros.format(e.total)+' estimés · '+e.count+' × '+euros.format(e.unit)+' par quart d’heure · hors forfaits';
+  }],
+  ['Montants publiés à vérifier',item=>references(item) &&
    euros.format(item.referenceRates[duration])+' à vérifier · '+referenceNotice(item)],
   ['Gratuité publiée',item=>item.confirmedFree && item.fee==='free' && comparablePrice(item,duration)===null &&
    'Gratuité à vérifier pour cette durée']
@@ -1808,12 +1837,30 @@ function renderComparison(){
   const heading=document.createElement('h3');
   heading.textContent='Tarifs officiels sous conditions';
   section.append(heading);
-  for(const {item,quote} of conditional){
-   section.append(button(item.name+' · '+euros.format(quote.price)+' · '+quote.conditions,()=>{
+  if(conditional.some(({item})=>item.id.startsWith('lpa:'))){
+   const note=document.createElement('p');
+   note.className='muted';
+   note.textContent='Lyon Parc Auto · certaines lignes sont des tranches ou des plafonds. Vérifie la durée minimale et la grille complète.';
+   section.append(note);
+  }
+  if(conditional.some(({item})=>item.id.startsWith('naolib'))){
+   const note=document.createElement('p');
+   note.className='muted';
+   note.textContent='Naolib · la grille ne précise pas les heures de passage du jour à la nuit. Vérifie la plage applicable et les conditions d’accès.';
+   section.append(note);
+  }
+  for(const {item,labels,distance} of conditional){
+   const row=button(item.name+' · '+displayDistance(distance),()=>{
     showView('map',false);
     map.setView(item.coords,17);
     parkingDetails(item);
-   }));
+   });
+   for(const label of labels){
+    const detail=document.createElement('small');
+    detail.textContent=label;
+    row.append(detail);
+   }
+   section.append(row);
   }
   results.append(section);
  }
@@ -1831,6 +1878,7 @@ for(const [minutes,label] of comparisonFields){
 }
 durationSelect.value = '60';
 durationSelect.addEventListener('change',renderComparison);
+byId('compare-arrival').addEventListener('input',renderComparison);
 byId('compare-sort').addEventListener('change',renderComparison);
 const compact=matchMedia('(max-width:1100px), (max-height:520px)');
 const filterSheet=byId('filter-sheet');

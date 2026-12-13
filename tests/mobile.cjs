@@ -117,10 +117,12 @@ async function main(){
    await page.click('#compare-button');
    await page.selectOption('#compare-duration','120');
    await page.selectOption('#compare-sort','distance');
+   await page.fill('#compare-arrival','10:00');
    await page.setViewportSize({width:390,height:844});
    await settle();
    assert.equal(await page.inputValue('#compare-duration'),'120');
    assert.equal(await page.inputValue('#compare-sort'),'distance');
+   assert.equal(await page.inputValue('#compare-arrival'),'10:00');
    await reachable('#compare-panel [data-map],#compare-duration');
    assert.deepEqual(errors,[]);
   }

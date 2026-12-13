@@ -110,6 +110,10 @@ function lyon(){
    const quantity=rate['schema:referenceQuantity']?.['schema:value'];
    if(!Number.isFinite(quantity) || quantity<=0) return [];
    const minutes=quantity*minutesPerUnit[rate['schema:unitCode']];
+   if(minutes===15 && rate['schema:name']==='15 minutes' &&
+      (rate['schema:unitCode']!=='MIN' || rate['schema:billingIncrement']!==15)){
+    throw Error('Unité de facturation à vérifier '+p.identifier);
+   }
    const conditions=[offer.name,rate['schema:name'],...terms(rate)].filter(Boolean).join(' · ');
    if(!conditions) return [];
    return [{minutes,price:rate['schema:price'],conditions}];

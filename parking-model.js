@@ -207,6 +207,29 @@ function nearestOnLine(point,line){
  return best;
 }
 
+// Local wall clock, same day. No night, weekend package or partial unit inference.
+function insideDayBand(arrival,minutes,start,end){
+ if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(arrival) || !Number.isInteger(minutes) || minutes<=0) return false;
+ const [h,m]=arrival.split(':').map(Number);
+ return h*60+m>=start*60 && h*60+m+minutes<=end*60;
+}
+
+function daytimeEstimate(item,minutes,arrival,now=Date.now()){
+ if(!item.id?.startsWith('lpa:') || item.source!=='Lyon Parc Auto / Métropole de Lyon' ||
+    item.hours!=='24/7' || item.fee!=='paid' || item.staleAt || item.favoriteStatus ||
+    item.tariffState || item.feeConditions || item.maxStay ||
+    item.rateConditions!=='Se référer à la grille publiée pour la durée et les horaires.' ||
+    !(Date.parse(item.tariffExpiry)>now) || ![30,60,90,120].includes(minutes)) return null;
+ const units=(item.officialQuotes || []).filter(q=>q.minutes===15);
+ if(units.length!==1) return null;
+ const {price,conditions}=units[0];
+ const match=/^Tarif horaire avec plafond nocturne de (19|20)h à 9h · 15 minutes$/.exec(conditions);
+ if(!match || !insideDayBand(arrival,minutes,9,Number(match[1])) ||
+    !Number.isFinite(price) || price<=0 || Math.round(price*100)/100!==price) return null;
+ const count=minutes/15;
+ return {count,unit:price,total:Math.round(price*100)*count/100};
+}
+
 function comparablePrice(item,minutes){
 
  if(item.feeConditions || item.rateConditions) return null;
@@ -269,5 +292,5 @@ function parisStreet(record,updated){
 
 
 if (typeof module !== 'undefined') module.exports = {
- comparisonFields, comparablePrice, osmItems, parisParking, parisStreet, normalized, nearestOnLine, publicAccess
+ comparisonFields, comparablePrice, insideDayBand, daytimeEstimate, osmItems, parisParking, parisStreet, normalized, nearestOnLine, publicAccess
 };
