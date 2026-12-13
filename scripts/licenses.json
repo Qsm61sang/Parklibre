@@ -1,0 +1,11 @@
+{
+  "paris":["https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/stationnement-en-ouvrage","Open Database License (ODbL)"],
+  "paris-street":["https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/stationnement-voie-publique-emplacements","Open Database License (ODbL)"],
+  "lyon":["https://www.data.gouv.fr/api/1/datasets/parkings-de-la-metropole-de-lyon/","lov2"],
+  "lyon-lpa":["https://www.data.gouv.fr/api/1/datasets/parkings-lyon-parc-auto-de-la-metropole-de-lyon-v2/","lov2"],
+  "lyon-access":["https://www.data.gouv.fr/api/1/datasets/acces-des-parkings-lyon-parc-auto-de-la-metropole-de-lyon/","lov2"],
+  "nantes":["https://www.data.gouv.fr/api/1/datasets/tarifs-horaires-des-parkings-publics-et-parkings-relais-naolib-de-nantes-metropole/","lov2"],
+  "nantes-parking":["https://www.data.gouv.fr/api/1/datasets/parkings-publics-naolib-de-la-ville-de-nantes/","lov2"],
+  "nantes-relay":["https://www.data.gouv.fr/api/1/datasets/parkings-relais-naolib-de-nantes-metropole/","lov2"],
+  "saemes":["https://www.data.gouv.fr/api/1/datasets/659d8191b7566525a0e75701/","lov2"]
+}

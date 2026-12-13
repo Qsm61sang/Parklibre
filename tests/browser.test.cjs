@@ -139,6 +139,27 @@ async function main(){
   assert(await page.evaluate(()=>parkings.filter(p=>p.id.startsWith('rennes:')).every(p=>!p.fee && comparablePrice(p,60)===null)));
   assert.deepEqual(failures,[]);
   assert.equal(Object.keys(manifest.cities).length,3);
+  for(const city of Object.keys(require('../scripts/regions.json'))){
+   const ok=await page.evaluate(async city=>{
+    const region=supplements.find(r=>r.city===city);
+    const rows=await supplementRows(region,new AbortController().signal);
+    return rows.length>0 && rows.every(item=>comparablePrice(item,60)===null);
+   },city);
+   assert(ok,city);
+  }
+  await page.evaluate(()=>map.setView([49.18,-0.36],16,{animate:false}));
+  await page.waitForFunction(()=>streets.some(item=>item.pmrOnly));
+  assert(await page.evaluate(()=>{
+   const row=streets.find(item=>item.pmrOnly);
+   const filter=byId('pmr-filter');
+   filter.checked=false;
+   const hidden=!matchesFilters(row);
+   filter.checked=true;
+   const shown=matchesFilters(row);
+   filter.checked=false;
+   return hidden && shown;
+  }));
+
   await page.locator('#gps').click();
   await page.waitForFunction(()=>gpsCoords?.[0]===45.764);
   await page.evaluate(()=>map.setView([45.79,4.87],16,{animate:false}));

@@ -1,0 +1,163 @@
+{
+ "url": "https://data.lillemetropole.fr/geoserver/ogc/features/v1/collections/dsp_ilevia:parking_relais/items?f=application%2Fgeo%2Bjson&limit=100",
+ "sha256": "ffcc73103410ab56b604b5e2f614f361f0b6dcc9547c4d8a898908454d3dc481",
+ "rows": [
+  {
+   "id": "lille:4CA1",
+   "name": "4 Cantons",
+   "kind": "parking",
+   "type": "Parc relais",
+   "coords": [
+    50.60485,
+    3.139705
+   ],
+   "source": "Métropole Européenne de Lille",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/ilevia-parking-relais-2",
+   "capacity": 2088
+  },
+  {
+   "id": "lille:ARM1",
+   "name": "Armentières",
+   "kind": "parking",
+   "type": "Parc relais",
+   "coords": [
+    50.6819458,
+    2.878044
+   ],
+   "source": "Métropole Européenne de Lille",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/ilevia-parking-relais-2",
+   "capacity": 450
+  },
+  {
+   "id": "lille:CAL1",
+   "name": "CHU - Eurasanté",
+   "kind": "parking",
+   "type": "Parc relais",
+   "coords": [
+    50.6080246,
+    3.03906918
+   ],
+   "source": "Métropole Européenne de Lille",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/ilevia-parking-relais-2",
+   "capacity": 250
+  },
+  {
+   "id": "lille:DSA1",
+   "name": "Don Sainghin",
+   "kind": "parking",
+   "type": "Parc relais",
+   "coords": [
+    50.5517769,
+    2.914486
+   ],
+   "source": "Métropole Européenne de Lille",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/ilevia-parking-relais-2",
+   "capacity": 467
+  },
+  {
+   "id": "lille:GDS1",
+   "name": "Seclin",
+   "kind": "parking",
+   "type": "Parc relais",
+   "coords": [
+    50.54696,
+    3.032925
+   ],
+   "source": "Métropole Européenne de Lille",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/ilevia-parking-relais-2",
+   "capacity": 370
+  },
+  {
+   "id": "lille:GDT1",
+   "name": "Gare de Tourcoing",
+   "kind": "parking",
+   "type": "Parc relais",
+   "coords": [
+    50.71675,
+    3.166937
+   ],
+   "source": "Métropole Européenne de Lille",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/ilevia-parking-relais-2",
+   "capacity": 90
+  },
+  {
+   "id": "lille:LBA1",
+   "name": "La Bassée",
+   "kind": "parking",
+   "type": "Parc relais",
+   "coords": [
+    50.52826,
+    2.80512
+   ],
+   "source": "Métropole Européenne de Lille",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/ilevia-parking-relais-2",
+   "capacity": 166
+  },
+  {
+   "id": "lille:LPR1",
+   "name": "Les Près 1",
+   "kind": "parking",
+   "type": "Parc relais",
+   "coords": [
+    50.6500053,
+    3.12651539
+   ],
+   "source": "Métropole Européenne de Lille",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/ilevia-parking-relais-2",
+   "capacity": 130
+  },
+  {
+   "id": "lille:PDA1",
+   "name": "Porte d’Arras",
+   "kind": "parking",
+   "type": "Parc relais",
+   "coords": [
+    50.6175,
+    3.06391
+   ],
+   "source": "Métropole Européenne de Lille",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/ilevia-parking-relais-2",
+   "capacity": 100
+  },
+  {
+   "id": "lille:PDN1",
+   "name": "Pont de Neuville",
+   "kind": "parking",
+   "type": "Parc relais",
+   "coords": [
+    50.73656,
+    3.17222
+   ],
+   "source": "Métropole Européenne de Lille",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/ilevia-parking-relais-2",
+   "capacity": 250
+  },
+  {
+   "id": "lille:PDP1",
+   "name": "Porte des Postes",
+   "kind": "parking",
+   "type": "Parc relais",
+   "coords": [
+    50.6183128,
+    3.049986
+   ],
+   "source": "Métropole Européenne de Lille",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/ilevia-parking-relais-2",
+   "capacity": 84
+  },
+  {
+   "id": "lille:SPH1",
+   "name": "Saint Philibert",
+   "kind": "parking",
+   "type": "Parc relais",
+   "coords": [
+    50.653172,
+    2.974996
+   ],
+   "source": "Métropole Européenne de Lille",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/ilevia-parking-relais-2"
+  }
+ ],
+ "modified": "2026-11-20T12:09:59.243000+00:00",
+ "license": "lov2"
+}

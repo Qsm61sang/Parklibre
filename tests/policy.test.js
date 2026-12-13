@@ -107,3 +107,22 @@ test('Quality counts use the same duration and expiry rules as the ranking',()=>
  assert.equal(stats.durations[120].ranked,0);
  assert.equal(stats.within30Days,2);
 });
+
+test('Ambiguous capacities and numeric levels cannot cause a merge',()=>{
+ const base={...official,capacity:310,level:0,fee:'paid'};
+ for(const candidate of [{capacity:300,level:0},{capacity:310,level:1}]){
+  const pair=policy.resolve([base],[{...osm,...candidate,references:base.references}],[],now).items;
+  assert.equal(pair.length,2);
+  assert.equal(Boolean(pair[0].possibleDuplicate),candidate.level===0);
+ }
+});
+test('Variant names produce warnings only, even without identifiers in common',()=>{
+ const rows=policy.resolve([{...official,name:'Perrache Archives'}],
+  [{...osm,name:'Archives'}],[],now).items;
+ assert.equal(rows.length,2);
+ assert(rows.every(row=>row.possibleDuplicate));
+});
+test('Unverified quotes never enter a ranking',()=>{
+ assert.equal(visible({...official,tariffExpiry:undefined,prices:{60:1}}).prices,undefined);
+ assert.equal(visible({...osm,fee:'paid',prices:{60:1}}).prices,undefined);
+});

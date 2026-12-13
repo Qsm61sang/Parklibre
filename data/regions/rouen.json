@@ -1,0 +1,143 @@
+{
+ "url": "https://data.metropole-rouen-normandie.fr/api/explore/v2.1/catalog/datasets/parkings-en-ouvrage-metropole-rouen-normandie/exports/json",
+ "sha256": "6f087a1710181dbf1c1af50c6ba57834fbd6788ec949e295b5f33454d36ea996",
+ "rows": [
+  {
+   "id": "rouen:76231-P-001",
+   "name": "Parking Franklin",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    49.29037864,
+    1.004575481
+   ],
+   "source": "Métropole Rouen Normandie",
+   "sourceUrl": "https://data.metropole-rouen-normandie.fr/explore/dataset/parkings-en-ouvrage-metropole-rouen-normandie/",
+   "capacity": 325,
+   "accessibleSpaces": 6,
+   "pmr": true
+  },
+  {
+   "id": "rouen:76540-P-001",
+   "name": "Parking P2 Gare",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    49.45003591,
+    1.093261869
+   ],
+   "source": "Métropole Rouen Normandie",
+   "sourceUrl": "https://data.metropole-rouen-normandie.fr/explore/dataset/parkings-en-ouvrage-metropole-rouen-normandie/",
+   "capacity": 455,
+   "accessibleSpaces": 10,
+   "pmr": true
+  },
+  {
+   "id": "rouen:76540-P-002",
+   "name": "Parking de la pucelle",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    49.44127784,
+    1.088364166
+   ],
+   "source": "Métropole Rouen Normandie",
+   "sourceUrl": "https://data.metropole-rouen-normandie.fr/explore/dataset/parkings-en-ouvrage-metropole-rouen-normandie/",
+   "capacity": 441,
+   "accessibleSpaces": 9,
+   "pmr": true
+  },
+  {
+   "id": "rouen:76540-P-003",
+   "name": "Parking Espace du Palais",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    49.44258704,
+    1.093170214
+   ],
+   "source": "Métropole Rouen Normandie",
+   "sourceUrl": "https://data.metropole-rouen-normandie.fr/explore/dataset/parkings-en-ouvrage-metropole-rouen-normandie/",
+   "capacity": 1411,
+   "accessibleSpaces": 24,
+   "pmr": true
+  },
+  {
+   "id": "rouen:76540-P-004",
+   "name": "Parking Opera",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    49.43945535,
+    1.090890499
+   ],
+   "source": "Métropole Rouen Normandie",
+   "sourceUrl": "https://data.metropole-rouen-normandie.fr/explore/dataset/parkings-en-ouvrage-metropole-rouen-normandie/",
+   "capacity": 152,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "rouen:76540-P-005",
+   "name": "Parking Cathedrale Office du tourisme",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    49.43863474,
+    1.095302281
+   ],
+   "source": "Métropole Rouen Normandie",
+   "sourceUrl": "https://data.metropole-rouen-normandie.fr/explore/dataset/parkings-en-ouvrage-metropole-rouen-normandie/",
+   "capacity": 413,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "rouen:76540-P-006",
+   "name": "Parking Hotel de ville",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    49.44326789,
+    1.09857562
+   ],
+   "source": "Métropole Rouen Normandie",
+   "sourceUrl": "https://data.metropole-rouen-normandie.fr/explore/dataset/parkings-en-ouvrage-metropole-rouen-normandie/",
+   "capacity": 342,
+   "accessibleSpaces": 8,
+   "pmr": true
+  },
+  {
+   "id": "rouen:76540-P-007",
+   "name": "Parking Vieux marche",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    49.44322384,
+    1.088669282
+   ],
+   "source": "Métropole Rouen Normandie",
+   "sourceUrl": "https://data.metropole-rouen-normandie.fr/explore/dataset/parkings-en-ouvrage-metropole-rouen-normandie/",
+   "capacity": 381,
+   "accessibleSpaces": 8,
+   "pmr": true
+  },
+  {
+   "id": "rouen:76540-P-008",
+   "name": "Parking Saint Marc",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    49.43850255,
+    1.101491192
+   ],
+   "source": "Métropole Rouen Normandie",
+   "sourceUrl": "https://data.metropole-rouen-normandie.fr/explore/dataset/parkings-en-ouvrage-metropole-rouen-normandie/",
+   "capacity": 501,
+   "accessibleSpaces": 10,
+   "pmr": true
+  }
+ ],
+ "modified": "2026-11-03T11:15:12+00:00",
+ "license": "Licence Ouverte v2.0"
+}

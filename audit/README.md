@@ -1,0 +1,79 @@
+# Contrôle du 13 décembre 2026
+
+Référence a2e1092, alertes initiales calculées au 12 décembre 2026 à 00 h UTC.
+Les vérifications publiques ont été effectuées les 12 et 13 décembre UTC.
+Le manifeste conserve la date de construction initiale du lot et distingue sa révision.
+Les contrôles des contenus ne certifient pas les prix affichés sur place.
+
+## Couverture
+
+Fiches statiques distinctes par identifiant de source, hors résultats Overpass dynamiques.
+Les périmètres sont ceux des producteurs, parfois métropolitains. Aucun chiffre ne mesure
+une disponibilité ni un nombre de places physiques. Un même lieu peut avoir plusieurs sources.
+
+| Périmètre | Avant | Après | Périmètre ajouté ou limite |
+|---|---:|---:|---|
+| Paris | 41 572 | 41 572 | 2 passages en payant mixte, 3 statuts retirés |
+| Lyon | 9 736 | 9 736 | Galaxie P3, retrait de 2 offres absentes de la grille |
+| Nantes | 5 039 | 5 039 | grille Naolib 2026 uniquement |
+| Aix-Marseille-Provence | 0 | 43 | statut public |
+| Bordeaux Métropole | 0 | 95 | capacité positive, hors fourrière, champs statiques |
+| Métropole Européenne de Lille | 0 | 12 | parcs relais ilévia |
+| Strasbourg | 0 | 39 | lieux publiés par la collectivité |
+| Montpellier | 0 | 28 | domaine public et tous usagers |
+| Nice | 0 | 0 | 170 points de 2014 écartés |
+| Caen | 0 | 462 | emplacements réservés, conformité positive, filtre PMR en vue voirie |
+| Rouen Normandie | 0 | 9 | ouvrages dont Elbeuf |
+| Angers | 0 | 18 | tous usagers |
+| Le Havre | 0 | 100 | points intérieurs, accès à vérifier |
+| Rennes | 19 | 19 | ouvrages publics, dalles et souterrains |
+| Toulouse | 7 | 7 | parcs relais |
+| Saint-Louis Agglomération | 0 | 28 | 11 communes |
+| Ensemble | 56 373 | 57 207 | +834 |
+
+Saint-Louis Agglomération comprend Village-Neuf (8), Saint-Louis (6), Kembs (3),
+Sierentz (3), Bartenheim (2), Folgensbourg, Hagenthal-le-Haut, Hégenheim, Hésingue,
+Rosenau et Schlierbach (1 chacun). L’[inventaire niçois](https://www.data.gouv.fr/datasets/cartographie-des-parkings-de-la-metropole)
+est daté du 24 juin 2014. Les catalogues anciens, notamment à Saint-Louis, Rennes et
+Toulouse, nécessitent une confirmation locale. Les dates de catalogue ne datent pas les tarifs.
+Les nouvelles fiches municipales fournissent uniquement de l’inventaire. Aucun zéro tarifaire
+n’est interprété comme une gratuité. Les identifiants locaux peuvent évoluer.
+
+## Lecture du registre
+
+Une ligne par identifiant. 872 conflits dont 823 à Paris, 47 à Lyon et 2 à Nantes.
+Le champ checked indique une correspondance d’identifiant dans l’export contrôlé,
+sans valider la vérité terrain. Le champ statusPublished décrit la déclaration de la source.
+Pour les 40 identifiants OSM, interrogation groupée des nœuds et chemins publics.
+Les géométries proviennent du lot initial. Le téléchargement du PBF complet a expiré.
+Les noms et statuts OSM restent sous ODbL © contributeurs OpenStreetMap.
+
+La colonne pairs donne des candidats de statut opposé selon la distance et les règles
+de data-policy.js, sans prouver que les deux fiches représentent le même lieu.
+852 fiches ont au moins un candidat (820 Paris et 32 Lyon). Pour 20 autres, la cause
+historique n’a pas été reproduite. Aucun conflit n’est levé par absence de preuve.
+Les candidats ne doivent pas être additionnés comme des conflits indépendants.
+
+Les 429 expirations hors conflits ont toutes une correspondance officielle.
+400 concernent la voirie parisienne, 28 les ouvrages parisiens et une Gerland à Lyon.
+Impasse Bon Secours et avenue Edison sont passées en payant mixte sans montant vérifié.
+Les 427 autres restent neutralisées. Les quatre correspondances Saemes parmi les
+28 ouvrages expirés ne donnent pas de nouvelle période tarifaire vérifiable.
+337 autres expirations sont déjà classées en conflit.
+La colonne soon identifie les 89 échéances à 30 jours, dont deux également en conflit.
+La grille Naolib couvre 2026. Vérifier les 43 fiches avant le 1er janvier 2027, heure de Paris.
+Les 46 échéances parisiennes sont des limites de fraîcheur internes.
+Les 1 392 lignes comprennent aussi trois identifiants absents et une grille lyonnaise modifiée.
+
+## Exploitation
+
+Les métadonnées et licences attendues figurent dans scripts/regions.json et scripts/licenses.json.
+Le contrôle des sources produit des candidats indépendants et un rapport sans publier.
+Les indisponibilités et changements de licence bloquent la promotion. Les anciennes copies
+sont conservées sans prolonger leurs dates. En cas de panne d’un export pilote, le contrôle
+des pilotes est interrompu, les compléments municipaux sont traités séparément.
+Un contrôle sans --refresh évite les téléchargements municipaux si la date n’a pas changé.
+Les dépôts de métadonnées peuvent être en retard. Faire régulièrement un contrôle forcé.
+Comparer review.json et les identifiants avant toute promotion manuelle.
+Le rapport porte sur les identifiants du lot publié. Il ne reconstitue pas les grilles
+supprimées en amont et ne remplace pas un examen des nouvelles conditions d’accès.

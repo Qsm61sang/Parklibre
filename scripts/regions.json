@@ -1,0 +1,158 @@
+{
+  "marseille": {
+    "label": "Métropole Aix-Marseille-Provence",
+    "box": [
+      43,
+      4.8,
+      43.85,
+      5.85
+    ],
+    "url": "https://data.ampmetropole.fr/api/explore/v2.1/catalog/datasets/parking/exports/json",
+    "meta": "https://www.data.gouv.fr/api/1/datasets/63db7fbf54d78e7b9940440e/",
+    "license": "lov2",
+    "link": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine"
+  },
+  "bordeaux": {
+    "label": "Bordeaux Métropole",
+    "box": [
+      44.6,
+      -0.9,
+      45.1,
+      -0.3
+    ],
+    "url": "https://datahub.bordeaux-metropole.fr/api/explore/v2.1/catalog/datasets/st_park_p/exports/json?select=geo_point_2d,ident,nom,insee,np_total,np_pmr,gid,type",
+    "meta": "https://datahub.bordeaux-metropole.fr/api/explore/v2.1/catalog/datasets/st_park_p",
+    "license": "Licence Ouverte",
+    "link": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/"
+  },
+  "lille": {
+    "label": "Métropole Européenne de Lille",
+    "box": [
+      50.35,
+      2.6,
+      50.9,
+      3.4
+    ],
+    "url": "https://data.lillemetropole.fr/geoserver/ogc/features/v1/collections/dsp_ilevia:parking_relais/items?f=application%2Fgeo%2Bjson&limit=100",
+    "meta": "https://www.data.gouv.fr/api/1/datasets/665fe7424247f7f1529fc8f9/",
+    "license": "lov2",
+    "link": "https://www.data.gouv.fr/datasets/ilevia-parking-relais-2"
+  },
+  "montpellier": {
+    "label": "Montpellier Méditerranée Métropole",
+    "box": [
+      43.4,
+      3.6,
+      43.85,
+      4.2
+    ],
+    "url": "https://data.montpellier3m.fr/sites/default/files/ressources/VilleMTP_MTP_ParkingOuv.csv",
+    "meta": "https://www.data.gouv.fr/api/1/datasets/5f3f9612a0ca851af8d8aef0/",
+    "license": "odc-odbl",
+    "link": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier"
+  },
+  "angers": {
+    "label": "Angers Loire Métropole",
+    "box": [
+      47.35,
+      -0.8,
+      47.65,
+      -0.3
+    ],
+    "url": "https://data.angers.fr/api/explore/v2.1/catalog/datasets/angers_stationnement/exports/json",
+    "meta": "https://www.data.gouv.fr/api/1/datasets/5e7eccbe514104d031fbf416/",
+    "license": "odc-odbl",
+    "link": "https://www.data.gouv.fr/datasets/angers-stationnement"
+  },
+  "saintlouis": {
+    "label": "Saint-Louis Agglomération",
+    "box": [
+      47.45,
+      7.3,
+      47.8,
+      7.8
+    ],
+    "url": "https://saint-louis-agglo.opendatasoft.com/api/explore/v2.1/catalog/datasets/sla-parkings-publics-communautaires/exports/json",
+    "meta": "https://www.data.gouv.fr/api/1/datasets/64c4590a400adc31d72acfea/",
+    "license": "lov2",
+    "link": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires"
+  },
+  "caen": {
+    "label": "Ville de Caen",
+    "box": [
+      49.1,
+      -0.5,
+      49.3,
+      -0.25
+    ],
+    "url": "https://geo.caenlamer.fr/adws/service/wfs/50ce44bf-ac5c-11f1-b14a-5b87e7b591a8?request=GetFeature&service=WFS&typeName=bg:_7ebece7f-ea6b-11f1-b944-81347d19e348&version=1.1.0&srsname=EPSG:4326&crsname=EPSG:4326&outputFormat=application/json&&&",
+    "meta": "https://www.data.gouv.fr/api/1/datasets/6b0a1afd8898a9911f829415/",
+    "license": "lov2",
+    "link": "https://www.data.gouv.fr/datasets/localisation-des-places-de-stationnement-reservees-pmr-voirie-ville-de-caen"
+  },
+  "havre": {
+    "label": "Ville du Havre",
+    "box": [
+      49.42,
+      -0.01,
+      49.65,
+      0.4
+    ],
+    "url": "https://data.lehavreseinemetropole.fr/api/v1/file/data/16/STATIONNEMENT_PARC/json",
+    "meta": "https://data.lehavreseinemetropole.fr/api/v1/datas/16",
+    "license": "Licence ODbL",
+    "link": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2"
+  },
+  "strasbourg": {
+    "label": "Eurométropole de Strasbourg",
+    "box": [
+      48.4,
+      7.45,
+      48.8,
+      8.0
+    ],
+    "url": "https://data.strasbourg.eu/api/explore/v2.1/catalog/datasets/parkings/exports/json",
+    "meta": "https://data.strasbourg.eu/api/explore/v2.1/catalog/datasets/parkings",
+    "license": "Licence Ouverte (Etalab)",
+    "link": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  "rouen": {
+    "label": "Métropole Rouen Normandie",
+    "box": [
+      49.2,
+      0.9,
+      49.6,
+      1.3
+    ],
+    "url": "https://data.metropole-rouen-normandie.fr/api/explore/v2.1/catalog/datasets/parkings-en-ouvrage-metropole-rouen-normandie/exports/json",
+    "meta": "https://data.metropole-rouen-normandie.fr/api/explore/v2.1/catalog/datasets/parkings-en-ouvrage-metropole-rouen-normandie",
+    "license": "Licence Ouverte v2.0",
+    "link": "https://data.metropole-rouen-normandie.fr/explore/dataset/parkings-en-ouvrage-metropole-rouen-normandie/"
+  },
+  "rennes": {
+    "label": "Rennes Métropole",
+    "box": [
+      47.85,
+      -2.05,
+      48.4,
+      -1.3
+    ],
+    "url": "https://data.rennesmetropole.fr/api/explore/v2.1/catalog/datasets/parkings/exports/geojson",
+    "meta": "https://www.data.gouv.fr/api/1/datasets/630d7d6697ee56dddd9c0167/",
+    "license": "odc-odbl",
+    "link": "https://www.data.gouv.fr/datasets/parkings-sur-le-territoire-de-rennes-metropole"
+  },
+  "toulouse": {
+    "label": "Toulouse Métropole",
+    "box": [
+      43.35,
+      1.15,
+      43.85,
+      1.75
+    ],
+    "url": "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/parkings-relais/exports/geojson",
+    "meta": "https://www.data.gouv.fr/api/1/datasets/56b0c2f8a3a7294d38b88a83/",
+    "license": "lov2",
+    "link": "https://www.data.gouv.fr/datasets/parkings-relais-toulouse-metropole"
+  }
+}

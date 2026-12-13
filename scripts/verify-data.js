@@ -72,11 +72,19 @@ assert.equal(version.digest('hex').slice(0,20),manifest.version);
 assert.deepEqual(new Set(fs.readdirSync(path.join(root,'tiles'))),referenced);
 
 const municipal=require('../data/municipal.json');
-for(const [city,region] of Object.entries(municipal)){
+const config=require('./regions.json');
+for(const [city,cfg] of Object.entries(config)){
+ const region=municipal[city] || require('../data/regions/'+city+'.json');
+ assert.equal(region.license,cfg.license);
+ assert.equal(region.url,cfg.url);
+ assert(Number.isFinite(Date.parse(region.modified)));
+
  assert.match(region.sha256,/^[a-f0-9]{64}$/);
  assert(region.rows.length && new Set(region.rows.map(item=>item.id)).size===region.rows.length);
  for(const item of region.rows){
   assert(validCoords(item.coords) && item.id.startsWith(city+':') && item.name && item.sourceUrl);
+  assert(policy.contains(item.coords,cfg.box) && item.source===cfg.label && item.sourceUrl===cfg.link);
+  assert(city==='caen' ? item.pmrOnly && item.pmr && item.kind==='street' : item.kind==='parking');
   assert(!item.prices && !item.fee && !item.officialQuotes && !item.rates);
  }
  report.cities[city]=quality(region.rows,asOf);

@@ -1,0 +1,274 @@
+{
+ "url": "https://data.angers.fr/api/explore/v2.1/catalog/datasets/angers_stationnement/exports/json",
+ "sha256": "d79f12e14aaf76422eca0bd8af8a4195b863e03f71e84759cca454960ea5a8d1",
+ "rows": [
+  {
+   "id": "angers:49007-P-001",
+   "name": "Parking Saint-Serge Cinéma",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.4791055266,
+    -0.5496420046
+   ],
+   "source": "Angers Loire Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
+   "capacity": 305,
+   "accessibleSpaces": 7,
+   "pmr": true
+  },
+  {
+   "id": "angers:49007-P-002",
+   "name": "Parking Saint-Serge Mitterrand",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.4766083921,
+    -0.5505741312
+   ],
+   "source": "Angers Loire Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
+   "capacity": 133
+  },
+  {
+   "id": "angers:49007-P-003",
+   "name": "Parking Fleur d'Eau Les Halles",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.4725623676,
+    -0.5549583804
+   ],
+   "source": "Angers Loire Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
+   "capacity": 383,
+   "accessibleSpaces": 11,
+   "pmr": true
+  },
+  {
+   "id": "angers:49007-P-004",
+   "name": "Parking Confluences",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.4806753779,
+    -0.5545456512
+   ],
+   "source": "Angers Loire Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
+   "capacity": 30,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "angers:49007-P-005",
+   "name": "Parking St Laud II",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.4640438607,
+    -0.5605046723
+   ],
+   "source": "Angers Loire Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
+   "capacity": 576,
+   "accessibleSpaces": 12,
+   "pmr": true
+  },
+  {
+   "id": "angers:49007-P-006",
+   "name": "Parking du Ralliement",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.4712242886,
+    -0.5518064832
+   ],
+   "source": "Angers Loire Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
+   "capacity": 432,
+   "accessibleSpaces": 9,
+   "pmr": true
+  },
+  {
+   "id": "angers:49007-P-007",
+   "name": "Parking Saint-Serge Mitterrand Maine",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.4772420234,
+    -0.5520259119
+   ],
+   "source": "Angers Loire Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
+   "capacity": 151
+  },
+  {
+   "id": "angers:49007-P-008",
+   "name": "Parking Larrey",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.4806370511,
+    -0.55495124
+   ],
+   "source": "Angers Loire Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
+   "capacity": 28,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "angers:49007-P-009",
+   "name": "Parking Bressigny",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.4673424819,
+    -0.5493422409
+   ],
+   "source": "Angers Loire Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
+   "capacity": 172,
+   "accessibleSpaces": 7,
+   "pmr": true
+  },
+  {
+   "id": "angers:49007-P-010",
+   "name": "Parking du Mail",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.4712547046,
+    -0.544924904
+   ],
+   "source": "Angers Loire Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
+   "capacity": 960,
+   "accessibleSpaces": 20,
+   "pmr": true
+  },
+  {
+   "id": "angers:49007-P-011",
+   "name": "Parking St Laud",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.4644889197,
+    -0.5589430207
+   ],
+   "source": "Angers Loire Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
+   "capacity": 450,
+   "accessibleSpaces": 10,
+   "pmr": true
+  },
+  {
+   "id": "angers:49007-P-012",
+   "name": "Parking Haras Public",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.4648996364,
+    -0.5537654166
+   ],
+   "source": "Angers Loire Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
+   "capacity": 112,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "angers:49007-P-013",
+   "name": "Parking Saint-Serge Patinoire",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.479609228,
+    -0.5463170241
+   ],
+   "source": "Angers Loire Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
+   "capacity": 234,
+   "accessibleSpaces": 5,
+   "pmr": true
+  },
+  {
+   "id": "angers:49007-P-014",
+   "name": "Parking Molière",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.4746632157,
+    -0.5542768918
+   ],
+   "source": "Angers Loire Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
+   "capacity": 416,
+   "accessibleSpaces": 9,
+   "pmr": true
+  },
+  {
+   "id": "angers:49007-P-015",
+   "name": "Parking Leclerc",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.47144192,
+    -0.5460560826
+   ],
+   "source": "Angers Loire Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
+   "capacity": 235,
+   "accessibleSpaces": 4,
+   "pmr": true
+  },
+  {
+   "id": "angers:49007-P-016",
+   "name": "Parking Marengo",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.4648842682,
+    -0.55482318
+   ],
+   "source": "Angers Loire Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
+   "capacity": 305,
+   "accessibleSpaces": 7,
+   "pmr": true
+  },
+  {
+   "id": "angers:49007-P-017",
+   "name": "Parking Le Quai",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.472633062,
+    -0.5650681602
+   ],
+   "source": "Angers Loire Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
+   "capacity": 180,
+   "accessibleSpaces": 4,
+   "pmr": true
+  },
+  {
+   "id": "angers:49007-P-018",
+   "name": "Parking Maternité",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.481454697,
+    -0.5544136239
+   ],
+   "source": "Angers Loire Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
+   "capacity": 56,
+   "accessibleSpaces": 3,
+   "pmr": true
+  }
+ ],
+ "modified": "2026-02-24T09:39:58.278000+00:00",
+ "license": "odc-odbl"
+}

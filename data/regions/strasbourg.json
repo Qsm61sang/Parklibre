@@ -1,0 +1,476 @@
+{
+ "url": "https://data.strasbourg.eu/api/explore/v2.1/catalog/datasets/parkings/exports/json",
+ "sha256": "82e8a076cc7c2b2f261831c6e20f3677fef401ea5a36f4beaed92f6254e260fa",
+ "rows": [
+  {
+   "id": "strasbourg:p1-esplanade-centre-commercial",
+   "name": "P1 Esplanade - Centre commercial",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5775007075809,
+    7.77158518917195
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-austerlitz",
+   "name": "Parking Austerlitz",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5779636853829,
+    7.75179597699974
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-baggersee",
+   "name": "Parking Baggersee",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5446469517313,
+    7.73569466237007
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-bateliers",
+   "name": "Parking Bateliers",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5810021316449,
+    7.75604844096195
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-centre-historique-petite-france",
+   "name": "Parking Centre historique Petite France",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5791976381607,
+    7.73525856082617
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-centre-opera-broglie",
+   "name": "Parking Centre Opéra Broglie",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.585689025956,
+    7.74927491976424
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-coop",
+   "name": "Parking COOP",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.57470310065824,
+    7.791303759389737
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-coubertin",
+   "name": "Parking Coubertin",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.600222553324905,
+    7.768342183051484
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-danube-bleu",
+   "name": "Parking Danube Bleu",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.57283381643394,
+    7.766533065516847
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-dock-1",
+   "name": "Parking Dock 1",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.57150398248444,
+    7.780678564820224
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-dock1",
+   "name": "Parking Dock1",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.57151337060701,
+    7.780669396027458
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-ducs-d-alsace",
+   "name": "Parking Ducs d'Alsace",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5892383943901,
+    7.71596677960563
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-elsau",
+   "name": "Parking Elsau",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5684033861816,
+    7.73031009299049
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-espace-europeen-de-l-entreprise",
+   "name": "Parking Espace européen de l'entreprise",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.6167445706505,
+    7.71966106577424
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-europe-wacken",
+   "name": "Parking Europe Wacken",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.598883133583065,
+    7.762994915127296
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-gare-courte-duree",
+   "name": "Parking Gare courte durée",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5843287980526,
+    7.73587617577237
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-gare-wodli",
+   "name": "Parking Gare Wodli",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5873845279566,
+    7.7367710015538
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-gutenberg",
+   "name": "Parking Gutenberg",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5815606649063,
+    7.74828482148178
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-halles-p1-marais-vert",
+   "name": "Parking Halles P1 Marais vert",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5873618580082,
+    7.73937493189863
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-hoenheim-gare",
+   "name": "Parking Hoenheim gare",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.62788850674,
+    7.75778587766437
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-hopital-hautepierre",
+   "name": "Parking Hôpital Hautepierre",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.591985610722,
+    7.70898366141415
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-kibitzenau",
+   "name": "Parking kibitzenau",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5556289,
+    7.7677689
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-kleber-homme-de-fer",
+   "name": "Parking Kleber Homme de fer",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5834973716322,
+    7.74506276428556
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-p-r-wolfisheim-henri-rendu",
+   "name": "Parking P+R Wolfisheim Henri Rendu",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.591898967989344,
+    7.6719818029537885
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-p2-sebastopol",
+   "name": "Parking P2 Sebastopol",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5867897638138,
+    7.74215216511801
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-p3-wilson",
+   "name": "Parking P3 Wilson",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5879606695026,
+    7.74014892918823
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-parc-des-expositions",
+   "name": "Parking Parc des Expositions",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.59611915,
+    7.7545118
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-parc-des-romains",
+   "name": "Parking Parc des Romains",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.581556385183006,
+    7.724652978338745
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-poteries",
+   "name": "Parking Poteries",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5833504860946,
+    7.69108730315623
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-rhenapark",
+   "name": "Parking Rhénapark",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.57097426320563,
+    7.792644753850758
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-rives-de-l-aar",
+   "name": "Parking Rives de l'Aar",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5996315289378,
+    7.75381030140218
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-rivetoile",
+   "name": "Parking Rivetoile",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5732829348039,
+    7.75983823964716
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-rivetoile-cinema",
+   "name": "Parking Rivetoile Cinéma",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.573079,
+    7.7624467
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-robertsau-boecklin",
+   "name": "Parking Robertsau Boecklin",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5979711278741,
+    7.77656295435852
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-rotonde",
+   "name": "Parking Rotonde",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5912264325338,
+    7.72610093327335
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-saint-nicolas",
+   "name": "Parking Saint Nicolas",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5755761553687,
+    7.74952649489905
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-sainte-aurelie-gare",
+   "name": "Parking Sainte Aurélie Gare",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5825499187466,
+    7.73227518458014
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-starlette",
+   "name": "Parking Starlette",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.57367055655507,
+    7.784830780697454
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  },
+  {
+   "id": "strasbourg:parking-zenith",
+   "name": "Parking Zénith",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    48.5953352876375,
+    7.68646701218103
+   ],
+   "source": "Eurométropole de Strasbourg",
+   "sourceUrl": "https://data.strasbourg.eu/explore/dataset/parkings/"
+  }
+ ],
+ "modified": "2026-12-12T04:16:21+00:00",
+ "license": "Licence Ouverte (Etalab)"
+}

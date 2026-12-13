@@ -37,15 +37,20 @@ const PARKLIBRE_DATA = (() => {
  function display(item,now=Date.now()){
   item=schedule(item);
   if(item.tariffState === 'conflict') return unquote(item,'conflict');
+  // A raw OSM charge is a declaration, never an official quote.
+  if(item.source==='OpenStreetMap' && (item.rates || item.officialQuotes || Object.keys(item.prices || {}).length)){
+   item={...item,officialQuotes:undefined,prices:undefined,
+    rates:item.rates ? 'Déclaration OSM à vérifier · '+item.rates.replace(/^Déclaration OSM à vérifier · /,'') : undefined};
+  }
+  if(item.source!=='OpenStreetMap' && !item.tariffExpiry &&
+     (item.rates || item.officialQuotes?.length || Object.keys(item.prices || {}).length)){
+   return unquote(item,'unchecked');
+  }
   if(item.tariffExpiry!=null && !Number.isFinite(Date.parse(item.tariffExpiry))) return unquote(item,'unchecked');
   if(item.tariffExpiry && Date.parse(item.tariffExpiry)<=now) return unquote(item,'expired');
   if(item.source === 'OpenStreetMap' && item.fee==='free'){
    if(item.excluded || item.restricted || item.feeConditions || item.rateConditions) return unquote(item,'conditional');
    return unquote(item,'osmFree');
-  }
-  if(item.source === 'OpenStreetMap' && Object.values(item.prices || {}).includes(0)){
-   const prices = Object.fromEntries(Object.entries(item.prices).filter(([,price])=>price>0));
-   return {...item,prices};
   }
   if(item.fee==='free' && (item.feeConditions || item.rateConditions || item.maxStay)) return unquote(item,'conditional');
   if(item.fee==='free' && !item.confirmedFree) return unquote(item,item.tariffState || 'unchecked');
@@ -78,12 +83,27 @@ const PARKLIBRE_DATA = (() => {
   }
   return nearestPoint;
  }
+ function separate(a,b){
+  return ['layer','level','side'].some(key=>[a[key],b[key]].every(v=>v!=null && v!=='') &&
+   String(a[key])!==String(b[key]));
+ }
+ function duplicate(a,b){
+  if(separate(a,b)) return false;
+  const first=compact(a.name),second=compact(b.name);
+  const meters=distance(a.coords,b.coords);
+  if(first && first===second) return true;
+  if(!first || !second) return meters<8;
+  // A matching distinctive name with an extra descriptor is only a warning.
+  return meters<35 && Math.min(first.length,second.length)>=6 &&
+   (first.endsWith(second) || second.endsWith(first));
+ }
  function strong(a,b){
   const first = a.references || [];
   const second = b.references || [];
-  return first.some(ref=>second.includes(ref)) && distance(a.coords,b.coords)<400 &&
-   ((compact(a.name) && compact(a.name)===compact(b.name)) || (a.bounds && contains(b.coords,a.bounds))) &&
-   !((a.layer && b.layer && a.layer!==b.layer) || (a.level && b.level && a.level!==b.level));
+  return !separate(a,b) && first.some(ref=>String(ref).trim() && second.includes(ref)) &&
+   (!a.capacity || !b.capacity || Number(a.capacity)===Number(b.capacity)) &&
+   (distance(a.coords,b.coords)<60 || (a.bounds && contains(b.coords,a.bounds))) &&
+   ((compact(a.name) && compact(a.name)===compact(b.name)) || (a.bounds && contains(b.coords,a.bounds)));
  }
  function disagrees(a,b){
   if((a.fee==='free' && (b.fee==='paid'||b.paidEvidence)) ||
@@ -116,12 +136,9 @@ const PARKLIBRE_DATA = (() => {
     if(item.kind==='street' && !conflict) continue;
     const verified = osmById.has(item.id) && !item.excluded && !other.excluded &&
      other.fee && display(other,now).fee===other.fee && strong(item,other);
-    if(!verified && !candidates(item,other)) continue;
+    if(!verified && !candidates(item,other) && !(item.kind==='parking' && duplicate(item,other) && distance(item.coords,other.coords)<35)) continue;
     if(!verified && item.kind==='parking' && !item.excluded && !other.excluded &&
-     !(item.level && other.level && item.level!==other.level) &&
-     !(item.layer && other.layer && item.layer!==other.layer) &&
-     ((compact(item.name) && compact(item.name)===compact(other.name)) ||
-      (distance(item.coords,other.coords)<8 && (!compact(item.name) || !compact(other.name))))){
+     duplicate(item,other)){
      duplicates.add(item.id);
      duplicates.add(other.id);
     }
@@ -163,11 +180,7 @@ const PARKLIBRE_DATA = (() => {
    const [lat,lon]=item.coords;
    const neighbors=cells([lat-.0014,lon-.0022,lat+.0014,lon+.0022]);
    for(const other of neighbors.flatMap(key=>osmCells.get(key)||[])){
-    if((item.layer && other.layer && item.layer!==other.layer) ||
-       (item.level && other.level && item.level!==other.level) || !candidates(item,other)) continue;
-    const name=compact(item.name);
-    if((name && name===compact(other.name)) ||
-       (distance(item.coords,other.coords)<8 && (!name || !compact(other.name)))){
+    if(duplicate(item,other) && distance(item.coords,other.coords)<150){
      duplicates.add(item.id);
      duplicates.add(other.id);
     }
@@ -193,6 +206,6 @@ const PARKLIBRE_DATA = (() => {
   if(mode==='osm') return reported;
   return mode==='all' || (item.fee || (reported ? 'osm' : 'unknown'))===mode;
  }
- return {schedule,cells,contains,distance,nearest,display,resolve,compact,indications,matchesFee};
+ return {candidates,disagrees,schedule,cells,contains,distance,nearest,display,resolve,compact,indications,matchesFee};
 })();
 if(typeof module!=='undefined') module.exports=PARKLIBRE_DATA;

@@ -1,0 +1,1504 @@
+{
+ "url": "https://data.lehavreseinemetropole.fr/api/v1/file/data/16/STATIONNEMENT_PARC/json",
+ "sha256": "d0843cbc165af6b0eba56a470c9aa40b10d4faba7ab8f19f3fc6383435e485ce",
+ "rows": [
+  {
+   "id": "havre:1",
+   "name": "Parking Emile Dupont/Raoul Ancel",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.506451995207804,
+    0.16099002226301287
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 16,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "havre:10",
+   "name": "Place Jean le Brozec Sud/Est",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.49847019543302,
+    0.13375997311043084
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 16,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:100",
+   "name": "Parking gymnase Edouard Vaillant Sud",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.51248979334291,
+    0.17991166624200403
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 53,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "havre:11",
+   "name": "Place Jean le Brozec Nord/Est",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.498837554361316,
+    0.1338095060176428
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 15,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:12",
+   "name": "Place Jean le Brozec Sud/Ouest",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.49847985953687,
+    0.13221843060950003
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 10,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:13",
+   "name": "Parking Jean Macé",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.48782133535019,
+    0.10938517239054607
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 11,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:14",
+   "name": "Parking Patinoire",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.507602682844364,
+    0.134211620021184
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 65,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:15",
+   "name": "Parc de stationnement Quai de la Réunion - P1",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.488866612931716,
+    0.13373432012491232
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 102,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:16",
+   "name": "Esplanade Jacques Chirac",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.48604609750112,
+    0.09981894509674118
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 102,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "havre:17",
+   "name": "Parking Stade Océane",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.499372206502,
+    0.16733105495430323
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 116,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:18",
+   "name": "Place Raymond Queneau",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.52811129338556,
+    0.11840624695578125
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 46,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:19",
+   "name": "Parking angle rues P. Farcis et I. Joliot Curie",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.51557906159677,
+    0.10514646796477682
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 18,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "havre:2",
+   "name": "Parking Ferrer",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.489275399800405,
+    0.13846516021902666
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 400,
+   "accessibleSpaces": 11,
+   "pmr": true
+  },
+  {
+   "id": "havre:20",
+   "name": "Place Carlier",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.48423327710346,
+    0.13120687382191998
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 73,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:21",
+   "name": "Parking Briquetiers",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.49263213499949,
+    0.13395811202915692
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 84
+  },
+  {
+   "id": "havre:22",
+   "name": "Parc de stationnement des Gares",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.49142448637993,
+    0.12437006978360278
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 491,
+   "accessibleSpaces": 16,
+   "pmr": true
+  },
+  {
+   "id": "havre:23",
+   "name": "Parking Montgeon",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.51593357335749,
+    0.13898359278836822
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 118,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:24",
+   "name": "Place Docteur Levesque",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.51812976410344,
+    0.09617832457216026
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 80,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:25",
+   "name": "Parking Jenner",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.50780322124069,
+    0.13512948146292217
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 32,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:26",
+   "name": "Place Jenner",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.50888860484955,
+    0.13742461393086577
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 24,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "havre:27",
+   "name": "Place de la Liberté",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.506185333794214,
+    0.1429922018458926
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 63,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:28",
+   "name": "Parvis Saint-Joseph Nord",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.491180016974816,
+    0.10069951700761787
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 7,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:29",
+   "name": "Parvis Saint-Joseph Sud",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.49080835837267,
+    0.10067145604810002
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 8,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:3",
+   "name": "Parking Hannès Montlairy",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.51774975533142,
+    0.1039094516318463
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 44,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "havre:30",
+   "name": "Parking Lucien Sampaix",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.50507428341413,
+    0.1848980773863525
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 42,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:31",
+   "name": "Parking LIA - Grand Hameau",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.5303498336867,
+    0.10537288656964057
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 133,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:32",
+   "name": "Parking Maison Municipale et Gymnase Bois au Coq",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.51884310608333,
+    0.11546720154219202
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 50,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:33",
+   "name": "Parking Jardins Suspendus Sud rue du Fort",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.50247796069419,
+    0.09423932556682894
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 20,
+   "accessibleSpaces": 4,
+   "pmr": true
+  },
+  {
+   "id": "havre:34",
+   "name": "Parking Jardins Suspendus Est rue du Fort",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.50377506931936,
+    0.0967392560981565
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 22,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:35",
+   "name": "Parking Jardins Suspendus Nord rue Albert Copieux",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.506196296324156,
+    0.09594505469466405
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 110,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:36",
+   "name": "PLace Désiré Rebeuf",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.48633354412103,
+    0.13567932145285588
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 25,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:37",
+   "name": "Place Jean Maridor",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.50036213247856,
+    0.15852025612933804
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 53,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:38",
+   "name": "Place Maurice Blard Nord",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.52212038511748,
+    0.16114013669146815
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 6,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:39",
+   "name": "Place Maurice Blard",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.52184303782542,
+    0.16101540641403378
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 28,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:4",
+   "name": "Place Henri Chandelier",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.505992985932565,
+    0.10007820584275857
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 28,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:40",
+   "name": "Place Maurice Blard Sud",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.52148224867734,
+    0.1606790093139697
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 8,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "havre:41",
+   "name": "Place Raymond Poincaré",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.50533496095634,
+    0.10260962010607226
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 45,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:42",
+   "name": "Place Robert Schuman",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.513539581723435,
+    0.161870136082229
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 146,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:43",
+   "name": "Place Commando Kieffer",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.507817064635745,
+    0.16780198925054549
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 40,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:44",
+   "name": "Place de la Médaille Militaire",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.502070318503556,
+    0.16217154706512044
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 28,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:45",
+   "name": "Parking de la Capitainerie Ouest",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.48427307496255,
+    0.10360745682224974
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 30,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:46",
+   "name": "Parking de la Capitainerie Est",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.48429771761076,
+    0.10413881687770739
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 51,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:47",
+   "name": "Parking angle rues Clairaut et I. Joliot Curie",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.513645148069095,
+    0.10481346568355186
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 24,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:48",
+   "name": "Parking angle rues L. Braille et I. Joliot Curie",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.51105882762308,
+    0.10277597321809513
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 11,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:49",
+   "name": "Parking Stade Océane",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.498045308197284,
+    0.16775680868874168
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 165,
+   "accessibleSpaces": 11,
+   "pmr": true
+  },
+  {
+   "id": "havre:5",
+   "name": "Parking Henri Dunant",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.52137032189884,
+    0.12923877447648124
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 23,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "havre:50",
+   "name": "Parking Stade Océane",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.497698805061496,
+    0.17090029826867384
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 90,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:51",
+   "name": "Parking Stade Océane",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.498643782501134,
+    0.17240690540778958
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 331,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:52",
+   "name": "Parking Stade Océane",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.4996691465336,
+    0.1721134723559184
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 38
+  },
+  {
+   "id": "havre:53",
+   "name": "Parking Albert Brenet Nord",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.51956150143012,
+    0.11626909177216083
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 34,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:54",
+   "name": "Parking Albert Brenet Sud",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.519324588988006,
+    0.11663798390402486
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 16,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:55",
+   "name": "Parking Fleurus",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.49067057048444,
+    0.1400820469343504
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 18,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "havre:56",
+   "name": "Parc de stationnement des Bains des Docks",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.4875786698314,
+    0.12828842675492436
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 279,
+   "accessibleSpaces": 25,
+   "pmr": true
+  },
+  {
+   "id": "havre:57",
+   "name": "Parc de stationnement Jean-Jacques Rousseau",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.496784194335206,
+    0.13203657491502213
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 555,
+   "accessibleSpaces": 13,
+   "pmr": true
+  },
+  {
+   "id": "havre:58",
+   "name": "Parking CNH",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.49256489009892,
+    0.09601952539450534
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 128,
+   "accessibleSpaces": 4,
+   "pmr": true
+  },
+  {
+   "id": "havre:59",
+   "name": "Parc de stationnement de l'Hôtel de Ville",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.49369204470705,
+    0.10774553388588354
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 500,
+   "accessibleSpaces": 6,
+   "pmr": true
+  },
+  {
+   "id": "havre:6",
+   "name": "Parking Henri Wallon Nord",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.522493379431836,
+    0.11605015314302279
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 24,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:60",
+   "name": "Place Jules Ferry",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.491850580310285,
+    0.11187613791578557
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 130,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:61",
+   "name": "Parking Flore",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.50056590958703,
+    0.129518305856494
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 35,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "havre:62",
+   "name": "Parking Montesquieu",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.500358363734435,
+    0.130554121443083
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 36,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:63",
+   "name": "Parking de l'Alma",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.4963896273196,
+    0.09818413427198071
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 33,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "havre:64",
+   "name": "Parking Maison des Syndicats Est",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.4980573141923,
+    0.1276532529238804
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 18,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:65",
+   "name": "Parking Maison des Syndicats Nord",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.4982389205808,
+    0.12711858353540684
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 43,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:66",
+   "name": "Place Pierre Courant",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.49228435586784,
+    0.11707168086339333
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 65,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "havre:67",
+   "name": "Place de la Mare au Clerc",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.512537429219385,
+    0.12526364414568578
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 84,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:68",
+   "name": "Parc de stationnement Vauban - P4",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.48988582630482,
+    0.12736227476333165
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 470,
+   "accessibleSpaces": 14,
+   "pmr": true
+  },
+  {
+   "id": "havre:69",
+   "name": "Parc de stationnement Danton",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.494135214285926,
+    0.1217616868363709
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 118,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "havre:7",
+   "name": "Parking Henri Wallon Sud",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.52225021993999,
+    0.11620345582650227
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 14,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:70",
+   "name": "Parc de stationnement Maréchal Joffre",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.50039100803176,
+    0.1281394804505939
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 87,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "havre:71",
+   "name": "Parc de stationnement René Coty",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.495657391026135,
+    0.11169462164029684
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 880,
+   "accessibleSpaces": 20,
+   "pmr": true
+  },
+  {
+   "id": "havre:72",
+   "name": "Parc de stationnement Colbert",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.49090642297754,
+    0.12451612143969945
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 436,
+   "accessibleSpaces": 9,
+   "pmr": true
+  },
+  {
+   "id": "havre:73",
+   "name": "Parc de stationnement du Funiculaire",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.497467746261954,
+    0.11130010490171163
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 470,
+   "accessibleSpaces": 7,
+   "pmr": true
+  },
+  {
+   "id": "havre:74",
+   "name": "Parc de stationnement Océane - P3",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.490318304294284,
+    0.13265307914867372
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 624,
+   "accessibleSpaces": 17,
+   "pmr": true
+  },
+  {
+   "id": "havre:75",
+   "name": "Parking Président Wilson",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.49623811601547,
+    0.10016364354719419
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 21,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:76",
+   "name": "Parc de stationnement de la Plage",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.49464183000548,
+    0.09447094170444098
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 162,
+   "accessibleSpaces": 6,
+   "pmr": true
+  },
+  {
+   "id": "havre:77",
+   "name": "Parking Bonnivet",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.49385318656368,
+    0.12033485044200648
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 23,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "havre:78",
+   "name": "Parc de stationnement Frissard - P5",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.490641427526555,
+    0.1281165602794699
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 246,
+   "accessibleSpaces": 10,
+   "pmr": true
+  },
+  {
+   "id": "havre:79",
+   "name": "Parc de stationnement Martinique - P2",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.48965225397773,
+    0.1334062067194068
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 171,
+   "accessibleSpaces": 4,
+   "pmr": true
+  },
+  {
+   "id": "havre:8",
+   "name": "Parking 8 mai 1945",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.51460244877625,
+    0.17373574840872322
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 69,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:80",
+   "name": "Parc de stationnement Magellan",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.49313753702351,
+    0.12543501898828385
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 18,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:81",
+   "name": "Parc de stationnement des Halles",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.49050553259843,
+    0.10659202032082177
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 400,
+   "accessibleSpaces": 10,
+   "pmr": true
+  },
+  {
+   "id": "havre:82",
+   "name": "Parking Porte Océane Nord",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.493819277655916,
+    0.09698337725797385
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 46,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "havre:83",
+   "name": "Parking Porte Océane Sud",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.49334461195394,
+    0.09709192053510317
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 66,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "havre:84",
+   "name": "Parking Mairie de Rouelles",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.521187250642434,
+    0.1597865668172377
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 41,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:85",
+   "name": "Parking Atrium Nord",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.51595141806651,
+    0.17356508788957628
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 9,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "havre:86",
+   "name": "Parking école Stendhal",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.51971385384076,
+    0.07953191438336377
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 21,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "havre:87",
+   "name": "Parking Deschaseaux",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.50099573617333,
+    0.17119964380918384
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 362,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:88",
+   "name": "Parking Demidoff, angle Mazeline",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.49757093376992,
+    0.13714457063867982
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 22,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "havre:89",
+   "name": "Parking Dicquemare Sud",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.490278868048904,
+    0.10319803634372161
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 19,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:9",
+   "name": "Place Jean le Brozec Nord/Ouest",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.49877129381325,
+    0.13236185609966017
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 29,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:90",
+   "name": "Parking Dicquemare Nord",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.49097261059929,
+    0.10325334823930812
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 14,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "havre:91",
+   "name": "Parvis Saint Michel Nord",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.49678598019557,
+    0.1085345439158474
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 77,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:92",
+   "name": "Place Beauvallet",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.487051436253225,
+    0.1022661805248029
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 28,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:93",
+   "name": "Place du Chillou",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.4915109762657,
+    0.1105855806581244
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 161,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:94",
+   "name": "Place des Halles Centrales",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.49043813714123,
+    0.10452103564058837
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 122,
+   "accessibleSpaces": 4,
+   "pmr": true
+  },
+  {
+   "id": "havre:95",
+   "name": "Parking Arthur Honegger",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.48973207080802,
+    0.10457250957871905
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 55,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:96",
+   "name": "Parking Desmallières",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.499289246183395,
+    0.14379032108255563
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 34,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "havre:97",
+   "name": "Place James de Coninck",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.509192254143116,
+    0.12793008328496072
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 28,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "havre:98",
+   "name": "Parking Salle des Fêtes de Caucriauville",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.51348162876964,
+    0.17871322202411596
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 42,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "havre:99",
+   "name": "Parking gymnase Edouard Vaillant Nord",
+   "kind": "parking",
+   "type": "Parking · point intérieur, entrée à vérifier",
+   "coords": [
+    49.512782400063514,
+    0.1799800567149442
+   ],
+   "source": "Ville du Havre",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parcs-de-stationnement-2",
+   "capacity": 35,
+   "accessibleSpaces": 1,
+   "pmr": true
+  }
+ ],
+ "modified": "2026-10-10T00:00:00+02:00",
+ "license": "Licence ODbL"
+}

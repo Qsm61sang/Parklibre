@@ -42,7 +42,7 @@ MAX_DOWNLOAD = 900_000_000
 
 
 def download(url, target):
-    request = Request(url, headers={'User-Agent': 'ParkLibre/0.7.4 open-data collector'})
+    request = Request(url, headers={'User-Agent': 'ParkLibre/0.8 open-data collector'})
     for attempt in range(3):
         try:
             with urlopen(request, timeout=90) as response, target.open('wb') as output:
@@ -208,6 +208,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('output', type=Path)
     parser.add_argument('--inputs', type=Path, help='Exports locaux authentiques, pour reproduire une collecte')
+    parser.add_argument('--official-only', action='store_true')
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     cities = json.loads(Path('scripts/cities.json').read_text())
@@ -241,7 +242,7 @@ def main():
         metrics['nantes']['periodSource'] = NANTES_META
 
         # One regional extract at a time bounds peak memory and disk usage.
-        for city, region in REGIONS.items():
+        for city, region in ([] if args.official_only else REGIONS.items()):
             name = region + '-latest.osm.pbf'
             url = f'https://download.geofabrik.de/europe/france/{name}'
             path = args.inputs / (region + '.pbf') if args.inputs else tmp / name

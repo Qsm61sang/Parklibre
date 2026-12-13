@@ -1,0 +1,191 @@
+"""Static municipal inventory candidates. Never writes to the published tree."""
+import argparse
+import csv
+import gzip
+import hashlib
+import io
+import json
+import re
+import sys
+import zipfile
+from datetime import date
+from pathlib import Path
+from urllib.request import Request, urlopen
+from xml.etree import ElementTree
+from municipal import extract
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = json.loads((ROOT / 'scripts/regions.json').read_text())
+LEGACY = {'rennes', 'toulouse'}
+
+
+def decode(data):
+    if data.startswith(b'\x1f\x8b'):
+        with gzip.GzipFile(fileobj=io.BytesIO(data)) as f:
+            data = f.read(16_000_001)
+    if len(data) > 16_000_000:
+        raise ValueError('volume anormal')
+    return data
+
+
+def metadata(city, raw):
+    if city == 'havre':
+        xml = ElementTree.fromstring(raw)
+        return xml.findtext('licence'), xml.findtext('dateMaj')
+    doc = json.loads(raw)
+    if 'metas' in doc:
+        d = doc['metas']['default']
+        return d['license'], d['modified']
+    if doc.get('archived') or doc.get('deleted'):
+        raise ValueError('source retirée')
+    return doc['license'], doc['last_update']
+
+
+def get(url):
+    with urlopen(Request(url, headers={'User-Agent':'ParkLibre/0.8 static audit'}), timeout=35) as f:
+        if not f.url.startswith('https:'):
+            raise ValueError('redirection hors HTTPS')
+        return decode(f.read(16_000_001))
+
+
+def features(city, data):
+    if city == 'montpellier':
+        yield from csv.DictReader(io.StringIO(data.decode('utf-8-sig')))
+    elif city == 'havre':
+        from pyproj import Transformer
+        from shapely.geometry import shape
+        transform = Transformer.from_crs(3950, 4326, always_xy=True)
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            with archive.open('OD.STATIONNEMENT_PARC.json') as f:
+                doc = json.loads(decode(f.read(16_000_001)))
+        if doc['crs']['properties']['name'] != 'EPSG:3950':
+            raise ValueError('projection inconnue')
+        for feature in doc['features']:
+            point = shape(feature['geometry']).representative_point()
+            lon, lat = transform.transform(point.x, point.y)
+            yield dict(feature['properties'], geo_point_2d=dict(lat=lat, lon=lon))
+    else:
+        doc = json.loads(data)
+        if isinstance(doc, list):
+            yield from doc
+        else:
+            if doc.get('numberMatched', len(doc['features'])) != len(doc['features']):
+                raise ValueError('export incomplet')
+            for feature in doc['features']:
+                yield feature['properties']
+
+
+def integer(value):
+    return int(value) if re.fullmatch(r'[0-9]+', str(value)) else None
+
+
+def normalize(city, data):
+    cfg = CONFIG[city]
+    south, west, north, east = cfg['box']
+    rows = {}
+    for p in features(city, data):
+        point = p.get('geo_point_2d') or p.get('position') or {}
+        cap, pmr = p.get('nb_places'), p.get('nb_pmr')
+        key, name, kind = p.get('id'), p.get('nom'), 'parking'
+        label = 'Parking'
+        if city == 'marseille':
+            if p['statut'] != 'Public':
+                continue
+            key, cap = p['objectid'], p['nb_place']
+        elif city == 'bordeaux':
+            key, cap, pmr = p['gid'], p['np_total'], p['np_pmr']
+            if not cap or 'fourrière' in name.lower():
+                continue
+        elif city == 'lille':
+            key, cap, label = p['libelle'], p['capacite'], 'Parc relais'
+            point = dict(lat=p['latitude'], lon=p['longitude'])
+        elif city == 'strasbourg':
+            key, name = p['normalizedalias'], p['name']
+        elif city == 'havre':
+            key, name = p['OBJECTID'], p['NOM_PARC']
+            cap, pmr = p['NB_PLACE_TOTAL'], p['NB_PLACE_GIGGIC']
+            label = 'Parking · point intérieur, entrée à vérifier'
+        elif city == 'caen':
+            if (p['conforme'] or '').lower() != 'oui' or not integer(p['nombre']):
+                continue
+            point = dict(lat=p['latitude'], lon=p['longitude'])
+            key, pmr, kind = p['fid'], p['nombre'], 'street'
+            name = 'Réservé PMR · '+(p['adresse'] or p['commune'])
+        else:
+            if p['type_usagers'] != 'tous':
+                continue
+            if city == 'montpellier' and p['domanialite'] != 'Public':
+                continue
+            if city == 'saintlouis' and 'Voitures' not in p['type_vehic']:
+                continue
+            point = dict(lat=p.get('ylat', p.get('Ylat')), lon=p.get('xlong', p.get('Xlong')))
+        lat, lon = float(point['lat']), float(point['lon'])
+        if not (south <= lat <= north and west <= lon <= east):
+            raise ValueError(f'coordonnées {key}: {lat}, {lon}')
+        if not key or not name or key in rows:
+            raise ValueError(f'identité {key} {name}')
+        row = dict(id=f'{city}:{key}', name=name.strip(), kind=kind, type=label,
+                   coords=[lat,lon], source=cfg['label'], sourceUrl=cfg['link'])
+        if integer(cap):
+            row['capacity'] = int(cap)
+        if integer(pmr) is not None and (not integer(cap) or int(pmr) <= int(cap)):
+            row.update(accessibleSpaces=int(pmr), pmr=int(pmr)>0)
+        if city == 'caen':
+            row.update(pmrOnly=True, restricted=True)
+        rows[key] = row
+    if not rows:
+        raise ValueError('inventaire vide')
+    return list(sorted(rows.values(),key=lambda x:x['id']))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('out',type=Path)
+    parser.add_argument('--inputs',type=Path)
+    parser.add_argument('--refresh',action='store_true')
+    args=parser.parse_args()
+    args.out.mkdir(exist_ok=False,parents=True)
+    legacy=json.loads((ROOT/'data/municipal.json').read_text())
+    errors=[]
+    for city,cfg in CONFIG.items():
+        path=ROOT/'data/regions'/(city+'.json')
+        old=legacy[city] if city in LEGACY else json.loads(path.read_text()) if path.exists() else {}
+        new=old
+        try:
+            meta=decode((args.inputs/(city+'.meta')).read_bytes()) if args.inputs else get(cfg['meta'])
+            license_name, modified=metadata(city,meta)
+            if license_name!=cfg['license']:
+                raise ValueError('licence modifiée')
+            age=(date.today()-date.fromisoformat(modified[:10])).days
+            if age < -1 or (old.get('modified') and modified<old['modified']):
+                raise ValueError('date incohérente')
+            if age>365:
+                print(city,'métadonnées anciennes',modified[:10],file=sys.stderr)
+            # Metadata for some catalogues does not change with their exports.
+            if args.refresh or args.inputs or old.get('modified')!=modified:
+                filename=city+('.geojson' if city in LEGACY else '.raw')
+                binary=decode((args.inputs/filename).read_bytes()) if args.inputs else get(cfg['url'])
+                if city in LEGACY:
+                    (args.out/filename).write_bytes(binary)
+                    result=extract(city,args.out)
+                    (args.out/filename).unlink()
+                else:
+                    result=dict(url=cfg['url'],sha256=hashlib.sha256(binary).hexdigest(),rows=normalize(city,binary))
+                if len(result['rows'])<len(old.get('rows',[]))*.8:
+                    raise ValueError('baisse supérieure à 20 %')
+                new=dict(result,modified=modified,license=license_name)
+            print(city,len(new['rows']), 'identique' if old==new else 'candidat')
+        except Exception as error:
+            errors.append(city)
+            print(f'::warning::{city} — copie précédente conservée ({error})',file=sys.stderr)
+        if city in LEGACY:
+            legacy[city]=new
+        elif new:
+            (args.out/path.name).write_text(json.dumps(new,ensure_ascii=False,indent=1)+'\n')
+    (args.out/'municipal.json').write_text(json.dumps(legacy,ensure_ascii=False,indent=2)+'\n')
+    if errors:
+        sys.exit(1)
+
+
+if __name__=='__main__':
+    main()

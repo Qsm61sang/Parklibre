@@ -118,15 +118,27 @@ async function loadStaticArea(city,center,includeStreets,signal){
 
 // Official supplements coexist with Overpass. Never treat a missing export as an empty list.
 const supplements=[
- {city:'rennes',label:'Rennes Métropole',box:[47.85,-2.05,48.4,-1.3]},
- {city:'toulouse',label:'Toulouse Métropole',box:[43.35,1.15,43.85,1.75]}
+ {"city":"marseille","label":"Métropole Aix-Marseille-Provence","box":[43,4.8,43.85,5.85]},
+ {"city":"bordeaux","label":"Bordeaux Métropole","box":[44.6,-0.9,45.1,-0.3]},
+ {"city":"lille","label":"Métropole Européenne de Lille","box":[50.35,2.6,50.9,3.4]},
+ {"city":"montpellier","label":"Montpellier Méditerranée Métropole","box":[43.4,3.6,43.85,4.2]},
+ {"city":"angers","label":"Angers Loire Métropole","box":[47.35,-0.8,47.65,-0.3]},
+ {"city":"saintlouis","label":"Saint-Louis Agglomération","box":[47.45,7.3,47.8,7.8]},
+ {"city":"caen","label":"Ville de Caen","box":[49.1,-0.5,49.3,-0.25]},
+ {"city":"havre","label":"Ville du Havre","box":[49.42,-0.01,49.65,0.4]},
+ {"city":"strasbourg","label":"Eurométropole de Strasbourg","box":[48.4,7.45,48.8,8.0]},
+ {"city":"rouen","label":"Métropole Rouen Normandie","box":[49.2,0.9,49.6,1.3]},
+ {"city":"rennes","label":"Rennes Métropole","box":[47.85,-2.05,48.4,-1.3]},
+ {"city":"toulouse","label":"Toulouse Métropole","box":[43.35,1.15,43.85,1.75]}
 ];
 function supplementRows(region,signal){
  return cached('municipal:'+region.city,async()=>{
-  const data=await fetchJSON(new URL('municipal.json',datasetRoot),signal);
-  const rows=data?.[region.city]?.rows;
+  const legacy=['rennes','toulouse'].includes(region.city);
+  const file=legacy ? 'municipal.json' : 'regions/'+region.city+'.json';
+  const data=await fetchJSON(new URL(file,datasetRoot),signal);
+  const rows=(legacy ? data?.[region.city] : data)?.rows;
   if(!rows?.length || !validAreaData('static:municipal',rows) ||
-     !rows.every(row=>row.kind==='parking' && row.id.startsWith(region.city+':') &&
+     !rows.every(row=>(region.city==='caen' ? row.kind==='street' && row.pmrOnly && row.pmr : row.kind==='parking') && row.id.startsWith(region.city+':') &&
        PARKLIBRE_DATA.contains(row.coords,region.box) && row.source===region.label &&
        !row.prices && !row.fee && !row.officialQuotes && !row.rates)){
    throw new Error('Inventaire local invalide');

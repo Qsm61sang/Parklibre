@@ -1,0 +1,73 @@
+'use strict';
+// Review published identities without promoting a new rate or clearing a conflict.
+const fs=require('node:fs');
+const policy=require('../data-policy.js');
+const manifest=require('../data/manifest.json');
+const read=path=>JSON.parse(fs.readFileSync(path));
+const profile=row=>JSON.stringify([row.fee||'',row.prices||{},row.officialQuotes||[],row.rates||'',row.feeConditions||'']);
+const opposite=(a,b)=>a.fee && b.fee && a.fee!==b.fee;
+module.exports=function review(fresh,dir,reference,now){
+ const asOf=reference ? Date.parse(reference) : now;
+ if(!Number.isFinite(asOf)) throw Error('Date invalide');
+ const osm=new Map(),saemes=new Map();
+ for(const kind of ['nodes','ways']){
+  if(!fs.existsSync(dir+'/'+kind)) continue;
+  for(const row of read(dir+'/'+kind).elements) osm.set(row.type+':'+row.id,row);
+ }
+ if(fs.existsSync(dir+'/saemes')) for(const row of read(dir+'/saemes')) saemes.set('paris:'+row.id,row);
+ const report=[];
+ for(const [city,region] of Object.entries(manifest.cities)){
+  const rows=new Map(Object.values(region.tiles).flatMap(hash=>read('data/tiles/'+hash+'.json')).map(row=>[row.id,row]));
+  const official=new Map(),grid=new Map();
+  for(const obj of fresh[city]){
+   if(official.has(obj.id)) throw Error('Doublon officiel '+obj.id);
+   official.set(obj.id,obj);
+   if(obj.excluded || !obj.coords.every(Number.isFinite)) continue;
+   const cell=policy.cells([...obj.coords,...obj.coords])[0];
+   if(!grid.has(cell)) grid.set(cell,[]);
+   grid.get(cell).push(obj);
+  }
+  const touched=[];
+  for(const old of rows.values()){
+   const state=policy.display(old,asOf).tariffState;
+   const expiry=Date.parse(old.tariffExpiry);
+   const soon=expiry>asOf && expiry<=asOf+30*86400000;
+   const conflict=state==='conflict';
+   let current=official.get(old.id);
+   if(old.source==='OpenStreetMap' && conflict){
+    const [,type,id,side]=old.id.split(':');
+    const element=osm.get((type==='street'?'way':type)+':'+id);
+    if(element){
+     const t=element.tags||{};
+     const raw=side ? t['parking:'+side+':fee'] || t['parking:condition:'+side] : t.fee;
+     current={...old,fee:({yes:'paid',no:'free',free:'free',ticket:'paid'})[raw]||'',updated:element.timestamp};
+     touched.push(current);
+    }
+   }
+   const change=!!current && !conflict && (profile(old)!==profile(current) ||
+    (old.tariffExpiry||'')!==(current.tariffExpiry||'') || current.excluded===true);
+   if(!conflict && state!=='expired' && !soon && !change && (current || old.source==='OpenStreetMap')) continue;
+   const [y,x]=old.coords;
+   const near=policy.cells([y-.004,x-.007,y+.004,x+.007]).flatMap(key=>grid.get(key)||[]);
+   const peers=current && conflict ? near.filter(b=>b.id!==old.id && opposite(current,b) &&
+    policy.candidates(current,b)) : [];
+   const extra=saemes.get(old.id);
+   const item={city,id:old.id,name:old.name,source:old.sourceUrl,
+    status:conflict?'conflict':state==='expired'?'expired':soon?'soon':change?'changed':'missing',
+    expiry:old.tariffExpiry||'',soon,checked:!!current,sourceDate:current?.updated||'',
+    statusPublished:current?.fee||'',pairs:peers.map(p=>p.id),change:conflict?null:change,
+    newExpiry:current?.tariffExpiry||'',saemes:extra ? (extra.type_usagers==='tous'?'public sans date tarifaire':'accès à vérifier'):'',
+    decision:conflict?'maintenir le conflit':!current?'source manquante':change?'grille à contrôler':
+     state==='expired'?'ne pas réactiver':'surveiller sans prolonger'};
+   report.push(item);
+  }
+  for(const item of report.filter(r=>r.city===city && r.status==='conflict')){
+   const obj=official.get(item.id);
+   if(obj) for(const other of touched){
+    if(opposite(other,obj) && policy.candidates(other,obj)) item.pairs.push(other.id);
+   }
+   item.pairs=[...new Set(item.pairs)].sort();
+  }
+ }
+ console.log(JSON.stringify(report.sort((a,b)=>a.id.localeCompare(b.id,'en')),null,1));
+};

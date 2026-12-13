@@ -1,0 +1,426 @@
+{
+ "url": "https://data.montpellier3m.fr/sites/default/files/ressources/VilleMTP_MTP_ParkingOuv.csv",
+ "sha256": "0fe3ac5dc342cd0a9ac7b5ef8bb8b437841309b9eee0939de81762bb8b639dd5",
+ "rows": [
+  {
+   "id": "montpellier:34172-P-001",
+   "name": "Arc de Triomphe",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.61100267,
+    3.87320075
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 431,
+   "accessibleSpaces": 10,
+   "pmr": true
+  },
+  {
+   "id": "montpellier:34172-P-003",
+   "name": "Pitot",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.61224494,
+    3.87019117
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 768,
+   "accessibleSpaces": 10,
+   "pmr": true
+  },
+  {
+   "id": "montpellier:34172-P-004",
+   "name": "Gambetta",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.60695138,
+    3.87137436
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 470,
+   "accessibleSpaces": 10,
+   "pmr": true
+  },
+  {
+   "id": "montpellier:34172-P-005",
+   "name": "Foch Préfecture",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.61074912,
+    3.87657084
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 564,
+   "accessibleSpaces": 9,
+   "pmr": true
+  },
+  {
+   "id": "montpellier:34172-P-006",
+   "name": "Comédie",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.60856092,
+    3.87976196
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 835,
+   "accessibleSpaces": 17,
+   "pmr": true
+  },
+  {
+   "id": "montpellier:34172-P-007",
+   "name": "Polygone",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.60837096,
+    3.88476539
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 1942,
+   "accessibleSpaces": 20,
+   "pmr": true
+  },
+  {
+   "id": "montpellier:34172-P-008",
+   "name": "Antigone",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.60871606,
+    3.88881893
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 245,
+   "accessibleSpaces": 6,
+   "pmr": true
+  },
+  {
+   "id": "montpellier:34172-P-009",
+   "name": "Europa",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.60784971,
+    3.89253074
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 582,
+   "accessibleSpaces": 10,
+   "pmr": true
+  },
+  {
+   "id": "montpellier:34172-P-010",
+   "name": "Corum",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.61388821,
+    3.88225773
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 474,
+   "accessibleSpaces": 10,
+   "pmr": true
+  },
+  {
+   "id": "montpellier:34172-P-011",
+   "name": "Saint Roch",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.60329149,
+    3.87855072
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 774,
+   "accessibleSpaces": 12,
+   "pmr": true
+  },
+  {
+   "id": "montpellier:34172-P-013",
+   "name": "Hôtel de ville",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.599231,
+    3.89585327
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 682,
+   "accessibleSpaces": 15,
+   "pmr": true
+  },
+  {
+   "id": "montpellier:34172-P-014",
+   "name": "Circé Odysseum",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.60495377,
+    3.9178495
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 1200,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "montpellier:34172-P-015",
+   "name": "Jacou",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.6545987,
+    3.91288475
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 80,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "montpellier:34172-P-016",
+   "name": "Georges Pompidou",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.6493392,
+    3.92108419
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 260,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "montpellier:34172-P-017",
+   "name": "Via Domitia",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.64665801,
+    3.92953808
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 60,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "montpellier:34172-P-018",
+   "name": "Notre Dame de Sablassou",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.63419194,
+    3.92229536
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 350,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "montpellier:34172-P-019",
+   "name": "Charles de Gaulle",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.62854212,
+    3.8977621
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 235,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "montpellier:34172-P-020",
+   "name": "Garcia Lorca",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.59098509,
+    3.8907158
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 400,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "montpellier:34172-P-021",
+   "name": "Sabines",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.58383263,
+    3.8602246
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 285,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "montpellier:34172-P-022",
+   "name": "Mosson",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.61623716,
+    3.81966554
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 328,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "montpellier:34172-P-023",
+   "name": "Euromédecine",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.63895359,
+    3.82772365
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 239,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "montpellier:34172-P-024",
+   "name": "Occitanie",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.63456232,
+    3.84859796
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 615,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "montpellier:34172-P-025",
+   "name": "Juvignac",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.61740374,
+    3.80962186
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 180,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "montpellier:34172-P-027",
+   "name": "Saint-Jean-le-Sec",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.57082225,
+    3.8379312
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 280,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "montpellier:34172-P-028",
+   "name": "Lattes",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.57080988,
+    3.90481762
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 50,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "montpellier:34172-P-029",
+   "name": "Parc expo",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.57291021,
+    3.94567852
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 400,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "montpellier:34172-P-030",
+   "name": "Pérols centre",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.56537857,
+    3.95735556
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 70,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "montpellier:34172-P-040",
+   "name": "Clapiers",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.654223,
+    3.872365
+   ],
+   "source": "Montpellier Méditerranée Métropole",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier",
+   "capacity": 450
+  }
+ ],
+ "modified": "2026-11-03T15:30:04+00:00",
+ "license": "odc-odbl"
+}

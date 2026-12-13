@@ -1,0 +1,77 @@
+"""Drift report only. Published files are never replaced by network responses."""
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from datetime import date
+from territories import ROOT, get, decode, metadata
+
+parser=argparse.ArgumentParser()
+parser.add_argument('out',type=Path)
+parser.add_argument('--inputs',type=Path,help='Répertoire des réponses brutes pour un contrôle reproductible')
+parser.add_argument('--refresh',action='store_true')
+args=parser.parse_args()
+args.out.mkdir(parents=True,exist_ok=False)
+inputs=['--inputs',str(args.inputs)] if args.inputs else []
+errors=[]
+result=subprocess.run([sys.executable,'scripts/territories.py',str(args.out/'regions'),*inputs,
+                       *(['--refresh'] if args.refresh else [])])
+if result.returncode:
+    errors.append('inventaires locaux')
+# Stop before consuming an export when reuse conditions have changed.
+for key,(url,expected) in json.loads((ROOT/'scripts/licenses.json').read_text()).items():
+    raw=decode((args.inputs/(key+'.meta')).read_bytes()) if args.inputs else get(url)
+    license_name,modified=metadata(key,raw)
+    if license_name!=expected:
+        sys.exit(f'{key}: licence modifiée, publication bloquée')
+    age=(date.today()-date.fromisoformat(modified[:10])).days
+    if age < -1:
+        sys.exit(f'{key}: date de publication incohérente')
+    if age>365:
+        print(f'::warning::{key}: source ancienne ({modified[:10]})')
+with TemporaryDirectory() as temp:
+    root=Path(temp)
+    result=subprocess.run([sys.executable,'scripts/collect.py',temp,'--official-only',*inputs])
+    if result.returncode:
+        errors.append('collecte officielle indisponible, lot conservé')
+    else:
+        ids={'nodes':set(),'ways':set()}
+        for ledger in (ROOT/'data').glob('*-conflicts.json'):
+            for key in json.loads(ledger.read_text()):
+                if key.startswith('osm:'):
+                    _,kind,ident,*_=key.split(':')
+                    if kind in ('way','street','node') and ident.isdigit():
+                        ids['nodes' if kind=='node' else 'ways'].add(ident)
+        for group,values in ids.items():
+            try:
+                if args.inputs:
+                    items=json.loads((args.inputs/group).read_bytes())['elements']
+                else:
+                    items=[]
+                    ordered=sorted(values)
+                    for i in range(0,len(ordered),100):
+                        url=f'https://api.openstreetmap.org/api/0.6/{group}.json?{group}='+','.join(ordered[i:i+100])
+                        items.extend(json.loads(get(url))['elements'])
+                (root/group).write_text(json.dumps({'elements':items}))
+            except Exception as error:
+                errors.append(f'{group}: {error}')
+        try:
+            blob=(args.inputs/'saemes').read_bytes() if args.inputs else get(
+                'https://opendata.saemes.fr/api/explore/v2.1/catalog/datasets/donnees-saemes-pour-base-nationale-des-lieux-de-stationnement-data-gouv/exports/json')
+            if not isinstance(json.loads(blob),list):
+                raise ValueError('format inattendu')
+            (root/'saemes').write_bytes(blob)
+        except Exception as error:
+            errors.append(f'Saemes: {error}')
+        rows=json.loads(subprocess.check_output(['node','scripts/build-data.js',temp,'--review']))
+        (args.out/'review.json').write_text(json.dumps(rows,ensure_ascii=False,indent=1)+'\n')
+        for row in rows:
+            if row['change'] or not row['checked']:
+                print('::warning::',row['id'],row['decision'])
+        print('Fiches à surveiller',len(rows))
+if errors:
+    for error in errors:
+        print('::warning::',error)
+    sys.exit(1)

@@ -18,3 +18,21 @@ Le manifeste JSON indique les URLs collectées, l’horodatage des extraits OSM,
 
 Les URL GeoJSON et empreintes SHA-256 des fichiers sources sont dans data/municipal.json.
 Cette sélection statique est comprise dans la base dérivée ODbL. La date de collecte ne garantit pas la date de mise à jour des fiches.
+
+## Inventaires du 13 décembre 2026
+
+- [Métropole Aix-Marseille-Provence](https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine) · [Licence Ouverte 2.0](https://www.data.gouv.fr/api/1/datasets/63db7fbf54d78e7b9940440e/)
+- [Bordeaux Métropole](https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/) · [Licence Ouverte](https://datahub.bordeaux-metropole.fr/api/explore/v2.1/catalog/datasets/st_park_p)
+- [Métropole Européenne de Lille](https://www.data.gouv.fr/datasets/ilevia-parking-relais-2) · [Licence Ouverte 2.0](https://www.data.gouv.fr/api/1/datasets/665fe7424247f7f1529fc8f9/)
+- [Montpellier Méditerranée Métropole](https://www.data.gouv.fr/datasets/parkings-en-ouvrage-de-montpellier) · [ODbL 1.0](https://www.data.gouv.fr/api/1/datasets/5f3f9612a0ca851af8d8aef0/)
+- [Angers Loire Métropole](https://www.data.gouv.fr/datasets/angers-stationnement) · [ODbL 1.0](https://www.data.gouv.fr/api/1/datasets/5e7eccbe514104d031fbf416/)
+- [Saint-Louis Agglomération](https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires) · [Licence Ouverte 2.0](https://www.data.gouv.fr/api/1/datasets/64c4590a400adc31d72acfea/)
+- [Ville de Caen](https://www.data.gouv.fr/datasets/localisation-des-places-de-stationnement-reservees-pmr-voirie-ville-de-caen) · [Licence Ouverte 2.0](https://www.data.gouv.fr/api/1/datasets/6b0a1afd8898a9911f829415/)
+- [Ville du Havre](https://www.data.gouv.fr/datasets/parcs-de-stationnement-2) · [Licence ODbL](https://data.lehavreseinemetropole.fr/api/v1/datas/16)
+- [Eurométropole de Strasbourg](https://data.strasbourg.eu/explore/dataset/parkings/) · [Licence Ouverte (Etalab)](https://data.strasbourg.eu/api/explore/v2.1/catalog/datasets/parkings)
+- [Métropole Rouen Normandie](https://data.metropole-rouen-normandie.fr/explore/dataset/parkings-en-ouvrage-metropole-rouen-normandie/) · [Licence Ouverte v2.0](https://data.metropole-rouen-normandie.fr/api/explore/v2.1/catalog/datasets/parkings-en-ouvrage-metropole-rouen-normandie)
+
+Les fiches de licence et les URL d’export sont référencées dans scripts/regions.json.
+La licence ODbL du Havre figure dans le champ licence de la fiche du producteur.
+Coordonnées du Havre dérivées des polygones EPSG:3950. Aucun prix ni flux de disponibilité
+dans ces compléments. Les extraits sont inclus sous data/regions dans l’archive ODbL.

@@ -28,21 +28,20 @@ présentent une offre conditionnelle pour une heure. Les échéances de 46 fiche
 et 43 à Nantes interviennent dans les 30 jours. Les échéances calculées par ParkLibre
 ne constituent pas des dates contractuelles de fin de validité des exploitants.
 
-## Inventaires locaux complémentaires
+## Suivi France du 13 décembre 2026
 
-La [BNLS](https://www.data.gouv.fr/api/1/datasets/5ea1add4a5a7dac3af82310a/)
-est déclarée obsolète par son éditeur et reste exclue. Les deux inventaires partiels
-du 12 décembre 2026 complètent Overpass sans remplacer la voirie. Leurs 26 fiches
-ne fournissent aucun prix ni aucune confirmation de gratuité. Les identifiants de
-source sont conservés avec un préfixe territorial. Des doublons OSM restent possibles.
+[Registre individuel](audit/controle-2026-12-13.csv) · [Bilan, sources et méthode](audit/README.md)
 
-Le renouvellement de ces deux extraits est manuel. Télécharger les deux URL indiquées
-dans `data/municipal.json` sous les noms `rennes.geojson` et `toulouse.geojson` dans
-un dossier de travail. Exécuter `python scripts/municipal.py DOSSIER > candidat.json`.
-Contrôler les licences, la date, les retraits, les capacités et les changements
-d’identifiant avant de remplacer le fichier du dépôt. Actualiser les attributions.
-Le paquet du site et son archive ODbL incluent ce complément. Le lot hebdomadaire
-des trois pilotes reste indépendant.
+Les inventaires locaux complètent Overpass sans inventer de prix. La [BNLS](https://www.data.gouv.fr/api/1/datasets/5ea1add4a5a7dac3af82310a/)
+déclarée obsolète reste exclue. Les licences et liens des producteurs figurent dans DATA-LICENSE.md.
+
+Dans un environnement Python dédié, installer les dépendances de scripts/requirements.txt.
+Exécuter `python scripts/monitor.py DOSSIER_NEUF` pour contrôler les sources et créer des
+candidats isolés. Le paramètre `--refresh` force le téléchargement des inventaires dont les
+métadonnées n’ont pas changé. Exécuter `python tests/territories_test.py` pour tester le repli.
+La validation sur push ne déploie rien. Le lancement manuel de ParkLibre validation sur la
+branche v08-france-data-premium ajoute le contrôle des sources. Le workflow hebdomadaire
+de la branche par défaut demeure indépendant.
 
 ## Limites de validation
 

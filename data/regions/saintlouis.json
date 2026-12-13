@@ -1,0 +1,428 @@
+{
+ "url": "https://saint-louis-agglo.opendatasoft.com/api/explore/v2.1/catalog/datasets/sla-parkings-publics-communautaires/exports/json",
+ "sha256": "ce12048e0b34d3e4e4b23aae0f30800f5f382a477fd3c155bb06f8a673717cb5",
+ "rows": [
+  {
+   "id": "saintlouis:68021-P-001",
+   "name": "Plateforme multimodale",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.63423811,
+    7.488146796
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 111,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68021-P-002",
+   "name": "Gare",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.63486718,
+    7.487211838
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 13,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68094-P-001",
+   "name": "Pôle de proximité Folgensbourg",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.54921044,
+    7.438663065
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 15,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68121-P-001",
+   "name": "Gendarmerie",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.52333229,
+    7.473052939
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 20,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68126-P-001",
+   "name": "Collège des Trois Pays",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.5701532,
+    7.525496599
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 91,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68135-P-001",
+   "name": "Pôle Santé Polyclinique",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.58329166,
+    7.550617832
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 88,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68163-P-001",
+   "name": "Pont-levis",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.68603781,
+    7.507499622
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 46,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68163-P-002",
+   "name": "Port de plaisance",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.68730113,
+    7.507938712
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 29,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68163-P-003",
+   "name": "Canal de drainage",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.65238458,
+    7.519162122
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 9,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68286-P-001",
+   "name": "Canal de drainage",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.6410656,
+    7.535283888
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 15,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68297-P-002",
+   "name": "Parking relais (P+R)",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.59057904,
+    7.553942858
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 732,
+   "accessibleSpaces": 15,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68297-P-006",
+   "name": "Maison éclusière",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.62032888,
+    7.546091064
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 7,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68297-P-007",
+   "name": "Etang de l'Au",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.6196696,
+    7.54569963
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 15,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "saintlouis:68297-P-010",
+   "name": "Saint-Exupéry Nord",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.57636209,
+    7.555942796
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 70,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68297-P-011",
+   "name": "Saint-Exupéry Sud",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.57565531,
+    7.556822174
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 45,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68297-P-012",
+   "name": "Pépinière d'entreprise Saint-Louis",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.59162323,
+    7.562449292
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 12,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "saintlouis:68301-P-001",
+   "name": "Pépinière d'entreprises Schlierbach",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.69237192,
+    7.425609233
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 34,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68309-P-001",
+   "name": "Aire de covoiturage sortie Sierentz A35",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.66558526,
+    7.474204097
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 41,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68309-P-002",
+   "name": "Pôle de proximité Sierentz",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.64844059,
+    7.4610918
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 23,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68309-P-003",
+   "name": "Relais Petite Enfance Sierentz",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.64894422,
+    7.460604485
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 15,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68349-P-001",
+   "name": "Piste du Rhin",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.61217494,
+    7.574700997
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 52,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "saintlouis:68349-P-002",
+   "name": "Collège Gérard de Nerval",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.59604798,
+    7.56804478
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 39,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68349-P-003",
+   "name": "Palmrain Sud",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.60022016,
+    7.588799059
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 58,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68349-P-004",
+   "name": "Palmrain Nord",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.60106774,
+    7.588691045
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 57,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68349-P-005",
+   "name": "Cosec",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.5949,
+    7.568127328
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 43,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68349-P-006",
+   "name": "Piscine couverte",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.5954429,
+    7.566939826
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 80,
+   "accessibleSpaces": 5,
+   "pmr": true
+  },
+  {
+   "id": "saintlouis:68349-P-007",
+   "name": "Station d'épuration extérieur",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.61714974,
+    7.567224763
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 15,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "saintlouis:68349-P-012",
+   "name": "Maison de Haute-Alsace",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    47.60051213,
+    7.578924919
+   ],
+   "source": "Saint-Louis Agglomération",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/sla-parkings-publics-communautaires",
+   "capacity": 39,
+   "accessibleSpaces": 2,
+   "pmr": true
+  }
+ ],
+ "modified": "2024-02-02T09:34:11+00:00",
+ "license": "lov2"
+}

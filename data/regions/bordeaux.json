@@ -1,0 +1,1433 @@
+{
+ "url": "https://datahub.bordeaux-metropole.fr/api/explore/v2.1/catalog/datasets/st_park_p/exports/json?select=geo_point_2d,ident,nom,insee,np_total,np_pmr,gid,type",
+ "sha256": "557cef0d5cefca7eed63d834cd70ec532197fe904fcace3cb6740e34c5c041f3",
+ "rows": [
+  {
+   "id": "bordeaux:1575",
+   "name": "P3 Belcier Arret Minute - Gare Saint Jean",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.822314,
+    -0.5552388
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 112,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "bordeaux:1583",
+   "name": "Amedee St Germain",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8197814,
+    -0.5613722
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 632,
+   "accessibleSpaces": 6,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:1663",
+   "name": "Saint Jean Armagnac",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8204466,
+    -0.5556937
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 496,
+   "accessibleSpaces": 10,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:1753",
+   "name": "Amplitude",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8388371,
+    -0.5548014
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 401,
+   "accessibleSpaces": 6,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:1773",
+   "name": "Belvedere",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8358466,
+    -0.5523336
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 400,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:1856",
+   "name": "Parc Relais Lycee Sud Medoc",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.9058171,
+    -0.7151359
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 117,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:1983",
+   "name": "Parc Relais Caroline Aigle, Merignac",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.834021,
+    -0.6881081
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 103,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:2053",
+   "name": "Parking Brazza Yespark",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8591928,
+    -0.5430609
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 444,
+   "accessibleSpaces": 14,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:211",
+   "name": "Parc Relais La Gardette Nord",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8882821,
+    -0.5177862
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 151,
+   "accessibleSpaces": 4,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:212",
+   "name": "Parc Relais Gare De Begles",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.7974714,
+    -0.5527252
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 193,
+   "accessibleSpaces": 4,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:213",
+   "name": "Begles Les Secheries",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.807671,
+    -0.5397772
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 405,
+   "accessibleSpaces": 9,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:214",
+   "name": "Parc Relais Gare De Blanquefort",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.9189434,
+    -0.6220381
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 206,
+   "accessibleSpaces": 5,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:2143",
+   "name": "Simone Veil Arena",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8206502,
+    -0.5431221
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 510,
+   "accessibleSpaces": 12,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:215",
+   "name": "Victor Hugo",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8351304,
+    -0.5721457
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 644,
+   "accessibleSpaces": 16,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:216",
+   "name": "Victoire",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8310288,
+    -0.5718999
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 459,
+   "accessibleSpaces": 10,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:217",
+   "name": "Tourny",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.844251,
+    -0.5766115
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 957,
+   "accessibleSpaces": 20,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:2173",
+   "name": "Parc Relais Mermoz Tbm",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.86693,
+    -0.6681741
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 366,
+   "accessibleSpaces": 8,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:218",
+   "name": "Pey Berland - Saint Christoly",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8379111,
+    -0.576216
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 646,
+   "accessibleSpaces": 20,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:2193",
+   "name": "Queyries",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8496398,
+    -0.5574612
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 440,
+   "accessibleSpaces": 9,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:220",
+   "name": "Centre Commercial Meriadeck",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8391646,
+    -0.5839712
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 1323,
+   "accessibleSpaces": 34,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:221",
+   "name": "Huit Mai 45",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8362853,
+    -0.5857737
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 419,
+   "accessibleSpaces": 9,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:222",
+   "name": "Gambetta",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8400091,
+    -0.5830064
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 438,
+   "accessibleSpaces": 7,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:223",
+   "name": "Capucins",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.829979,
+    -0.5670322
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 270,
+   "accessibleSpaces": 6,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:224",
+   "name": "Camille Jullian",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8389894,
+    -0.5720891
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 338,
+   "accessibleSpaces": 7,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:225",
+   "name": "Republique",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8345879,
+    -0.5800428
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 361,
+   "accessibleSpaces": 8,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:226",
+   "name": "Grands Hommes",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8428111,
+    -0.5774475
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 458,
+   "accessibleSpaces": 9,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:227",
+   "name": "Bourse - Jaures",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8437208,
+    -0.5704253
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 1659,
+   "accessibleSpaces": 34,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:228",
+   "name": "Salinieres",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8351853,
+    -0.5643595
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 407,
+   "accessibleSpaces": 8,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:229",
+   "name": "Cite Mondiale",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8496312,
+    -0.5703787
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 841,
+   "accessibleSpaces": 13,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:230",
+   "name": "Gare Saint Jean",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8261756,
+    -0.5573939
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 390,
+   "accessibleSpaces": 7,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:231",
+   "name": "Porte De Bordeaux",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8330679,
+    -0.5978106
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 595,
+   "accessibleSpaces": 12,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:232",
+   "name": "Megarama",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8423509,
+    -0.5603009
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 526,
+   "accessibleSpaces": 12,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:233",
+   "name": "Allees De Chartres",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8464297,
+    -0.5729482
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 467,
+   "accessibleSpaces": 10,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:234",
+   "name": "Parc Relais Stalingrad",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8382624,
+    -0.5569718
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 120,
+   "accessibleSpaces": 6,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:235",
+   "name": "Parc Relais Galin",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8494494,
+    -0.5464421
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 279,
+   "accessibleSpaces": 8,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:237",
+   "name": "Bergonie",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8239922,
+    -0.5793829
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 66,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "bordeaux:238",
+   "name": "Beaujon",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.853986,
+    -0.5928029
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 92,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:239",
+   "name": "Paludate - Saint Jean",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8295686,
+    -0.5535744
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 566,
+   "accessibleSpaces": 12,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:240",
+   "name": "Parc Relais Les Aubiers",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8731899,
+    -0.575195
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 234,
+   "accessibleSpaces": 5,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:241",
+   "name": "Croix De Seguey",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8514501,
+    -0.5892515
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 51,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:242",
+   "name": "Lhote",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8451627,
+    -0.5787155
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 111,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:243",
+   "name": "Alsace Lorraine",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8380143,
+    -0.5687112
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 122,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "bordeaux:244",
+   "name": "Parc Relais Brandenburg",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8753791,
+    -0.5444684
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 211,
+   "accessibleSpaces": 6,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:245",
+   "name": "Bord'Eau Village",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8557026,
+    -0.5630087
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 540,
+   "accessibleSpaces": 23,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:246",
+   "name": "Clemenceau",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8423537,
+    -0.5798571
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 379,
+   "accessibleSpaces": 7,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:247",
+   "name": "Meunier - Saint Jean",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8291288,
+    -0.5633484
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 330,
+   "accessibleSpaces": 7,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:248",
+   "name": "Bonnac",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8398053,
+    -0.5830848
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 163,
+   "accessibleSpaces": 4,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:250",
+   "name": "Chu Groupe Hospitalier Pellegrin",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8290368,
+    -0.6033091
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 2376,
+   "accessibleSpaces": 45,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:251",
+   "name": "Leroy",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8267061,
+    -0.559011
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 137,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:252",
+   "name": "Rue De Begles",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8245206,
+    -0.5661676
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 63,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:253",
+   "name": "P3 Belcier - Gare Saint Jean",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8223325,
+    -0.5551923
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 738,
+   "accessibleSpaces": 19,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:254",
+   "name": "Cite Du Vin",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8640767,
+    -0.5503609
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 405,
+   "accessibleSpaces": 9,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:255",
+   "name": "Parc Relais Quarante Journaux",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8837545,
+    -0.569131
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 200,
+   "accessibleSpaces": 5,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:256",
+   "name": "Parc Relais Ravezies Le Bouscat",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8670739,
+    -0.5762883
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 366,
+   "accessibleSpaces": 9,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:257",
+   "name": "Liberation",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8554013,
+    -0.5956902
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 136,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:258",
+   "name": "Laharpe",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8539048,
+    -0.5966865
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 83,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:259",
+   "name": "Parc Relais Gare De Bruges",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8882273,
+    -0.6111779
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 57,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:260",
+   "name": "Parc Relais Floirac Dravemont",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8447411,
+    -0.5105513
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 40,
+   "accessibleSpaces": 4,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:261",
+   "name": "Floirac Arena",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8238769,
+    -0.5300949
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 961,
+   "accessibleSpaces": 24,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:262",
+   "name": "Parc Relais Le Haillan Rostand",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8592522,
+    -0.6682423
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 204,
+   "accessibleSpaces": 5,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:263",
+   "name": "Parc Relais La Gardette Sud",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8881184,
+    -0.5179124
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 242,
+   "accessibleSpaces": 5,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:264",
+   "name": "Parc Relais Lauriers",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8787981,
+    -0.518605
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 149,
+   "accessibleSpaces": 4,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:265",
+   "name": "Parc Relais Buttiniere",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8651709,
+    -0.5245093
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 600,
+   "accessibleSpaces": 16,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:266",
+   "name": "Merignac Centre",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8426599,
+    -0.6476843
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 274,
+   "accessibleSpaces": 5,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:267",
+   "name": "Aeroport P0 Confort",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8314625,
+    -0.7018194
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 341,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:268",
+   "name": "Aeroport Pr Express",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8310211,
+    -0.7014904
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 108,
+   "accessibleSpaces": 2,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:269",
+   "name": "Parc Relais Arlac",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8268599,
+    -0.6252913
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 398,
+   "accessibleSpaces": 9,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:270",
+   "name": "Parc Relais Quatre Chemins",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8315424,
+    -0.6458586
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 398,
+   "accessibleSpaces": 8,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:271",
+   "name": "Aeroport P4 Longue Duree",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8284087,
+    -0.6917486
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 3427,
+   "accessibleSpaces": 10,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:272",
+   "name": "Aeroport P2 Flexi",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8328142,
+    -0.6980962
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 3377,
+   "accessibleSpaces": 25,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:273",
+   "name": "Parc Relais Les Pins",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8562762,
+    -0.6594896
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 220,
+   "accessibleSpaces": 5,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:274",
+   "name": "Aeroport P1 Proxi",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8318558,
+    -0.700669
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 375,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "bordeaux:275",
+   "name": "Pessac Centre",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8051041,
+    -0.6322405
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 346,
+   "accessibleSpaces": 4,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:276",
+   "name": "Parc Relais Bougnard",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.7936623,
+    -0.6350514
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 180,
+   "accessibleSpaces": 10,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:277",
+   "name": "Parc Relais Unitec",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.7942149,
+    -0.6219984
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 249,
+   "accessibleSpaces": 5,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:278",
+   "name": "Parc Relais Gare De Pessac Alouette",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.7933143,
+    -0.6569533
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 148,
+   "accessibleSpaces": 4,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:279",
+   "name": "Parc Relais Arts Et Metiers",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8060586,
+    -0.6007667
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 590,
+   "accessibleSpaces": 12,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:280",
+   "name": "Talence 7e Art",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8111812,
+    -0.5927953
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 321,
+   "accessibleSpaces": 7,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:321",
+   "name": "Parc Relais Cap Metiers",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.7884435,
+    -0.6506672
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 146,
+   "accessibleSpaces": 7,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:331",
+   "name": "Ars - Belcier",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.822652,
+    -0.5459965
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 520,
+   "accessibleSpaces": 10,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:333",
+   "name": "Bordeaux Bastide",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.843274,
+    -0.5587228
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 158,
+   "accessibleSpaces": 3,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:450",
+   "name": "Gare Blanquefort",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.9188127,
+    -0.6232293
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 151,
+   "accessibleSpaces": 4,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:451",
+   "name": "Parc Relais Villenave Pyrenees",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.7744313,
+    -0.5641665
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 753,
+   "accessibleSpaces": 20,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:464",
+   "name": "Bastide Niel",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8504981,
+    -0.5575195
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 248,
+   "accessibleSpaces": 5,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:503",
+   "name": "P4 Belcier -  Gare Saint Jean",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8223342,
+    -0.5552405
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 765,
+   "accessibleSpaces": 16,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:593",
+   "name": "Grand Parc",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8631962,
+    -0.5785125
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 349,
+   "accessibleSpaces": 8,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:603",
+   "name": "Gare Parempuyre",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.9446852,
+    -0.6181408
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 151,
+   "accessibleSpaces": 4,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:623",
+   "name": "Parc Relais Cantinolle",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8918038,
+    -0.669668
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 620,
+   "accessibleSpaces": 15,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:624",
+   "name": "Parc Relais  Hippodrome",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8742948,
+    -0.6270837
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 250,
+   "accessibleSpaces": 7,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:643",
+   "name": "Centre Commercant Ginko",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8800906,
+    -0.5684187
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 952,
+   "accessibleSpaces": 20,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:663",
+   "name": "Bassins A Flots",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8628438,
+    -0.5556869
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 536,
+   "accessibleSpaces": 12,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:723",
+   "name": "Gare Saint Jean Arret Minute P2 Sud",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8251902,
+    -0.557181
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 105,
+   "accessibleSpaces": 0,
+   "pmr": false
+  },
+  {
+   "id": "bordeaux:743",
+   "name": "Les Bassins",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.868649,
+    -0.5636551
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 424,
+   "accessibleSpaces": 15,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:773",
+   "name": "Brienne",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8254904,
+    -0.5485224
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 363,
+   "accessibleSpaces": 9,
+   "pmr": true
+  },
+  {
+   "id": "bordeaux:783",
+   "name": "Gare Saint Jean Arret Minute P1 Nord",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    44.8276873,
+    -0.5562101
+   ],
+   "source": "Bordeaux Métropole",
+   "sourceUrl": "https://datahub.bordeaux-metropole.fr/explore/dataset/st_park_p/",
+   "capacity": 44,
+   "accessibleSpaces": 0,
+   "pmr": false
+  }
+ ],
+ "modified": "2026-12-13T00:00:57+00:00",
+ "license": "Licence Ouverte"
+}

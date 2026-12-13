@@ -1,0 +1,567 @@
+{
+ "url": "https://data.ampmetropole.fr/api/explore/v2.1/catalog/datasets/parking/exports/json",
+ "sha256": "9661ad02840fe31131e05cf39e140809508de2ed920f028ed8feb7f22b88340d",
+ "rows": [
+  {
+   "id": "marseille:914",
+   "name": "Espercieux",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.30777739834742,
+    5.367159469137991
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 500
+  },
+  {
+   "id": "marseille:915",
+   "name": "Timone",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.29195499867281,
+    5.40208400028659
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 725
+  },
+  {
+   "id": "marseille:916",
+   "name": "Vieux Port - MUCEM",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.2983139992204,
+    5.362588999765842
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 640
+  },
+  {
+   "id": "marseille:918",
+   "name": "Corderie",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.290237412162895,
+    5.3695093450344595
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 312
+  },
+  {
+   "id": "marseille:919",
+   "name": "Phocéens",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.30061739803877,
+    5.370419477138216
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 239
+  },
+  {
+   "id": "marseille:920",
+   "name": "Mejanes",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.52352732177932,
+    5.441259740131216
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 800
+  },
+  {
+   "id": "marseille:922",
+   "name": "Cardeurs",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.529737319941596,
+    5.445529797979477
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 125
+  },
+  {
+   "id": "marseille:924",
+   "name": "Rotonde",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.525327260655665,
+    5.44416977345872
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 1800
+  },
+  {
+   "id": "marseille:925",
+   "name": "Rouet",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.335203999083106,
+    5.175213999403805
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 372
+  },
+  {
+   "id": "marseille:926",
+   "name": "Vieux Port",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.173677141828804,
+    5.602818773182726
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 568
+  },
+  {
+   "id": "marseille:927",
+   "name": "Verdun",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.176774499723344,
+    5.606424729361046
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 295
+  },
+  {
+   "id": "marseille:928",
+   "name": "Centre",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.178827126584025,
+    5.608238741145979
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 417
+  },
+  {
+   "id": "marseille:929",
+   "name": "Port de Plaisance",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.17975152986758,
+    5.6115248487535645
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 297
+  },
+  {
+   "id": "marseille:934",
+   "name": "Vieux Port Hôtel de Ville",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.29619738618335,
+    5.368949447775039
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 545
+  },
+  {
+   "id": "marseille:935",
+   "name": "Estienne d'Orves",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.29308741844028,
+    5.37165936939987
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 654
+  },
+  {
+   "id": "marseille:936",
+   "name": "Pasteur",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.533597269304146,
+    5.446519789239377
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 650
+  },
+  {
+   "id": "marseille:937",
+   "name": "*8 mai 1945",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.294237213087705,
+    5.564079102430788
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 372
+  },
+  {
+   "id": "marseille:938",
+   "name": "République",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.29878734150472,
+    5.372169352636809
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 800
+  },
+  {
+   "id": "marseille:939",
+   "name": "Monthyon",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.29098740091655,
+    5.375639406381341
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 510
+  },
+  {
+   "id": "marseille:940",
+   "name": "Charles de Gaulle",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.2944473875847,
+    5.3760993494738605
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 520
+  },
+  {
+   "id": "marseille:941",
+   "name": "Préfecture",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.29031738377507,
+    5.37963936333614
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 588
+  },
+  {
+   "id": "marseille:942",
+   "name": "Félix Baret",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.291047360942684,
+    5.380709317823112
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 644
+  },
+  {
+   "id": "marseille:943",
+   "name": "Gambetta",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.298797333623625,
+    5.382859381990108
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 573
+  },
+  {
+   "id": "marseille:944",
+   "name": "Cours Julien",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.29241736477232,
+    5.383939411894697
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 627
+  },
+  {
+   "id": "marseille:945",
+   "name": "Castellane",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.28476736731327,
+    5.385839351079275
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 540
+  },
+  {
+   "id": "marseille:946",
+   "name": "Jean Jaurès",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.295577332092016,
+    5.386309327146608
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 500
+  },
+  {
+   "id": "marseille:947",
+   "name": "Vallier",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.29911734206466,
+    5.401989388897895
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 460
+  },
+  {
+   "id": "marseille:948",
+   "name": "Blancarde",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.29527733457311,
+    5.406559309750656
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 340
+  },
+  {
+   "id": "marseille:949",
+   "name": "Arvieux les Docks",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.30642199876056,
+    5.366953999695531
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 283
+  },
+  {
+   "id": "marseille:954",
+   "name": "Mignet",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.524397303581395,
+    5.447679701185729
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 800
+  },
+  {
+   "id": "marseille:955",
+   "name": "Signoret",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.53331725172472,
+    5.44862975135789
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 350
+  },
+  {
+   "id": "marseille:956",
+   "name": "Bellegarde",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.53220723774775,
+    5.450859796536262
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 340
+  },
+  {
+   "id": "marseille:957",
+   "name": "Carnot",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.525907260321375,
+    5.45497970107134
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 660
+  },
+  {
+   "id": "marseille:959",
+   "name": "Bestouan",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.21309718029658,
+    5.5302989223174315
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 117
+  },
+  {
+   "id": "marseille:960",
+   "name": "Daudet",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.218687245686155,
+    5.536268976407821
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 89
+  },
+  {
+   "id": "marseille:961",
+   "name": "Viguerie",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.216257166974906,
+    5.5372289445982315
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 290
+  },
+  {
+   "id": "marseille:962",
+   "name": "Mimosas",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.216227230636285,
+    5.541438915816828
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 404
+  },
+  {
+   "id": "marseille:963",
+   "name": "Madie",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.21117720885356,
+    5.54436891327627
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 167
+  },
+  {
+   "id": "marseille:966",
+   "name": "Emperi",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.639257702980125,
+    5.099130534721287
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 525
+  },
+  {
+   "id": "marseille:967",
+   "name": "Portail Coucou",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.63789764960716,
+    5.099880495115603
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 362
+  },
+  {
+   "id": "marseille:972",
+   "name": "Carmes",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.51362788007462,
+    4.9866960466538925
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 472
+  },
+  {
+   "id": "marseille:973",
+   "name": "Victor Hugo",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.51273687455073,
+    4.989983988383176
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 76
+  },
+  {
+   "id": "marseille:974",
+   "name": "Arnavaux",
+   "kind": "parking",
+   "type": "Parking",
+   "coords": [
+    43.513909710169706,
+    4.990576337380651
+   ],
+   "source": "Métropole Aix-Marseille-Provence",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/parkings-de-competence-metropolitaine",
+   "capacity": 136
+  }
+ ],
+ "modified": "2026-03-10T06:49:26+00:00",
+ "license": "lov2"
+}

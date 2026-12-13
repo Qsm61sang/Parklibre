@@ -15,7 +15,7 @@ const now = Date.now();
 const newDate = new Date(now).toISOString();
 const day = 864e5;
 const metrics = read('metrics');
-const old = previous && read('manifest',previous);
+const old = output!=='--review' && previous && read('manifest',previous);
 const total = Object.values(metrics).reduce((sum,m)=>sum+m.bytes,0);
 if(total>1_800_000_000) throw Error('Budget de collecte dépassé');
 if(old){
@@ -231,6 +231,12 @@ function osm(city){
  return items;
 }
 
+if(output==='--review'){
+ const review=require('./review.js');
+ review({paris:paris(),lyon:lyon(),nantes:nantes()},input,process.argv[5],now);
+ process.exitCode=0;
+ return;
+}
 const staging=fs.mkdtempSync(path.join(path.dirname(output),'.parklibre-build-'));
 try{
  const manifest={schema:1,version:'',generatedAt:newDate,cities:{},sources:metrics};
