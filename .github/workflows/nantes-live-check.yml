@@ -1,0 +1,33 @@
+name: Nantes live validation
+on:
+  push:
+    branches: [v09-live-nantes]
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check parklibre-live.mjs
+          node --check parklibre-live-map.mjs
+          node --check parklibre-live-start.mjs
+          node --check sw.js
+      - run: |
+          node --input-type=module <<'JS'
+          import {loadNantes} from './parklibre-live.mjs';
+          const results=await loadNantes();
+          for(const [i,r] of results.entries()){
+            if(r.status==='rejected'){console.error(i,r.reason);process.exitCode=1;continue;}
+            const rows=r.value;
+            const located=rows.filter(p=>Number.isFinite(p.location?.lat)&&Number.isFinite(p.location?.lon));
+            const known=located.filter(p=>p.status!=='unknown');
+            console.log({source:i,rows:rows.length,located:located.length,known:known.length});
+            if(!located.length||!known.length)process.exitCode=1;
+          }
+          JS
