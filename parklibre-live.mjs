@@ -19,6 +19,6 @@ export async function loadNantes(fetcher = fetch) {
  if(!response.ok) throw Error(`HTTP ${response.status}`);
  const data=await response.json();
  if(!Array.isArray(data.results)) throw Error('Invalid response');
- return data.results.map(r=>({...normalize(r),id:`${dataset}:${r.grp_identifiant}`}));
+ return data.results.filter(r => r && typeof r === 'object' && !Array.isArray(r) && ((typeof r.grp_identifiant === 'string' && r.grp_identifiant.trim() !== '') || Number.isFinite(r.grp_identifiant))).map(r=>({...normalize(r),id:`${dataset}:${r.grp_identifiant}`}));
  }));
 }
