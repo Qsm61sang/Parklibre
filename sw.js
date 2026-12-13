@@ -2,7 +2,7 @@
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'parklibre-shell:'+scope.pathname+':';
-const cacheName = cachePrefix+'v09-live-1';
+const cacheName = cachePrefix+'v09-live-2';
 const shell = [
  './','./index.html','./favicon.ico','./data-policy.js','./parking-model.js','./static-data.js','./offline-map.js',
  './parklibre-live.mjs','./parklibre-live-map.mjs','./parklibre-live-start.mjs',
@@ -36,6 +36,18 @@ async function offlineDocument(cache){
   html=html.replace(type+"-src 'self'",type+"-src 'self' '"+hash+"'")
    .replace(tag,()=>'<'+type+'>'+code+'</'+type+'>');
  }
+ const liveTag='<script type="module" src="./parklibre-live-start.mjs"></script>';
+ if(!html.includes(liveTag)) throw new Error('Entrée Live absente');
+ const liveParts=[];
+ for(const file of ['./parklibre-live.mjs','./parklibre-live-map.mjs','./parklibre-live-start.mjs']){
+  const asset=await cache.match(new URL(file,scope));
+  if(!asset) throw new Error('Module Live absent');
+  liveParts.push((await asset.text()).replace(/^import .*;\r?\n/gm,'').replace(/^export (?=(async )?function )/gm,''));
+ }
+ const liveCode='(()=>{\n'+liveParts.join('\n')+'\n})();';
+ if(/<\/script/i.test(liveCode)) throw new Error('Balise de fin dans Live');
+ const liveHash=await digest(new TextEncoder().encode(liveCode));
+ html=html.replace("script-src 'self'","script-src 'self' '"+liveHash+"'").replace(liveTag,()=>'<script>'+liveCode+'</script>');
  if(html.includes('<script src=') || html.includes('<link rel="stylesheet"')) throw new Error('Dépendance non intégrée');
  return new Response(html.replace('<html lang="fr">','<html lang="fr" data-offline>'),{
   headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Server-Timing':'parklibre-offline-shell'}
