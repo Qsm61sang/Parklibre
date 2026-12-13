@@ -147,6 +147,27 @@ async function main(){
    },city);
    assert(ok,city);
   }
+  for(const city of ['angers','rouen']){
+   const row=require('../data/regions/'+city+'.json').rows.find(r=>r.referenceRates?.[120]);
+   assert(await page.evaluate(item=>{
+    const original=[parkings,streets,Date.now,byId('compare-duration').value];
+    try{
+     parkings=[item];
+     streets=[];
+     Date.now=()=>Date.parse(item.referencePublished)+1000;
+     const check=minutes=>{
+      byId('compare-duration').value=String(minutes);
+      renderComparison();
+      return byId('comparison-results').textContent.includes(item.name+' · '+euros.format(item.referenceRates[120])+' à vérifier');
+     };
+     return check(120) && !document.querySelector('#comparison-results .quote') &&
+      !check(90) && !visibleTariff({...item,staleAt:1}).referenceRates;
+    }finally{
+     [parkings,streets,Date.now,byId('compare-duration').value]=original;
+     renderComparison();
+    }
+   },row),city);
+  }
   for(const [city,center] of [['antibes',[43.5893,7.1227]],['mont',[48.6115,-1.5077]],['brieuc',[48.5146,-2.7475]]]){
    await page.evaluate(center=>map.setView(center,16,{animate:false}),center);
    await page.waitForFunction(city=>[...parkings,...streets].some(item=>item.id.startsWith(city+':')),city);

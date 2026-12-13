@@ -19,7 +19,7 @@ const PARKLIBRE_DATA = (() => {
  const compact = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
   .replace(/\b(parkings?|parc relais|saemes|indigo|effia|naolib|lpa|q[ -]?park|p\+r)\b/g,'')
   .replace(/[^a-z0-9]/g,'');
- const unquote = (item,state) => ({...item,fee:'',prices:undefined,officialQuotes:undefined,rates:undefined,tariffState:state});
+ const unquote = (item,state) => ({...item,fee:'',referenceRates:undefined,prices:undefined,officialQuotes:undefined,rates:undefined,tariffState:state});
  const indications = {
   conflict:'Tarif à vérifier · sources contradictoires',
   expired:'Tarif à vérifier · information expirée',
@@ -34,9 +34,21 @@ const PARKLIBRE_DATA = (() => {
   const {hours,...rest}=item;
   return {...rest,closingInformation:hours};
  }
+ function validReference(item){
+  const day=item.referencePublished;
+  const rates=item.referenceRates;
+  return /^(angers|rouen):/.test(item.id) && item.source!=='OpenStreetMap' &&
+   !item.fee && !item.prices && !item.officialQuotes && !item.rates &&
+   /^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isFinite(Date.parse(day)) &&
+   new Date(day).toISOString().slice(0,10)===day &&
+   Date.parse(item.tariffExpiry)===Date.parse(day)+365*86400000 &&
+   rates && typeof rates==='object' && !Array.isArray(rates) && Object.keys(rates).length>0 &&
+   Object.entries(rates).every(([key,v])=>['60','120','180','240','1440'].includes(key) && Number.isFinite(v) && v>0);
+ }
  function display(item,now=Date.now()){
   item=schedule(item);
   if(item.tariffState === 'conflict') return unquote(item,'conflict');
+  if(item.referenceRates && (!validReference(item) || Date.parse(item.referencePublished)>now)) return unquote(item,'unchecked');
   // A raw OSM charge is a declaration, never an official quote.
   if(item.source==='OpenStreetMap' && (item.rates || item.officialQuotes || Object.keys(item.prices || {}).length)){
    item={...item,officialQuotes:undefined,prices:undefined,
@@ -132,7 +144,9 @@ const PARKLIBRE_DATA = (() => {
   for(const item of [...osm,...official]){
    for(const other of nearby(item)){
     if(item.kind!==other.kind || item.id===other.id || (officialById.has(item.id) && item.id>=other.id)) continue;
-    const conflict=disagrees(item,other);
+    const conflict=disagrees(item,other) ||
+     (item.fee==='free' && other.referenceRates && display(other,now).referenceRates) ||
+     (other.fee==='free' && item.referenceRates && display(item,now).referenceRates);
     if(item.kind==='street' && !conflict) continue;
     const verified = osmById.has(item.id) && !item.excluded && !other.excluded &&
      other.fee && display(other,now).fee===other.fee && strong(item,other);
@@ -206,6 +220,6 @@ const PARKLIBRE_DATA = (() => {
   if(mode==='osm') return reported;
   return mode==='all' || (item.fee || (reported ? 'osm' : 'unknown'))===mode;
  }
- return {candidates,disagrees,schedule,cells,contains,distance,nearest,display,resolve,compact,indications,matchesFee};
+ return {validReference,candidates,disagrees,schedule,cells,contains,distance,nearest,display,resolve,compact,indications,matchesFee};
 })();
 if(typeof module!=='undefined') module.exports=PARKLIBRE_DATA;

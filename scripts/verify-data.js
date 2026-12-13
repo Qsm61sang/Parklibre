@@ -86,6 +86,7 @@ for(const [city,cfg] of Object.entries(config)){
   assert(policy.contains(item.coords,cfg.box) && item.source===cfg.label && item.sourceUrl===cfg.link);
   assert(['caen','brieuc'].includes(city) ? item.pmrOnly && item.pmr && item.kind==='street' : item.kind==='parking');
   assert(!item.prices && !item.officialQuotes && !item.rates);
+  if(item.referenceRates!==undefined) assert(policy.validReference(item));
   if(city==='antibes'){
    assert.equal(item.fee,'free');
    assert.equal(item.confirmedFree,true);

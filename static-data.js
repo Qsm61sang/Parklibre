@@ -143,6 +143,7 @@ function supplementRows(region,signal){
   if(!rows?.length || !validAreaData('static:municipal',rows) ||
      !rows.every(row=>(['caen','brieuc'].includes(region.city) ? row.kind==='street' && row.pmrOnly && row.pmr : row.kind==='parking') && row.id.startsWith(region.city+':') &&
        PARKLIBRE_DATA.contains(row.coords,region.box) && row.source===region.label &&
+       (row.referenceRates===undefined || PARKLIBRE_DATA.validReference(row)) &&
        !row.prices && !row.officialQuotes && !row.rates &&
        (region.city==='antibes' ? row.fee==='free' && row.confirmedFree===true &&
         Date.parse(row.tariffExpiry)===Date.parse(row.updated)+180*86400000 : !row.fee))){

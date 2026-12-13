@@ -168,6 +168,19 @@ def normalize(city, data, resource_date=None):
             updated=datetime.fromisoformat(resource_date)
             row.update(fee='free',confirmedFree=True,updated=resource_date,
                        tariffExpiry=(updated+timedelta(days=180)).isoformat())
+        if city in ('angers','rouen') and resource_date and not p.get('info') and str(p['gratuit']) in ('FAUX','0'):
+            amounts={}
+            for hours in (1,2,3,4,24):
+                amount=p[f'tarif_{hours}h']
+                if amount is None or amount==0:
+                    continue
+                if type(amount) not in (int,float) or not 0<amount<float('inf'):
+                    raise ValueError(f'montant invalide {key}')
+                amounts[str(hours*60)]=amount
+            if amounts:
+                cutoff=date.fromisoformat(resource_date[:10])+timedelta(days=365)
+                row.update(referenceRates=amounts,referencePublished=resource_date[:10],
+                           tariffExpiry=cutoff.isoformat()+'T00:00:00Z')
         rows[key] = row
     if not rows:
         raise ValueError('inventaire vide')
@@ -197,7 +210,7 @@ def main():
                 raise ValueError('date incohérente')
             if age>365:
                 print(city,'métadonnées anciennes',modified[:10],file=sys.stderr)
-            resource_date=None
+            resource_date=modified if city in ("angers","rouen") else None
             if city in ('antibes','mont','brieuc'):
                 resources=json.loads(meta)['resources']
                 match=next((r for r in resources if r['url']==cfg['url']),None)
@@ -222,6 +235,17 @@ def main():
                     raise ValueError('baisse supérieure à 20 %')
                 if old and city=='antibes' and result['rows']!=old['rows']:
                     raise ValueError('liste de gratuités modifiée, nouvelle validation nécessaire')
+                if city in ('angers','rouen'):
+                    previous={r['id']:r for r in old.get('rows',[])}
+                    for row in result['rows']:
+                        prior=previous.pop(row['id'],{})
+                        if prior.get('referenceRates')!=row.get('referenceRates'):
+                            print('::warning::',row['id'],prior.get('referenceRates'),'→',row.get('referenceRates'))
+                        elif row.get('referenceRates'):
+                            for field in ('referencePublished','tariffExpiry'):
+                                row[field]=prior[field]
+                    if any(r.get('referenceRates') for r in previous.values()):
+                        raise ValueError('disparition de fiches avec montants')
                 new=dict(result,modified=modified,license=license_name)
             print(city,len(new['rows']), 'identique' if old==new else 'candidat')
         except Exception as error:

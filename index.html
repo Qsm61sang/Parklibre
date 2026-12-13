@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-6Tx++3ric94fSMIy5tyU/TVhwervnLyy1JHRnLDKInLf1648yVfppxBVZ91kjbbR'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-kjbge4MkiSaWmP7HkMZ5lqWEt8JWkuazKs5CVDSd3h66XkJeQ6uO1jM5IAo6ajuD'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-XUGCpIf09D/9m0GhA3hAiNO08Ad62uYxfYMcnuGkk9hKmD7ZNJkw0TYqscip8hkp'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-kjbge4MkiSaWmP7HkMZ5lqWEt8JWkuazKs5CVDSd3h66XkJeQ6uO1jM5IAo6ajuD'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -307,8 +307,8 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
 <script src="./vendor/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script>
 <script src="./vendor/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr"></script>
 <script src="./parking-model.js" integrity="sha384-/Z+7I7/GzlWyV2NxWZebALjbfxNM5yjNw+1Hue8leqXyzYMZSl2AFKyXi37Pp1KE"></script>
-<script src="./data-policy.js" integrity="sha384-PEJnRmunipEpvLGIQasNNpYsX697T+dzJytEIAbb//sAW2rUJ9TL3N6iN05SuqnE"></script>
-<script src="./static-data.js" integrity="sha384-2cuFDWh9f6UhJ1+wyvjtLEbIHT+ePIvbSMDaJrx0yj+qczs5QbGGHOp8ryMMdwJ0"></script>
+<script src="./data-policy.js" integrity="sha384-7w9qp4XVpkKN/kZTpnSPSoWBcJ6bkAVyDIpZ2tjnp8ktrZKOHVHdXzSeIP9OclJw"></script>
+<script src="./static-data.js" integrity="sha384-SyAIMBTU6Spk5eew3UGoVHcFSiRhL7UHUrSfXP7S2bhJiUQO/rh1fsoZ3HGX+upB"></script>
 <script src="./offline-map.js" integrity="sha384-Kw2khL0lMzqwu7OICTbzNRCg9D6nX3v1xpB6sAFMLSBxuJg5YrqABFRdmXVKeAnl"></script>
 <script>
 
@@ -547,7 +547,8 @@ function parkingDetails(item){
  summary.textContent = 'Tarifs détaillés';
  const rates = document.createElement('div');
  rates.className = 'rates';
- const rate = item.rates || (item.fee === 'free' && !item.feeConditions && !item.rateConditions ? 'Gratuit' : missing);
+ const rate = item.referenceRates ? ['Montants à vérifier · validité non précisée · catalogue du '+item.referencePublished,
+  ...comparisonFields.filter(([m])=>item.referenceRates[m]).map(([m,label])=>label+' · '+euros.format(item.referenceRates[m]))].join('\n') : item.rates || (item.fee === 'free' && !item.feeConditions && !item.rateConditions ? 'Gratuit' : missing);
  rates.textContent = [rate,item.feeConditions && 'Conditions de paiement · '+item.feeConditions,
   item.rateConditions && 'Tarifs sous conditions · '+item.rateConditions].filter(Boolean).join('\n');
  tariffs.append(summary,rates);
@@ -869,13 +870,14 @@ const municipalProviders = [{
 
 function visibleTariff(item){
  item=PARKLIBRE_DATA.schedule(item);
- if(item.favoriteStatus || item.staleAt) return {...item,fee:'',prices:undefined,
+ if(item.favoriteStatus || item.staleAt) return {...item,referenceRates:undefined,fee:'',prices:undefined,
   rates:undefined,officialQuotes:undefined,tariffState:item.tariffState==='conflict' ? 'conflict' : 'unchecked'};
  return PARKLIBRE_DATA.display(item);
 }
 
 function tariffLabel(item){
  const view=visibleTariff(item);
+ if(view.referenceRates) return 'Montants publiés à vérifier';
  return feeLabels[view.fee] || PARKLIBRE_DATA.indications[view.tariffState] || 'Tarif non renseigné';
 }
 
@@ -1554,7 +1556,7 @@ function updateFavoriteSnapshots(items,checked = []){
  let changed = false;
  favorites = favorites.map(item=>{
   const update = fresh.get(item.id);
-  const preserveConflict=item.tariffState==='conflict' && item.id?.startsWith('antibes:') && update;
+  const preserveConflict=item.tariffState==='conflict' && (item.id?.startsWith('antibes:') || update?.referenceRates) && update;
   const next = preserveConflict ? favoriteSnapshot(visibleTariff({...update,tariffState:'conflict'})) :
    update ? favoriteSnapshot(update) : verifiedIds.has(item.id) ? {...item,favoriteStatus:'unconfirmed'} : item;
   changed ||= JSON.stringify(next) !== JSON.stringify(item);
@@ -1741,12 +1743,37 @@ function renderComparison(){
   const reason=comparablePrice(item,duration)!==null ? 'comparables' :
    item.officialQuotes?.some(q=>q.minutes===duration) ? 'sous conditions' :
    item.tariffState==='expired' ? 'expirées' : item.tariffState==='conflict' ? 'en conflit' :
+   item.referenceRates?.[duration] ? 'montants à vérifier' :
+   item.confirmedFree && item.fee==='free' ? 'gratuités sans durée confirmée' :
+   item.tariffState==='osmFree' ? 'gratuités OSM à vérifier' :
    'sans tarif comparable pour cette durée';
   counts.set(reason,(counts.get(reason) || 0)+1);
  }
  summary.textContent=selected.length ? 'Fiches filtrées · '+[...counts].map(([label,n])=>n+' '+label).join(' · ') :
   'Aucune fiche chargée pour ces filtres.';
  results.prepend(summary);
+ for(const [title,describe] of [
+  ['Montants publiés à vérifier',item=>item.referenceRates?.[duration] &&
+   euros.format(item.referenceRates[duration])+' à vérifier · catalogue du '+item.referencePublished+' · validité non précisée'],
+  ['Gratuité publiée',item=>item.confirmedFree && item.fee==='free' && comparablePrice(item,duration)===null &&
+   'Gratuité à vérifier pour cette durée']
+ ]){
+  const group=selected.filter(describe).sort((a,b)=>map.distance(origin,a.coords)-map.distance(origin,b.coords));
+  if(!group.length) continue;
+  const section=document.createElement('section');
+  section.className='comparison-group';
+  const heading=document.createElement('h3');
+  heading.textContent=title+' · hors classement';
+  section.append(heading);
+  for(const item of group){
+   section.append(button(item.name+' · '+describe(item),()=>{
+    showView('map',false);
+    map.setView(item.coords,17);
+    parkingDetails(item);
+   }));
+  }
+  results.append(section);
+ }
  if(conditional.length){
   const section=document.createElement('section');
   section.className='comparison-group';

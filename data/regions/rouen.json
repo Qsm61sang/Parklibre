@@ -15,7 +15,16 @@
    "sourceUrl": "https://data.metropole-rouen-normandie.fr/explore/dataset/parkings-en-ouvrage-metropole-rouen-normandie/",
    "capacity": 325,
    "accessibleSpaces": 6,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "60": 0.8,
+    "120": 1.0,
+    "180": 1.2,
+    "240": 1.4,
+    "1440": 3.7
+   },
+   "referencePublished": "2026-11-03",
+   "tariffExpiry": "2027-11-03T00:00:00Z"
   },
   {
    "id": "rouen:76540-P-001",
@@ -30,7 +39,16 @@
    "sourceUrl": "https://data.metropole-rouen-normandie.fr/explore/dataset/parkings-en-ouvrage-metropole-rouen-normandie/",
    "capacity": 455,
    "accessibleSpaces": 10,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "60": 2.4,
+    "120": 4.7,
+    "180": 6.6,
+    "240": 7.0,
+    "1440": 12.5
+   },
+   "referencePublished": "2026-11-03",
+   "tariffExpiry": "2027-11-03T00:00:00Z"
   },
   {
    "id": "rouen:76540-P-002",
@@ -45,7 +63,16 @@
    "sourceUrl": "https://data.metropole-rouen-normandie.fr/explore/dataset/parkings-en-ouvrage-metropole-rouen-normandie/",
    "capacity": 441,
    "accessibleSpaces": 9,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "60": 3.2,
+    "120": 5.2,
+    "180": 6.4,
+    "240": 7.5,
+    "1440": 17.0
+   },
+   "referencePublished": "2026-11-03",
+   "tariffExpiry": "2027-11-03T00:00:00Z"
   },
   {
    "id": "rouen:76540-P-003",
@@ -60,7 +87,16 @@
    "sourceUrl": "https://data.metropole-rouen-normandie.fr/explore/dataset/parkings-en-ouvrage-metropole-rouen-normandie/",
    "capacity": 1411,
    "accessibleSpaces": 24,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "60": 3.3,
+    "120": 6.6,
+    "180": 9.9,
+    "240": 13.2,
+    "1440": 18.5
+   },
+   "referencePublished": "2026-11-03",
+   "tariffExpiry": "2027-11-03T00:00:00Z"
   },
   {
    "id": "rouen:76540-P-004",
@@ -75,7 +111,16 @@
    "sourceUrl": "https://data.metropole-rouen-normandie.fr/explore/dataset/parkings-en-ouvrage-metropole-rouen-normandie/",
    "capacity": 152,
    "accessibleSpaces": 3,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "60": 4.0,
+    "120": 6.0,
+    "180": 6.9,
+    "240": 7.7,
+    "1440": 16.5
+   },
+   "referencePublished": "2026-11-03",
+   "tariffExpiry": "2027-11-03T00:00:00Z"
   },
   {
    "id": "rouen:76540-P-005",
@@ -90,7 +135,16 @@
    "sourceUrl": "https://data.metropole-rouen-normandie.fr/explore/dataset/parkings-en-ouvrage-metropole-rouen-normandie/",
    "capacity": 413,
    "accessibleSpaces": 3,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "60": 4.0,
+    "120": 6.0,
+    "180": 6.9,
+    "240": 7.7,
+    "1440": 16.5
+   },
+   "referencePublished": "2026-11-03",
+   "tariffExpiry": "2027-11-03T00:00:00Z"
   },
   {
    "id": "rouen:76540-P-006",
@@ -105,7 +159,16 @@
    "sourceUrl": "https://data.metropole-rouen-normandie.fr/explore/dataset/parkings-en-ouvrage-metropole-rouen-normandie/",
    "capacity": 342,
    "accessibleSpaces": 8,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "60": 4.0,
+    "120": 6.0,
+    "180": 6.9,
+    "240": 7.7,
+    "1440": 16.5
+   },
+   "referencePublished": "2026-11-03",
+   "tariffExpiry": "2027-11-03T00:00:00Z"
   },
   {
    "id": "rouen:76540-P-007",
@@ -120,7 +183,16 @@
    "sourceUrl": "https://data.metropole-rouen-normandie.fr/explore/dataset/parkings-en-ouvrage-metropole-rouen-normandie/",
    "capacity": 381,
    "accessibleSpaces": 8,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "60": 4.0,
+    "120": 6.0,
+    "180": 6.9,
+    "240": 7.7,
+    "1440": 16.5
+   },
+   "referencePublished": "2026-11-03",
+   "tariffExpiry": "2027-11-03T00:00:00Z"
   },
   {
    "id": "rouen:76540-P-008",
@@ -135,7 +207,16 @@
    "sourceUrl": "https://data.metropole-rouen-normandie.fr/explore/dataset/parkings-en-ouvrage-metropole-rouen-normandie/",
    "capacity": 501,
    "accessibleSpaces": 10,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "60": 4.0,
+    "120": 6.0,
+    "180": 6.9,
+    "240": 7.7,
+    "1440": 16.5
+   },
+   "referencePublished": "2026-11-03",
+   "tariffExpiry": "2027-11-03T00:00:00Z"
   }
  ],
  "modified": "2026-11-03T11:15:12+00:00",

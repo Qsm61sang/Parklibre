@@ -15,7 +15,16 @@
    "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
    "capacity": 305,
    "accessibleSpaces": 7,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "60": 1.6,
+    "120": 3.2,
+    "180": 4.0,
+    "240": 4.8,
+    "1440": 11.6
+   },
+   "referencePublished": "2026-02-24",
+   "tariffExpiry": "2027-02-24T00:00:00Z"
   },
   {
    "id": "angers:49007-P-002",
@@ -28,7 +37,15 @@
    ],
    "source": "Angers Loire Métropole",
    "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
-   "capacity": 133
+   "capacity": 133,
+   "referenceRates": {
+    "120": 1.6,
+    "180": 3.2,
+    "240": 4.8,
+    "1440": 12.8
+   },
+   "referencePublished": "2026-02-24",
+   "tariffExpiry": "2027-02-24T00:00:00Z"
   },
   {
    "id": "angers:49007-P-003",
@@ -43,7 +60,15 @@
    "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
    "capacity": 383,
    "accessibleSpaces": 11,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "120": 1.6,
+    "180": 3.2,
+    "240": 4.8,
+    "1440": 0.6
+   },
+   "referencePublished": "2026-02-24",
+   "tariffExpiry": "2027-02-24T00:00:00Z"
   },
   {
    "id": "angers:49007-P-004",
@@ -58,7 +83,15 @@
    "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
    "capacity": 30,
    "accessibleSpaces": 1,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "120": 1.2,
+    "180": 2.4,
+    "240": 3.6,
+    "1440": 9.6
+   },
+   "referencePublished": "2026-02-24",
+   "tariffExpiry": "2027-02-24T00:00:00Z"
   },
   {
    "id": "angers:49007-P-005",
@@ -73,7 +106,16 @@
    "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
    "capacity": 576,
    "accessibleSpaces": 12,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "60": 2.0,
+    "120": 4.0,
+    "180": 6.0,
+    "240": 7.2,
+    "1440": 17.2
+   },
+   "referencePublished": "2026-02-24",
+   "tariffExpiry": "2027-02-24T00:00:00Z"
   },
   {
    "id": "angers:49007-P-006",
@@ -88,7 +130,15 @@
    "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
    "capacity": 432,
    "accessibleSpaces": 9,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "120": 2.0,
+    "180": 4.0,
+    "240": 6.0,
+    "1440": 20.0
+   },
+   "referencePublished": "2026-02-24",
+   "tariffExpiry": "2027-02-24T00:00:00Z"
   },
   {
    "id": "angers:49007-P-007",
@@ -101,7 +151,15 @@
    ],
    "source": "Angers Loire Métropole",
    "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
-   "capacity": 151
+   "capacity": 151,
+   "referenceRates": {
+    "120": 1.6,
+    "180": 3.2,
+    "240": 4.8,
+    "1440": 12.8
+   },
+   "referencePublished": "2026-02-24",
+   "tariffExpiry": "2027-02-24T00:00:00Z"
   },
   {
    "id": "angers:49007-P-008",
@@ -116,7 +174,15 @@
    "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
    "capacity": 28,
    "accessibleSpaces": 2,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "120": 1.2,
+    "180": 2.4,
+    "240": 3.6,
+    "1440": 9.6
+   },
+   "referencePublished": "2026-02-24",
+   "tariffExpiry": "2027-02-24T00:00:00Z"
   },
   {
    "id": "angers:49007-P-009",
@@ -131,7 +197,15 @@
    "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
    "capacity": 172,
    "accessibleSpaces": 7,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "120": 1.6,
+    "180": 3.2,
+    "240": 4.8,
+    "1440": 12.8
+   },
+   "referencePublished": "2026-02-24",
+   "tariffExpiry": "2027-02-24T00:00:00Z"
   },
   {
    "id": "angers:49007-P-010",
@@ -146,7 +220,15 @@
    "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
    "capacity": 960,
    "accessibleSpaces": 20,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "120": 1.6,
+    "180": 3.2,
+    "240": 4.8,
+    "1440": 0.6
+   },
+   "referencePublished": "2026-02-24",
+   "tariffExpiry": "2027-02-24T00:00:00Z"
   },
   {
    "id": "angers:49007-P-011",
@@ -161,7 +243,16 @@
    "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
    "capacity": 450,
    "accessibleSpaces": 10,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "60": 2.0,
+    "120": 4.0,
+    "180": 6.0,
+    "240": 7.2,
+    "1440": 17.2
+   },
+   "referencePublished": "2026-02-24",
+   "tariffExpiry": "2027-02-24T00:00:00Z"
   },
   {
    "id": "angers:49007-P-012",
@@ -176,7 +267,15 @@
    "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
    "capacity": 112,
    "accessibleSpaces": 2,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "120": 2.0,
+    "180": 3.6,
+    "240": 5.2,
+    "1440": 13.2
+   },
+   "referencePublished": "2026-02-24",
+   "tariffExpiry": "2027-02-24T00:00:00Z"
   },
   {
    "id": "angers:49007-P-013",
@@ -191,7 +290,16 @@
    "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
    "capacity": 234,
    "accessibleSpaces": 5,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "60": 1.6,
+    "120": 3.2,
+    "180": 4.0,
+    "240": 4.8,
+    "1440": 11.6
+   },
+   "referencePublished": "2026-02-24",
+   "tariffExpiry": "2027-02-24T00:00:00Z"
   },
   {
    "id": "angers:49007-P-014",
@@ -206,7 +314,15 @@
    "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
    "capacity": 416,
    "accessibleSpaces": 9,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "120": 1.6,
+    "180": 3.2,
+    "240": 4.8,
+    "1440": 0.6
+   },
+   "referencePublished": "2026-02-24",
+   "tariffExpiry": "2027-02-24T00:00:00Z"
   },
   {
    "id": "angers:49007-P-015",
@@ -221,7 +337,15 @@
    "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
    "capacity": 235,
    "accessibleSpaces": 4,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "120": 1.6,
+    "180": 3.2,
+    "240": 4.8,
+    "1440": 12.8
+   },
+   "referencePublished": "2026-02-24",
+   "tariffExpiry": "2027-02-24T00:00:00Z"
   },
   {
    "id": "angers:49007-P-016",
@@ -236,7 +360,16 @@
    "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
    "capacity": 305,
    "accessibleSpaces": 7,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "60": 2.0,
+    "120": 4.0,
+    "180": 6.0,
+    "240": 8.0,
+    "1440": 22.8
+   },
+   "referencePublished": "2026-02-24",
+   "tariffExpiry": "2027-02-24T00:00:00Z"
   },
   {
    "id": "angers:49007-P-017",
@@ -266,7 +399,15 @@
    "sourceUrl": "https://www.data.gouv.fr/datasets/angers-stationnement",
    "capacity": 56,
    "accessibleSpaces": 3,
-   "pmr": true
+   "pmr": true,
+   "referenceRates": {
+    "120": 1.2,
+    "180": 2.4,
+    "240": 3.6,
+    "1440": 9.6
+   },
+   "referencePublished": "2026-02-24",
+   "tariffExpiry": "2027-02-24T00:00:00Z"
   }
  ],
  "modified": "2026-02-24T09:39:58.278000+00:00",

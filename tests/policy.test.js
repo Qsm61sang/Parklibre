@@ -139,3 +139,29 @@ test('Antibes records expire without inventing hourly quotes and conflicts stay 
   assert.equal(policy.display({...row,tariffState:'conflict'},expiry-1).fee,'');
  }
 });
+
+test('Municipal reference amounts are never ranked and fail closed',()=>{
+ const {comparablePrice}=require('../parking-model.js');
+ for(const city of ['angers','rouen']){
+  const rows=require('../data/regions/'+city+'.json').rows.filter(r=>r.referenceRates);
+  assert(rows.length);
+  for(const row of rows){
+   const start=Date.parse(row.referencePublished);
+   assert.deepEqual(policy.display(row,start).referenceRates,row.referenceRates);
+   for(const minutes of Object.keys(row.referenceRates)) assert.equal(comparablePrice(row,+minutes),null);
+   assert(!policy.display(row,start-1).referenceRates);
+   assert(!policy.display(row,Date.parse(row.tariffExpiry)).referenceRates);
+   for(const change of [{referenceRates:{60:0}},{referenceRates:{90:1}},{tariffState:'conflict'},{tariffExpiry:null}]){
+    assert(!policy.display({...row,...change},start).referenceRates);
+   }
+  }
+ }
+});
+
+test('A nearby free declaration blocks municipal amounts without merging',()=>{
+ const row=require('../data/regions/angers.json').rows.find(r=>r.referenceRates);
+ const other={...osm,coords:row.coords,name:row.name,fee:'free'};
+ const result=policy.resolve([row],[other],[],Date.parse(row.referencePublished));
+ assert.equal(result.items.length,2);
+ assert(result.items.every(r=>r.tariffState==='conflict' && !r.referenceRates));
+});

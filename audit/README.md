@@ -97,3 +97,19 @@ Les données PMR ne certifient pas l’accessibilité de tout le cheminement.
 La collecte du catalogue Naolib n’a identifié que la grille 2026. Les contrôles
 des trois pilotes ont été rejoués sur les exports déjà recueillis. Les 427 échéances
 dépassées, 872 conflits et 89 alertes à 30 jours restent ouverts.
+
+## Montants hors classement depuis 934d273
+
+| Périmètre | Fiches avec montants avant → après | 1 h | 2 h | 3 h | 4 h | 24 h | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Angers Loire Métropole | 0 → 17 sur 18 | 5 | 17 | 17 | 17 | 17 | 73 |
+| Métropole Rouen Normandie | 0 → 9 sur 9 | 9 | 9 | 9 | 9 | 9 | 45 |
+
+Décompte au 13 décembre 2026 avant rapprochement OSM. Les autres territoires sont inchangés.
+Les champs tarif_1h à tarif_4h et tarif_24h sont retenus pour tous usagers,
+avec indicateur payant et sans annotation info. Aucune interpolation. Les zéros sont écartés.
+Les dates des catalogues (24 février et 3 novembre 2026 respectivement) ne datent pas les grilles.
+Le retrait après 365 jours est une précaution interne. Un catalogue modifié à montants
+identiques conserve la date initiale. Un changement de grille est signalé par identifiant.
+Contrôle reproductible par durée dans le champ reference du rapport de
+`node scripts/verify-data.js data 2026-12-13T00:00:00Z --json` (absent si zéro).

@@ -23,9 +23,10 @@ module.exports=function quality(rows,now){
    result.within30Days++;
    if(days<=7) result.within7Days++;
   }
-  if(!item.prices && !item.officialQuotes?.length) continue;
+  if(!item.referenceRates && !item.prices && !item.officialQuotes?.length) continue;
   for(const [minutes] of comparisonFields){
    const counts=result.durations[minutes];
+   if(item.referenceRates?.[minutes]) counts.reference=(counts.reference || 0)+1;
    if(comparablePrice(item,minutes)!==null) counts.ranked++;
    if(item.officialQuotes?.some(q=>q.minutes===minutes)) counts.conditional++;
   }
