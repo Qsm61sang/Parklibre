@@ -116,9 +116,11 @@ async function main(){
    await page.click('#parking-sheet .icon-button');
    await page.click('#compare-button');
    await page.selectOption('#compare-duration','120');
+   await page.selectOption('#compare-sort','distance');
    await page.setViewportSize({width:390,height:844});
    await settle();
    assert.equal(await page.inputValue('#compare-duration'),'120');
+   assert.equal(await page.inputValue('#compare-sort'),'distance');
    await reachable('#compare-panel [data-map],#compare-duration');
    assert.deepEqual(errors,[]);
   }

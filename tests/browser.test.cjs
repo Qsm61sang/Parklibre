@@ -92,6 +92,28 @@ async function main(){
   await page.locator('#compare-button').click();
   assert.equal(await page.locator('#compare-duration option').count(),19);
   assert(await page.locator('#comparison-summary').isVisible());
+  assert(await page.evaluate(()=>{
+   const original=[parkings,streets,mode,feeMode];
+   try{
+    mode=feeMode='all';
+    const center=map.getCenter();
+    const fixture={kind:'parking',source:'Test',tariffExpiry:new Date(Date.now()+3600000).toISOString()};
+    parkings=[{...fixture,id:'test:a',name:'A',coords:[center.lat+0.01,center.lng],prices:{60:1}},
+     {...fixture,id:'test:b',name:'B',coords:[center.lat,center.lng],prices:{60:2}}];
+    streets=[];
+    const sort=byId('compare-sort');
+    const first=value=>{
+     sort.value=value;
+     sort.dispatchEvent(new Event('change'));
+     return byId('comparison-results').querySelector('.quote')?.textContent[0];
+    };
+    return first('price')==='A' && first('distance')==='B';
+   }finally{
+    [parkings,streets,mode,feeMode]=original;
+    byId('compare-sort').value='price';
+    renderComparison();
+   }
+  }));
   await page.setViewportSize({width:390,height:844});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
 
@@ -174,7 +196,7 @@ async function main(){
    const ids=await page.evaluate(detail=>localInventories([43.55,7.04],detail).map(r=>r.city).sort(),detailed);
    assert.deepEqual(ids,detailed ? ['antibes','cannes'] : ['antibes']);
   }
-  for(const [city,center] of [['tours',[47.393,0.73027]],
+  for(const [city,center] of [['loiret',[47.93382,1.92907]],['tours',[47.393,0.73027]],
    ['bayonne',[43.49245,-1.46401]],['cannes',[43.54987,6.97922]],['annecy',[45.90226,6.12998]],
    ['soissons',[49.38,3.32472]],['orleans',[47.902,1.906]],['antibes',[43.5893,7.1227]],['mont',[48.6115,-1.5077]],['brieuc',[48.5146,-2.7475]]]){
    await page.evaluate(center=>map.setView(center,16,{animate:false}),center);
@@ -183,7 +205,7 @@ async function main(){
     const rows=[...parkings,...streets].filter(item=>item.id.startsWith(city+':'));
     if(['annecy','orleans','soissons'].includes(city)) return rows.every(item=>
      !item.fee && !item.referenceRates && comparablePrice(item,120)===null);
-    if(['tours','bayonne','cannes','brieuc'].includes(city)){
+    if(['loiret','tours','bayonne','cannes','brieuc'].includes(city)){
      const filter=byId('pmr-filter');
      const hidden=rows.every(item=>item.pmrOnly && item.restricted && !matchesFilters(item));
      filter.checked=true;
@@ -219,6 +241,32 @@ async function main(){
   await page.waitForFunction(()=>Math.abs(map.getCenter().lat-45.764)<0.001 && document.querySelector('#nearest button'));
   assert.deepEqual(failures,[]);
 
+  assert(await page.evaluate(async()=>{
+   const signal=new AbortController().signal;
+   const now=Date.now();
+   cache.clear();
+   for(let i=0;i<36;i++) cache.set('test:'+i,{time:now,data:i});
+   const load=async()=>42;
+   await cached('test:0',load,signal);
+   await cached('test:36',load,signal);
+   const retained=cache.size===36 && cache.get('test:0')?.time===now && !cache.has('test:1');
+   cache.set('test:0',{time:now+60000,data:0});
+   return retained && await cached('test:0',load,signal)===42;
+  }));
+  assert(await page.evaluate(()=>{
+   const calls=[];
+   navigator.geolocation.getCurrentPosition=(accept,reject,options)=>{
+    calls.push(options);
+    accept({coords:{latitude:45.764,longitude:4.836,accuracy:calls.length===1 ? 250 : 12}});
+   };
+   locate();
+   const prompted=byId('gpsStatus').textContent.includes('affiner');
+   locate();
+   const precise=gpsAccuracy===12 && originLabel().includes('12 m');
+   byId('forget-gps').click();
+   return prompted && precise && !calls[0].enableHighAccuracy && calls[1].enableHighAccuracy &&
+    calls[1].maximumAge===0 && !gpsCoords && !gpsAccuracy;
+  }));
   const edge=await browser.newPage();
   await edge.route(/tile\.openstreetmap\.org/,route=>route.abort());
   await edge.goto(base);

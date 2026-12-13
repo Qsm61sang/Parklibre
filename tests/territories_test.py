@@ -58,7 +58,7 @@ class Inventories(unittest.TestCase):
                                        'insee','capacity','accessibleSpaces','pmr'})
 
     def test_reserved_street_inventory(self):
-        for city in ('tours','bayonne','cannes'):
+        for city in ('loiret','tours','bayonne','cannes'):
             rows=json.loads((ROOT/'data/regions'/(city+'.json')).read_text())['rows']
             self.assertEqual(len(rows),len({tuple(r['coords']) for r in rows}))
             for r in rows:

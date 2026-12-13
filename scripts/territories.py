@@ -56,7 +56,7 @@ def features(city, data):
                 raise ValueError('géométrie inattendue')
             lon,lat=f['geometry']['coordinates']
             yield dict(f['properties'],geo_point_2d=dict(lat=lat,lon=lon))
-    elif city=='cannes':
+    elif city in ('cannes','loiret'):
         from collections import Counter
         entries=json.loads(data)
         def coords(r):
@@ -126,10 +126,17 @@ def normalize(city, data, resource_date=None):
                 continue
             point = dict(lat=p['Ylat'],lon=p['Xlong'])
             key = hashlib.sha256((name+'|'+p['adresse']).encode()).hexdigest()[:20]
-        elif city in ('tours','bayonne','cannes'):
+        elif city in ('loiret','tours','bayonne','cannes'):
             kind='street'
             label='Stationnement réservé PMR'
-            if city=='tours':
+            if city=='loiret':
+                if (p['type_sta']!='Réservé PMR' or p['date_deb'] or p['date_fin'] or
+                        not p['adresse'] or not p['commune'] or
+                        re.search(r'priv[ée]|travaux|interdit|supprim|temporaire|fermé',p['precis_loc'] or '',re.I)):
+                    continue
+                key=hashlib.sha256(f"{p['code_commune']}|{point['lat']}|{point['lon']}".encode()).hexdigest()[:20]
+                road=p['adresse'].strip()+' · '+p['commune']
+            elif city=='tours':
                 if ((p['norme_largeur'] or '').lower()!='oui' or p['observation'] or
                         re.search(r'priv[ée]|travaux|interdit|supprim|temporaire|fermé',p['localisation'] or '',re.I) or
                         not p['commune'] or not p['nom_rue'] or not integer(p['nbre_place'])):
@@ -223,7 +230,7 @@ def normalize(city, data, resource_date=None):
                    coords=[lat,lon], source=cfg['label'], sourceUrl=cfg['link'])
         if city=='annecy' and (p['insee']!='74010' or not integer(cap)):
             raise ValueError('commune ou capacité non conforme')
-        if city in ('annecy','soissons','tours','cannes','bayonne','rochelle'):
+        if city in ('annecy','soissons','loiret','tours','cannes','bayonne','rochelle'):
             row['updated']=resource_date
         if city=='orleans':
             row['insee']=p['insee']
@@ -231,7 +238,7 @@ def normalize(city, data, resource_date=None):
             row['capacity'] = int(cap)
         if integer(pmr) is not None and (not integer(cap) or int(pmr) <= int(cap)):
             row.update(accessibleSpaces=int(pmr), pmr=int(pmr)>0)
-        if city in ('caen','brieuc','tours','cannes','bayonne') or (city=='mont' and integer(cap) and integer(pmr)==integer(cap)):
+        if city in ('caen','brieuc','loiret','tours','cannes','bayonne') or (city=='mont' and integer(cap) and integer(pmr)==integer(cap)):
             row.update(pmrOnly=True, restricted=True, pmr=True)
         if city=='mont':
             row['name']='Mont-Saint-Michel · '+name
@@ -286,13 +293,13 @@ def main():
             if age>365:
                 print(city,'métadonnées anciennes',modified[:10],file=sys.stderr)
             resource_date=modified if city in ("angers","rouen") else None
-            if city in ('antibes','mont','brieuc','annecy','soissons','tours','cannes','bayonne','rochelle'):
+            if city in ('antibes','mont','brieuc','annecy','soissons','loiret','tours','cannes','bayonne','rochelle'):
                 resources=json.loads(meta)['resources']
                 match=next((r for r in resources if r['url']==cfg['url']),None)
                 if not match:
                     raise ValueError('ressource remplacée, revue requise')
                 resource_date=match['last_modified']
-                if city in ('annecy','soissons','tours','cannes','bayonne','rochelle') and date.fromisoformat(resource_date[:10])>date.today():
+                if city in ('annecy','soissons','loiret','tours','cannes','bayonne','rochelle') and date.fromisoformat(resource_date[:10])>date.today():
                     raise ValueError('ressource future')
                 if city=='antibes' and resource_date[:10]!='2026-07-30':
                     raise ValueError('nouvelle édition, vérifier attribution et conditions')

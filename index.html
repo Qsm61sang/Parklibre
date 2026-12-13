@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-s1yDAn6d2J3EbliG4RzQJAc9y7UX1UHmcUGKCnT6r04GE1ZSIyhKni46EZuCeEEQ'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-kjbge4MkiSaWmP7HkMZ5lqWEt8JWkuazKs5CVDSd3h66XkJeQ6uO1jM5IAo6ajuD'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-MFDufmJn6bMZTvxLnM3Q5VEwtvIgVc2S1zyLQckxGdmakqeTNpDBPgbXf1Zj+Sxn'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-kjbge4MkiSaWmP7HkMZ5lqWEt8JWkuazKs5CVDSd3h66XkJeQ6uO1jM5IAo6ajuD'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -286,6 +286,8 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
  <section class="view-panel" id="compare-panel" aria-labelledby="compare-title" hidden>
   <div class="panel-heading"><h2 id="compare-title" tabindex="-1">Comparateur de prix</h2><button class="icon-button" data-map aria-label="Retour à la carte">×</button></div>
   <label class="compare-duration">Durée <select id="compare-duration"></select></label>
+  <label class="compare-duration">Trier par <select id="compare-sort"><option value="price">Prix croissant</option><option value="distance">Distance</option></select></label>
+  <p id="compare-origin" class="muted"></p>
   <p class="muted">Tarifs publiés pour la durée choisie. Le classement sépare les ouvertures confirmées 7 j/7 des horaires à vérifier.</p>
   <p id="compare-data-status" class="status-line" role="status"></p>
   <div id="comparison-results" class="results"></div>
@@ -308,7 +310,7 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
 <script src="./vendor/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr"></script>
 <script src="./parking-model.js" integrity="sha384-/Z+7I7/GzlWyV2NxWZebALjbfxNM5yjNw+1Hue8leqXyzYMZSl2AFKyXi37Pp1KE"></script>
 <script src="./data-policy.js" integrity="sha384-GR2nvzfO2gUqQvmnMD3DRfKlsWN6LyVCPhzLt3+uUnHAiXg9D/1bXD7clQOv/qdq"></script>
-<script src="./static-data.js" integrity="sha384-J6d6p3OqsfbuaVNTIkNcCv0HsRYT7tzWcF3oJOjPv5dbVLFWZhws9PH44pNQyIxZ"></script>
+<script src="./static-data.js" integrity="sha384-sfTQ90IxdQ1Dd12d0FsV4J7t+QUlEhoKquxV8mo1h90Wa216wXzDvTT8Ku4IYNcH"></script>
 <script src="./offline-map.js" integrity="sha384-Kw2khL0lMzqwu7OICTbzNRCg9D6nX3v1xpB6sAFMLSBxuJg5YrqABFRdmXVKeAnl"></script>
 <script>
 
@@ -435,7 +437,7 @@ function routeLinks(coords){
 const byId = id => document.getElementById(id);
 const sheet = byId('parking-sheet');
 let selectedParking;
-let gpsCoords;
+let gpsCoords, gpsAccuracy;
 let gpsRequest = 0;
 const storageKeys = {favorites:'parklibre.favorites',history:'parklibre.history'};
 
@@ -496,7 +498,8 @@ function distanceLabel(item){
 }
 
 function originLabel(){
- return gpsCoords ? 'À vol d’oiseau depuis ta position GPS.' : 'À vol d’oiseau depuis le centre de la carte.';
+ if(!gpsCoords) return 'À vol d’oiseau depuis le centre de la carte.';
+ return 'À vol d’oiseau depuis ta position GPS.'+(gpsAccuracy ? ' Précision estimée à '+gpsAccuracy+' m.' : '');
 }
 
 function parkingDetails(item){
@@ -820,7 +823,13 @@ async function fetchOverpass(query,center,signal){
 const cache = new Map();
 async function cached(key,load,signal,lifetime = 300000){
  const entry = cache.get(key);
- if(entry && Date.now()-entry.time < lifetime) return entry.data;
+ const age=entry && Date.now()-entry.time;
+ if(entry && age>=0 && age<lifetime){
+  // Keep frequently reused tiles without prolonging their original lifetime.
+  cache.delete(key);
+  cache.set(key,entry);
+  return entry.data;
+ }
  const data = await load();
  if(signal.aborted) throw signal.reason;
  cache.delete(key);
@@ -1083,7 +1092,7 @@ async function loadCurrentArea(force = false){
  let loading = !offline;
  const city = pilotAt([map.getCenter().lat,map.getCenter().lng]);
  const localSources=localInventories(center,includeStreets);
- const sourceMode = city ? 'Lots ParkLibre DATA · '+{paris:'Paris',lyon:'Lyon',nantes:'Nantes'}[city] : 'Sources historiques · OpenStreetMap via Overpass'+localSources.map(region=>' + '+region.label).join('');
+ const sourceMode = city ? 'Lots ParkLibre DATA · '+{paris:'Paris',lyon:'Lyon',nantes:'Nantes'}[city] : 'Sources historiques · OpenStreetMap via Overpass'+[...new Set(localSources.map(region=>' + '+region.label))].join('');
  // A detailed response contains the same car parks. Reuse it for zoom 14
  // only in the same cell, within the original TTL, never on a forced refresh.
  const detailed='osm:'+sector.replace(':false:',':true:');
@@ -1344,7 +1353,7 @@ function renderFavorites(message = ''){
  for(const item of favorites){
   const row = document.createElement('div');
   row.className = 'favorite-row';
-  const open = button((item.name || missing)+' · '+(item.favoriteStatus ? 'Données à vérifier' : tariffLabel(item)),()=>{
+  const open = button((item.name || missing)+(gpsCoords && item.coords ? ' · '+distanceLabel(item) : '')+' · '+(item.favoriteStatus ? 'Données à vérifier' : tariffLabel(item)),()=>{
    showView('map',false);
    map.setView(item.coords,17);
    parkingDetails([...parkings,...streets].find(p=>p.id===item.id || p.aliases?.includes(item.id))||item);
@@ -1384,12 +1393,15 @@ function locate(){
   announce('gpsStatus','La localisation GPS est indisponible dans ce navigateur.');
   return;
  }
+ // A second explicit request can refine a coarse fix without a background watch.
+ const refine=Boolean(gpsCoords && gpsAccuracy>100);
  const id = ++gpsRequest;
  gps.disabled = true;
  announce('gpsStatus','Recherche de ta position…',true);
  navigator.geolocation.getCurrentPosition(position=>{
   if(id !== gpsRequest) return;
   gpsCoords = [position.coords.latitude,position.coords.longitude];
+  gpsAccuracy=Number.isFinite(position.coords.accuracy) && position.coords.accuracy>0 ? Math.ceil(position.coords.accuracy) : undefined;
   positionMarker?.remove();
   positionMarker = L.marker(gpsCoords,{
    icon:L.divIcon({className:'gps-dot',iconSize:[16,16]}),title:'Ma position'
@@ -1398,20 +1410,20 @@ function locate(){
   focusDestination(gpsCoords.map(value=>Number(value.toFixed(3))));
   updateSheetDistance();
   gps.disabled = false;
-  const accuracy=position.coords.accuracy;
-  announce('gpsStatus',Number.isFinite(accuracy) && accuracy>0 ?
-   'Précision GPS estimée à '+Math.ceil(accuracy)+' m.' : '');
+  announce('gpsStatus',gpsAccuracy ? 'Précision GPS estimée à '+gpsAccuracy+' m.'+
+   (gpsAccuracy>100 ? ' Appuie à nouveau sur GPS pour affiner.' : '') : '');
  },error=>{
   if(id !== gpsRequest) return;
   gps.disabled = false;
   announce('gpsStatus',error.code === 1 ? 'Position refusée. Vérifie les autorisations du navigateur.' :
    error.code === 3 ? 'Délai GPS dépassé. Réessaie.' : 'Position GPS introuvable.');
- },{maximumAge:30000,timeout:10000});
+ },{maximumAge:refine ? 0 : 30000,enableHighAccuracy:refine,timeout:10000});
 }
 
 byId('forget-gps').addEventListener('click',()=>{
  gpsRequest++;
  gpsCoords = undefined;
+ gpsAccuracy = undefined;
  restoredView=undefined;
  try{sessionStorage.removeItem(viewKey);}catch{}
  positionMarker?.remove();
@@ -1562,6 +1574,7 @@ function favoriteSnapshot(item){
 }
 
 function updateFavoriteSnapshots(items,checked = []){
+ if(!favorites.length) return;
  const fresh = new Map(items.flatMap(item=>[item.id,...(item.aliases || [])].map(id=>[id,item])));
  const verifiedIds = new Set(checked);
  let changed = false;
@@ -1705,10 +1718,13 @@ function renderComparison(){
  const duration = Number(byId('compare-duration').value);
  const origin = gpsCoords || map.getCenter();
  const selected = [...parkings,...streets].filter(matchesFilters).map(visibleTariff);
+ const nearestFirst=byId('compare-sort').value==='distance';
+ byId('compare-origin').textContent=originLabel();
  const ranked = selected.flatMap(item=>{
   const price = comparablePrice(item,duration);
   return price === null ? [] : [{item,price,distance:map.distance(origin,item.coords),hours:comparisonHours(item.hours)}];
- }).sort((a,b)=>a.price-b.price || a.distance-b.distance);
+  }).sort((a,b)=>nearestFirst ? a.distance-b.distance || a.price-b.price :
+  a.price-b.price || a.distance-b.distance);
  const results = byId('comparison-results');
  results.replaceChildren();
  if(selected.length && !ranked.length) results.append('Aucun tarif publié et comparable pour cette durée.');
@@ -1814,6 +1830,7 @@ for(const [minutes,label] of comparisonFields){
 }
 durationSelect.value = '60';
 durationSelect.addEventListener('change',renderComparison);
+byId('compare-sort').addEventListener('change',renderComparison);
 const compact=matchMedia('(max-width:1100px), (max-height:520px)');
 const filterSheet=byId('filter-sheet');
 function placeFilters(){

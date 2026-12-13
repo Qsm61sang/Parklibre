@@ -15,6 +15,13 @@ const referenced=new Set();
 const quality=require('./quality.js');
 const asOf=process.argv[3] && process.argv[3]!=='--json' ? Date.parse(process.argv[3]) : Date.now();
 const report={version:manifest.version,asOf:new Date(asOf).toISOString(),cities:{}};
+function checkCutoff(item){
+ const cutoff=Date.parse(item.tariffExpiry);
+ if(!Number.isFinite(cutoff) && item.tariffState!=='conflict') return;
+ const hidden=policy.display(item,Number.isFinite(cutoff) ? cutoff : asOf);
+ assert(!hidden.fee && !hidden.rates && !hidden.prices && !hidden.officialQuotes && !hidden.referenceRates,
+  'Montant encore visible après échéance ou conflit '+item.id);
+}
 const validCoords=value=>Array.isArray(value) && value.length===2 &&
  value.every(Number.isFinite) && Math.abs(value[0])<=90 && Math.abs(value[1])<=180;
 assert.deepEqual(Object.keys(manifest.cities),Object.keys(coverage));
@@ -59,6 +66,7 @@ for(const [city,region] of Object.entries(manifest.cities)){
     assert(access.id);
     if(access.coords) assert(validCoords(access.coords));
    }
+   if(!seen.has(item.id)) checkCutoff(item);
    seen.set(item.id,item);
   }
  }
@@ -66,7 +74,7 @@ for(const [city,region] of Object.entries(manifest.cities)){
  assert.equal(seen.size,region.stats.parkings+region.stats.streets);
  const stats=report.cities[city]=quality(seen.values(),asOf);
  console.error(city,seen.size,'objets validés · échéances à 7 j / 30 j',stats.within7Days,stats.within30Days);
- if(stats.within30Days) console.error('::warning::'+city+' : vérifier les échéances tarifaires à 30 jours');
+
 }
 assert.equal(version.digest('hex').slice(0,20),manifest.version);
 assert.deepEqual(new Set(fs.readdirSync(path.join(root,'tiles'))),referenced);
@@ -89,8 +97,9 @@ for(const [city,cfg] of Object.entries(config)){
  for(const item of region.rows){
   assert(validCoords(item.coords) && item.id.startsWith(city+':') && item.name && item.sourceUrl);
   assert(policy.contains(item.coords,cfg.box) && item.source===cfg.label && item.sourceUrl===cfg.link);
-  assert(['caen','brieuc','tours','cannes','bayonne'].includes(city) ? item.pmrOnly && item.pmr && item.kind==='street' : item.kind==='parking');
+  assert(['caen','brieuc','loiret','tours','cannes','bayonne'].includes(city) ? item.pmrOnly && item.pmr && item.kind==='street' : item.kind==='parking');
   assert(!item.prices && !item.officialQuotes && !item.rates);
+  checkCutoff(item);
   if(item.referenceRates!==undefined) assert(policy.validReference(item));
   if(city==='antibes'){
    assert.equal(item.fee,'free');
@@ -99,5 +108,10 @@ for(const [city,cfg] of Object.entries(config)){
   }else assert(!item.fee);
  }
  report.cities[city]=quality(region.rows,asOf);
+}
+for(const [city,stats] of Object.entries(report.cities)){
+ for(const [date,group] of Object.entries(stats.deadlines).sort()){
+  console.error('::warning::'+city+' · '+date+' (Paris) · '+group.total+' échéances dont '+group.conflicts+' en conflit');
+ }
 }
 if(process.argv.includes('--json')) console.log(JSON.stringify(report,null,2));

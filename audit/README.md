@@ -235,3 +235,44 @@ SHA-256 des fichiers. Tout changement de contenu exige une revue. Une republicat
 identique ne renouvelle pas la limite interne de 365 jours. Pour le rejeu hors ligne
 de scripts/monitor.py, fournir rochelle.meta et rochelle-rates.meta (catalogues)
 avec rochelle.raw et rochelle-rates.raw (CSV). URL dans scripts/regions.json.
+
+## Consolidation du 13 décembre 2026 depuis 4ec040e
+
+58 724 → 59 679 fiches statiques. Sur 1 058 points PMR d’Orléans Métropole,
+955 retenus. Les adresses ou communes absentes, coordonnées partagées, restrictions
+datées et mentions de stationnement privé sont écartées. Seul le filtre PMR en
+vue détaillée permet de les afficher. Les points ne certifient ni la conformité
+ni un nombre de places. Les identifiants dépendent du code commune et des
+coordonnées, une correction de position peut donc affecter un favori.
+
+| Commune | Points de ce nouvel inventaire avant | Après |
+|---|---:|---:|
+| Orléans | 0 | 547 |
+| Fleury-les-Aubrais | 0 | 85 |
+| Saint-Jean-de-Braye | 0 | 52 |
+| Ingré | 0 | 38 |
+| Olivet | 0 | 38 |
+| Chécy | 0 | 38 |
+| Saint-Jean-de-la-Ruelle | 0 | 35 |
+| Ormes | 0 | 31 |
+| Saran | 0 | 26 |
+| La Chapelle-Saint-Mesmin | 0 | 19 |
+| Saint-Jean-le-Blanc | 0 | 15 |
+| Semoy | 0 | 10 |
+| Saint-Hilaire-Saint-Mesmin | 0 | 6 |
+| Mardié | 0 | 5 |
+| Saint-Pryvé-Saint-Mesmin | 0 | 5 |
+| Saint-Denis-en-Val | 0 | 3 |
+| Combleux | 0 | 1 |
+| Marigny-les-Usages | 0 | 1 |
+
+Contrôle reproductible par `node scripts/verify-data.js data 2026-12-13T12:00:00Z --json`.
+Les dates sont groupées en heure de Paris. Les 45 échéances parisiennes et 43
+nantaises du 1er janvier incluent un conflit nantais. Le 5 janvier, la dernière
+échéance parisienne est aussi en conflit. Aucun renouvellement automatique.
+Les contrôles simulent l’instant exact d’expiration de chaque fiche datée.
+
+Le premier appel GPS conserve le réglage standard. Si la précision annoncée dépasse
+100 m, une nouvelle demande explicite sollicite une position haute précision sans
+réutiliser la précédente. Le gain réel dépend de l’appareil. Le cache mémoire
+reste limité à 36 entrées, une lecture ne prolonge pas leur date de validité.

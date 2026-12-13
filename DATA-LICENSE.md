@@ -61,3 +61,5 @@ Angers et Rouen conservent leurs fichiers et attributions distincts. Les montant
   [Inventaire](https://www.data.gouv.fr/datasets/lieux-de-stationnement-sur-la-rochelle)
   et [tarifs](https://www.data.gouv.fr/datasets/tarifs-des-parkings).
   Jointure sur identifiant et nom, exclusion des camping-cars, sélection de trois durées de jour.
+
+- [Orléans Métropole · places réservées PMR](https://www.data.gouv.fr/datasets/places-de-stationnement-pmr-orleans-metropole) · Licence Ouverte 2.0 · 12 décembre 2026.

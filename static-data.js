@@ -117,8 +117,9 @@ async function loadStaticArea(city,center,includeStreets,signal){
 }
 
 // Official supplements coexist with Overpass. Never treat a missing export as an empty list.
-const reservedStreetSources=new Set(['caen','brieuc','tours','cannes','bayonne']);
+const reservedStreetSources=new Set(['caen','brieuc','loiret','tours','cannes','bayonne']);
 const supplements=[
+ {"city":"loiret","label":"Orléans Métropole","box":[47.8,1.78,47.99,2.1]},
  {"city":"rochelle","label":"Ville de La Rochelle","box":[46.11,-1.22,46.22,-1.03]},
  {"city":"cannes","label":"Mairie de Cannes","box":[43.51,6.93,43.59,7.07]},
  {"city":"bayonne","label":"Ville de Bayonne","box":[43.44,-1.53,43.53,-1.4]},

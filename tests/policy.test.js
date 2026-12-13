@@ -175,3 +175,11 @@ test('La Rochelle requires explicit day conditions and exact published durations
   assert(!policy.display({...row,referenceRates:{...row.referenceRates,1440:row.referenceRates[120]}},start).referenceRates);
  }
 });
+
+test('Paris calendar groups January deadlines and counts conflicts only once',()=>{
+ const quality=require('../scripts/quality.js');
+ const row={...official,tariffExpiry:'2026-12-31T23:00:00Z',prices:{60:1}};
+ const stats=quality([row,{...row,id:'second',tariffState:'conflict'}],now);
+ assert.deepEqual(stats.deadlines,{'2027-01-01':{total:2,conflicts:1}});
+ assert(!policy.display(row,Date.parse(row.tariffExpiry)).prices);
+});

@@ -290,5 +290,18 @@
       "license": "fr-lo",
       "link": "https://www.data.gouv.fr/datasets/tarifs-des-parkings"
     }
+  },
+  "loiret": {
+    "label": "Orléans Métropole",
+    "box": [
+      47.8,
+      1.78,
+      47.99,
+      2.1
+    ],
+    "url": "https://data.orleans-metropole.fr/api/explore/v2.1/catalog/datasets/om-mobilite-placesstationnement-pmr/exports/json",
+    "meta": "https://www.data.gouv.fr/api/1/datasets/places-de-stationnement-pmr-orleans-metropole/",
+    "license": "lov2",
+    "link": "https://www.data.gouv.fr/datasets/places-de-stationnement-pmr-orleans-metropole"
   }
 }
