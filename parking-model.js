@@ -268,11 +268,15 @@ function daytimeEstimate(item,minutes,arrival,now=Date.now()){
     item.hours!=='24/7' || item.fee!=='paid' || item.staleAt || item.favoriteStatus ||
     item.tariffState || item.feeConditions || item.maxStay ||
     item.rateConditions!=='Se référer à la grille publiée pour la durée et les horaires.' ||
-    !(Date.parse(item.tariffExpiry)>now) || ![30,60,90,120].includes(minutes)) return null;
+    !(Date.parse(item.tariffExpiry)>now) || ![30,60,90,120,150,180,240].includes(minutes)) return null;
  const units=(item.officialQuotes || []).filter(q=>q.minutes===15);
- if(units.length!==1) return null;
- const {price,conditions}=units[0];
- const match=/^Tarif horaire avec plafond nocturne de (19|20)h à 9h · 15 minutes$/.exec(conditions);
+ const first='Tarif incrémental avec plafond nocturne de 20h à 9h';
+ const tier=units.find(q=>q.conditions===first+' · Par 15 minutes de 0 à 4 heures · Éligibilité · maximum 4 h');
+ if(tier){
+  if(units.length!==2 || !units.some(q=>q.conditions===first+' · Par 15 minutes de 4 heures 01 à 24 heures · Éligibilité · minimum 4 h, maximum 24 h')) return null;
+ }else if(units.length!==1) return null;
+ const {price,conditions}=tier || units[0];
+ const match=tier ? [null,'20'] : /^Tarif horaire avec plafond nocturne de (19|20)h à 9h · 15 minutes$/.exec(conditions);
  if(!match || !insideDayBand(arrival,minutes,9,Number(match[1])) ||
     !Number.isFinite(price) || price<=0 || Math.round(price*100)/100!==price) return null;
  const count=minutes/15;
@@ -289,7 +293,7 @@ function nightEstimate(item,minutes,arrival,stay,now=Date.now()){
  const caps=item.officialQuotes.filter(q=>q.conditions.includes('Plafond nocturne'));
  if(caps.length!==1) return null;
  const cap=caps[0];
- const unit=item.officialQuotes.find(q=>q.minutes===15);
+ const unit=item.officialQuotes.find(q=>q.minutes===15 && !q.conditions.includes('minimum 4 h'));
  const prefix=unit.conditions.split(' · ')[0];
  const start=prefix.includes('20h') ? 20 : 19;
  if(cap.conditions!==prefix+' · Plafond nocturne · Horaires '+start+':00:00 – 08:59:59' ||

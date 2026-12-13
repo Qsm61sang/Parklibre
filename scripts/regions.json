@@ -355,5 +355,18 @@
     "meta": "https://www.data.gouv.fr/api/1/datasets/les-aires-de-covoiturage-en-haute-garonne/",
     "license": "lov2",
     "link": "https://www.data.gouv.fr/datasets/les-aires-de-covoiturage-en-haute-garonne"
+  },
+  "armor": {
+    "label": "Département des Côtes d'Armor",
+    "box": [
+      48.0,
+      -3.7,
+      48.95,
+      -1.85
+    ],
+    "url": "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/aires-de-covoiturages-des-cotes-darmor/raw",
+    "meta": "https://www.data.gouv.fr/api/1/datasets/5672b20088ee38329faf0bf4/",
+    "license": "lov2",
+    "link": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor"
   }
 }

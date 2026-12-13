@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
-from period import renewal_due
+from period import renewal_due, deadlines
 from territories import ROOT, get, decode, metadata
 
 parser=argparse.ArgumentParser()
@@ -78,6 +78,12 @@ with TemporaryDirectory() as temp:
             errors.append(f'Saemes: {error}')
         rows=json.loads(subprocess.check_output(['node','scripts/build-data.js',temp,'--review']))
         (args.out/'review.json').write_text(json.dumps(rows,ensure_ascii=False,indent=1)+'\n')
+        agenda=deadlines(rows)
+        (args.out/'echeances.json').write_text(json.dumps(agenda,ensure_ascii=False,indent=1)+'\n')
+        for day,cities in agenda.items():
+            for city,items in cities.items():
+                print('::warning::',day,city,len(items),'échéances dont',
+                      sum(item['conflict'] for item in items),'conflits')
         for row in rows:
             if row['change'] or row.get('hoursChange') or not row['checked']:
                 print('::warning::',row['id'],row['decision'])

@@ -1,0 +1,667 @@
+{
+ "url": "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/aires-de-covoiturages-des-cotes-darmor/raw",
+ "sha256": "faefe2ea2486dc46dfe03b8930972cc2a4a78aaeb3f48ab908491aff3d9c8f36",
+ "rows": [
+  {
+   "id": "armor:AC0001",
+   "name": "Covoiturage · Ploumagoar · La Chesnaye",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.5489776165426,
+    -3.149353026444766
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22225",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 69
+  },
+  {
+   "id": "armor:AC0003",
+   "name": "Covoiturage · Plouisy · Kernilien",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.56583953776135,
+    -3.206655380163579
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22223",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 118,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "armor:AC0005",
+   "name": "Covoiturage · Hillion · Saint René",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.48046201896777,
+    -2.645109417236322
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22081",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 85,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "armor:AC0006",
+   "name": "Covoiturage · Uzel · Berlouze",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.287448441831714,
+    -2.826654416975349
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22384",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 22,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "armor:AC0007",
+   "name": "Covoiturage · Plouguernevel · La Ville Louis",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.236614638135165,
+    -3.297438299413697
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22220",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 31
+  },
+  {
+   "id": "armor:AC0008",
+   "name": "Covoiturage · Saint Nicolas du P. · Le Ruellou",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.30708847005955,
+    -3.162659447628976
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22321",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 35
+  },
+  {
+   "id": "armor:AC0009",
+   "name": "Covoiturage · Plounevez Moédec · Beg Ar C'hra",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.562527053283524,
+    -3.498991815523269
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22228",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 36,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "armor:AC0010",
+   "name": "Covoiturage · Quévert · La Lande Seguin",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.447006981515955,
+    -2.090182480744069
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22259",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 30
+  },
+  {
+   "id": "armor:AC0011",
+   "name": "Covoiturage · Quévert · Bel Air",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.44664779329119,
+    -2.092349595782996
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22259",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 20
+  },
+  {
+   "id": "armor:AC0012",
+   "name": "Covoiturage · Lamballe · La Ville es Lan",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.467803238189354,
+    -2.54833356994187
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22093",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 24,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "armor:AC0013",
+   "name": "Covoiturage · Plédran · La Croix Denis",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.46110837211921,
+    -2.781909681049349
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22176",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 30
+  },
+  {
+   "id": "armor:AC0014",
+   "name": "Covoiturage · Lanvollon · Pont Lô",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.63465908809763,
+    -2.976688639367807
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22121",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 40
+  },
+  {
+   "id": "armor:AC0015",
+   "name": "Covoiturage · Lannion · Le Boutil",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.72429683064731,
+    -3.430629821997868
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22113",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 59
+  },
+  {
+   "id": "armor:AC0016",
+   "name": "Covoiturage · Loudéac · La Fourchette",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.197258136078446,
+    -2.753325074176255
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22136",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 30,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "armor:AC0017",
+   "name": "Covoiturage · Taden · La Méreille",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.46957779690206,
+    -2.060533291579546
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22339",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 19
+  },
+  {
+   "id": "armor:AC0018",
+   "name": "Covoiturage · Callac · Kerguiniou",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.408569964307205,
+    -3.405110897570443
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22025",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 15
+  },
+  {
+   "id": "armor:AC0019",
+   "name": "Covoiturage · Jugon Les Lacs · Le Val Joli",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.41524824798181,
+    -2.315409161564476
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22084",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 8
+  },
+  {
+   "id": "armor:AC0020",
+   "name": "Covoiturage · Plénée Jugon · Les Vallées",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.37505552731796,
+    -2.359683390512203
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22185",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 49
+  },
+  {
+   "id": "armor:AC0022",
+   "name": "Covoiturage · Pordic · La Ville Auvray",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.56116736886562,
+    -2.810847739921553
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22251",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 20
+  },
+  {
+   "id": "armor:AC0023",
+   "name": "Covoiturage · Paimpol · La Lande Blanche",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.7618883119965,
+    -3.041335091770845
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22162",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 23
+  },
+  {
+   "id": "armor:AC0024",
+   "name": "Covoiturage · Plouagat · Kertédevant",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.52936002617878,
+    -2.968602738687907
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22206",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 38,
+   "accessibleSpaces": 1,
+   "pmr": true
+  },
+  {
+   "id": "armor:AC0025",
+   "name": "Covoiturage · Mûr de Bretagne · Michelle Le Brun",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.19808244914603,
+    -2.989523491152581
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22158",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 12
+  },
+  {
+   "id": "armor:AC0026",
+   "name": "Covoiturage · Vildé Guingalan · Les Broussettes",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.43858254833135,
+    -2.144430387838826
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22388",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 18
+  },
+  {
+   "id": "armor:AC0027",
+   "name": "Covoiturage · Trégueux · La Crarée",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.47715315735566,
+    -2.750257156185661
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22360",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 54
+  },
+  {
+   "id": "armor:AC0028",
+   "name": "Covoiturage · Binic · L'Orme",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.59408175956063,
+    -2.826562374696808
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22007",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 10
+  },
+  {
+   "id": "armor:AC0029",
+   "name": "Covoiturage · Plancoët · L'Arguenon",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.52557986617384,
+    -2.228547234558978
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22172",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 15
+  },
+  {
+   "id": "armor:AC0030",
+   "name": "Covoiturage · Corseul · L'Hôtellerie",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.479333229672754,
+    -2.158793660002011
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22048",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 25
+  },
+  {
+   "id": "armor:AC0031",
+   "name": "Covoiturage · Plérin · Les Mimosas",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.5436159797953,
+    -2.769916279039846
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22187",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 65
+  },
+  {
+   "id": "armor:AC0032",
+   "name": "Covoiturage · Taden · Dombriand",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.48128000097739,
+    -2.042211281707577
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22339",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 30
+  },
+  {
+   "id": "armor:AC0033",
+   "name": "Covoiturage · Quévert · Les Champs Blancs",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.44614561516703,
+    -2.092089201036481
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22259",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 13
+  },
+  {
+   "id": "armor:AC0034",
+   "name": "Covoiturage · Caulnes · La Croix Guessant",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.328443734113534,
+    -2.11708773831892
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22032",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 10
+  },
+  {
+   "id": "armor:AC0035",
+   "name": "Covoiturage · La Motte · Bel Air",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.22553373771926,
+    -2.755123526235056
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22155",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 28
+  },
+  {
+   "id": "armor:AC0036",
+   "name": "Covoiturage · Loudéac · Porhoet",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.16846278672002,
+    -2.735771957354093
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22136",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 18
+  },
+  {
+   "id": "armor:AC0037",
+   "name": "Covoiturage · Pleslin · La Grignardais",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.52193004078212,
+    -2.040774180984281
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22190",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 17
+  },
+  {
+   "id": "armor:AC0038",
+   "name": "Covoiturage · Ploüer sur Rance · La Chiennais",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.53598684329086,
+    -2.013328440370793
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22213",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 22
+  },
+  {
+   "id": "armor:AC0039",
+   "name": "Covoiturage · Tremuson · L'aéroport",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.53073918516795,
+    -2.859697266273883
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22372",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 46
+  },
+  {
+   "id": "armor:AC0040",
+   "name": "Covoiturage · Plémet · L'escargot",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.187760946243344,
+    -2.591005420416188
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22183",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 15
+  },
+  {
+   "id": "armor:AC0041",
+   "name": "Covoiturage · Jugon-les-Lacs · Saint-Igneuc",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.409832133556996,
+    -2.345367376835992
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22084",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 25
+  },
+  {
+   "id": "armor:AC0042",
+   "name": "Covoiturage · Tremereuc · Rance Fremur",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.5658957448922,
+    -2.059739521990485
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22368",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 6
+  },
+  {
+   "id": "armor:AC0043",
+   "name": "Covoiturage · Cavan · Breizh-Izel",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.66289973984248,
+    -3.337959874004692
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22034",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 35
+  },
+  {
+   "id": "armor:AC0044",
+   "name": "Covoiturage · Tramain · Croix de l'Epine",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.39231249984561,
+    -2.395596167625791
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22341",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 12
+  },
+  {
+   "id": "armor:AC0045",
+   "name": "Covoiturage · Matignon · Le Stade",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.59213544347567,
+    -2.296072962367139
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22143",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 40
+  },
+  {
+   "id": "armor:AC0046",
+   "name": "Covoiturage · Caulnes · La Gare",
+   "kind": "parking",
+   "type": "Aire de covoiturage · accès à vérifier",
+   "coords": [
+    48.284558952333455,
+    -2.155219250521783
+   ],
+   "source": "Département des Côtes d'Armor",
+   "sourceUrl": "https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor",
+   "insee": "22032",
+   "updated": "2026-01-29T20:36:11+00:00",
+   "capacity": 15
+  }
+ ],
+ "modified": "2026-12-11T13:30:52.262000+00:00",
+ "license": "lov2"
+}

@@ -268,3 +268,18 @@ test('Naolib ne déduit ni ouverture générale ni gratuité des accès contrôl
  assert.equal(nantesHours({...freeAccess,presentation:freeAccess.presentation+' Sauf dimanche.'},true),undefined);
  assert.equal(nantesHours({presentation:'Parking Accessible 24h/24 et 7j/7 pour les abonnés'},false),undefined);
 });
+
+test('LPA Arlès-Dufour conserve le premier palier et applique le plafond uniquement de nuit',()=>{
+ const {daytimeEstimate,nightEstimate,plannedStay,comparablePrice}=require('../parking-model');
+ const row=Object.values(require('../data/manifest').cities.lyon.tiles)
+  .flatMap(h=>require('../data/tiles/'+h)).find(r=>r.id==='lpa:LPA0776');
+ const estimate=(r,n)=>daytimeEstimate(r,n,'10:00',now);
+ assert.equal(estimate(row,60).total,1.8);
+ assert.equal(estimate(row,240).total,7.2);
+ assert.equal(estimate(row,255),null);
+ assert.equal(comparablePrice(row,60),null);
+ assert.equal(estimate({...row,officialQuotes:row.officialQuotes.filter(q=>!q.conditions.includes('minimum 4 h'))},60),null);
+ const reversed={...row,officialQuotes:[...row.officialQuotes].reverse()};
+ assert.equal(nightEstimate(reversed,240,'23:30',plannedStay('2026-12-15','23:30',240),now).total,4.1);
+ assert.equal(daytimeEstimate(row,240,'16:01',now),null);
+});

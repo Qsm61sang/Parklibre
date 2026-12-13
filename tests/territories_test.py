@@ -12,6 +12,17 @@ from territories import CONFIG, LEGACY, ROOT, normalize
 
 
 class Inventories(unittest.TestCase):
+    def test_deadlines(self):
+        from period import deadlines
+        row=dict(city='paris',id='A',expiry='2026-12-31T23:00:00Z',soon=True,
+                 status='conflict',checked=True,source='test')
+        result=deadlines([row,dict(row,soon=False)])
+        self.assertTrue(result['2027-01-01']['paris'][0]['conflict'])
+        with self.assertRaises(ValueError):
+            deadlines([row,row])
+        with self.assertRaises(ValueError):
+            deadlines([dict(row,expiry='2027-01-01')])
+
     def test_renewal(self):
         from datetime import date
         from period import renewal_due
@@ -89,7 +100,7 @@ class Inventories(unittest.TestCase):
                 attach_rates(rows,b'',(header+grid).encode(),row['updated'])
 
     def test_carpool_services(self):
-        for city in ('aude','loircher','garonne','herault'):
+        for city in ('aude','loircher','garonne','herault','armor'):
             rows=json.loads((ROOT/'data/regions'/(city+'.json')).read_text())['rows']
             for row in rows:
                 self.assertIn('covoiturage',row['type'])

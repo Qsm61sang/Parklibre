@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-AXIX/cX207kXG+8plHVwsur3q8QKiOxqGQtEBfSgte2mSPCcazSY15zM5BfHo/Mh'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-dVUCwrPwPzUOvtGk3xsto5V2rSBPHf3xCQuEA/Z9tkvJ5TDmKURecqNvi2zeFZmn'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'sha384-TgeBuR6P5yWMkde21pMuzeKGcwYjtsMxzM1oK+l1fmI+1nHkUKhJLesIwqalpFPM'; script-src-attr 'none'; worker-src 'self'; style-src 'self' 'sha384-dVUCwrPwPzUOvtGk3xsto5V2rSBPHf3xCQuEA/Z9tkvJ5TDmKURecqNvi2zeFZmn'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://opendata.paris.fr https://data.geopf.fr https://ovp.dresel.systems https://overpass.private.coffee https://overpass-api.de">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -313,9 +313,9 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
 <dialog id="parking-sheet" aria-labelledby="sheet-title"><article class="sheet" id="sheet-content"></article></dialog>
 <script src="./vendor/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"></script>
 <script src="./vendor/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr"></script>
-<script src="./parking-model.js" integrity="sha384-j48t2BL9KrTyfGR79b4r1Wk8yQR/272fPTp+aCAkFt79FQjBmUJvWHX44MMtCikb"></script>
+<script src="./parking-model.js" integrity="sha384-6pYku6Esurw9FJqiZczLE7Wlew/+Al/HNdTRliK10koCyABL5rHsWay4xD2o1qIr"></script>
 <script src="./data-policy.js" integrity="sha384-4UyVHsB4stuhoNaaLaZmk2ssGYhcGlgRGMl4/MdcfyQE10rllPD3jmUzgvkbuBZK"></script>
-<script src="./static-data.js" integrity="sha384-g8xPwkOi40/7WmrrcW7q4z+giUUkW+tQQ6eGtSHsDxGE3PhRjalSoV3WXB/5YYTq"></script>
+<script src="./static-data.js" integrity="sha384-DYU98Q7uIPf37PIRXcg+s8ZC1Yomz/YqMajeJWc9atAlAV71Gtxq/CTRnquDvW00"></script>
 <script src="./offline-map.js" integrity="sha384-Kw2khL0lMzqwu7OICTbzNRCg9D6nX3v1xpB6sAFMLSBxuJg5YrqABFRdmXVKeAnl"></script>
 <script>
 
@@ -591,7 +591,7 @@ function parkingDetails(item){
   provenance.append(' · ',grid);
  }
  if(antibes) provenance.append(', disponible sur data.gouv.fr, mise à jour du 30/07/2026.');
- if(/^(aude|loircher|herault|garonne):/.test(item.id)) note.textContent='Aire destinée au covoiturage. Vérifie les conditions d’accès et la signalisation avant de stationner.';
+ if(/^(armor|aude|loircher|herault|garonne):/.test(item.id)) note.textContent='Aire destinée au covoiturage. Vérifie les conditions d’accès et la signalisation avant de stationner.';
  if(item.pmrOnly) note.textContent='Stationnement réservé aux titulaires du droit de stationnement PMR. Vérifie la signalisation.';
  const updated = Date.parse(item.updated);
  if(!antibes && Number.isFinite(updated)) provenance.append(' · Mise à jour de la source le '+new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC'}).format(updated));

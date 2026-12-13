@@ -2,7 +2,7 @@
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'parklibre-shell:'+scope.pathname+':';
-const cacheName = cachePrefix+'v08-beta-13';
+const cacheName = cachePrefix+'v08-beta-14';
 const shell = [
  './','./index.html','./favicon.ico','./data-policy.js','./parking-model.js','./static-data.js','./offline-map.js',
  './sources.html','./vendor/leaflet.js','./vendor/leaflet.css','./vendor/leaflet.markercluster.js',
@@ -90,7 +90,7 @@ async function navigate(request){
 self.addEventListener('fetch',event=>{
  const {request}=event;
  if(request.method!=='GET') return;
- if(request.url.startsWith(tileRoot)){
+ if(request.url.startsWith(tileRoot) || request.url.startsWith(new URL('./data/initial-',scope).href)){
   if(Date.now()>=verifiedUntil) localUntil=Date.now()+quietPeriod;
   return;
  }

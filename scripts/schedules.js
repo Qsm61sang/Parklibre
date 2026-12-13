@@ -27,6 +27,14 @@ module.exports={continuous,scheduleChange};
 function nantesHours(p,relay){
  const text=(p.presentation||'').replace(/^<p>|<\/p>$/g,'').trim();
  if(relay){
+  // Pin the entire controlled-access description. A change requires a new review.
+  if(/^Carte Libertan(?:\/Mobilités)?, ticket P\+R combiné, ticket horaire$/.test(p.conditions_d_acces)){
+   const digest=require('node:crypto').createHash('sha256').update(text).digest('hex');
+   if(digest==='a390451bf796a87c5040e464f3bae58048c5d9fb00fad495b465d65bcd6fe27e')
+    return '24 h/24 et 7 j/7 sous conditions · carte ou ticket P+R requis, vérifier les modalités Naolib';
+   if(digest==='8f0767da2ba1053780c8df63fcf200125811354bcdb98a7cbe7fa6646694935b')
+    return '24 h/24 et 7 j/7 avec carte Naolib, abonnement parking ou ticket P+R · au tarif horaire ou avec carte multimodale, vérifier les heures des grilles auprès de Naolib';
+  }
   if(!/^(?:Accès libre|Libre)$/.test(p.conditions_d_acces)) return;
   if(/^Parc-relais accessible 24h\/24 et 7j\/7 sans contrôle d['?]accès\.$/.test(text) ||
      text==='Parc-Relais en accès libre (24h/24 et 7j/7).') return '24/7';

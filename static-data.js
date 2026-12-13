@@ -18,10 +18,17 @@ const staticAreaKey = 'parklibre:manifest';
 
 function loadStaticManifest(signal){
  return cached(staticAreaKey,async()=>{
-  const manifest = await fetchJSON(new URL('manifest.json',datasetRoot),signal);
-  if(manifest?.schema!==1 || !/^[a-f0-9]{20}$/.test(manifest.version || '') || !manifest.cities){
-   throw new Error('Manifeste ParkLibre invalide');
+  const valid=m=>m?.schema===1 && /^[a-f0-9]{20}$/.test(m.version || '') && m.cities;
+  if(document.documentElement.dataset.packed==='true' && globalThis.DecompressionStream){
+   try{
+    const packed=await fetchJSON(new URL('manifest.json.gz',datasetRoot),signal,9500,false,true);
+    if(valid(packed)) return packed;
+   }catch(error){
+    if(signal.aborted || error.status===429 || error.status===503 || error.name==='TimeoutError') throw error;
+   }
   }
+  const manifest=await fetchJSON(new URL('manifest.json',datasetRoot),signal);
+  if(!valid(manifest)) throw new Error('Manifeste ParkLibre invalide');
   return manifest;
  },signal);
 }
@@ -48,7 +55,7 @@ async function verifiedBody(data,hash){
  return body;
 }
 
-async function recoverableTile(hash,signal,compressed){
+async function recoverableTile(hash,signal,compressed,batch){
  const url=new URL('tiles/'+hash+'.json',datasetRoot);
  // The current manifest selects immutable content. Recheck even local bytes.
  let storage;
@@ -62,7 +69,15 @@ async function recoverableTile(hash,signal,compressed){
  }catch{ /* Corrupt or unavailable storage must not block a fresh download. */ }
  if(signal.aborted) throw signal.reason;
  let data,body;
- if(compressed && globalThis.DecompressionStream && globalThis.crypto?.subtle){
+ if(batch){
+  try{
+   data=(await batch())[hash];
+   body=await verifiedBody(data,hash);
+  }catch(error){
+   if(signal.aborted || error.status===429 || error.status===503 || error.name==='TimeoutError') throw error;
+  }
+ }
+ if(!body && compressed && globalThis.DecompressionStream && globalThis.crypto?.subtle){
   try{
    data=await fetchJSON(url.href+'.gz',signal,9500,false,true);
    body=await verifiedBody(data,hash);
@@ -106,9 +121,16 @@ async function loadStaticArea(city,center,includeStreets,signal){
   if(hash!==undefined) hashes.set(hash,key.split(':')[0]);
  }
  const scheduled=[...hashes.keys()];
+ // Only request the bundle on a cold start, after checking local copies.
+ let pendingBatch;
+ const initial=manifest.initialTiles;
+ const batch=city==='paris' && globalThis.DecompressionStream && globalThis.crypto?.subtle &&
+  Array.isArray(initial) && initial.length===scheduled.length && initial.every(hash=>hashes.has(hash)) &&
+  !scheduled.some(hash=>cache.has('tile:'+hash)) ?
+  ()=>pendingBatch ??= fetchJSON(new URL('initial-'+manifest.version+'.json.gz',datasetRoot),signal,9500,false,true) : null;
  const tiles = await Promise.allSettled(scheduled.map(async hash=>{
   if(!/^[a-f0-9]{20}$/.test(hash)) throw new Error('Référence de lot ParkLibre invalide');
-  return cached('tile:'+hash,()=>recoverableTile(hash,signal,manifest.gzipTiles===true),signal,3600000);
+  return cached('tile:'+hash,()=>recoverableTile(hash,signal,manifest.gzipTiles===true,batch),signal,3600000);
  }));
  void Promise.allSettled([...tileWrites]).then(trimTileRecovery);
  if(signal.aborted) throw signal.reason;
@@ -131,6 +153,7 @@ async function loadStaticArea(city,center,includeStreets,signal){
 // Official supplements coexist with Overpass. Never treat a missing export as an empty list.
 const reservedStreetSources=new Set(['caen','brieuc','loiret','tours','cannes','bayonne']);
 const supplements=[
+ {"city":"armor","label":"Département des Côtes d'Armor","box":[48.0,-3.7,48.95,-1.85]},
  {"city":"garonne","label":"Conseil départemental de la Haute-Garonne","box":[42.74,0.54,43.9,1.96]},
  {"city":"herault","label":"Département de l'Hérault","box":[43.26,3.07,43.97,4.18]},
  {"city":"loircher","label":"Direction Départementale des Territoires de Loir-et-Cher","box":[47.2,0.82,48.1,2.1]},

@@ -73,3 +73,5 @@ Angers et Rouen conservent leurs fichiers et attributions distincts. Les montant
 - [Conseil départemental de la Haute-Garonne](https://www.data.gouv.fr/datasets/les-aires-de-covoiturage-en-haute-garonne) · Aires de covoiturage · Licence Ouverte 2.0 · 2026-12-12.
 
 [Jours fériés en France](https://www.data.gouv.fr/datasets/jours-feries-en-france), Licence Ouverte 2.0. [Calendrier métropolitain](https://calendrier.api.gouv.fr/jours-feries/metropole.json), extrait le 13 décembre 2026 pour 2026–2027.
+
+[Département des Côtes d'Armor](https://www.data.gouv.fr/datasets/aires-de-covoiturage-des-cotes-darmor) · Aires de covoiturage · Licence Ouverte 2.0 · extraction du 13 décembre 2026.

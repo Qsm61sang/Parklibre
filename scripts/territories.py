@@ -50,7 +50,9 @@ def get(url):
 
 
 def features(city, data):
-    if city=='bayonne':
+    if city=='armor':
+        yield from csv.DictReader(io.StringIO(data.decode('utf-8').lstrip('\ufeff')))
+    elif city=='bayonne':
         for f in json.loads(data)['features']:
             if f['geometry']['type']!='Point':
                 raise ValueError('géométrie inattendue')
@@ -121,7 +123,19 @@ def normalize(city, data, resource_date=None):
         cap, pmr = p.get('nb_places'), p.get('nb_pmr')
         key, name, kind = p.get('id'), p.get('nom'), 'parking'
         label = 'Parking'
-        if city == 'antibes':
+        if city=='armor':
+            if p['STATUT'].lower() not in ('départementale','communale','intercommunale','communale départementale'):
+                continue
+            geo=json.loads(p['geometry'])
+            if (geo['type']!='Point' or not re.fullmatch(r'22[0-9]{3}',p['CODINSEE'])
+                    or not integer(p['NOMBREPLAC']) or not p['COMMUNE'] or not p['LBAIRECOV']):
+                raise ValueError('aire incohérente')
+            lon,lat=geo['coordinates']
+            point=dict(lat=lat,lon=lon)
+            key,cap,pmr=p['IDAIRECOV'],p['NOMBREPLAC'],p['NBPLACEPMR']
+            name='Covoiturage · '+p['COMMUNE']+' · '+p['LBAIRECOV']
+            label='Aire de covoiturage · accès à vérifier'
+        elif city == 'antibes':
             if (str(p['insee']).strip(),p['type_usagers'],p['gratuit']) != ('06004','tous','oui'):
                 continue
             point = dict(lat=p['Ylat'],lon=p['Xlong'])
@@ -248,6 +262,8 @@ def normalize(city, data, resource_date=None):
             raise ValueError(f'identité {key} {name}')
         row = dict(id=f'{city}:{key}', name=name.strip(), kind=kind, type=label,
                    coords=[lat,lon], source=cfg['label'], sourceUrl=cfg['link'])
+        if city=='armor':
+            row.update(insee=p['CODINSEE'],updated=resource_date)
         if city=='annecy' and (p['insee']!='74010' or not integer(cap)):
             raise ValueError('commune ou capacité non conforme')
         if city in ('annecy','soissons','loiret','tours','cannes','bayonne','rochelle'):
@@ -318,13 +334,13 @@ def main():
             if age>365:
                 print(city,'métadonnées anciennes',modified[:10],file=sys.stderr)
             resource_date=modified if city in ("angers","rouen") else None
-            if city in ('herault','garonne','aude','loircher','antibes','mont','brieuc','annecy','soissons','loiret','tours','cannes','bayonne','rochelle'):
+            if city in ('armor','herault','garonne','aude','loircher','antibes','mont','brieuc','annecy','soissons','loiret','tours','cannes','bayonne','rochelle'):
                 resources=json.loads(meta)['resources']
                 match=next((r for r in resources if r['url']==cfg['url']),None)
                 if not match:
                     raise ValueError('ressource remplacée, revue requise')
                 resource_date=match['last_modified']
-                if city in ('annecy','soissons','loiret','tours','cannes','bayonne','rochelle') and date.fromisoformat(resource_date[:10])>date.today():
+                if city in ('armor','annecy','soissons','loiret','tours','cannes','bayonne','rochelle') and date.fromisoformat(resource_date[:10])>date.today():
                     raise ValueError('ressource future')
                 if city=='antibes' and resource_date[:10]!='2026-07-30':
                     raise ValueError('nouvelle édition, vérifier attribution et conditions')
