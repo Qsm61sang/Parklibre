@@ -45,7 +45,31 @@ jobs:
             await toggle.click();
             await page.getByText('2 relevés · flux reçu',{exact:true}).waitFor();
             assert.equal(requests,4);
-            console.log('PASS: mobile viewport, live control, both feeds, disable and re-enable');
+            await page.waitForTimeout(62000);
+            assert(requests>=6,'automatic refresh missing');
+            await page.getByText('2 relevés · flux reçu',{exact:true}).waitFor();
+            await page.context().setOffline(true);
+            await page.getByText('Hors ligne',{exact:true}).waitFor();
+            const before=requests;
+            await page.context().setOffline(false);
+            await page.getByText('2 relevés · flux reçu',{exact:true}).waitFor();
+            assert(requests>=before+2,'reconnect did not refresh');
+            await toggle.click();
+            assert.equal(await toggle.getAttribute('aria-pressed'),'false');
+            assert(await page.locator('#map').isVisible());
+            assert(await page.locator('.leaflet-control-zoom').isVisible());
+            console.log('PASS: automatic refresh, offline, reconnect, map and zoom');
+            const cached=await browser.newPage({viewport:{width:390,height:844}});
+            await cached.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+            await cached.evaluate(async()=>{await navigator.serviceWorker.ready;});
+            await cached.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:30000});
+            const modules=await cached.evaluate(async()=>Promise.all(['parklibre-live.mjs','parklibre-live-map.mjs','parklibre-live-start.mjs'].map(async p=>!!(await caches.match(new URL(p,location.href))))));
+            assert(modules.every(Boolean),'missing offline modules');
+            await cached.context().setOffline(true);
+            await cached.reload({waitUntil:'domcontentloaded'});
+            await cached.locator('#map').waitFor();
+            await cached.getByRole('button',{name:'Live Nantes (bêta)',exact:true}).waitFor();
+            console.log('PASS: cached modules and offline reload');
           } finally {await browser.close();}
           JS
         env:
